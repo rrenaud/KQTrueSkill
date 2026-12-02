@@ -94,6 +94,7 @@ class Rosters:
 SCENE_LINKS = True   # an unlinked roster name goes to the matching account from the team's scene then (_load_rosters)
 LOGIN_LINKS = True   # ... or to whoever logged in for the team under a name that fits it (tournament_context)
 RELINK_MIN_LOGINS = 2
+MATCH_BY_ID = True   # a game's teams come from its tournament match id when HiveMind's match list has them (match_teams)
 
 
 class _ScenesOn(dict):
@@ -503,6 +504,30 @@ class TournamentContext:
     max_anon: int = 1
 
 
+def match_teams(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> dict[int, tuple[int, int, int]]:
+    """tournament match id -> (tournament, blue team id, gold team id) from the fetched HiveMind match lists
+    (cache/hivemind/matches_by_tournament/). A game's tournament_match_id names its teams exactly, so a league
+    played over weeks, a team name reused across seasons, or an emoji-only name (norm_name drops emoji) can't
+    send it to the wrong team or tournament. Matches missing a team are left out."""
+    out = {}
+    for f in sorted((sheets_dir / "cache/hivemind/matches_by_tournament").glob("*.json")):
+        for m in json.load(open(f)):
+            blue, gold = (m.get("blue_team_info") or {}).get("id"), (m.get("gold_team_info") or {}).get("id")
+            if blue and gold and m.get("tournament"):
+                out[int(m["id"])] = (int(m["tournament"]["id"]), int(blue), int(gold))
+    return out
+
+
+_KNOWN_TEAMS: dict[Path, set[int]] = {}
+
+
+def known_teams(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> set[int]:
+    """Team ids in hivemind/raw/team.json (the teams lineup inference has names and rosters for)."""
+    if sheets_dir not in _KNOWN_TEAMS:
+        _KNOWN_TEAMS[sheets_dir] = {int(t["id"]) for t in json.load(open(sheets_dir / "hivemind/raw/team.json"))}
+    return _KNOWN_TEAMS[sheets_dir]
+
+
 def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands: list) -> tuple[str, list]:
     """Why a tagged game's two team names don't pick out exactly one tournament (`cands`: the fits found)."""
     if len(cands) > 1:
@@ -542,9 +567,15 @@ def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEF
     g = tagged[tagged.blue_team.notna() & tagged.gold_team.notna() & tagged.winning_team.isin(["blue", "gold"])]
     g = g.sort_values(["start_time", "id"])
 
-    # 1. match each game to (tournament, blue team id, gold team id)
+    # 1. match each game to (tournament, blue team id, gold team id): by its tournament match id when
+    #    HiveMind's match list has both teams, else by the two team names within the date window
+    by_match = match_teams(sheets_dir) if MATCH_BY_ID else {}
     matched, failures = [], {}
     for r in g.itertuples(index=False):
+        hit = by_match.get(int(r.tournament_match_id))
+        if hit and hit[1] in known_teams(sheets_dir) and hit[2] in known_teams(sheets_dir):
+            matched.append((r, *hit))
+            continue
         day = r.start_time.tz_convert(None).normalize()
         bn, gn = norm_name(r.blue_team), norm_name(r.gold_team)
         gold_teams = dict(rosters.by_name.get(gn, []))
