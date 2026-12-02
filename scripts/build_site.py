@@ -105,6 +105,15 @@ td.w { white-space: normal; min-width: 18ch; text-align: left; }
 .meter i { display: block; height: 100%; background: var(--good); border-right: 2px solid var(--panel); }
 input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); width: min(100%, 20em); }
 .queen { font-weight: 600; }
+.role-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px; border-radius: 999px; color: #fff;
+  font: 600 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .04em; text-transform: uppercase;
+  vertical-align: middle; margin-left: 10px; }
+.role-badge.queen { background: var(--s-queen); } .role-badge.drone { background: var(--s-drone); }
+.role-badge.minor { background: none; border: 1.5px solid currentColor; font-size: 12px; padding: 0 9px; }
+.role-badge.minor.queen { color: var(--s-queen); } .role-badge.minor.drone { color: var(--s-drone); }
+.stat.role-queen, .stat.role-drone { border-left: 4px solid; padding-left: 10px; }
+.stat.role-queen { border-color: var(--s-queen); } .stat.role-drone { border-color: var(--s-drone); }
+.seat-queen { color: var(--s-queen); font-weight: 600; } .seat-drone { color: var(--s-drone); font-weight: 600; }
 .chart { padding: 8px 4px 4px; }
 .games { display: grid; gap: 8px; }
 .games details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
@@ -1434,10 +1443,23 @@ def main() -> None:
     # ---- player pages
     for pid in sorted(has_page):
         parts = []
-        for role in ("queen", "drone"):
+        # the player's role: rated games per role, else seats on tournament teams; main role first
+        n_role = {role: (rating[(pid, role)]["games"] if (pid, role) in rating else 0) for role in ("queen", "drone")}
+        if not any(n_role.values()):
+            n_role = {role: sum(m[role] for _, m in player_teams.get(pid, [])) for role in ("queen", "drone")}
+        roles_by = sorted(("queen", "drone"), key=lambda r: -n_role[r])
+        n_tot = sum(n_role.values())
+        badges = ""
+        if n_tot:
+            main_role, other = roles_by
+            icon = {"queen": "👑 ", "drone": ""}
+            badges = f'<span class="role-badge {main_role}" title="{n_role[main_role]:,} of {n_tot:,} games as {main_role}">{icon[main_role]}{main_role}</span>'
+            if n_role[other] >= max(5, 0.2 * n_tot):  # plays both seats regularly
+                badges += f'<span class="role-badge minor {other}" title="{n_role[other]:,} of {n_tot:,} games as {other}">also {other}</span>'
+        for role in roles_by:
             r = rating.get((pid, role))
             if r:
-                parts.append(f'<div class="stat">{role.title()} seat win<b>{pct(r["seat_win"])}</b>'
+                parts.append(f'<div class="stat role-{role}">{role.title()} seat win<b>{pct(r["seat_win"])}</b>'
                              f'<span class="muted">{pct(r["seat_win_lo"])}–{pct(r["seat_win_hi"])} · {r["games"]} games · last {e(r["last_played"])}</span></div>')
         ds = stats.get((pid, "drone"))
         if ds and ds.get("first_sw") is not None:
@@ -1464,7 +1486,8 @@ def main() -> None:
             al_txt = "<p class=\"muted\">Also appears as " + "; ".join(f"{e(a['name'])} ({where(a)})" for a in al) + ".</p>"
         rows = []
         for t, m in sorted(player_teams.get(pid, []), key=lambda tm: tm[0]["date"], reverse=True):
-            seat = "Roster only" if m["queen"] + m["drone"] == 0 else "Queen" if m["queen"] >= m["drone"] else "Drone"
+            seat = ("Roster only" if m["queen"] + m["drone"] == 0 else '<span class="seat-queen">👑 Queen</span>'
+                    if m["queen"] >= m["drone"] else '<span class="seat-drone">Drone</span>')
             mates = ", ".join(plink(x["id"], x["name"]) for x in roster_order(t["members"]) if x["id"] != pid and x["queen"] + x["drone"] > 0)
             rows.append([e(t["date"]), tourlink(t["tournament_id"], t["event"]), tlink(t, clipped=True), seat, finish_of(t),
                          f"{t['won']}–{t['games'] - t['won']}", mates])
@@ -1483,7 +1506,7 @@ def main() -> None:
             finishes.append((d, f"{d:%b %-d} · {e(h['tournament'])} · {e(clip(h['team']))} · {h['games_won']}–{h['games_lost']}"))
         # one chart per role, each with its own percentile cutoff
         role_charts = []
-        for role in ("queen", "drone"):
+        for role in roles_by:
             pts = sorted(history[pid].get(role, []))
             if not pts:
                 continue
@@ -1532,8 +1555,9 @@ def main() -> None:
                                      counted_of, team_sheets, team_page, my_names)
         if debug_html:
             debug_players.append((pid, names.get(pid, str(pid)), scene.get(pid, "")))
-        body = f"""<h1>{e(names.get(pid))}</h1>
-<p>{slink(scene.get(pid, ''))}{scene_moves.get(pid, '')}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a></p>
+        role_line = (" · ".join(f"{n_role[r]:,} {r} games" for r in roles_by if n_role[r]) + " · ") if n_tot else ""
+        body = f"""<h1>{e(names.get(pid))}{badges}</h1>
+<p>{role_line}{slink(scene.get(pid, ''))}{scene_moves.get(pid, '')}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a></p>
 {al_txt}<div class="stats">{''.join(parts) or '<p class="muted">Too few games for a rating.</p>'}</div>
 <p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
 {scenes_html}
