@@ -1,4 +1,34 @@
 {
+ "1": [
+  {
+   "name": "2019 baltimore-brawl-4",
+   "url": "https://docs.google.com/spreadsheets/d/1MqwEoKrd4gpCt0zgamePn3mtFt4WKx-cJfYq8Gc5ddI"
+  }
+ ],
+ "3": [
+  {
+   "name": "2020 magfest",
+   "url": "https://docs.google.com/spreadsheets/d/12ik00TN0KU0jgIbuDTkCIorzvnrHJUoBnNPcfIPHZLk"
+  }
+ ],
+ "6": [
+  {
+   "name": "2021 city-state-swat",
+   "url": "https://docs.google.com/spreadsheets/d/14uoTbnH7DCwF63xc0UReMBlNqorooDeqonXKS-2sEQ8"
+  }
+ ],
+ "7": [
+  {
+   "name": "2021 city-state-swat",
+   "url": "https://docs.google.com/spreadsheets/d/14uoTbnH7DCwF63xc0UReMBlNqorooDeqonXKS-2sEQ8"
+  }
+ ],
+ "8": [
+  {
+   "name": "2021 gdc-v",
+   "url": "https://docs.google.com/spreadsheets/d/1AHJ-gNFH2B3cXMrSHBJu7VjnGmalR_Gm0_uyNV4AjRM"
+  }
+ ],
  "12": [
   {
    "name": "2022 baltimore-brawl-5",
@@ -11,10 +41,28 @@
    "url": "https://docs.google.com/spreadsheets/d/1DCWgZR77kxdvg7eumnmI-QeRgexZ0nhR7Qr0D8vsP0M"
   }
  ],
+ "52": [
+  {
+   "name": "2022 open",
+   "url": "https://docs.google.com/spreadsheets/d/1gQEsffDqvkUtur7NKN36_KHfLGJHL_tkbZjpoBEynNg"
+  }
+ ],
+ "59": [
+  {
+   "name": "2022 gdc-vi",
+   "url": "https://docs.google.com/spreadsheets/d/1KXfLFR89q8V5f7AF1jm-mt-wjMpTvDfW_RNiLxdeFAE"
+  }
+ ],
  "67": [
   {
    "name": "2022 kq-and-friends",
    "url": "https://docs.google.com/spreadsheets/d/1DCWgZR77kxdvg7eumnmI-QeRgexZ0nhR7Qr0D8vsP0M"
+  }
+ ],
+ "69": [
+  {
+   "name": "2022 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/14lDzr3NHlc5HfWlreLNaCaXxfc3KCzmcCCgaQ20zWkk"
   }
  ],
  "102": [
@@ -23,10 +71,40 @@
    "url": "https://docs.google.com/spreadsheets/d/1Qj52GbfXANNC-V9vwmFMrCmOKnAPoSNzSaGSJGCvvFM"
   }
  ],
+ "119": [
+  {
+   "name": "2023 hive-city-classic-3",
+   "url": "https://docs.google.com/spreadsheets/d/1PI88HZcsbhootmAbSbNfQSgJF7_pv482QGiiadARyZ8"
+  }
+ ],
  "136": [
   {
    "name": "2023 dfw-grindfest",
    "url": "https://docs.google.com/spreadsheets/d/1QAxgToBUrVucLYSElFGTCO-AZMaMynN3ihTsJpmE08I"
+  }
+ ],
+ "156": [
+  {
+   "name": "2023 spring-series",
+   "url": "https://docs.google.com/spreadsheets/d/1OJpt2IYPb5ipV2p37xEH_ZsA70_tTjJqf-g_2srEMnE"
+  }
+ ],
+ "157": [
+  {
+   "name": "2023 spring-series",
+   "url": "https://docs.google.com/spreadsheets/d/1OJpt2IYPb5ipV2p37xEH_ZsA70_tTjJqf-g_2srEMnE"
+  }
+ ],
+ "158": [
+  {
+   "name": "2023 spring-series",
+   "url": "https://docs.google.com/spreadsheets/d/1OJpt2IYPb5ipV2p37xEH_ZsA70_tTjJqf-g_2srEMnE"
+  }
+ ],
+ "159": [
+  {
+   "name": "2023 spring-series",
+   "url": "https://docs.google.com/spreadsheets/d/1OJpt2IYPb5ipV2p37xEH_ZsA70_tTjJqf-g_2srEMnE"
   }
  ],
  "160": [
@@ -45,6 +123,60 @@
   {
    "name": "2023 kqaf",
    "url": "https://docs.google.com/spreadsheets/d/1IHpCLk_Kels3cULsIxS0wF7_OhXdEGKMPISUc77EG7w"
+  }
+ ],
+ "182": [
+  {
+   "name": "2023 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1JI11xDPHqMUtasAdeewufvbY3Bk4kExNv_JBb4ftBlI"
+  }
+ ],
+ "183": [
+  {
+   "name": "2023 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1JI11xDPHqMUtasAdeewufvbY3Bk4kExNv_JBb4ftBlI"
+  }
+ ],
+ "186": [
+  {
+   "name": "2023 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1JI11xDPHqMUtasAdeewufvbY3Bk4kExNv_JBb4ftBlI"
+  }
+ ],
+ "215": [
+  {
+   "name": "2023 coronation",
+   "url": "https://docs.google.com/spreadsheets/d/1rYAfaEkzphTbh1Vx3b2UYxXgmGM_ATYjhlAklz34vI4"
+  }
+ ],
+ "217": [
+  {
+   "name": "2023 camp-kq",
+   "url": "https://docs.google.com/spreadsheets/d/1gd1CYhnNo_0vrpwTLdSEdRwQgsKRm68Z6wvwisSXLwI"
+  }
+ ],
+ "220": [
+  {
+   "name": "2023 gate-fair",
+   "url": "https://docs.google.com/spreadsheets/d/1s0bxqnY1bPVqNb27VnmU5s1t4pmQeJ6NYIcoVYHzQQQ"
+  }
+ ],
+ "222": [
+  {
+   "name": "2023 emerald-city-classic",
+   "url": "https://docs.google.com/spreadsheets/d/1dE2grzXOipgvYiEbPEqlaI8fjOF1C-b6veS7sUlVUCI"
+  }
+ ],
+ "226": [
+  {
+   "name": "2023 camp-kq",
+   "url": "https://docs.google.com/spreadsheets/d/1gd1CYhnNo_0vrpwTLdSEdRwQgsKRm68Z6wvwisSXLwI"
+  }
+ ],
+ "252": [
+  {
+   "name": "2023 gdc-vii",
+   "url": "https://docs.google.com/spreadsheets/d/1rdAmolkh8fpVaWM_NKBYhEhe2zzrT2Hzvaf2PhcVSJU"
   }
  ],
  "256": [
@@ -107,6 +239,48 @@
    "url": "https://docs.google.com/spreadsheets/d/153Q7rxPO89LfVQTpiMY7RihLaOJCR0ZRJ6HiLBHFM0I"
   }
  ],
+ "367": [
+  {
+   "name": "2024 total-beeclipse",
+   "url": "https://docs.google.com/spreadsheets/d/1HtbLT4JXBDXF-eJM_eyCAspYxZr9if8TAn-ZkkybW7I"
+  }
+ ],
+ "373": [
+  {
+   "name": "2024 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1uU_DrGM65oM-8iRV5m0SLncwOfolvRaFMK1ARU2uhBs"
+  }
+ ],
+ "374": [
+  {
+   "name": "2024 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1uU_DrGM65oM-8iRV5m0SLncwOfolvRaFMK1ARU2uhBs"
+  }
+ ],
+ "375": [
+  {
+   "name": "2024 indy-insanity-2",
+   "url": "https://docs.google.com/spreadsheets/d/1PWFHs1EXRJxhoke8KeXhb6UwHtslr0n7pTXR8S_a_AQ"
+  }
+ ],
+ "396": [
+  {
+   "name": "2024 kq-40",
+   "url": "https://docs.google.com/spreadsheets/d/1GqbPCsSh4HjvSNx3KvcAXwTxzV23wWM2CM_qxQIn2dg"
+  }
+ ],
+ "415": [
+  {
+   "name": "2024 kq-40",
+   "url": "https://docs.google.com/spreadsheets/d/1GqbPCsSh4HjvSNx3KvcAXwTxzV23wWM2CM_qxQIn2dg"
+  }
+ ],
+ "426": [
+  {
+   "name": "2024 gate-fair",
+   "url": "https://docs.google.com/spreadsheets/d/1M2PZHIvOewTpS3N3Fa82bFIBKNJojsgXiGZdrXY883c"
+  }
+ ],
  "431": [
   {
    "name": "2024 camp-kq",
@@ -117,6 +291,24 @@
   {
    "name": "2024 kqaf",
    "url": "https://docs.google.com/spreadsheets/d/153Q7rxPO89LfVQTpiMY7RihLaOJCR0ZRJ6HiLBHFM0I"
+  }
+ ],
+ "489": [
+  {
+   "name": "2024 gdc-viii",
+   "url": "https://docs.google.com/spreadsheets/d/1yyT3bN8uHta4IdLMnBLZFl1DSbtRAouA2iz26AJBpcw"
+  }
+ ],
+ "525": [
+  {
+   "name": "2024 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/1wJ6_j-YPSPcDghoxLvPf4OHkCeF8H0Z3Z7ZeHj1f0O8"
+  }
+ ],
+ "527": [
+  {
+   "name": "2024 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/1wJ6_j-YPSPcDghoxLvPf4OHkCeF8H0Z3Z7ZeHj1f0O8"
   }
  ],
  "549": [
@@ -131,10 +323,40 @@
    "url": "https://docs.google.com/spreadsheets/d/1SVM9byjAbPxzoUJJT3KhkvOjYbhSv7TGM2BV_RRdJHI"
   }
  ],
+ "568": [
+  {
+   "name": "2024 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/1wJ6_j-YPSPcDghoxLvPf4OHkCeF8H0Z3Z7ZeHj1f0O8"
+  }
+ ],
+ "575": [
+  {
+   "name": "2025 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1UTz3CyoM8E0Ep4W_YBwQrxbyXhg_wnpmtlkTAf8GC68"
+  }
+ ],
+ "578": [
+  {
+   "name": "2025 hive-city-classic-5",
+   "url": "https://docs.google.com/spreadsheets/d/140RgQxoqkVmFVxZG9uEFKDVaQKpz2MBEEOSuH8hoLUI"
+  }
+ ],
  "585": [
   {
    "name": "2025 emerald-city-classic",
    "url": "https://docs.google.com/spreadsheets/d/1wmvdPYDHjC03y3DJcKar_6So6AuV_1YJfb9NZivXgvQ"
+  }
+ ],
+ "595": [
+  {
+   "name": "2025 magfest",
+   "url": "https://docs.google.com/spreadsheets/d/1Wn8yD1MOw96NrkxORTeIP_aN46CQ9hFViVIbPZ3IqYk"
+  }
+ ],
+ "597": [
+  {
+   "name": "2025 magfest",
+   "url": "https://docs.google.com/spreadsheets/d/1Wn8yD1MOw96NrkxORTeIP_aN46CQ9hFViVIbPZ3IqYk"
   }
  ],
  "617": [
@@ -155,16 +377,70 @@
    "url": "https://docs.google.com/spreadsheets/d/1vJSoq_vaABK0y8pRoOjYJQsVcjD275pb_U4ADDA0tuc"
   }
  ],
+ "635": [
+  {
+   "name": "2025 spar-lake-city",
+   "url": "https://docs.google.com/spreadsheets/d/1SG7laJAaxxeOULQ2ZPApY7MazUqmKada3dl0v6cla8g"
+  }
+ ],
+ "654": [
+  {
+   "name": "2025 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1UTz3CyoM8E0Ep4W_YBwQrxbyXhg_wnpmtlkTAf8GC68"
+  }
+ ],
+ "683": [
+  {
+   "name": "2025 spar-lake-city",
+   "url": "https://docs.google.com/spreadsheets/d/1SG7laJAaxxeOULQ2ZPApY7MazUqmKada3dl0v6cla8g"
+  }
+ ],
  "686": [
   {
    "name": "2025 kqaf",
    "url": "https://docs.google.com/spreadsheets/d/1R4q1aU3g9XfO-oSgqy2j1cTJyyU3WhFIVhohCoXDnXo"
   }
  ],
+ "692": [
+  {
+   "name": "2025 kq-45",
+   "url": "https://docs.google.com/spreadsheets/d/1vbbQm8oklFqygQ3AIHClNwuU6cFWsBOFb5lC4PSqI_w"
+  }
+ ],
  "719": [
   {
    "name": "2025 skyline-swarm-reunion",
    "url": "https://docs.google.com/spreadsheets/d/1kVOgk4lJL3W1Ww-oNXk1oq1LFp65mNts4vyIVml0t_I"
+  }
+ ],
+ "734": [
+  {
+   "name": "2025 coronation",
+   "url": "https://docs.google.com/spreadsheets/d/1Vck68n1JFAlCWRvLt5Nu_jcoCx2PsYNatT3u9tp-GkQ"
+  }
+ ],
+ "736": [
+  {
+   "name": "2025 clt-5",
+   "url": "https://docs.google.com/spreadsheets/d/1vUr_Lw5nSSjg3rW7LtwG48M-hSuDmEHSigRjrBSm7Ew"
+  }
+ ],
+ "740": [
+  {
+   "name": "2025 indy-insani3",
+   "url": "https://docs.google.com/spreadsheets/d/1NqMPSnSGELpPPyaAyrGaTWHFlwwFF811XOnramSKTdo"
+  }
+ ],
+ "752": [
+  {
+   "name": "2025 gate-fair",
+   "url": "https://docs.google.com/spreadsheets/d/1lh1iImTqnB89xV9Znv2DNOOnByLuo3Wtgll3Nmhc_wo"
+  }
+ ],
+ "786": [
+  {
+   "name": "2025 gdc-ix",
+   "url": "https://docs.google.com/spreadsheets/d/1_3HcbISNiQyT_RQ53xruEqS9NdcNAcZNJc5GWgU6PVc"
   }
  ],
  "796": [
@@ -177,12 +453,38 @@
   {
    "name": "2025 fall-harvest-draft",
    "url": "https://docs.google.com/spreadsheets/d/1s8YVs6D0P7yaiQTsiMlkxmTEXweJ2lDJ7wjFY6VlVfY"
+  },
+  {
+   "name": "2025 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/1k59VAhBYs18VHd9fHQmFPs3N_9ukgX9zXF4ozLCL9cE"
+  }
+ ],
+ "809": [
+  {
+   "name": "2026 hive-city-classic-6",
+   "url": "https://docs.google.com/spreadsheets/d/1U0i2xVlukRmyQCVwsNNnBCjdYH72o8LFtjx8ySUU_oM"
   }
  ],
  "816": [
   {
    "name": "2025 fall-harvest-draft",
    "url": "https://docs.google.com/spreadsheets/d/1s8YVs6D0P7yaiQTsiMlkxmTEXweJ2lDJ7wjFY6VlVfY"
+  },
+  {
+   "name": "2025 fall-harvest",
+   "url": "https://docs.google.com/spreadsheets/d/1k59VAhBYs18VHd9fHQmFPs3N_9ukgX9zXF4ozLCL9cE"
+  }
+ ],
+ "843": [
+  {
+   "name": "2026 magfest",
+   "url": "https://docs.google.com/spreadsheets/d/1nfftTtQdWAy9AdT21hxmCFK5DM_ymtKWq15_L7OLe8w"
+  }
+ ],
+ "849": [
+  {
+   "name": "2026 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1qiDWsuZ0-hamWq5z230Gz4BDEoPwJuV6F7Da3OV0tTo"
   }
  ],
  "863": [
@@ -191,16 +493,76 @@
    "url": "https://docs.google.com/spreadsheets/d/1y4X8zdp0OkEvTftiue9MuNWjC6IPnfj0GGYVo_amh-Y"
   }
  ],
+ "886": [
+  {
+   "name": "2026 skyline-swarm-metroplex-mayhem",
+   "url": "https://docs.google.com/spreadsheets/d/1E_RCs74KmYWQ897INaGOBEJVXJmWvmFwOOZ2pHF1N_U"
+  }
+ ],
+ "889": [
+  {
+   "name": "2026 spring-queening",
+   "url": "https://docs.google.com/spreadsheets/d/1qiDWsuZ0-hamWq5z230Gz4BDEoPwJuV6F7Da3OV0tTo"
+  }
+ ],
+ "890": [
+  {
+   "name": "2026 emerald-city-classic",
+   "url": "https://docs.google.com/spreadsheets/d/1PhuCxFq3XDVnrtU4BLrVk7lfyjYgT1GeJSfbvna9NP4"
+  }
+ ],
+ "902": [
+  {
+   "name": "2026 kqaf",
+   "url": "https://docs.google.com/spreadsheets/d/1YAL68mjjarPwyhVVmYvN9XBqAEdh23Dtve2gLjY-xcA"
+  }
+ ],
+ "914": [
+  {
+   "name": "2026 spar-lake-city",
+   "url": "https://docs.google.com/spreadsheets/d/1aqDtCE4oj1EeaaUJYRIQqyHdGoBZzvAluh6aBuHg7nE"
+  }
+ ],
+ "915": [
+  {
+   "name": "2026 philly-pollination",
+   "url": "https://docs.google.com/spreadsheets/d/1noi9XWtjOd8DFPZ-OUGccF2MXaLXjbylYIurE5Lx2Eg"
+  }
+ ],
+ "988": [
+  {
+   "name": "2026 brooklyn-coronation",
+   "url": "https://docs.google.com/spreadsheets/d/1HyDa-PYxe2ccJZKNfCDMW82V1P_PCJkXUGA0kKE5cUc"
+  }
+ ],
  "992": [
   {
    "name": "2026 august-byot",
    "url": "https://docs.google.com/spreadsheets/d/15XNHDe4LMGd8wgEuKo4GXm3dgMyQ_kt4GIjA6KfGsis"
   }
  ],
+ "994": [
+  {
+   "name": "2026 gate-fair",
+   "url": "https://docs.google.com/spreadsheets/d/1NwjMvnU3AmIeRLK1rpoG0WV3Gd6TNsxiMuJrvDMuFiE"
+  }
+ ],
  "1000": [
   {
    "name": "2026 kq50",
    "url": "https://docs.google.com/spreadsheets/d/1NIt4r7o3asQVV-pM-FkTcRYRpw9vh_OdE9dxmyvsvxM"
+  }
+ ],
+ "1022": [
+  {
+   "name": "2026 gdc-x",
+   "url": "https://docs.google.com/spreadsheets/d/13j7fuwbyWSRE-MQrYcuVgFnHiUDWWmJzMNLOYeeqetY"
+  }
+ ],
+ "1053": [
+  {
+   "name": "2026 hive-city-classic-7",
+   "url": "https://docs.google.com/spreadsheets/d/1wUY2pVPsvbJhxgaddR3VYbFZ5Ti4nxkHWYgJYnALDu4"
   }
  ]
 }
