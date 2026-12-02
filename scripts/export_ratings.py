@@ -1,10 +1,10 @@
 """Final Weng-Lin queen/drone ratings on the HM + inferred tournament stream, as JSON for display.
 
-Uses the hyperparameters the rolling validation selected for its last period.
+Uses the fixed production settings (kqtrueskill/grids.py PRODUCTION).
 Each rating is also expressed as "seat win %": P(win) for a team of
 established average players with this player swapped into that role.
 
-    python scripts/export_ratings.py   # reads results/progressive_periods.json
+    python scripts/export_ratings.py
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.data import seats  # noqa: E402
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.raters import WengLin, sigmoid  # noqa: E402
 from kqtrueskill.scenes import play_scenes, scene_timeline  # noqa: E402
 from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, display_names, is_anonymous, scene_plays  # noqa: E402
@@ -33,11 +33,10 @@ RATER = "Weng-Lin, queen/drone split"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--periods", type=Path, default=Path("results/progressive_periods.json"))
     ap.add_argument("--out", type=Path, default=Path("results/ratings.json"))
     args = ap.parse_args()
 
-    params = latest_params(RATER, "hm+tourn", args.periods)
+    params = production_params()  # fixed settings (kqtrueskill/grids.py)
     print("params", params)
 
     games, tstats = load_stream()  # includes 2016-2020 games from the old spreadsheets

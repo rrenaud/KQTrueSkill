@@ -59,11 +59,11 @@
 <li><b>Update:</b> after each game every player's μ moves by their share of the team's variance times the surprise, and σ² shrinks.</li>
 <li><b>Uncertainty over time:</b> σ² grows by τ² per game and τ<sub>day</sub>² per day without a game. Optionally μ decays toward average with a half-life over days without games.</li>
 <li><b>Side bias:</b> a per-map blue-side term learned online from the same residuals.</li>
-<li><b>Warriors who push objectives:</b> each player has a drone profile from the event logs of every earlier day's games: time not spent as a warrior, berries, and snail ridden, shrunk toward the average with 10 pseudo-games. On each team the drone with the most berries and snail is the designated drone and the other three are its warriors. A player's <i>objective pusher</i> share is their drone time spent off warrior. The logit gains −b × (blue's warriors' average objective-pusher share − gold's), with b tuned per half-year (2–4 so far) on top of the other settings. Teams whose warriors push objectives more lose more than their ratings predict. Event logs end 2026-01-15, so profiles stop there.</li>
+<li><b>Warriors who push objectives:</b> each player has a drone profile from the event logs of every earlier day's games: time not spent as a warrior, berries, and snail ridden, shrunk toward the average with 10 pseudo-games. On each team the drone with the most berries and snail is the designated drone and the other three are its warriors. A player's <i>objective pusher</i> share is their drone time spent off warrior. The logit gains −b × (blue's warriors' average objective-pusher share − gold's), with b = 2 (tuned per half-year, it was chosen between 2 and 4; fixed at 2, it scores the same). Teams whose warriors push objectives more lose more than their ratings predict. Event logs end 2026-01-15, so profiles stop there.</li>
 <li><b>Old games:</b> a side whose inferred queen has probability below a threshold is rated with one equal-weight rating per player (role "legacy"). A player's first queen or drone rating then starts from that rating, with the variance reset. Above the threshold the inferred queen is used as a queen.</li>
 </ul>
 <p><b>Seat win</b>, shown on player pages, is the chance this player's team beats an average established team when everyone else on both teams is average. It is μ put through the same formula at a reference variance (the median of players with 20+ games); the range shown is μ ± σ.</p>
-<p>Settings are re-chosen every half-year (section 6). For the latest half-year: σ<sub>0</sub> drone 0.25, queen 1; τ = 0; τ<sub>day</sub> = 0.01; queen weight 1; no μ decay; inferred old-team queens used when P ≥ 0.8.</p>
+<p>The published ratings use fixed settings: σ<sub>0</sub> drone 0.5, queen 0.5; τ = 0; τ<sub>day</sub> = 0; queen weight 2; no μ decay; inferred old-team queens used when P ≥ 0.8; b = 2. Over 2023+ these score the same as re-choosing settings every half-year (section 6), and fixed settings keep ratings from moving between refreshes for reasons unrelated to games.</p>
 
 <h2 id="teams">5. Teams, similar teams and aliases</h2>
 <ul>
@@ -93,7 +93,7 @@
 <tr><td class="l">… logged-in games only, no tournament games</td><td>0.9011</td><td>–</td></tr>
 </tbody></table></div>
 <p class="muted">Log loss in bits; lower is better, and a coin flip scores 1. Adding inferred tournament games is the largest gain (0.9011 → 0.8614 on logged-in games). Production stays queen/drone because it is best on the games whose lineups are certain.</p>
-<p>The chosen settings move a lot between half-years (queen weight 1–3, queen σ<sub>0</sub> 0.25–2), so the loss surface is fairly flat near the top. The choice is noisy, not a sign that skill dynamics change.</p>
+<p>The chosen settings move a lot between half-years (queen weight 1–3, queen σ<sub>0</sub> 0.25–2), so the loss surface is fairly flat near the top. The choice is noisy, not a sign that skill dynamics change. That is why production uses one fixed set of settings, listed as <i>Weng–Lin, production (fixed)</i>, which ties with re-choosing them every half-year.</p>
 
 <h2 id="experiments">7. Experiments</h2>
 <p>All measured with the protocol above. Δ is the change in log loss, in bits; a negative Δ is better.</p>

@@ -22,13 +22,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.roles import player_profiles  # noqa: E402
 
 
 def main() -> None:
     prof, mean, last_day = player_profiles()
-    b = float(latest_params().get("b_wtime", 0.0))
+    b = float(production_params().get("b_wtime", 0.0))
     players = []
     for u, p in sorted(prof.items()):
         shift = -b * (p["time"] - mean["time"]) / 3

@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from kqtrueskill.data import read_hivemind  # noqa: E402
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff, log_loss  # noqa: E402
 from kqtrueskill.raters import RATERS, WengLin, logit, sigmoid  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
@@ -121,7 +121,7 @@ def main() -> None:
     games, _ = load_stream()
     prof, mean = profiles()
     feats = team_features(games, prof, mean)
-    base = {k: [v] for k, v in latest_params().items() if not k.startswith("b_")} | {"feats": [feats]}  # no production role terms
+    base = {k: [v] for k, v in production_params().items() if not k.startswith("b_")} | {"feats": [feats]}  # no production role terms
     raters = [("Weng-Lin", "WengLinTeamRoles", base)] + [
         (label, "WengLinTeamRoles", base | grid) for label, grid in VARIANTS.items()]
     rows, stitched = evaluate(games, raters)

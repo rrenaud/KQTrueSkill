@@ -14,7 +14,7 @@
 # Leave it out (scripts/refresh_all.sh prep fit reports) to refresh offline from the cache.
 # prep turns HiveMind, the API cache, the tournament sheets and the old spreadsheets into the
 # rating stream and ends by writing data/corpus/; it fits nothing. fit grid-searches the raters
-# (scripts/progressive.py, in the Rust kernel) and runs the chosen Weng-Lin once for the exported
+# (scripts/progressive.py, in the Rust kernel) and runs the fixed production Weng-Lin once for the exported
 # ratings and histories. scipy/sklearn are only needed by the benchmark-only RollingLogistic.
 #
 # Fast mode (KQ_HM=slim, or the HiveMind export not on disk): prep reads the slim snapshot
@@ -72,7 +72,7 @@ fit() {
     fi
     step pytest_fit $PY -m pytest -q tests/test_raters.py tests/test_fast.py
     step progressive $PY scripts/progressive.py > results/progressive.log   # grid search -> results/progressive_periods.json
-    step export_ratings $PY scripts/export_ratings.py   # the chosen Weng-Lin over the whole stream -> ratings.json, games.json
+    step export_ratings $PY scripts/export_ratings.py   # production Weng-Lin (fixed settings) over the whole stream -> ratings.json, games.json
     step export_rating_history $PY scripts/export_rating_history.py
     step export_rank_history $PY scripts/export_rank_history.py   # plausible monthly ranks for the Top 5 over time page
     step export_player_history $PY scripts/export_player_history.py
