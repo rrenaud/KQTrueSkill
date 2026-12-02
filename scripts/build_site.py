@@ -113,7 +113,13 @@ input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--l
 .role-badge.minor.queen { color: var(--s-queen); } .role-badge.minor.drone { color: var(--s-drone); }
 .stat.role-queen, .stat.role-drone { border-left: 4px solid; padding-left: 10px; }
 .stat.role-queen { border-color: var(--s-queen); } .stat.role-drone { border-color: var(--s-drone); }
-.seat-queen { color: var(--s-queen); font-weight: 600; } .seat-drone { color: var(--s-drone); font-weight: 600; }
+.seat { display: inline-block; min-width: 6.5em; padding: 1px 10px; border-radius: 999px; color: #fff; font-size: 12px;
+  font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-align: center; }
+.seat.queen { background: var(--s-queen); } .seat.drone { background: var(--s-drone); }
+.seat.none { background: none; color: var(--muted); border: 1px dashed var(--line); font-weight: 400; }
+.seat-split { display: block; font-size: 12px; color: var(--muted); }
+tr.seat-queen td:first-child { box-shadow: inset 4px 0 var(--s-queen); }
+tr.seat-drone td:first-child { box-shadow: inset 4px 0 var(--s-drone); }
 .chart { padding: 8px 4px 4px; }
 .games { display: grid; gap: 8px; }
 .games details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
@@ -1484,12 +1490,21 @@ def main() -> None:
                                              a["sheet"] and f"{a['sheet']} team sheet{'s' * (a['sheet'] > 1)}",
                                              a["login"] and f"{a['login']} login{'s' * (a['login'] > 1)}") if x)
             al_txt = "<p class=\"muted\">Also appears as " + "; ".join(f"{e(a['name'])} ({where(a)})" for a in al) + ".</p>"
-        rows = []
+        rows, seat_attrs = [], []
         for t, m in sorted(player_teams.get(pid, []), key=lambda tm: tm[0]["date"], reverse=True):
-            seat = ("Roster only" if m["queen"] + m["drone"] == 0 else '<span class="seat-queen">👑 Queen</span>'
-                    if m["queen"] >= m["drone"] else '<span class="seat-drone">Drone</span>')
+            nq, nd = m["queen"], m["drone"]
+            if nq + nd == 0:
+                seat, sr = '<span class="seat none">roster only</span>', ""
+            else:
+                sr = "queen" if nq >= nd else "drone"
+                seat = f'<span class="seat {sr}">{"👑 queen" if sr == "queen" else "drone"}</span>'
+                if nq and nd:  # switched seats during the event
+                    seat += f'<span class="seat-split">{nq} queen · {nd} drone games</span>'
+                elif sr == "drone" and t.get("queen_id") not in (None, pid):
+                    seat += f'<span class="seat-split">queen: {e(t["queen"])}</span>'
+            seat_attrs.append(f' class="seat-{sr}"' if sr else "")
             mates = ", ".join(plink(x["id"], x["name"]) for x in roster_order(t["members"]) if x["id"] != pid and x["queen"] + x["drone"] > 0)
-            rows.append([e(t["date"]), tourlink(t["tournament_id"], t["event"]), tlink(t, clipped=True), seat, finish_of(t),
+            rows.append([e(t["date"]), seat, tourlink(t["tournament_id"], t["event"]), tlink(t, clipped=True), finish_of(t),
                          f"{t['won']}–{t['games'] - t['won']}", mates])
         top3 = sum(1 for t, _ in player_teams.get(pid, []) if t["place"])
         finishes = []
@@ -1563,7 +1578,8 @@ def main() -> None:
 {scenes_html}
 {f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed line is a rank, not a win chance: the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), or the top 1% band once they are in it. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
 {mates_html}
-<h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
+<h2>Tournament teams</h2>{(table(['Date', 'Seat', 'Tournament', 'Team', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}, row_attrs=seat_attrs)
+  + f'<p class="muted">Seat is the role the ratings have you in for that tournament (the one you played most of its rated games). Wrong? Put 👑 next to the queen&#39;s name on the team sheet, or add a line to the <a href="{KNOWN_QUEENS_EDIT}">hand-checked queen list</a>.</p>') if rows else '<p class="muted">No tournament teams with rated games.</p>'}
 {debug_html}
 {legacy_html}"""
         (OUT / "players" / f"{pid}.html").write_text(page(names.get(pid, str(pid)), body, 1, updated))
