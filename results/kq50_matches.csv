@@ -1,197 +1,197 @@
 match_id,stage,round,blue,gold,blue_score,gold_score,p_blue_game,favorite_won
-18552,Pools Group A,Round 1,Primordial Boop,Malörton Salt,3,0,0.751,1
-18553,Pools Group A,Round 1,Trigger Warning: Misandry ,Schistosomiasis,0,3,0.472,1
-18554,Pools Group A,Round 1,NUBecula,spite club,3,0,0.943,1
-18555,Pools Group A,Round 2,Malörton Salt,Dice Age,0,3,0.08,1
-18556,Pools Group A,Round 2,Primordial Boop,spite club,3,0,0.898,1
-18557,Pools Group A,Round 2,Trigger Warning: Misandry ,NUBecula,1,2,0.156,1
-18558,Pools Group A,Round 3,Dice Age,Schistosomiasis,3,0,0.905,1
-18559,Pools Group A,Round 3,Malörton Salt,spite club,3,0,0.756,1
-18560,Pools Group A,Round 3,Primordial Boop,Trigger Warning: Misandry ,3,0,0.731,1
-18561,Pools Group A,Round 4,Schistosomiasis,NUBecula,0,3,0.17,1
-18562,Pools Group A,Round 4,spite club,Dice Age,0,3,0.032,1
-18563,Pools Group A,Round 4,Malörton Salt,Trigger Warning: Misandry ,1,2,0.469,1
-18564,Pools Group A,Round 5,Schistosomiasis,Primordial Boop,2,1,0.291,0
-18565,Pools Group A,Round 5,Dice Age,NUBecula,3,0,0.664,1
-18566,Pools Group A,Round 5,spite club,Trigger Warning: Misandry ,0,3,0.221,1
-18567,Pools Group A,Round 6,Schistosomiasis,Malörton Salt,2,1,0.558,1
-18568,Pools Group A,Round 6,NUBecula,Primordial Boop,3,0,0.668,1
-18569,Pools Group A,Round 6,Trigger Warning: Misandry ,Dice Age,0,3,0.087,1
-18570,Pools Group A,Round 7,spite club,Schistosomiasis,0,3,0.203,1
-18571,Pools Group A,Round 7,NUBecula,Malörton Salt,3,0,0.856,1
-18572,Pools Group A,Round 7,Dice Age,Primordial Boop,3,0,0.798,1
-18573,Pools Group B,Round 1,Land Before Slime,Holesome,0,3,0.137,1
-18574,Pools Group B,Round 1,Global Wipe,Rollin INDY Mud,3,0,0.81,1
-18575,Pools Group B,Round 1,Phanny Pholds,Red Queen Hypothesis,0,3,0.018,1
-18576,Pools Group B,Round 2,Holesome,Survival of the Thiccest 🍑💦,3,0,0.611,1
-18577,Pools Group B,Round 2,Land Before Slime,Red Queen Hypothesis,1,2,0.03,1
-18578,Pools Group B,Round 2,Global Wipe,Phanny Pholds,2,1,0.625,1
-18579,Pools Group B,Round 3,Survival of the Thiccest 🍑💦,Rollin INDY Mud,3,0,0.945,1
-18580,Pools Group B,Round 3,Holesome,Red Queen Hypothesis,1,2,0.158,1
-18581,Pools Group B,Round 3,Land Before Slime,Global Wipe,2,1,0.503,1
-18582,Pools Group B,Round 4,Rollin INDY Mud,Phanny Pholds,0,3,0.278,1
+18552,Pools Group A,Round 1,Primordial Boop,Malörton Salt,3,0,0.79,1
+18553,Pools Group A,Round 1,Trigger Warning: Misandry ,Schistosomiasis,0,3,0.417,1
+18554,Pools Group A,Round 1,NUBecula,spite club,3,0,0.959,1
+18555,Pools Group A,Round 2,Malörton Salt,Dice Age,0,3,0.098,1
+18556,Pools Group A,Round 2,Primordial Boop,spite club,3,0,0.934,1
+18557,Pools Group A,Round 2,Trigger Warning: Misandry ,NUBecula,1,2,0.102,1
+18558,Pools Group A,Round 3,Dice Age,Schistosomiasis,3,0,0.901,1
+18559,Pools Group A,Round 3,Malörton Salt,spite club,3,0,0.8,1
+18560,Pools Group A,Round 3,Primordial Boop,Trigger Warning: Misandry ,3,0,0.831,1
+18561,Pools Group A,Round 4,Schistosomiasis,NUBecula,0,3,0.134,1
+18562,Pools Group A,Round 4,spite club,Dice Age,0,3,0.031,1
+18563,Pools Group A,Round 4,Malörton Salt,Trigger Warning: Misandry ,1,2,0.548,0
+18564,Pools Group A,Round 5,Schistosomiasis,Primordial Boop,2,1,0.22,0
+18565,Pools Group A,Round 5,Dice Age,NUBecula,3,0,0.582,1
+18566,Pools Group A,Round 5,spite club,Trigger Warning: Misandry ,0,3,0.222,1
+18567,Pools Group A,Round 6,Schistosomiasis,Malörton Salt,2,1,0.531,1
+18568,Pools Group A,Round 6,NUBecula,Primordial Boop,3,0,0.65,1
+18569,Pools Group A,Round 6,Trigger Warning: Misandry ,Dice Age,0,3,0.074,1
+18570,Pools Group A,Round 7,spite club,Schistosomiasis,0,3,0.174,1
+18571,Pools Group A,Round 7,NUBecula,Malörton Salt,3,0,0.869,1
+18572,Pools Group A,Round 7,Dice Age,Primordial Boop,3,0,0.723,1
+18573,Pools Group B,Round 1,Land Before Slime,Holesome,0,3,0.128,1
+18574,Pools Group B,Round 1,Global Wipe,Rollin INDY Mud,3,0,0.758,1
+18575,Pools Group B,Round 1,Phanny Pholds,Red Queen Hypothesis,0,3,0.016,1
+18576,Pools Group B,Round 2,Holesome,Survival of the Thiccest 🍑💦,3,0,0.666,1
+18577,Pools Group B,Round 2,Land Before Slime,Red Queen Hypothesis,1,2,0.035,1
+18578,Pools Group B,Round 2,Global Wipe,Phanny Pholds,2,1,0.64,1
+18579,Pools Group B,Round 3,Survival of the Thiccest 🍑💦,Rollin INDY Mud,3,0,0.926,1
+18580,Pools Group B,Round 3,Holesome,Red Queen Hypothesis,1,2,0.193,1
+18581,Pools Group B,Round 3,Land Before Slime,Global Wipe,2,1,0.567,1
+18582,Pools Group B,Round 4,Rollin INDY Mud,Phanny Pholds,0,3,0.351,1
 18583,Pools Group B,Round 4,Red Queen Hypothesis,Survival of the Thiccest 🍑💦,2,1,0.894,1
-18584,Pools Group B,Round 4,Holesome,Global Wipe,3,0,0.863,1
-18585,Pools Group B,Round 5,Rollin INDY Mud,Land Before Slime,0,3,0.187,1
-18586,Pools Group B,Round 5,Survival of the Thiccest 🍑💦,Phanny Pholds,1,2,0.873,0
-18587,Pools Group B,Round 5,Red Queen Hypothesis,Global Wipe,3,0,0.97,1
-18588,Pools Group B,Round 6,Rollin INDY Mud,Holesome,0,3,0.037,1
-18589,Pools Group B,Round 6,Phanny Pholds,Land Before Slime,2,1,0.371,0
-18590,Pools Group B,Round 6,Global Wipe,Survival of the Thiccest 🍑💦,0,3,0.197,1
-18591,Pools Group B,Round 7,Red Queen Hypothesis,Rollin INDY Mud,3,0,0.992,1
-18592,Pools Group B,Round 7,Phanny Pholds,Holesome,0,3,0.086,1
-18593,Pools Group B,Round 7,Survival of the Thiccest 🍑💦,Land Before Slime,3,0,0.802,1
-18594,Pools Group C,Round 1,life uhh… finds a j,CENT'M to Earth,0,3,0.144,1
-18595,Pools Group C,Round 1,The Crabs Cycle,Cab Rats,1,2,0.167,1
-18596,Pools Group C,Round 1,Rob-tosis Drones,Heebie Zebes,2,1,0.851,1
-18597,Pools Group C,Round 2,CENT'M to Earth,Kill Dill: Vol. 2,2,1,0.629,1
-18598,Pools Group C,Round 2,life uhh… finds a j,Heebie Zebes,1,2,0.695,0
-18599,Pools Group C,Round 2,The Crabs Cycle,Rob-tosis Drones,1,2,0.1,1
-18600,Pools Group C,Round 3,Kill Dill: Vol. 2,Cab Rats,3,0,0.716,1
-18601,Pools Group C,Round 3,CENT'M to Earth,Heebie Zebes,3,0,0.932,1
-18602,Pools Group C,Round 3,life uhh… finds a j,The Crabs Cycle,2,1,0.78,1
-18603,Pools Group C,Round 4,Cab Rats,Rob-tosis Drones,0,3,0.367,1
-18604,Pools Group C,Round 4,Heebie Zebes,Kill Dill: Vol. 2,0,3,0.102,1
-18605,Pools Group C,Round 4,CENT'M to Earth,The Crabs Cycle,3,0,0.957,1
-18606,Pools Group C,Round 5,Cab Rats,life uhh… finds a j,2,1,0.588,1
-18607,Pools Group C,Round 5,Kill Dill: Vol. 2,Rob-tosis Drones,2,1,0.59,1
-18608,Pools Group C,Round 5,Heebie Zebes,The Crabs Cycle,3,0,0.607,1
-18609,Pools Group C,Round 6,Cab Rats,CENT'M to Earth,1,2,0.198,1
-18610,Pools Group C,Round 6,Rob-tosis Drones,life uhh… finds a j,3,0,0.715,1
-18611,Pools Group C,Round 6,The Crabs Cycle,Kill Dill: Vol. 2,1,2,0.066,1
-18612,Pools Group C,Round 7,Heebie Zebes,Cab Rats,0,3,0.237,1
-18613,Pools Group C,Round 7,Rob-tosis Drones,CENT'M to Earth,0,3,0.297,1
-18614,Pools Group C,Round 7,Kill Dill: Vol. 2,life uhh… finds a j,3,0,0.788,1
-18615,Pools Group D,Round 1,Updawgs,Frightochondria,2,1,0.831,1
-18616,Pools Group D,Round 1,adios amoebas,Goo Vibrations ,3,0,0.874,1
-18617,Pools Group D,Round 1,Phrog Parasite,"Houston, We Have Two Rachels",3,0,0.897,1
-18618,Pools Group D,Round 2,Frightochondria,[Tone: Alyssa] Thank Youuu,0,3,0.155,1
-18619,Pools Group D,Round 2,Updawgs,"Houston, We Have Two Rachels",3,0,0.684,1
-18620,Pools Group D,Round 2,adios amoebas,Phrog Parasite,1,2,0.32,1
-18621,Pools Group D,Round 3,[Tone: Alyssa] Thank Youuu,Goo Vibrations ,3,0,0.808,1
-18622,Pools Group D,Round 3,Frightochondria,"Houston, We Have Two Rachels",3,0,0.303,0
-18623,Pools Group D,Round 3,Updawgs,adios amoebas,0,3,0.342,1
-18624,Pools Group D,Round 4,Goo Vibrations ,Phrog Parasite,0,3,0.071,1
-18625,Pools Group D,Round 4,"Houston, We Have Two Rachels",[Tone: Alyssa] Thank Youuu,0,3,0.294,1
-18626,Pools Group D,Round 4,Frightochondria,adios amoebas,0,3,0.094,1
-18627,Pools Group D,Round 5,Goo Vibrations ,Updawgs,0,3,0.206,1
-18628,Pools Group D,Round 5,[Tone: Alyssa] Thank Youuu,Phrog Parasite,0,3,0.214,1
-18629,Pools Group D,Round 5,"Houston, We Have Two Rachels",adios amoebas,0,3,0.191,1
-18630,Pools Group D,Round 6,Goo Vibrations ,Frightochondria,0,3,0.519,0
-18631,Pools Group D,Round 6,Phrog Parasite,Updawgs,2,1,0.801,1
-18632,Pools Group D,Round 6,adios amoebas,[Tone: Alyssa] Thank Youuu,3,0,0.636,1
-18633,Pools Group D,Round 7,"Houston, We Have Two Rachels",Goo Vibrations ,3,0,0.661,1
-18634,Pools Group D,Round 7,Phrog Parasite,Frightochondria,3,0,0.951,1
-18635,Pools Group D,Round 7,[Tone: Alyssa] Thank Youuu,Updawgs,2,1,0.525,1
-18637,PowerPools Group B,Round 1,NUBecula,Holesome,2,1,0.446,0
-18638,PowerPools Group B,Round 1,Schistosomiasis,Survival of the Thiccest 🍑💦,1,2,0.204,1
-18639,PowerPools Group B,Round 2,Survival of the Thiccest 🍑💦,NUBecula,2,1,0.443,0
-18640,PowerPools Group B,Round 2,Holesome,Schistosomiasis,2,1,0.859,1
-18641,PowerPools Group B,Round 3,NUBecula,Schistosomiasis,3,0,0.83,1
-18642,PowerPools Group B,Round 3,Holesome,Survival of the Thiccest 🍑💦,3,0,0.611,1
-18643,PowerPools Group C,Round 1,Land Before Slime,Trigger Warning: Misandry ,1,2,0.512,0
-18644,PowerPools Group C,Round 1,Phanny Pholds,Primordial Boop,0,3,0.188,1
-18645,PowerPools Group C,Round 2,Primordial Boop,Land Before Slime,2,1,0.719,1
-18646,PowerPools Group C,Round 2,Trigger Warning: Misandry ,Phanny Pholds,2,1,0.62,1
-18647,PowerPools Group C,Round 3,Land Before Slime,Phanny Pholds,3,0,0.629,1
-18648,PowerPools Group C,Round 3,Primordial Boop,Trigger Warning: Misandry ,3,0,0.731,1
-18649,PowerPools Group D,Round 1,Global Wipe,spite club,3,0,0.78,1
-18650,PowerPools Group D,Round 1,Rollin INDY Mud,Malörton Salt,0,3,0.213,1
-18651,PowerPools Group D,Round 2,Malörton Salt,Global Wipe,1,2,0.462,1
-18652,PowerPools Group D,Round 2,spite club,Rollin INDY Mud,3,0,0.533,1
-18653,PowerPools Group D,Round 3,Global Wipe,Rollin INDY Mud,3,0,0.81,1
-18654,PowerPools Group D,Round 3,Malörton Salt,spite club,3,0,0.756,1
-18655,PowerPools Group G,Round 1,life uhh… finds a j,Goo Vibrations ,2,1,0.791,1
-18656,PowerPools Group G,Round 1,The Crabs Cycle,"Houston, We Have Two Rachels",2,1,0.376,0
-18657,PowerPools Group G,Round 2,"Houston, We Have Two Rachels",life uhh… finds a j,1,2,0.319,1
-18658,PowerPools Group G,Round 2,Goo Vibrations ,The Crabs Cycle,0,3,0.444,1
-18659,PowerPools Group G,Round 3,life uhh… finds a j,The Crabs Cycle,0,3,0.78,0
-18660,PowerPools Group G,Round 3,"Houston, We Have Two Rachels",Goo Vibrations ,3,0,0.661,1
-18661,PowerPools Group A,Round 1,CENT'M to Earth,Phrog Parasite,2,1,0.596,1
-18662,PowerPools Group A,Round 1,Dice Age,Red Queen Hypothesis,1,2,0.234,1
-18663,PowerPools Group A,Round 2,Red Queen Hypothesis,CENT'M to Earth,1,2,0.751,0
+18584,Pools Group B,Round 4,Holesome,Global Wipe,3,0,0.902,1
+18585,Pools Group B,Round 5,Rollin INDY Mud,Land Before Slime,0,3,0.202,1
+18586,Pools Group B,Round 5,Survival of the Thiccest 🍑💦,Phanny Pholds,1,2,0.893,0
+18587,Pools Group B,Round 5,Red Queen Hypothesis,Global Wipe,3,0,0.974,1
+18588,Pools Group B,Round 6,Rollin INDY Mud,Holesome,0,3,0.044,1
+18589,Pools Group B,Round 6,Phanny Pholds,Land Before Slime,2,1,0.303,0
+18590,Pools Group B,Round 6,Global Wipe,Survival of the Thiccest 🍑💦,0,3,0.172,1
+18591,Pools Group B,Round 7,Red Queen Hypothesis,Rollin INDY Mud,3,0,0.987,1
+18592,Pools Group B,Round 7,Phanny Pholds,Holesome,0,3,0.06,1
+18593,Pools Group B,Round 7,Survival of the Thiccest 🍑💦,Land Before Slime,3,0,0.782,1
+18594,Pools Group C,Round 1,life uhh… finds a j,CENT'M to Earth,0,3,0.152,1
+18595,Pools Group C,Round 1,The Crabs Cycle,Cab Rats,1,2,0.125,1
+18596,Pools Group C,Round 1,Rob-tosis Drones,Heebie Zebes,2,1,0.86,1
+18597,Pools Group C,Round 2,CENT'M to Earth,Kill Dill: Vol. 2,2,1,0.592,1
+18598,Pools Group C,Round 2,life uhh… finds a j,Heebie Zebes,1,2,0.615,0
+18599,Pools Group C,Round 2,The Crabs Cycle,Rob-tosis Drones,1,2,0.062,1
+18600,Pools Group C,Round 3,Kill Dill: Vol. 2,Cab Rats,3,0,0.675,1
+18601,Pools Group C,Round 3,CENT'M to Earth,Heebie Zebes,3,0,0.902,1
+18602,Pools Group C,Round 3,life uhh… finds a j,The Crabs Cycle,2,1,0.786,1
+18603,Pools Group C,Round 4,Cab Rats,Rob-tosis Drones,0,3,0.33,1
+18604,Pools Group C,Round 4,Heebie Zebes,Kill Dill: Vol. 2,0,3,0.137,1
+18605,Pools Group C,Round 4,CENT'M to Earth,The Crabs Cycle,3,0,0.959,1
+18606,Pools Group C,Round 5,Cab Rats,life uhh… finds a j,2,1,0.648,1
+18607,Pools Group C,Round 5,Kill Dill: Vol. 2,Rob-tosis Drones,2,1,0.506,1
+18608,Pools Group C,Round 5,Heebie Zebes,The Crabs Cycle,3,0,0.696,1
+18609,Pools Group C,Round 6,Cab Rats,CENT'M to Earth,1,2,0.25,1
+18610,Pools Group C,Round 6,Rob-tosis Drones,life uhh… finds a j,3,0,0.79,1
+18611,Pools Group C,Round 6,The Crabs Cycle,Kill Dill: Vol. 2,1,2,0.06,1
+18612,Pools Group C,Round 7,Heebie Zebes,Cab Rats,0,3,0.252,1
+18613,Pools Group C,Round 7,Rob-tosis Drones,CENT'M to Earth,0,3,0.402,1
+18614,Pools Group C,Round 7,Kill Dill: Vol. 2,life uhh… finds a j,3,0,0.794,1
+18615,Pools Group D,Round 1,Updawgs,Frightochondria,2,1,0.838,1
+18616,Pools Group D,Round 1,adios amoebas,Goo Vibrations ,3,0,0.913,1
+18617,Pools Group D,Round 1,Phrog Parasite,"Houston, We Have Two Rachels",3,0,0.904,1
+18618,Pools Group D,Round 2,Frightochondria,[Tone: Alyssa] Thank Youuu,0,3,0.101,1
+18619,Pools Group D,Round 2,Updawgs,"Houston, We Have Two Rachels",3,0,0.679,1
+18620,Pools Group D,Round 2,adios amoebas,Phrog Parasite,1,2,0.402,1
+18621,Pools Group D,Round 3,[Tone: Alyssa] Thank Youuu,Goo Vibrations ,3,0,0.863,1
+18622,Pools Group D,Round 3,Frightochondria,"Houston, We Have Two Rachels",3,0,0.278,0
+18623,Pools Group D,Round 3,Updawgs,adios amoebas,0,3,0.249,1
+18624,Pools Group D,Round 4,Goo Vibrations ,Phrog Parasite,0,3,0.068,1
+18625,Pools Group D,Round 4,"Houston, We Have Two Rachels",[Tone: Alyssa] Thank Youuu,0,3,0.208,1
+18626,Pools Group D,Round 4,Frightochondria,adios amoebas,0,3,0.057,1
+18627,Pools Group D,Round 5,Goo Vibrations ,Updawgs,0,3,0.205,1
+18628,Pools Group D,Round 5,[Tone: Alyssa] Thank Youuu,Phrog Parasite,0,3,0.307,1
+18629,Pools Group D,Round 5,"Houston, We Have Two Rachels",adios amoebas,0,3,0.126,1
+18630,Pools Group D,Round 6,Goo Vibrations ,Frightochondria,0,3,0.523,0
+18631,Pools Group D,Round 6,Phrog Parasite,Updawgs,2,1,0.809,1
+18632,Pools Group D,Round 6,adios amoebas,[Tone: Alyssa] Thank Youuu,3,0,0.613,1
+18633,Pools Group D,Round 7,"Houston, We Have Two Rachels",Goo Vibrations ,3,0,0.677,1
+18634,Pools Group D,Round 7,Phrog Parasite,Frightochondria,3,0,0.956,1
+18635,Pools Group D,Round 7,[Tone: Alyssa] Thank Youuu,Updawgs,2,1,0.643,1
+18637,PowerPools Group B,Round 1,NUBecula,Holesome,2,1,0.476,0
+18638,PowerPools Group B,Round 1,Schistosomiasis,Survival of the Thiccest 🍑💦,1,2,0.216,1
+18639,PowerPools Group B,Round 2,Survival of the Thiccest 🍑💦,NUBecula,2,1,0.357,0
+18640,PowerPools Group B,Round 2,Holesome,Schistosomiasis,2,1,0.877,1
+18641,PowerPools Group B,Round 3,NUBecula,Schistosomiasis,3,0,0.866,1
+18642,PowerPools Group B,Round 3,Holesome,Survival of the Thiccest 🍑💦,3,0,0.666,1
+18643,PowerPools Group C,Round 1,Land Before Slime,Trigger Warning: Misandry ,1,2,0.569,0
+18644,PowerPools Group C,Round 1,Phanny Pholds,Primordial Boop,0,3,0.109,1
+18645,PowerPools Group C,Round 2,Primordial Boop,Land Before Slime,2,1,0.778,1
+18646,PowerPools Group C,Round 2,Trigger Warning: Misandry ,Phanny Pholds,2,1,0.642,1
+18647,PowerPools Group C,Round 3,Land Before Slime,Phanny Pholds,3,0,0.697,1
+18648,PowerPools Group C,Round 3,Primordial Boop,Trigger Warning: Misandry ,3,0,0.831,1
+18649,PowerPools Group D,Round 1,Global Wipe,spite club,3,0,0.775,1
+18650,PowerPools Group D,Round 1,Rollin INDY Mud,Malörton Salt,0,3,0.216,1
+18651,PowerPools Group D,Round 2,Malörton Salt,Global Wipe,1,2,0.546,0
+18652,PowerPools Group D,Round 2,spite club,Rollin INDY Mud,3,0,0.487,0
+18653,PowerPools Group D,Round 3,Global Wipe,Rollin INDY Mud,3,0,0.758,1
+18654,PowerPools Group D,Round 3,Malörton Salt,spite club,3,0,0.8,1
+18655,PowerPools Group G,Round 1,life uhh… finds a j,Goo Vibrations ,2,1,0.8,1
+18656,PowerPools Group G,Round 1,The Crabs Cycle,"Houston, We Have Two Rachels",2,1,0.369,0
+18657,PowerPools Group G,Round 2,"Houston, We Have Two Rachels",life uhh… finds a j,1,2,0.311,1
+18658,PowerPools Group G,Round 2,Goo Vibrations ,The Crabs Cycle,0,3,0.429,1
+18659,PowerPools Group G,Round 3,life uhh… finds a j,The Crabs Cycle,0,3,0.786,0
+18660,PowerPools Group G,Round 3,"Houston, We Have Two Rachels",Goo Vibrations ,3,0,0.677,1
+18661,PowerPools Group A,Round 1,CENT'M to Earth,Phrog Parasite,2,1,0.579,1
+18662,PowerPools Group A,Round 1,Dice Age,Red Queen Hypothesis,1,2,0.232,1
+18663,PowerPools Group A,Round 2,Red Queen Hypothesis,CENT'M to Earth,1,2,0.763,0
 18664,PowerPools Group A,Round 2,Phrog Parasite,Dice Age,0,3,0.425,1
-18665,PowerPools Group A,Round 3,CENT'M to Earth,Dice Age,3,0,0.521,1
-18666,PowerPools Group A,Round 3,Red Queen Hypothesis,Phrog Parasite,2,1,0.816,1
-18667,PowerPools Group E,Round 1,Kill Dill: Vol. 2,[Tone: Alyssa] Thank Youuu,3,0,0.772,1
-18668,PowerPools Group E,Round 1,Rob-tosis Drones,adios amoebas,1,2,0.568,0
-18669,PowerPools Group E,Round 2,adios amoebas,Kill Dill: Vol. 2,2,1,0.342,0
-18670,PowerPools Group E,Round 2,[Tone: Alyssa] Thank Youuu,Rob-tosis Drones,1,2,0.306,1
-18671,PowerPools Group E,Round 3,Kill Dill: Vol. 2,Rob-tosis Drones,2,1,0.59,1
-18672,PowerPools Group E,Round 3,adios amoebas,[Tone: Alyssa] Thank Youuu,3,0,0.636,1
-18673,PowerPools Group F,Round 1,Updawgs,Heebie Zebes,2,1,0.697,1
-18674,PowerPools Group F,Round 1,Frightochondria,Cab Rats,0,3,0.129,1
-18675,PowerPools Group F,Round 2,Cab Rats,Updawgs,2,1,0.587,1
-18676,PowerPools Group F,Round 2,Heebie Zebes,Frightochondria,3,0,0.682,1
-18677,PowerPools Group F,Round 3,Updawgs,Frightochondria,0,3,0.831,0
-18678,PowerPools Group F,Round 3,Cab Rats,Heebie Zebes,2,1,0.763,1
-18899,DE,Championship Round 1 of 5,Frightochondria,Trigger Warning: Misandry ,3,1,0.271,0
-18900,DE,Championship Round 1 of 5,Holesome,"Houston, We Have Two Rachels",3,0,0.886,1
-18901,DE,Championship Round 1 of 5,Rob-tosis Drones,Malörton Salt,3,0,0.839,1
-18902,DE,Championship Round 1 of 5,Phanny Pholds,Cab Rats,0,3,0.195,1
-18903,DE,Championship Round 1 of 5,adios amoebas,Rollin INDY Mud,3,0,0.936,1
-18904,DE,Championship Round 1 of 5,The Crabs Cycle,Schistosomiasis,0,3,0.314,1
-18905,DE,Championship Round 1 of 5,Land Before Slime,Heebie Zebes,2,3,0.565,0
-18906,DE,Championship Round 1 of 5,spite club,Kill Dill: Vol. 2,0,3,0.044,1
-18907,DE,Championship Round 1 of 5,life uhh… finds a j,Survival of the Thiccest 🍑💦,0,3,0.306,1
-18908,DE,Championship Round 1 of 5,Primordial Boop,Updawgs,3,0,0.587,1
-18909,DE,Championship Round 1 of 5,NUBecula,Goo Vibrations ,3,0,0.907,1
-18910,DE,Championship Round 1 of 5,Global Wipe,[Tone: Alyssa] Thank Youuu,1,3,0.335,1
-18911,DE,Elimination Round 1 of 8,Malörton Salt,"Houston, We Have Two Rachels",3,2,0.507,1
-18912,DE,Elimination Round 1 of 8,Rollin INDY Mud,The Crabs Cycle,1,3,0.308,1
-18913,DE,Elimination Round 1 of 8,spite club,life uhh… finds a j,0,3,0.141,1
-18914,DE,Elimination Round 1 of 8,Global Wipe,Goo Vibrations ,3,0,0.695,1
-18915,DE,Championship Round 2 of 5,CENT'M to Earth,Frightochondria,3,0,0.967,1
-18916,DE,Championship Round 2 of 5,Holesome,Rob-tosis Drones,0,3,0.58,0
-18917,DE,Championship Round 2 of 5,Cab Rats,Phrog Parasite,1,3,0.267,1
-18918,DE,Championship Round 2 of 5,adios amoebas,Schistosomiasis,2,3,0.768,0
-18919,DE,Championship Round 2 of 5,Red Queen Hypothesis,Heebie Zebes,3,0,0.977,1
-18920,DE,Championship Round 2 of 5,Kill Dill: Vol. 2,Survival of the Thiccest 🍑💦,3,1,0.621,1
-18921,DE,Championship Round 2 of 5,Primordial Boop,Dice Age,0,3,0.202,1
-18922,DE,Championship Round 2 of 5,NUBecula,[Tone: Alyssa] Thank Youuu,3,0,0.719,1
-18923,DE,Elimination Round 2 of 8,Trigger Warning: Misandry ,[Tone: Alyssa] Thank Youuu,0,3,0.324,1
-18924,DE,Elimination Round 2 of 8,Malörton Salt,Primordial Boop,0,3,0.249,1
-18925,DE,Elimination Round 2 of 8,Phanny Pholds,Survival of the Thiccest 🍑💦,0,3,0.127,1
-18926,DE,Elimination Round 2 of 8,The Crabs Cycle,Heebie Zebes,1,3,0.393,1
-18927,DE,Elimination Round 2 of 8,Land Before Slime,adios amoebas,0,3,0.225,1
-18928,DE,Elimination Round 2 of 8,life uhh… finds a j,Cab Rats,0,3,0.412,1
-18929,DE,Elimination Round 2 of 8,Holesome,Updawgs,3,0,0.779,1
-18930,DE,Elimination Round 2 of 8,Global Wipe,Frightochondria,2,3,0.732,0
-18931,DE,Elimination Round 3 of 8,[Tone: Alyssa] Thank Youuu,Primordial Boop,1,3,0.437,1
-18932,DE,Elimination Round 3 of 8,Survival of the Thiccest 🍑💦,Heebie Zebes,3,0,0.841,1
-18933,DE,Elimination Round 3 of 8,Cab Rats,adios amoebas,3,2,0.428,0
-18934,DE,Elimination Round 3 of 8,Holesome,Frightochondria,3,0,0.946,1
-18935,DE,Championship Round 3 of 5,Rob-tosis Drones,CENT'M to Earth,1,3,0.297,1
-18936,DE,Championship Round 3 of 5,Phrog Parasite,Schistosomiasis,3,0,0.874,1
-18937,DE,Championship Round 3 of 5,Red Queen Hypothesis,Kill Dill: Vol. 2,3,1,0.841,1
-18938,DE,Championship Round 3 of 5,NUBecula,Dice Age,0,3,0.336,1
-18939,DE,Elimination Round 4 of 8,Rob-tosis Drones,Primordial Boop,3,2,0.641,1
-18940,DE,Elimination Round 4 of 8,Schistosomiasis,Survival of the Thiccest 🍑💦,1,3,0.204,1
-18941,DE,Elimination Round 4 of 8,Cab Rats,Kill Dill: Vol. 2,0,3,0.284,1
-18942,DE,Elimination Round 4 of 8,Holesome,NUBecula,1,3,0.554,0
-18943,DE,Elimination Round 5 of 8,Survival of the Thiccest 🍑💦,Rob-tosis Drones,0,3,0.47,1
-18944,DE,Elimination Round 5 of 8,NUBecula,Kill Dill: Vol. 2,1,3,0.436,1
-18945,DE,Championship Round 4 of 5,CENT'M to Earth,Phrog Parasite,3,1,0.596,1
-18946,DE,Championship Round 4 of 5,Red Queen Hypothesis,Dice Age,0,3,0.766,0
-18947,DE,Elimination Round 6 of 8,Rob-tosis Drones,Red Queen Hypothesis,1,3,0.123,1
-18948,DE,Elimination Round 6 of 8,Kill Dill: Vol. 2,Phrog Parasite,2,3,0.469,1
-18949,DE,Elimination Round 7 of 8,Red Queen Hypothesis,Phrog Parasite,3,1,0.816,1
-18950,DE,Championship Round 5 of 5,Dice Age,CENT'M to Earth,3,2,0.479,0
-18951,DE,Elimination Round 8 of 8,CENT'M to Earth,Red Queen Hypothesis,0,3,0.249,1
-18952,DE,Grand Finals (First Match),Dice Age,Red Queen Hypothesis,3,4,0.234,1
-18953,DE,Grand Finals (Second Match),Red Queen Hypothesis,Dice Age,0,4,0.766,0
-18954,Run'aMUCK Cup,Championship Round 1 of 3,"Houston, We Have Two Rachels",Goo Vibrations ,3,1,0.661,1
-18955,Run'aMUCK Cup,Championship Round 1 of 3,Phanny Pholds,Trigger Warning: Misandry ,2,3,0.38,1
-18956,Run'aMUCK Cup,Championship Round 1 of 3,Rollin INDY Mud,Land Before Slime,0,3,0.187,1
-18957,Run'aMUCK Cup,Championship Round 1 of 3,spite club,Updawgs,0,3,0.139,1
-18958,Run'aMUCK Cup,Elimination Round 1 of 4,Goo Vibrations ,Phanny Pholds,0,3,0.41,1
-18959,Run'aMUCK Cup,Elimination Round 1 of 4,Rollin INDY Mud,spite club,0,3,0.467,1
-18960,Run'aMUCK Cup,Championship Round 2 of 3,Trigger Warning: Misandry ,"Houston, We Have Two Rachels",3,2,0.538,1
-18961,Run'aMUCK Cup,Championship Round 2 of 3,Land Before Slime,Updawgs,0,3,0.36,1
-18962,Run'aMUCK Cup,Elimination Round 2 of 4,Land Before Slime,Phanny Pholds,3,0,0.629,1
-18963,Run'aMUCK Cup,Elimination Round 2 of 4,"Houston, We Have Two Rachels",spite club,3,1,0.752,1
-18964,Run'aMUCK Cup,Elimination Round 3 of 4,"Houston, We Have Two Rachels",Land Before Slime,2,3,0.451,1
+18665,PowerPools Group A,Round 3,CENT'M to Earth,Dice Age,3,0,0.504,1
+18666,PowerPools Group A,Round 3,Red Queen Hypothesis,Phrog Parasite,2,1,0.812,1
+18667,PowerPools Group E,Round 1,Kill Dill: Vol. 2,[Tone: Alyssa] Thank Youuu,3,0,0.685,1
+18668,PowerPools Group E,Round 1,Rob-tosis Drones,adios amoebas,1,2,0.581,0
+18669,PowerPools Group E,Round 2,adios amoebas,Kill Dill: Vol. 2,2,1,0.413,0
+18670,PowerPools Group E,Round 2,[Tone: Alyssa] Thank Youuu,Rob-tosis Drones,1,2,0.32,1
+18671,PowerPools Group E,Round 3,Kill Dill: Vol. 2,Rob-tosis Drones,2,1,0.506,1
+18672,PowerPools Group E,Round 3,adios amoebas,[Tone: Alyssa] Thank Youuu,3,0,0.613,1
+18673,PowerPools Group F,Round 1,Updawgs,Heebie Zebes,2,1,0.604,1
+18674,PowerPools Group F,Round 1,Frightochondria,Cab Rats,0,3,0.091,1
+18675,PowerPools Group F,Round 2,Cab Rats,Updawgs,2,1,0.661,1
+18676,PowerPools Group F,Round 2,Heebie Zebes,Frightochondria,3,0,0.772,1
+18677,PowerPools Group F,Round 3,Updawgs,Frightochondria,0,3,0.838,0
+18678,PowerPools Group F,Round 3,Cab Rats,Heebie Zebes,2,1,0.748,1
+18899,DE,Championship Round 1 of 5,Frightochondria,Trigger Warning: Misandry ,3,1,0.252,0
+18900,DE,Championship Round 1 of 5,Holesome,"Houston, We Have Two Rachels",3,0,0.916,1
+18901,DE,Championship Round 1 of 5,Rob-tosis Drones,Malörton Salt,3,0,0.86,1
+18902,DE,Championship Round 1 of 5,Phanny Pholds,Cab Rats,0,3,0.139,1
+18903,DE,Championship Round 1 of 5,adios amoebas,Rollin INDY Mud,3,0,0.937,1
+18904,DE,Championship Round 1 of 5,The Crabs Cycle,Schistosomiasis,0,3,0.268,1
+18905,DE,Championship Round 1 of 5,Land Before Slime,Heebie Zebes,2,3,0.521,0
+18906,DE,Championship Round 1 of 5,spite club,Kill Dill: Vol. 2,0,3,0.043,1
+18907,DE,Championship Round 1 of 5,life uhh… finds a j,Survival of the Thiccest 🍑💦,0,3,0.3,1
+18908,DE,Championship Round 1 of 5,Primordial Boop,Updawgs,3,0,0.708,1
+18909,DE,Championship Round 1 of 5,NUBecula,Goo Vibrations ,3,0,0.934,1
+18910,DE,Championship Round 1 of 5,Global Wipe,[Tone: Alyssa] Thank Youuu,1,3,0.232,1
+18911,DE,Elimination Round 1 of 8,Malörton Salt,"Houston, We Have Two Rachels",3,2,0.578,1
+18912,DE,Elimination Round 1 of 8,Rollin INDY Mud,The Crabs Cycle,1,3,0.36,1
+18913,DE,Elimination Round 1 of 8,spite club,life uhh… finds a j,0,3,0.142,1
+18914,DE,Elimination Round 1 of 8,Global Wipe,Goo Vibrations ,3,0,0.699,1
+18915,DE,Championship Round 2 of 5,CENT'M to Earth,Frightochondria,3,0,0.97,1
+18916,DE,Championship Round 2 of 5,Holesome,Rob-tosis Drones,0,3,0.538,0
+18917,DE,Championship Round 2 of 5,Cab Rats,Phrog Parasite,1,3,0.317,1
+18918,DE,Championship Round 2 of 5,adios amoebas,Schistosomiasis,2,3,0.817,0
+18919,DE,Championship Round 2 of 5,Red Queen Hypothesis,Heebie Zebes,3,0,0.966,1
+18920,DE,Championship Round 2 of 5,Kill Dill: Vol. 2,Survival of the Thiccest 🍑💦,3,1,0.635,1
+18921,DE,Championship Round 2 of 5,Primordial Boop,Dice Age,0,3,0.277,1
+18922,DE,Championship Round 2 of 5,NUBecula,[Tone: Alyssa] Thank Youuu,3,0,0.693,1
+18923,DE,Elimination Round 2 of 8,Trigger Warning: Misandry ,[Tone: Alyssa] Thank Youuu,0,3,0.227,1
+18924,DE,Elimination Round 2 of 8,Malörton Salt,Primordial Boop,0,3,0.21,1
+18925,DE,Elimination Round 2 of 8,Phanny Pholds,Survival of the Thiccest 🍑💦,0,3,0.107,1
+18926,DE,Elimination Round 2 of 8,The Crabs Cycle,Heebie Zebes,1,3,0.304,1
+18927,DE,Elimination Round 2 of 8,Land Before Slime,adios amoebas,0,3,0.186,1
+18928,DE,Elimination Round 2 of 8,life uhh… finds a j,Cab Rats,0,3,0.352,1
+18929,DE,Elimination Round 2 of 8,Holesome,Updawgs,3,0,0.825,1
+18930,DE,Elimination Round 2 of 8,Global Wipe,Frightochondria,2,3,0.744,0
+18931,DE,Elimination Round 3 of 8,[Tone: Alyssa] Thank Youuu,Primordial Boop,1,3,0.439,1
+18932,DE,Elimination Round 3 of 8,Survival of the Thiccest 🍑💦,Heebie Zebes,3,0,0.794,1
+18933,DE,Elimination Round 3 of 8,Cab Rats,adios amoebas,3,2,0.4,0
+18934,DE,Elimination Round 3 of 8,Holesome,Frightochondria,3,0,0.962,1
+18935,DE,Championship Round 3 of 5,Rob-tosis Drones,CENT'M to Earth,1,3,0.402,1
+18936,DE,Championship Round 3 of 5,Phrog Parasite,Schistosomiasis,3,0,0.862,1
+18937,DE,Championship Round 3 of 5,Red Queen Hypothesis,Kill Dill: Vol. 2,3,1,0.823,1
+18938,DE,Championship Round 3 of 5,NUBecula,Dice Age,0,3,0.418,1
+18939,DE,Elimination Round 4 of 8,Rob-tosis Drones,Primordial Boop,3,2,0.636,1
+18940,DE,Elimination Round 4 of 8,Schistosomiasis,Survival of the Thiccest 🍑💦,1,3,0.216,1
+18941,DE,Elimination Round 4 of 8,Cab Rats,Kill Dill: Vol. 2,0,3,0.325,1
+18942,DE,Elimination Round 4 of 8,Holesome,NUBecula,1,3,0.524,0
+18943,DE,Elimination Round 5 of 8,Survival of the Thiccest 🍑💦,Rob-tosis Drones,0,3,0.372,1
+18944,DE,Elimination Round 5 of 8,NUBecula,Kill Dill: Vol. 2,1,3,0.507,0
+18945,DE,Championship Round 4 of 5,CENT'M to Earth,Phrog Parasite,3,1,0.579,1
+18946,DE,Championship Round 4 of 5,Red Queen Hypothesis,Dice Age,0,3,0.768,0
+18947,DE,Elimination Round 6 of 8,Rob-tosis Drones,Red Queen Hypothesis,1,3,0.174,1
+18948,DE,Elimination Round 6 of 8,Kill Dill: Vol. 2,Phrog Parasite,2,3,0.488,1
+18949,DE,Elimination Round 7 of 8,Red Queen Hypothesis,Phrog Parasite,3,1,0.812,1
+18950,DE,Championship Round 5 of 5,Dice Age,CENT'M to Earth,3,2,0.496,0
+18951,DE,Elimination Round 8 of 8,CENT'M to Earth,Red Queen Hypothesis,0,3,0.237,1
+18952,DE,Grand Finals (First Match),Dice Age,Red Queen Hypothesis,3,4,0.232,1
+18953,DE,Grand Finals (Second Match),Red Queen Hypothesis,Dice Age,0,4,0.768,0
+18954,Run'aMUCK Cup,Championship Round 1 of 3,"Houston, We Have Two Rachels",Goo Vibrations ,3,1,0.677,1
+18955,Run'aMUCK Cup,Championship Round 1 of 3,Phanny Pholds,Trigger Warning: Misandry ,2,3,0.358,1
+18956,Run'aMUCK Cup,Championship Round 1 of 3,Rollin INDY Mud,Land Before Slime,0,3,0.202,1
+18957,Run'aMUCK Cup,Championship Round 1 of 3,spite club,Updawgs,0,3,0.146,1
+18958,Run'aMUCK Cup,Elimination Round 1 of 4,Goo Vibrations ,Phanny Pholds,0,3,0.418,1
+18959,Run'aMUCK Cup,Elimination Round 1 of 4,Rollin INDY Mud,spite club,0,3,0.513,0
+18960,Run'aMUCK Cup,Championship Round 2 of 3,Trigger Warning: Misandry ,"Houston, We Have Two Rachels",3,2,0.532,1
+18961,Run'aMUCK Cup,Championship Round 2 of 3,Land Before Slime,Updawgs,0,3,0.415,1
+18962,Run'aMUCK Cup,Elimination Round 2 of 4,Land Before Slime,Phanny Pholds,3,0,0.697,1
+18963,Run'aMUCK Cup,Elimination Round 2 of 4,"Houston, We Have Two Rachels",spite club,3,1,0.757,1
+18964,Run'aMUCK Cup,Elimination Round 3 of 4,"Houston, We Have Two Rachels",Land Before Slime,2,3,0.401,1
 18965,Run'aMUCK Cup,Championship Round 3 of 3,Updawgs,Trigger Warning: Misandry ,1,3,0.652,0
-18966,Run'aMUCK Cup,Elimination Round 4 of 4,Land Before Slime,Updawgs,3,1,0.36,0
-18967,Run'aMUCK Cup,Grand Finals (First Match),Trigger Warning: Misandry ,Land Before Slime,2,3,0.488,1
-18968,Run'aMUCK Cup,Grand Finals (Second Match),Land Before Slime,Trigger Warning: Misandry ,3,1,0.512,1
+18966,Run'aMUCK Cup,Elimination Round 4 of 4,Land Before Slime,Updawgs,3,1,0.415,0
+18967,Run'aMUCK Cup,Grand Finals (First Match),Trigger Warning: Misandry ,Land Before Slime,2,3,0.431,1
+18968,Run'aMUCK Cup,Grand Finals (Second Match),Land Before Slime,Trigger Warning: Misandry ,3,1,0.569,1
