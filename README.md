@@ -178,7 +178,8 @@ On logged-in tournament games with their logins hidden, 98.4% of inferred queens
 The site's **Data check** pages (`data-check.html`, `tournaments/<id>-check.html`, from
 `scripts/export_data_check.py`) explain each tournament's missing games in plain language for
 organizers and players: which queen rule failed for each team and why, the likely queen, and
-the fix (a 👑 on the queen's HiveMind roster name, or a `data/known_queens.csv` line). The fetch
+the fix (a 👑 on the queen's HiveMind roster name, or a `data/known_queens.csv` line; when a roster
+lists subs who sat out, a `data/known_lineups.csv` entry naming who played each day). The fetch
 rechecks the rosters of flagged tournaments (`results/roster_recheck.json`, up to 60 per run, each
 weekly), so a fix made on HiveMind is picked up on the next refresh. Signup sheets aren't
 re-downloaded automatically (Google returns 410 to scripted exports from prune), so a 👑 added to a

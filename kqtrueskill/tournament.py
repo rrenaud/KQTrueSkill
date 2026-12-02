@@ -1,7 +1,8 @@
 """Infer lineups for HiveMind tournament games from tournament team rosters.
 
 A game.csv row with a tournament_match_id carries the two team *names*. We match
-them to teams of a single HiveMind tournament held within a few days of the game,
+them to teams of the tournament that HiveMind match belongs to (the cached match lists),
+or, for a match no cached list has, of a single tournament held within a few days of the game,
 then fill each side's queen and drones from, in priority order:
 
 1. logins on that game (usergame.csv),
@@ -12,7 +13,8 @@ then fill each side's queen and drones from, in priority order:
 4. a crown marker next to the player on the tournament's signup sheet,
 5. the roster member who mostly plays queen, when every teammate logs in enough
    to rule themselves out,
-then fill drones from the remaining roster: directly when it has exactly the
+then fill drones from the remaining roster (or, for a team and day listed in
+data/known_lineups.csv, from the players listed there instead): directly when it has exactly the
 seats still unknown, by most logins for that team when it has extra subs, and
 with up to `max_anon` anonymous seats when it is short. Anonymous seats get a
 unique id per game, so raters treat them as never-seen players.
@@ -44,8 +46,9 @@ from .scenes import HOST_SCENE, Play, scene_on, scene_timeline
 DEFAULT_SHEETS_DIR = SHEETS_DIR
 KNOWN_QUEENS = Path(__file__).resolve().parents[1] / "data" / "known_queens.csv"
 ROSTER_ADDITIONS = Path(__file__).resolve().parents[1] / "data" / "roster_additions.csv"
+KNOWN_LINEUPS = Path(__file__).resolve().parents[1] / "data" / "known_lineups.csv"
 PLAYER_ALIASES = Path(__file__).resolve().parents[1] / "data" / "player_aliases.csv"
-MATCH_WINDOW_DAYS = (-3, 4)  # game day minus tournament start date
+MATCH_WINDOW_DAYS = (-3, 4)  # game day minus tournament start date, for games whose match isn't in a cached list
 CROWN = "\U0001F451"
 
 
@@ -89,6 +92,7 @@ class Rosters:
     relinked: list = field(default_factory=list)  # (team, old member, user): roster entries replaced by who logged in
     entry_pid: dict[tuple[int, int], int] = field(default_factory=dict)  # (team, member) -> a HiveMind roster entry id
     unlinked: list = field(default_factory=list)  # (team, user): name-only links undone, the user played for another team
+    known_lineups: dict[int, dict[str | None, list[int]]] = field(default_factory=dict)  # team -> {date or None: players}
 
 
 SCENE_LINKS = True   # an unlinked roster name goes to the matching account from the team's scene then (_load_rosters)
@@ -292,7 +296,8 @@ def _load_rosters(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> Rosters:
                   if uid is not None and uid < 0}
     _add_roster_members(roster, team_ids, anon_names=anon_names)
     return Rosters(team_ids, by_name, tour_date, dict(roster), sheet_queens, _known_queens(team_ids), ident,
-                   name_linked, entry_name, dict(names_of), entry_pid=entry_pid)
+                   name_linked, entry_name, dict(names_of), entry_pid=entry_pid,
+                   known_lineups=_known_lineups(team_ids))
 
 
 def _player_aliases(path: Path | None = None) -> dict[tuple[str, int | None], int]:
@@ -364,6 +369,30 @@ def _known_queens(team_ids: dict[tuple[int, str], int],
             continue
         out[team][None if pd.isna(r.date) else r.date] = int(r.queen_user_id)
     return dict(out)
+
+
+def _known_lineups(team_ids: dict[tuple[int, str], int],
+                   path: Path = KNOWN_LINEUPS) -> dict[int, dict[str | None, list[int]]]:
+    """team id -> {date or None: the players who played} from the hand-maintained known_lineups.csv.
+
+    One row per player. A team's rows for a day (Pacific date; blank for every day) replace its
+    roster in those games, for when the roster lists subs who didn't play or misses someone who did."""
+    if not path.exists():
+        return {}
+    out: dict[int, dict[str | None, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for r in pd.read_csv(path, dtype={"date": str}).itertuples():
+        team = team_ids.get((int(r.tournament_id), norm_name(r.team)))
+        if team is None:
+            print(f"known_lineups.csv: no team {r.team!r} in tournament {r.tournament_id}")
+            continue
+        out[team][None if pd.isna(r.date) else r.date].append(int(r.user_id))
+    return {t: dict(d) for t, d in out.items()}
+
+
+def team_members(rosters: Rosters, team: int, day: str | None) -> list[int]:
+    """Who could have played for `team` on `day`: its known lineup that day, else its roster."""
+    by_day = rosters.known_lineups.get(team) or {}
+    return list(dict.fromkeys(by_day.get(day, by_day.get(None)) or rosters.roster.get(team, [])))
 
 
 def known_queen(rosters: Rosters, team: int, day: str | None) -> int | None:
@@ -503,8 +532,25 @@ class TournamentContext:
     max_anon: int = 1
 
 
-def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands: list) -> tuple[str, list]:
-    """Why a tagged game's two team names don't pick out exactly one tournament (`cands`: the fits found)."""
+def match_tournaments(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> dict[int, int]:
+    """HiveMind match id -> tournament id, from the cached match lists (cache/hivemind/matches_by_tournament).
+
+    This places league games, played weeks after the league's start date, without a date window."""
+    out = {}
+    for f in (sheets_dir / "cache/hivemind/matches_by_tournament").glob("*.json"):
+        try:
+            ms = json.load(open(f))
+        except ValueError:
+            continue
+        if isinstance(ms, list):
+            out.update((int(m["id"]), int(f.stem)) for m in ms if isinstance(m, dict) and "id" in m)
+    return out
+
+
+def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands: list,
+                   known: int | None = None) -> tuple[str, list]:
+    """Why a tagged game's two team names don't pick out exactly one tournament (`cands`: the fits found;
+    `known`: the tournament the game's match belongs to, when a cached match list has it)."""
     if len(cands) > 1:
         tours = sorted({t for t, _, _ in cands})
         if len(tours) == 1:
@@ -518,6 +564,8 @@ def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands:
     if not both:
         return "the two team names never appear at the same tournament", sorted(set(blue) | set(gold))
     dated = [(t, (day - rosters.tour_date[t]).days) for t in both if t in rosters.tour_date]
+    if known is not None and dated:
+        return "the two team names aren't both on the roster of the match's tournament", [(known, None)] + dated
     if not dated:
         return "both names are at a tournament with no valid date", [(t, None) for t in both]
     return (f"both names are at a tournament, but the game is outside its "
@@ -543,18 +591,22 @@ def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEF
     g = g.sort_values(["start_time", "id"])
 
     # 1. match each game to (tournament, blue team id, gold team id)
+    #    the match's own tournament when a cached match list has it, else by the date window
+    match_tour = match_tournaments(sheets_dir)
     matched, failures = [], {}
     for r in g.itertuples(index=False):
         day = r.start_time.tz_convert(None).normalize()
         bn, gn = norm_name(r.blue_team), norm_name(r.gold_team)
         gold_teams = dict(rosters.by_name.get(gn, []))
+        known = match_tour.get(int(r.tournament_match_id))
         cands = [(tour, bt, gold_teams[tour]) for tour, bt in rosters.by_name.get(bn, [])
                  if tour in gold_teams and tour in rosters.tour_date
-                 and MATCH_WINDOW_DAYS[0] <= (day - rosters.tour_date[tour]).days <= MATCH_WINDOW_DAYS[1]]
+                 and (tour == known if known is not None
+                      else MATCH_WINDOW_DAYS[0] <= (day - rosters.tour_date[tour]).days <= MATCH_WINDOW_DAYS[1])]
         if len(cands) == 1:
             matched.append((r, *cands[0]))
         else:
-            failures[int(r.id)] = _match_failure(rosters, day, bn, gn, cands)
+            failures[int(r.id)] = _match_failure(rosters, day, bn, gn, cands, known)
 
     # 1. (cont.) an unlinked roster name goes to whoever logged in for the team under a name that fits it
     if LOGIN_LINKS:
@@ -821,7 +873,7 @@ def _resolve_side(rosters: Rosters, team: int, s: dict[int, int], qpos: int, dpo
     proposal who is logged in at a drone seat this game is skipped, since that
     proves they weren't queening.
     """
-    members = list(dict.fromkeys(rosters.roster.get(team, [])))
+    members = team_members(rosters, team, day)
     drones = [s[p] for p in dpos if p in s]
     note = trace.append if trace is not None else (lambda _: None)
     if qpos in s:
