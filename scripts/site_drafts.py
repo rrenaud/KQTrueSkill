@@ -60,7 +60,6 @@ tr.anchor td a { color: var(--muted); }
 .picks circle { fill: var(--line); stroke: var(--panel); stroke-width: 1.5; }
 .picks circle.t0 { fill: var(--t0); } .picks circle.t1 { fill: var(--t1); } .picks circle.t2 { fill: var(--t2); }
 .picks circle.t3 { fill: var(--t3); } .picks circle.t4 { fill: var(--t4); }
-.movers { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
 """
 
 
@@ -497,7 +496,6 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
         tier_key = ('<div class="tierkey">' + "".join(f'<span>{chip(i, "players", "")}{lab}</span>' for i, (_, lab) in enumerate(TIERS))
                     + f'<span>{chip(len(TIERS), "players", "")}Bottom half</span></div>')
         sections = []
-        movers = []
         for role in ("queen", "drone"):
             members = [pid for pid, p in pool.items() if p["queen"] == (role == "queen") or (upcoming and role == "drone")]
             if not members:
@@ -564,8 +562,6 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                         cells.append('<span class="muted">no games since</span>')
                     else:
                         cells.append("–")
-                    if not anchor and now and (then is None or now["games"] - then["games"] >= 10):
-                        movers.append((now["sw"] - (then["sw"] if then else 0.5), pid, role, then, now))
                 else:
                     cells.append(e(EPOCH + timedelta(days=then["last"])) if then else "–")
                 cells.append(strip(H, pid, role, sp_start, day, end, cuts_at))
@@ -619,20 +615,6 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                            "into the draft (the Matchup page's model; a player new to a role counts as average with wide uncertainty). "
                            "Drones are the four who played most. Compare the predicted order with the finish to see who drafted well.</p>")
 
-        mover_html = ""
-        if movers:
-            movers.sort(key=lambda m: m[0])
-            def li(m):
-                _, pid, role, then, now = m
-                return (f"<li>{plink(pid)} <span class=\"muted\">{role}</span> {pct(then['sw']) if then else 'new'} → "
-                        f"<b>{pct(now['sw'])}</b> <span class=\"muted\">({now['games'] - (then['games'] if then else 0)} games since)</span></li>")
-            up_ = [m for m in reversed(movers) if m[0] > 0][:5]
-            down = [m for m in movers if m[0] < 0 and m[3] is not None][:5]
-            mover_html = ('<div class="grid2">'
-                          + (f'<div class="card note"><h2>Rose most since</h2><ol class="movers">{"".join(li(m) for m in up_)}</ol></div>' if up_ else "")
-                          + (f'<div class="card note"><h2>Fell most since</h2><ol class="movers">{"".join(li(m) for m in down)}</ol></div>' if down else "")
-                          + '</div><p class="muted">Players with 10+ games in the role since the draft, by change in seat win from going in to now.</p>')
-
         n_teams = len(teams)
         lead = [f'<p class="kicker">Draft</p><h1>{e(dr["name"])}</h1>']
         facts_ = [e(when), slink(dr["host"])] + ([f"{n_teams} teams"] if n_teams else []) + [f"{len(pool)} players in the pool"]
@@ -675,7 +657,7 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                     (int(r["pick"]), int(r["round"]), f"Slot {r['slot']}", r["player"], pid))
             versions = {k: sorted(v) for k, v in versions.items()}
         pick_html = picks_html(versions, H, day, end, cuts_at, plink, e, pct, table) if versions and not upcoming else ""
-        body = "\n".join(lead + [mover_html, pick_html] + sections + [explain, team_html])
+        body = "\n".join(lead + [pick_html] + sections + [explain, team_html])
         (out / "drafts" / f"{dr['key']}.html").write_text(ctx["page"](dr["name"], body, 1, updated))
         winner = next((t for p_, t, s_ in scored if t.get("rank") == 1), None) if teams else None
         index_rows.append((when, [e(when), f'<a href="drafts/{dr["key"]}.html">{e(dr["name"])}</a>', slink(dr["host"]).replace("../", ""),
