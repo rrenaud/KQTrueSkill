@@ -1,0 +1,434 @@
+{
+ "models": {
+  "calibration only (vs production)": {
+   "delta": {
+    "logged-in": [
+     0.0006,
+     -0.0016,
+     0.0025
+    ],
+    "tournament": [
+     -0.0016,
+     -0.0026,
+     -0.0006
+    ],
+    "all": [
+     -0.0013,
+     -0.0022,
+     -0.0004
+    ]
+   },
+   "weights": null
+  },
+  "+ newcomers (vs calibration only)": {
+   "delta": {
+    "logged-in": [
+     -0.0016,
+     -0.0033,
+     0.0001
+    ],
+    "tournament": [
+     -0.0024,
+     -0.0037,
+     -0.001
+    ],
+    "all": [
+     -0.0023,
+     -0.0034,
+     -0.0011
+    ]
+   },
+   "weights": {
+    "new": -0.135,
+    "new2": -0.049
+   }
+  },
+  "+ unfam (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0003,
+     -0.0006,
+     0.0011
+    ],
+    "tournament": [
+     0.0003,
+     -0.0002,
+     0.0009
+    ],
+    "all": [
+     0.0003,
+     -0.0002,
+     0.0008
+    ]
+   },
+   "weights": {
+    "new": -0.131,
+    "new2": -0.048,
+    "unfam": -0.036
+   }
+  },
+  "+ q_unfam (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0002,
+     -0.0007,
+     0.0011
+    ],
+    "tournament": [
+     0.0001,
+     -0.0003,
+     0.0005
+    ],
+    "all": [
+     0.0001,
+     -0.0003,
+     0.0005
+    ]
+   },
+   "weights": {
+    "new": -0.129,
+    "new2": -0.048,
+    "q_unfam": -0.058
+   }
+  },
+  "+ ixu (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0005,
+     -0.0003,
+     0.0013
+    ],
+    "tournament": [
+     0.0002,
+     -0.0,
+     0.0004
+    ],
+    "all": [
+     0.0002,
+     -0.0,
+     0.0004
+    ]
+   },
+   "weights": {
+    "new": -0.134,
+    "new2": -0.048,
+    "ixu": -0.063
+   }
+  },
+  "+ q_ixu (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0003,
+     -0.0,
+     0.0006
+    ],
+    "tournament": [
+     0.0002,
+     -0.0001,
+     0.0005
+    ],
+    "all": [
+     0.0002,
+     -0.0,
+     0.0005
+    ]
+   },
+   "weights": {
+    "new": -0.134,
+    "new2": -0.048,
+    "q_ixu": -0.505
+   }
+  },
+  "+ unfam + ixu (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0006,
+     -0.0006,
+     0.0019
+    ],
+    "tournament": [
+     0.0006,
+     -0.0001,
+     0.0014
+    ],
+    "all": [
+     0.0006,
+     -0.0001,
+     0.0013
+    ]
+   },
+   "weights": {
+    "new": -0.13,
+    "new2": -0.047,
+    "unfam": -0.034,
+    "ixu": -0.058
+   }
+  },
+  "+ q_unfam + q_ixu (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0005,
+     -0.0005,
+     0.0015
+    ],
+    "tournament": [
+     0.0003,
+     -0.0002,
+     0.0008
+    ],
+    "all": [
+     0.0003,
+     -0.0001,
+     0.0008
+    ]
+   },
+   "weights": {
+    "new": -0.127,
+    "new2": -0.047,
+    "q_unfam": -0.064,
+    "q_ixu": -0.53
+   }
+  },
+  "+ unfam + q_unfam + ixu + q_ixu (vs newcomers)": {
+   "delta": {
+    "logged-in": [
+     0.0018,
+     -0.0001,
+     0.0037
+    ],
+    "tournament": [
+     0.0009,
+     0.0,
+     0.0017
+    ],
+    "all": [
+     0.001,
+     0.0002,
+     0.0018
+    ]
+   },
+   "weights": {
+    "new": -0.13,
+    "new2": -0.048,
+    "unfam": 0.033,
+    "q_unfam": -0.086,
+    "ixu": 0.059,
+    "q_ixu": -0.586
+   }
+  }
+ },
+ "pooled": {
+  "a": [
+   0.851,
+   0.814,
+   0.885
+  ],
+  "new": [
+   -0.127,
+   -0.167,
+   -0.086
+  ],
+  "new2": [
+   -0.047,
+   -0.086,
+   -0.012
+  ],
+  "unfam": [
+   0.03,
+   -0.201,
+   0.246
+  ],
+  "q_unfam": [
+   -0.101,
+   -0.265,
+   0.099
+  ],
+  "ixu": [
+   0.042,
+   -0.343,
+   0.361
+  ],
+  "q_ixu": [
+   -0.468,
+   -1.206,
+   0.332
+  ]
+ },
+ "cells": [
+  {
+   "role": "drone",
+   "insularity": "broad",
+   "teammates": "0-1 known",
+   "mean": 0.0095,
+   "count": 6786
+  },
+  {
+   "role": "drone",
+   "insularity": "broad",
+   "teammates": "2 known",
+   "mean": 0.0014,
+   "count": 5100
+  },
+  {
+   "role": "drone",
+   "insularity": "broad",
+   "teammates": "3-4 known",
+   "mean": 0.0102,
+   "count": 18452
+  },
+  {
+   "role": "drone",
+   "insularity": "insular",
+   "teammates": "0-1 known",
+   "mean": 0.0086,
+   "count": 7230
+  },
+  {
+   "role": "drone",
+   "insularity": "insular",
+   "teammates": "2 known",
+   "mean": 0.0023,
+   "count": 4780
+  },
+  {
+   "role": "drone",
+   "insularity": "insular",
+   "teammates": "3-4 known",
+   "mean": -0.0004,
+   "count": 21360
+  },
+  {
+   "role": "drone",
+   "insularity": "middle",
+   "teammates": "0-1 known",
+   "mean": 0.0,
+   "count": 7774
+  },
+  {
+   "role": "drone",
+   "insularity": "middle",
+   "teammates": "2 known",
+   "mean": -0.0007,
+   "count": 6750
+  },
+  {
+   "role": "drone",
+   "insularity": "middle",
+   "teammates": "3-4 known",
+   "mean": -0.0002,
+   "count": 19227
+  },
+  {
+   "role": "queen",
+   "insularity": "broad",
+   "teammates": "0-1 known",
+   "mean": 0.009,
+   "count": 2815
+  },
+  {
+   "role": "queen",
+   "insularity": "broad",
+   "teammates": "2 known",
+   "mean": 0.011,
+   "count": 2254
+  },
+  {
+   "role": "queen",
+   "insularity": "broad",
+   "teammates": "3-4 known",
+   "mean": 0.0066,
+   "count": 7093
+  },
+  {
+   "role": "queen",
+   "insularity": "insular",
+   "teammates": "0-1 known",
+   "mean": 0.0,
+   "count": 2046
+  },
+  {
+   "role": "queen",
+   "insularity": "insular",
+   "teammates": "2 known",
+   "mean": -0.0045,
+   "count": 1185
+  },
+  {
+   "role": "queen",
+   "insularity": "insular",
+   "teammates": "3-4 known",
+   "mean": 0.0011,
+   "count": 5801
+  },
+  {
+   "role": "queen",
+   "insularity": "middle",
+   "teammates": "0-1 known",
+   "mean": -0.0076,
+   "count": 2118
+  },
+  {
+   "role": "queen",
+   "insularity": "middle",
+   "teammates": "2 known",
+   "mean": -0.0123,
+   "count": 1396
+  },
+  {
+   "role": "queen",
+   "insularity": "middle",
+   "teammates": "3-4 known",
+   "mean": 0.0013,
+   "count": 5085
+  }
+ ],
+ "named": {
+  "Sam Beckman": {
+   "days": 41,
+   "partners": 43,
+   "top4": 0.28,
+   "slots": 164,
+   "pct": 0.69,
+   "queen": {
+    "0-1 known": {
+     "mean": 0.005,
+     "count": 30
+    },
+    "2 known": {
+     "mean": 0.052,
+     "count": 35
+    },
+    "3-4 known": {
+     "mean": 0.006,
+     "count": 173
+    }
+   }
+  },
+  "Asher Toback": {
+   "days": 28,
+   "partners": 45,
+   "top4": 0.286,
+   "slots": 112,
+   "pct": 0.7,
+   "queen": {
+    "0-1 known": {
+     "mean": 0.068,
+     "count": 92
+    },
+    "2 known": {
+     "mean": -0.087,
+     "count": 11
+    },
+    "3-4 known": {
+     "mean": 0.066,
+     "count": 206
+    }
+   }
+  }
+ },
+ "n": {
+  "logged-in": 2592,
+  "tournament": 14412,
+  "all": 17004
+ }
+}
