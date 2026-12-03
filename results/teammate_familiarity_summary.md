@@ -78,3 +78,38 @@ players in production Weng-Lin is worth testing in `progressive.py`.
   An exploratory ridge version scored worse or the same at every shrinkage tried; the data per
   player is too thin.
 - Familiarity built up within an event, game by game. Weng-Lin updates each game anyway.
+
+## Draft tournaments as a holdout (`scripts/draft_underperformance.py`)
+
+The question here is a ranking one: before a draft, which teams and players will fall short of their
+seed? The seed is production ratings frozen at the draft's start. The model is fit on all 25,462
+non-draft games and tested on the 1,469 games of 9 drafts:
+
+- Camp KQ 2017, 2019, 2023, 2024 and 2026
+- Fall Harvest 2024
+- Spring Queening 2025 and 2026
+- Spar Lake City 2025
+
+AUROC is 0.5 for a random ranking. Full tables: `results/draft_underperformance.md`.
+
+| Ranking by | Teams (129) | Players (866) |
+|---|---|---|
+| Seed strength (favorites fall short) | **0.69 [0.61, 0.78]** | 0.58 [0.50, 0.67] |
+| Model with newcomers | 0.58 [0.48, 0.67] | 0.54 [0.47, 0.62] |
+| Model with newcomers, familiarity and insularity | 0.56 [0.46, 0.66] | 0.52 [0.44, 0.61] |
+| Own insularity × unfamiliarity | – | 0.54 [0.48, 0.60] |
+
+- **The familiarity model doesn't rank draft underperformers.** Its AUROC is near 0.5, below simply
+  betting against favorites.
+- **The model fails its own test.** If it were exactly right, these labels would still give it about
+  0.67. It reaches 0.56, so its effects don't show up in drafts.
+- **What does predict underperformance is being the favorite.** Seeds are about twice too confident in
+  drafts: the fitted slope on seed log-odds is 0.45 [0.33, 0.59], and the seeds score 1.007 bits, worse
+  than a coin flip. Favorites win only 58.5% of draft games.
+- **Part of this is generic to frozen seeds.** In ordinary tournaments, seeds frozen at the start have
+  a slope of 0.74 [0.71, 0.77]. There, betting against favorites ranks teams at 0.62 [0.59, 0.65].
+  Drafts squeeze rating gaps further, plausibly because captains balance teams using knowledge the
+  ratings don't have.
+- **The squeeze isn't explained by unfamiliarity.** In non-draft games, unfamiliar lineups show
+  *wider* gaps than ratings predict. A "strangers shrink skill gaps" model fit there makes draft
+  predictions worse (+0.012 bits).

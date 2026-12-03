@@ -1,0 +1,331 @@
+{
+ "control_auroc": {
+  "n": 1481,
+  "auroc": [
+   0.624,
+   0.593,
+   0.651
+  ]
+ },
+ "seed_quality": {
+  "non-draft": {
+   "games": 25462,
+   "sd_logodds": 1.257,
+   "slope": 0.997,
+   "bits": 0.8225,
+   "favorite_won": 0.694
+  },
+  "non-draft tournaments, seeds frozen at the event's start": {
+   "games": 15763,
+   "sd_logodds": 1.296,
+   "slope": 0.744,
+   "bits": 0.8872,
+   "favorite_won": 0.659,
+   "slope_ci": [
+    0.714,
+    0.774
+   ]
+  },
+  "draft": {
+   "games": 1469,
+   "sd_logodds": 0.809,
+   "slope": 0.451,
+   "bits": 1.0065,
+   "favorite_won": 0.585,
+   "slope_ci": [
+    0.332,
+    0.589
+   ]
+  },
+  "draft, ratings updated game by game": {
+   "games": 1469,
+   "sd_logodds": 0.747,
+   "slope": 0.686,
+   "bits": 0.9644,
+   "favorite_won": 0.608,
+   "slope_ci": [
+    0.53,
+    0.847
+   ]
+  }
+ },
+ "weights": {
+  "calibration": {
+   "a": 0.997
+  },
+  "newcomers": {
+   "a": 0.902,
+   "new": -0.229,
+   "new2": -0.021
+  },
+  "familiarity": {
+   "a": 0.899,
+   "new": -0.207,
+   "new2": -0.023,
+   "unfam": -0.103,
+   "q_unfam": -0.126,
+   "ixu": 0.395,
+   "q_ixu": -0.385
+  },
+  "compression": {
+   "a": 0.886,
+   "LxU": 0.266
+  },
+  "compression + newcomers": {
+   "a": 0.849,
+   "new": -0.225,
+   "new2": -0.021,
+   "LxU": 0.134
+  }
+ },
+ "n_train": 25462,
+ "n_test_games": 1469,
+ "teams": {
+  "n": 129,
+  "under": 65,
+  "auroc": {
+   "logit": [
+    0.694,
+    0.605,
+    0.778
+   ],
+   "calibration": [
+    0.694,
+    0.605,
+    0.779
+   ],
+   "newcomers": [
+    0.578,
+    0.478,
+    0.672
+   ],
+   "familiarity": [
+    0.559,
+    0.455,
+    0.655
+   ],
+   "compression": [
+    0.321,
+    0.236,
+    0.411
+   ],
+   "compression + newcomers": [
+    0.548,
+    0.447,
+    0.644
+   ]
+  }
+ },
+ "players": {
+  "n": 866,
+  "under": 444,
+  "auroc": {
+   "logit": [
+    0.582,
+    0.498,
+    0.669
+   ],
+   "calibration": [
+    0.577,
+    0.493,
+    0.664
+   ],
+   "newcomers": [
+    0.542,
+    0.465,
+    0.621
+   ],
+   "familiarity": [
+    0.523,
+    0.443,
+    0.605
+   ],
+   "compression": [
+    0.431,
+    0.347,
+    0.513
+   ],
+   "compression + newcomers": [
+    0.53,
+    0.454,
+    0.607
+   ],
+   "insul": [
+    0.538,
+    0.481,
+    0.595
+   ],
+   "unfam": [
+    0.519,
+    0.474,
+    0.565
+   ],
+   "ixu": [
+    0.538,
+    0.483,
+    0.595
+   ],
+   "newness": [
+    0.505,
+    0.449,
+    0.559
+   ]
+  }
+ },
+ "ceiling_teams": {
+  "calibration": [
+   0.551,
+   0.463,
+   0.632
+  ],
+  "newcomers": [
+   0.658,
+   0.548,
+   0.759
+  ],
+  "familiarity": [
+   0.67,
+   0.564,
+   0.765
+  ],
+  "compression": [
+   0.461,
+   0.375,
+   0.55
+  ],
+  "compression + newcomers": [
+   0.655,
+   0.547,
+   0.762
+  ]
+ },
+ "per_draft": {
+  "camp2017": {
+   "name": "Camp KQ 2017",
+   "teams": 12,
+   "games": 102,
+   "logit": 0.639,
+   "calibration": 0.667,
+   "newcomers": 0.75,
+   "familiarity": 0.722,
+   "compression": 0.333,
+   "compression + newcomers": 0.722
+  },
+  "camp2019": {
+   "name": "Camp KQ 2019",
+   "teams": 26,
+   "games": 197,
+   "logit": 0.471,
+   "calibration": 0.464,
+   "newcomers": 0.471,
+   "familiarity": 0.425,
+   "compression": 0.523,
+   "compression + newcomers": 0.471
+  },
+  "camp2023": {
+   "name": "Camp KQ 2023",
+   "teams": 17,
+   "games": 206,
+   "logit": 0.9,
+   "calibration": 0.9,
+   "newcomers": 0.614,
+   "familiarity": 0.586,
+   "compression": 0.1,
+   "compression + newcomers": 0.529
+  },
+  "camp2024": {
+   "name": "Camp KQ 2024",
+   "teams": 23,
+   "games": 385,
+   "logit": 0.646,
+   "calibration": 0.654,
+   "newcomers": 0.523,
+   "familiarity": 0.585,
+   "compression": 0.346,
+   "compression + newcomers": 0.508
+  },
+  "camp2026": {
+   "name": "Camp KQ 2026",
+   "teams": 24,
+   "games": 408,
+   "logit": 0.797,
+   "calibration": 0.783,
+   "newcomers": 0.72,
+   "familiarity": 0.664,
+   "compression": 0.238,
+   "compression + newcomers": 0.692
+  },
+  "fallharvest2024": {
+   "name": "Fall Harvest 2024 Draft",
+   "teams": 7,
+   "games": 46,
+   "logit": 0.5,
+   "calibration": 0.417,
+   "newcomers": 0.75,
+   "familiarity": 0.75,
+   "compression": 0.5,
+   "compression + newcomers": 0.75
+  },
+  "spar2025": {
+   "name": "Spar Lake City 2025 Draft",
+   "teams": 6,
+   "games": 24,
+   "logit": 0.556,
+   "calibration": 0.556,
+   "newcomers": 0.222,
+   "familiarity": 0.333,
+   "compression": 0.444,
+   "compression + newcomers": 0.333
+  },
+  "springqueening2025": {
+   "name": "Spring Queening 2025 Sunday Draft",
+   "teams": 9,
+   "games": 79,
+   "logit": 0.65,
+   "calibration": 0.7,
+   "newcomers": 0.4,
+   "familiarity": 0.4,
+   "compression": 0.2,
+   "compression + newcomers": 0.35
+  },
+  "springqueening2026": {
+   "name": "Spring Queening 2026 Sunday Draft",
+   "teams": 5,
+   "games": 22,
+   "logit": 0.5,
+   "calibration": 0.5,
+   "newcomers": 0.5,
+   "familiarity": 0.25,
+   "compression": 0.5,
+   "compression + newcomers": 0.75
+  }
+ },
+ "log_loss": {
+  "seed": 1.0065,
+  "calibration": [
+   -0.0004,
+   -0.0005,
+   -0.0002
+  ],
+  "newcomers": [
+   -0.0028,
+   -0.0136,
+   0.0066
+  ],
+  "familiarity": [
+   -0.0025,
+   -0.0131,
+   0.0066
+  ],
+  "compression": [
+   0.0124,
+   0.0074,
+   0.0175
+  ],
+  "compression + newcomers": [
+   0.0024,
+   -0.0066,
+   0.0107
+  ]
+ }
+}
