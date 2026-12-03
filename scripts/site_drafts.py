@@ -25,6 +25,7 @@ from __future__ import annotations
 import bisect
 import csv
 import math
+import re
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -40,26 +41,38 @@ TIER_MIN_PLAYERS = 20
 CSS = """
 tr.anchor td { color: var(--muted); font-style: italic; background: transparent; }
 tr.anchor td a { color: var(--muted); }
-.strip { display: block; }
-.strip rect { fill: var(--line); } .strip .ev { stroke: var(--panel); stroke-width: 1px; paint-order: stroke; } .strip rect.away { opacity: .35; } .strip .ev { fill: var(--fg); }
-.strip rect.t0 { fill: var(--t0); } .strip rect.t1 { fill: var(--t1); } .strip rect.t2 { fill: var(--t2); }
-.strip rect.t3 { fill: var(--t3); } .strip rect.t4 { fill: var(--t4); }
-/* tier ramp: one blue hue, darker = higher tier (light); lighter = higher tier on dark. Validated ordinal ramps. */
-:root { --t0: #0f4a96; --t1: #1b64be; --t2: #257de0; --t3: #519ced; --t4: #84b9f3; }
-@media (prefers-color-scheme: dark) { :root { --t0: #9dc8f7; --t1: #6aabf1; --t2: #338ced; --t3: #2370cd; --t4: #1757ac; } }
-.tier { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
-  border: 1px solid var(--line); background: transparent; }
-.tier.t0 { background: var(--t0); border-color: var(--t0); } .tier.t1 { background: var(--t1); border-color: var(--t1); }
-.tier.t2 { background: var(--t2); border-color: var(--t2); } .tier.t3 { background: var(--t3); border-color: var(--t3); }
-.tier.t4 { background: var(--t4); border-color: var(--t4); }
-.tierkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.top { color: var(--muted); font-size: 11.5px; display: block; white-space: nowrap; line-height: 1.2; }
+.spark { display: block; overflow: visible; }
+.spark .grid { stroke: var(--line); stroke-width: 1; }
+.spark .ev { stroke: var(--fg); stroke-width: 1.5; opacity: .55; }
+.spark .ln { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.spark .ln.away { stroke-dasharray: 2 2; opacity: .6; }
+.spark circle { fill: var(--blue); }
 .wrap { white-space: normal; display: inline-block; min-width: 16ch; }
 .picks { width: 100%; min-width: 520px; height: auto; display: block; font-size: 11px; }
 .picks text { fill: var(--muted); } .picks .grid { stroke: var(--line); stroke-width: 1; }
 .picks .avg { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; }
 .picks circle { fill: var(--line); stroke: var(--panel); stroke-width: 1.5; }
-.picks circle.t0 { fill: var(--t0); } .picks circle.t1 { fill: var(--t1); } .picks circle.t2 { fill: var(--t2); }
-.picks circle.t3 { fill: var(--t3); } .picks circle.t4 { fill: var(--t4); }
+.picks circle.t0, .picks circle.t1, .picks circle.t2, .picks circle.t3, .picks circle.t4, .picks circle.t5 { fill: var(--blue); }
+.bumpfig, .teamfig { margin: 18px 0 8px; }
+.bumpfig figcaption, .teamfig figcaption { font-weight: 600; margin-bottom: 4px; }
+.bump { width: 100%; max-width: 680px; min-width: 520px; height: auto; display: block; font-size: 12px; }
+.bump text { fill: var(--fg); } .bump .hd { fill: var(--muted); font-size: 11px; } .bump .rk { fill: var(--muted); }
+.bump .grid, .tchart .grid { stroke: var(--line); stroke-width: 1; }
+.bump .ln, .tchart .ln { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bump .ln.away { stroke-dasharray: 3 3; }
+.bump circle, .tchart circle { fill: var(--muted); }
+.bump .up .ln { stroke: var(--good); } .bump .up circle { fill: var(--good); }
+.bump .down .ln { stroke: var(--bad); } .bump .down circle { fill: var(--bad); }
+.bump .hit, .tchart .hit { fill: none; stroke: transparent; stroke-width: 12; }
+.bump:hover .p, .tchart:hover .p { opacity: .18; }
+.bump .p:hover, .tchart .p:hover { opacity: 1; }
+.bump .p:hover .ln, .tchart .p:hover .ln { stroke-width: 3; }
+.teamgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 20px; }
+.teamfig { margin: 10px 0; } .teamfig figcaption { font-size: 14px; }
+.tchart { width: 100%; height: auto; display: block; font-size: 10.5px; }
+.tchart text { fill: var(--fg); } .tchart .ax { fill: var(--muted); font-size: 9.5px; }
+.tchart .q .ln { stroke: var(--s-queen); } .tchart .q circle { fill: var(--s-queen); }
 """
 
 
@@ -141,62 +154,222 @@ def chip(k: int, role: str, when: str) -> str:
     return f'<i class="tier t{k}" title="{label} of established {role}s {when}"></i>'
 
 
-STRIP_CELLS = 24  # time slices in a trend strip, each one tier at that point in time
+TOP_MIN = 0.5  # the percentile axes run from the top 0.5% (the very best) down to 100%, on a log scale
+TOP_GRID = (1, 5, 10, 25, 50)
 
 
-def strip(H: "History", pid, role: str, start: int, event: int, end: int, cuts_at) -> str:
-    """The trend as a bar from `start` to `end` colored by the player's tier over time (cuts_at(role, day) gives
-    the tier cutoffs then): runs of one tier merge into one segment, faint when they hadn't played for a year,
-    nothing before their first game. One bar with rounded ends; a dark tick marks the draft."""
-    w, h, bh = 112, 18, 10
+class Standing:
+    """Where a seat win stands among the leaderboard (established, active players in the role) at a date,
+    as a top-percent: 1 = top 1%. Boards are cached by month; tier cutoffs come from the same boards."""
+
+    def __init__(self, H: "History"):
+        self.H, self.boards, self._cuts = H, {}, {}
+
+    def _month(self, d: int) -> int:
+        dd = EPOCH + timedelta(days=d)
+        return (date(dd.year, dd.month, 1) - EPOCH).days
+
+    def board(self, role: str, d: int) -> list[tuple[int, dict]]:
+        m = self._month(d)
+        if (role, m) not in self.boards:
+            b = self.H.board(role, m)
+            # right after a long gap in play (2020-21) almost nobody was active: then all established players
+            self.boards[(role, m)] = b if len(b) >= TIER_MIN_PLAYERS else self.H.board(role, m, active=False)
+        return self.boards[(role, m)]
+
+    def cuts(self, role: str, d: int):
+        m = self._month(d)
+        if (role, m) not in self._cuts:
+            self._cuts[(role, m)] = tier_cuts(self.board(role, d))
+        return self._cuts[(role, m)]
+
+    def top(self, role: str, d: int, sw: float) -> float | None:
+        m = self._month(d)
+        key = ("sorted", role, m)
+        if key not in self.boards:
+            self.boards[key] = sorted(r["sw"] for _, r in self.board(role, d))
+        s = self.boards[key]
+        if len(s) < TIER_MIN_PLAYERS:
+            return None
+        better = len(s) - bisect.bisect_right(s, sw)
+        return min(max(100 * (better + 1) / len(s), TOP_MIN), 100.0)
+
+    def tag(self, role: str, d: int, sw: float, when: str) -> str:
+        t = self.top(role, d, sw)
+        return f' <span class="top" title="among established {role}s {when}">{top_label(t)}</span>' if t else ""
+
+
+def top_label(t: float) -> str:
+    return "top 1%" if t <= 1 else f"top {t:.0f}%" if t < 50 else "bottom half" if t > 50 else "median"
+
+
+def top_y(t: float, y0: float, y1: float) -> float:
+    """Log scale: top 0.5% at y0, 100% at y1."""
+    f = (math.log(t) - math.log(TOP_MIN)) / (math.log(100) - math.log(TOP_MIN))
+    return y0 + f * (y1 - y0)
+
+
+SPARK_POINTS = 40
+
+
+def strip(H: "History", pid, role: str, start: int, event: int, end: int, S: Standing) -> str:
+    """The trend as a sparkline of the player's leaderboard percentile from `start` to `end`, on a log scale
+    (higher is better; faint guides at the top 1%, 10% and 50%), dashed while they hadn't played for a year,
+    nothing before their first game; a dark tick marks the draft."""
+    w, h, pad = 112, 40, 3
     span = max(end - start, 1)
-    cw = w / STRIP_CELLS
-    ev_i = (event - start) / span * STRIP_CELLS if start <= event < end else None
-    cells = []
-    for i in range(STRIP_CELLS):
-        d = start + int((i + 0.5) * span / STRIP_CELLS)
+    pts = []
+    for i in range(SPARK_POINTS):
+        d = start + round(i * span / (SPARK_POINTS - 1))
         r = H.at(pid, role, d)
-        if not r:
-            cells.append(None)
-            continue
-        k = tier_of(r["sw"], cuts_at(role, d))
-        cells.append((f't{k}{" away" if r["last"] < d - BOARD_DAYS else ""}', k, d, r["sw"]))
-    runs = []  # [class, first cell, last cell, [(day, tier, sw)]]
-    for i, c in enumerate(cells):
-        if c and runs and runs[-1][0] == c[0] and runs[-1][2] == i - 1:
-            runs[-1][2] = i
-            runs[-1][3].append(c[1:])
-        elif c:
-            runs.append([c[0], i, i, [c[1:]]])
-    if not runs:
+        t = S.top(role, d, r["sw"]) if r else None
+        if t is not None:
+            pts.append((w * (d - start) / span, top_y(t, pad, h - pad), r["last"] < d - BOARD_DAYS, t, d))
+    if not pts:
         return ""
+    out = [f'<line class="grid" x1="0" x2="{w}" y1="{top_y(g, pad, h - pad):.1f}" y2="{top_y(g, pad, h - pad):.1f}"/>' for g in (1, 10, 50)]
+    if start <= event < end:
+        x = w * (event - start) / span
+        out.append(f'<line class="ev" x1="{x:.1f}" x2="{x:.1f}" y1="0" y2="{h}"/>')
+    seg = [pts[0]]
+    for p in pts[1:] + [None]:
+        if p is not None and p[2] == seg[-1][2]:
+            seg.append(p)
+            continue
+        if p is not None:
+            seg.append(p)  # join the pieces: the boundary point belongs to both
+        cls = "ln away" if seg[0][2] else "ln"
+        out.append(f'<polyline class="{cls}" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in seg)}"/>')
+        seg = [p] if p is not None else []
+    x, y = pts[-1][0], pts[-1][1]
+    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2"/>')
+    first = (EPOCH + timedelta(days=pts[0][4])).strftime("%b %Y")
+    ev = next((q for q in pts if q[4] >= event), None)
+    title = f"{top_label(pts[0][3])} in {first}" + (f", {top_label(ev[3])} at the draft" if ev and ev is not pts[0] else "") + f", {top_label(pts[-1][3])} now"
+    return (f'<svg class="spark" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
+            f'<title>{title}</title>{"".join(out)}</svg>')
+
+
+RANK_STEP = 91  # rank charts sample every quarter after the draft
+
+
+def _samples(day: int, end: int) -> list[int]:
+    ds = list(range(day, end, RANK_STEP))
+    if end - ds[-1] < RANK_STEP / 3 and len(ds) > 1:
+        ds.pop()
+    return ds + [end]
+
+
+def _spread(ys: list[float], gap: float) -> list[float]:
+    """Nudge label positions apart so none sit closer than `gap` (keeps their order)."""
+    order = sorted(range(len(ys)), key=lambda i: ys[i])
+    out = list(ys)
+    for a, b in zip(order, order[1:]):
+        out[b] = max(out[b], out[a] + gap)
+    return out
+
+
+def short(name: str, n: int = 16) -> str:
+    """A chart label: drop a "(HiveMind account: ...)" note, cut long names with an ellipsis."""
+    name = re.sub(r"\s*\((?:hivemind )?account[^)]*\)", "", name, flags=re.I).strip() or name
+    return name if len(name) <= n else name[:n - 1].rstrip() + "…"
+
+
+def bump(H: "History", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str) -> str:
+    """Rank within a fixed group of players, each quarter from the draft to today, by seat win in `role`.
+    Lines that climbed are green, fell red; dashed while a player hadn't played for a year."""
+    ds = _samples(day, end)
+    ranks = {pid: [] for pid, _ in members}
+    for d in ds:
+        rated = [(H.at(pid, role, d), pid) for pid, _ in members]
+        rated = sorted(((r["sw"], pid, r) for r, pid in rated if r), key=lambda x: (-x[0], x[1]))
+        pos = {pid: (i, r["last"] < d - BOARD_DAYS) for i, (_, pid, r) in enumerate(rated, 1)}
+        for pid, _ in members:
+            ranks[pid].append(pos.get(pid))
+    n = max((max((r[0] for r in rs if r), default=0) for rs in ranks.values()), default=0)
+    if n < 2:
+        return ""
+    row = 20
+    lw, rw, top = 128, 140, 22
+    W = 680
+    H_ = top + row * (n - 1) + 14
+    X = lambda i: lw + (W - lw - rw) * i / max(len(ds) - 1, 1)
+    Y = lambda k: top + row * (k - 1)
+    out = [f'<text class="hd" x="{lw}" y="12">at the draft</text>',
+           f'<text class="hd" x="{W - rw}" y="12" text-anchor="end">today</text>']
+    for i, d in enumerate(ds):
+        out.append(f'<line class="grid" x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{top - 6}" y2="{H_ - 8}"/>')
+    for pid, name in members:
+        rs = ranks[pid]
+        idx = [i for i, r in enumerate(rs) if r]
+        if not idx:
+            continue
+        a, b = rs[idx[0]][0], rs[idx[-1]][0]
+        cls = "up" if b <= a - 2 else "down" if b >= a + 2 else "flat"
+        g = [f'<g class="p {cls}"><title>{e(name)}: #{a} → #{b} of {len(members)}</title>']
+        pts = [(X(i), Y(rs[i][0]), rs[i][1]) for i in idx]
+        d_ = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)
+        g.append(f'<polyline class="hit" points="{d_}"/>')
+        for (x0, y0, aw0), (x1, y1, aw1) in zip(pts, pts[1:]):
+            g.append(f'<line class="ln{" away" if aw1 else ""}" x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}"/>')
+        g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/>' for x, y, _ in pts]
+        x0, y0 = pts[0][0], pts[0][1]
+        start_lab = e(short(name)) + ("" if idx[0] == 0 else " (new)")
+        g.append(f'<text x="{x0 - 8:.1f}" y="{y0 + 4:.1f}" text-anchor="end">{start_lab} <tspan class="rk">{rs[idx[0]][0]}</tspan></text>')
+        g.append(f'<text x="{pts[-1][0] + 8:.1f}" y="{pts[-1][1] + 4:.1f}"><tspan class="rk">{b}</tspan> {e(short(name))}</text>')
+        g.append("</g>")
+        out.append("".join(g))
+    return (f'<figure class="bumpfig"><figcaption>{e(title)}</figcaption>'
+            f'<svg class="bump" viewBox="0 0 {W} {H_}" role="img" aria-label="{e(title)}: rank within the group over time">'
+            f'{"".join(out)}</svg></figure>')
+
+
+def team_chart(H: "History", S: Standing, team: dict, day: int, end: int, e, names: dict) -> str:
+    """One team as drafted: each player's leaderboard percentile (in the role they played there) from the
+    draft to today, log scale, queen in the queen color."""
+    ds = _samples(day, end)
+    W, Hh, l, r, t, b = 300, 170, 30, 92, 8, 10
+    X = lambda i: l + (W - l - r) * i / max(len(ds) - 1, 1)
+    Y = lambda v: top_y(v, t, Hh - b)
     out = []
-    for cls, a, b, pts in runs:
-        x0, x1 = a * cw, (b + 1) * cw
-        k = pts[0][0]
-        label = TIERS[k][1] if k < len(TIERS) else "Bottom half"
-        m0 = (EPOCH + timedelta(days=pts[0][1])).strftime("%b %Y")
-        m1 = (EPOCH + timedelta(days=pts[-1][1])).strftime("%b %Y")
-        when = m0 if m0 == m1 else f"{m0} – {m1}"
-        sws = f"{100 * min(p[2] for p in pts):.1f}–{100 * max(p[2] for p in pts):.1f}%" if len(pts) > 1 else f"{100 * pts[0][2]:.1f}%"
-        out.append(f'<rect class="{cls}" x="{x0:.1f}" y="{(h - bh) // 2}" width="{max(x1 - x0, 1):.1f}" height="{bh}">'
-                   f'<title>{when}: {label} ({sws}){" — not playing" if "away" in cls else ""}</title></rect>')
-    if ev_i is not None:
-        x = ev_i * cw
-        out.append(f'<rect class="ev" x="{x - 0.75:.1f}" y="0" width="1.5" height="{h}" rx="0.75"><title>the draft</title></rect>')
-    y = (h - bh) // 2
-    first = runs[0][1] * cw
-    clip = f'<clipPath id="c{pid}{role[0]}{start}"><rect x="{first:.1f}" y="{y}" width="{w - first:.1f}" height="{bh}" rx="3"/></clipPath>'
-    bars = f'<g clip-path="url(#c{pid}{role[0]}{start})">{"".join(x for x in out if "class=\"ev\"" not in x)}</g>'
-    tick = "".join(x for x in out if 'class="ev"' in x)
-    return (f'<svg class="strip" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tier over time">'
-            f'<defs>{clip}</defs>{bars}{tick}</svg>')
+    for g in TOP_GRID + (100,):
+        out.append(f'<line class="grid" x1="{l}" x2="{W - r}" y1="{Y(g):.1f}" y2="{Y(g):.1f}"/>'
+                   f'<text class="ax" x="{l - 4}" y="{Y(g) + 3:.1f}" text-anchor="end">{g}%</text>')
+    lines, ends = [], []
+    for pid, role in [(team["queen"], "queen")] + [(d, "drone") for d in team["drones"]]:
+        if pid is None:
+            continue
+        pts = []
+        for i, d in enumerate(ds):
+            rr = H.at(pid, role, d)
+            v = S.top(role, d, rr["sw"]) if rr else None
+            if v is not None:
+                pts.append((X(i), Y(v), v))
+        if not pts:
+            continue
+        nm = names.get(pid, f"#{pid}")
+        cls = "q" if role == "queen" else "d"
+        lines.append(f'<g class="p {cls}"><title>{e(nm)} ({role}): {top_label(pts[0][2])} at the draft, {top_label(pts[-1][2])} today</title>'
+                     f'<polyline class="hit" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)}"/>'
+                     f'<polyline class="ln" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)}"/>'
+                     f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="2.5"/>')
+        ends.append((pts[-1][1], nm, len(lines) - 1))
+    if not lines:
+        return ""
+    ys = _spread([y for y, _, _ in ends], 11)
+    for (y, nm, k), ly in zip(ends, ys):
+        lines[k] += f'<text x="{W - r + 6}" y="{ly + 3.5:.1f}">{e(short(nm, 13))}</text></g>'
+    Hv = max(Hh, max(ys) + 8)
+    return (f'<figure class="teamfig"><figcaption>{e(team["name"])}'
+            + (f' <span class="muted">· {e(team["finish"])}</span>' if team.get("finish") and team["finish"] != "–" else "")
+            + f'</figcaption><svg class="tchart" viewBox="0 0 {W} {Hv:.0f}" role="img" aria-label="{e(team["name"])}: percentile over time">'
+            f'{"".join(out)}{"".join(lines)}</svg></figure>')
 
 
 PICK_WINDOW = 2  # a pick is compared with this many picks either side of it
 
 
-def pick_section(picks, H: "History", day: int, end: int, upcoming: bool, cuts_at, plink, e, pct, table,
+def pick_section(picks, H: "History", day: int, end: int, upcoming: bool, S, plink, e, pct, table,
                  team_label: str = "Team") -> str:
     """Pick order vs rating: each drafted player's drone seat win going in, against the picks made just
     around them (PICK_WINDOW either side), then and now; plus pick number vs seat win as a scatter."""
@@ -231,11 +404,11 @@ def pick_section(picks, H: "History", day: int, end: int, upcoming: bool, cuts_a
             moved = (f'<span class="{"good" if d >= 5 else "bad" if d <= -5 else ""}" title="rated #{rating_rank[i]} of '
                      f'{len(rated)} rated picks, taken #{pick_rank[i]}">#{rating_rank[i]}'
                      + (f" ({d:+d})" if d else "") + "</span>")
-        tc = (chip(tier_of(t["sw"], cuts_at(role, day)), role, "then") + pct(t["sw"])) if t else '<span class="muted">no rating</span>'
-        nc = (chip(tier_of(n["sw"], cuts_at(role, end)), role, "now") + pct(n["sw"])) if n and (not t or n["games"] != t["games"]) else              ('<span class="muted">no games since</span>' if t else "–")
+        tc = (pct(t["sw"]) + S.tag(role, day, t["sw"], "then")) if t else '<span class="muted">no rating</span>'
+        nc = (pct(n["sw"]) + S.tag(role, end, n["sw"], "now")) if n and (not t or n["games"] != t["games"]) else              ('<span class="muted">no games since</span>' if t else "–")
         rows.append([str(pk), str(rd), e(cap), f'<span class="wrap">{plink(pid, name) if pid is not None else e(name)}</span>',
                      tc, moved, signed(vs_neighbors(then, i)), nc, signed(vs_neighbors(now, i)),
-                     strip(H, pid, role, day - 365, day, end, cuts_at) if pid is not None else ""])
+                     strip(H, pid, role, day - 365, day, end, S) if pid is not None else ""])
     table_html = table(["Pick", "Rd", team_label, "Player", "Seat win then", "Rating rank", "vs neighbors then",
                         "Now", "vs neighbors now", "Trend"], rows, left={0, 1, 2, 3}, row_attrs=attrs)
 
@@ -275,7 +448,7 @@ def pick_section(picks, H: "History", day: int, end: int, upcoming: bool, cuts_a
         line.append(f"{X(pk):.1f},{Y(sum(nb) / len(nb)):.1f}")
     svg.append(f'<polyline points="{" ".join(line)}" class="avg"/>')
     for pk, sw, name, i in pts:
-        k = tier_of(sw, cuts_at(role, day))
+        k = tier_of(sw, S.cuts(role, day))
         d = vs_neighbors(then, i)
         svg.append(f'<circle cx="{X(pk):.1f}" cy="{Y(sw):.1f}" r="4.5" class="t{k}"><title>Pick {pk}: {e(name)}, '
                    f'{100 * sw:.1f}%{f" ({100 * d:+.1f} vs neighbors)" if d is not None else ""}</title></circle>')
@@ -284,17 +457,17 @@ def pick_section(picks, H: "History", day: int, end: int, upcoming: bool, cuts_a
     return scatter + table_html
 
 
-def picks_html(versions: dict, H: "History", day: int, end: int, cuts_at, plink, e, pct, table) -> str:
+def picks_html(versions: dict, H: "History", day: int, end: int, S, plink, e, pct, table) -> str:
     """The "Pick order vs rating" section: one pick_section per version of the order, behind tabs when there
     are several, plus the players the versions disagree on."""
     names = list(versions)
-    panes = [pick_section(versions[v], H, day, end, False, cuts_at, plink, e, pct, table) for v in names]
+    panes = [pick_section(versions[v], H, day, end, False, S, plink, e, pct, table) for v in names]
     intro = (f'<h2>Pick order vs rating</h2>'
              f'<p class="muted">Every drafted player in pick order, rated as a drone going into the draft. <b>Rating rank</b> is where '
              f"their seat win ranked among the drafted players with a rating (in brackets: how many spots later than that they "
              f"went, so a plus is a player taken later than their rating suggested). <b>vs neighbors</b> is their seat win minus "
              f"the average of the rated picks within {PICK_WINDOW} either side of them, in points: going in, and again with "
-             f"today's ratings, which shows who outplayed their draft slot. In the chart each dot is a pick, colored by tier, and "
+             f"today's ratings, which shows who outplayed their draft slot. In the chart each dot is a pick and "
              f"the line is the average of the {2 * PICK_WINDOW + 1} picks around each spot: dots above it beat their neighbors.</p>")
     if len(names) == 1:
         return intro + panes[0]
@@ -322,7 +495,7 @@ def picks_html(versions: dict, H: "History", day: int, end: int, cuts_at, plink,
         rows.append([f'<span class="wrap">{plink(pid, n) if pid is not None else e(n)}</span>']
                     + [str(x) if x else '<span class="muted">–</span>' for x in ps]
                     + [str(hi - lo) if None not in ps else f"{hi - lo}+",
-                       (chip(tier_of(r["sw"], cuts_at("drone", day)), "drone", "then") + pct(r["sw"])) if r else '<span class="muted">no rating</span>'])
+                       (pct(r["sw"]) + S.tag("drone", day, r["sw"], "then")) if r else '<span class="muted">no rating</span>'])
     cmp_html = ""
     if rows:
         cmp_html = (f'<details class="more"><summary>Where the {len(names)} versions disagree ({len(rows)} players)</summary>'
@@ -330,6 +503,73 @@ def picks_html(versions: dict, H: "History", day: int, end: int, cuts_at, plink,
                     + '<p class="muted">Each player\'s overall pick number in every version of the order, biggest spread '
                       "first. A dash: not picked in that version.</p></details>")
     return intro + tabs + body + cmp_html + js
+
+
+def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, day: int, end: int, e, names: dict,
+               scene: dict) -> str:
+    """"Since the draft": rank charts over fixed, meaningful groups of the pool, behind tabs."""
+    nm = lambda pid: (pool.get(pid, {}).get("name") or names.get(pid) or f"#{pid}")
+    drones = [pid for pid, p in pool.items() if not p["queen"]]
+    then = {pid: H.at(pid, "drone", day) for pid in drones}
+    rated = sorted((pid for pid in drones if then[pid]), key=lambda pid: -then[pid]["sw"])
+    tabs = []
+    if teams:
+        figs = [team_chart(H, S, t, day, end, e, names) for t in teams]
+        figs = [f for f in figs if f]
+        if figs:
+            tabs.append(("Teams", '<p class="muted">Each team as drafted: where each player stood on the leaderboard '
+                         "(top percent in the role they played there, log scale), each quarter from the draft to today. "
+                         "The queen's line is blue.</p><div class=\"teamgrid\">" + "".join(figs) + "</div>"))
+    groups = [(f"Rated {i + 1}–{min(i + 10, len(rated))} going in", rated[i:i + 10]) for i in range(0, len(rated), 10)]
+    if len(rated) > 10:
+        tabs.append(("By rating going in", "".join(bump(H, [(pid, nm(pid)) for pid in g], "drone", day, end, e, t) for t, g in groups)))
+    if picks:
+        rounds = defaultdict(list)
+        for pk, rd, cap, name, pid in sorted(picks):
+            if pid is not None:
+                rounds[rd].append(pid)
+        if len(rounds) > 1:
+            tabs.append(("By round", "".join(bump(H, [(pid, nm(pid)) for pid in ps], "drone", day, end, e, f"Round {rd} picks")
+                                              for rd, ps in sorted(rounds.items()))))
+    by_scene = defaultdict(list)
+    for pid in rated:
+        if scene.get(pid):
+            by_scene[scene[pid]].append(pid)
+    sc = sorted(((c, ps) for c, ps in by_scene.items() if len(ps) >= 3), key=lambda x: -len(x[1]))
+    if sc:
+        tabs.append(("By scene", "".join(bump(H, [(pid, nm(pid)) for pid in ps], "drone", day, end, e,
+                                              f"{c}: {len(ps)} players") for c, ps in sc)))
+    exp = sorted(rated, key=lambda pid: then[pid]["games"])
+    if len(exp) >= 20:
+        n = 10
+        new_ = exp[:n]
+        vet = exp[-n:][::-1]
+        tabs.append(("By experience", bump(H, [(pid, nm(pid)) for pid in new_], "drone", day, end, e,
+                                           f"Newest: the {n} with the fewest drone games going in "
+                                           f"({then[new_[0]]['games']}–{then[new_[-1]]['games']})")
+                     + bump(H, [(pid, nm(pid)) for pid in vet], "drone", day, end, e,
+                            f"Veterans: the {n} with the most drone games going in "
+                            f"({then[vet[-1]]['games']}–{then[vet[0]]['games']})")))
+    queens = sorted((pid for pid, p in pool.items() if p["queen"] and H.at(pid, "queen", day)),
+                    key=lambda pid: -H.at(pid, "queen", day)["sw"])
+    if len(queens) >= 3:
+        tabs.append(("Queens", bump(H, [(pid, nm(pid)) for pid in queens], "queen", day, end, e, f"The {len(queens)} queens, by queen rating")))
+    tabs = [(k, v) for k, v in tabs if v]
+    if not tabs:
+        return ""
+    bar = ('<div class="tabs" role="group" aria-label="Group">'
+           + "".join(f'<button type="button" data-rt="{i}" aria-pressed="{str(i == 0).lower()}">{e(k)}</button>' for i, (k, _) in enumerate(tabs))
+           + "</div>")
+    panes = "".join(f'<div data-rt-pane="{i}"{"" if i == 0 else " hidden"}>{v}</div>' for i, (_, v) in enumerate(tabs))
+    js = ("<script>document.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => {"
+          "document.querySelectorAll('[data-rt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));"
+          "document.querySelectorAll('[data-rt-pane]').forEach((p) => { p.hidden = p.dataset.rtPane !== b.dataset.rt; });"
+          "}));</script>")
+    intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft, in small fixed groups. In the rank charts '
+             "each line is a player's place within the group by drone rating, each quarter from the draft (left) to today (right); "
+             '<span class="good">green</span> climbed two or more places, <span class="bad">red</span> fell two or more, dashed means '
+             "they hadn't played for a year. Hover a line to pick it out.</p>")
+    return intro + bar + panes + js
 
 
 def _compact(s: str) -> str:
@@ -372,16 +612,7 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
         cls = "good" if d >= 1 else "bad" if d <= -1 else ""
         return f'<span class="{cls}" title="{pct(a)} → {pct(b)}">{d:+.1f}</span>' if games_gain else '<span class="muted">no games</span>'
 
-    cut_cache = {}
-
-    def cuts_at(role, d):
-        """Tier cutoffs on the first of d's month (cached: the strips sample many days)."""
-        dd = EPOCH + timedelta(days=d)
-        m = (date(dd.year, dd.month, 1) - EPOCH).days
-        if (role, m) not in cut_cache:
-            # right after a long gap in play (2020-21) almost nobody was active: then rank among all established players
-            cut_cache[(role, m)] = tier_cuts(H.board(role, m)) or tier_cuts(H.board(role, m, active=False))
-        return cut_cache[(role, m)]
+    S = Standing(H)
 
     index_rows = []
     for dr in load_drafts():
@@ -488,13 +719,9 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
         for role in ("queen", "drone"):
             boards[role] = H.board(role, day)
             ranks[role] = {pid: i for i, (pid, _) in enumerate(boards[role], 1)}
-        cuts_then = {role: cuts_at(role, day) for role in ("queen", "drone")}
-        cuts_now = {role: cuts_at(role, end) for role in ("queen", "drone")}
         then_word = "now" if upcoming else "then"
 
         sp_start = day - 365
-        tier_key = ('<div class="tierkey">' + "".join(f'<span>{chip(i, "players", "")}{lab}</span>' for i, (_, lab) in enumerate(TIERS))
-                    + f'<span>{chip(len(TIERS), "players", "")}Bottom half</span></div>')
         sections = []
         for role in ("queen", "drone"):
             members = [pid for pid, p in pool.items() if p["queen"] == (role == "queen") or (upcoming and role == "drone")]
@@ -538,8 +765,8 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                         tcell = tcell.replace(" <span class=\"muted\">· ", "<br><span class=\"muted\">", 1) if p.get("finish") else tcell
                         cells.append(f'<span class="wrap">{tcell}</span>')
                 if then:
-                    cells += [chip(tier_of(then["sw"], cuts_then[role]), role, then_word)
-                              + f'<span title="{pct(then["lo"])}–{pct(then["hi"])}">{pct(then["sw"])}</span>', str(then["games"]),
+                    cells += [f'<span title="{pct(then["lo"])}–{pct(then["hi"])}">{pct(then["sw"])}</span>'
+                              + S.tag(role, day, then["sw"], then_word), str(then["games"]),
                               f"#{rank}" if rank else '<span class="muted">–</span>']
                 else:
                     cells += ['<span class="bad">new</span>', "0", '<span class="muted">–</span>']
@@ -550,21 +777,14 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                                        bool(lt_ and (not then or lt_["games"] != then["games"]))) if lt_ else "–")
                 if not upcoming:
                     if now and (not then or now["games"] != then["games"]):
-                        tn = tier_of(now["sw"], cuts_now[role])
-                        tt = tier_of(then["sw"], cuts_then[role]) if then else None
-                        move = ""
-                        if tt is not None and tn != tt:  # tiers moved: glyph, so the change isn't told by color alone
-                            n_ = abs(tt - tn)
-                            move = (f' <span class="{"good" if tn < tt else "bad"}" title="{n_} tier{"s" * (n_ > 1)} '
-                                    f'{"up" if tn < tt else "down"}">{"▲" if tn < tt else "▼"}{n_ if n_ > 1 else ""}</span>')
-                        cells.append(chip(tn, role, "now") + f'<span title="{now["games"]} games">{pct(now["sw"])}</span>' + move)
+                        cells.append(f'<span title="{now["games"]} games">{pct(now["sw"])}</span>' + S.tag(role, end, now["sw"], "now"))
                     elif then:
                         cells.append('<span class="muted">no games since</span>')
                     else:
                         cells.append("–")
                 else:
                     cells.append(e(EPOCH + timedelta(days=then["last"])) if then else "–")
-                cells.append(strip(H, pid, role, sp_start, day, end, cuts_at))
+                cells.append(strip(H, pid, role, sp_start, day, end, S))
                 body.append(cells)
                 attrs.append(' class="anchor"' if anchor else "")
             heads = ["#", "Player", "Signed up as" if upcoming else "Team"]
@@ -572,7 +792,7 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
             heads += [lab for _, lab in after] + (["Last played"] if upcoming else ["Now"])
             heads += ["Trend"]
             label = "Queens" if role == "queen" else "Drones"
-            sections.append(f"<h2>{label}</h2>" + tier_key + table(heads, body, left={0, 1, 2}, row_attrs=attrs))
+            sections.append(f"<h2>{label}</h2>" + table(heads, body, left={0, 1, 2}, row_attrs=attrs))
 
         # ---- teams as drafted: strength going in vs how they finished
         team_html = ""
@@ -636,16 +856,13 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                    f"played in the year before, ranked by the low end of the seat win range). "
                    f"<b>Anchor</b> rows (grey) are players outside this draft at overall ranks {', '.join(f'#{r}' for r in ANCHOR_RANKS)}, for scale. "
                    "<b>6 mo in</b> is the change in seat win (points) over the half year leading in"
-                   + ("" if upcoming else "; <b>+1 yr</b> is the change over the year after, and <b>Now</b> today's rating (hover for its games); ▲/▼ mark a move up or down tiers since the draft")
-                   + ". The <b>Trend</b> strip runs from a year before"
-                   + (" to today, each block the player's tier at that time (hover for the month and seat win); "
-                      "faint blocks mean they hadn't played in a year." if upcoming else
-                      " to today, each block the player's tier at that time (hover for the month and seat win), with a dark "
-                      "tick at the draft; faint blocks mean they hadn't played in a year.")
-                   + f" <b>Tiers</b> (the colored squares) place a seat win among established, active players in the role "
-                     f"({BOARD_GAMES}+ games, played in the past year) at that date: "
-                   + ("today." if upcoming else "the square before <b>Seat win then</b> is the tier going into the draft, "
-                      "the one before <b>Now</b> today's tier, so a change of color is a move between tiers.")
+                   + ("" if upcoming else "; <b>+1 yr</b> is the change over the year after, and <b>Now</b> today's rating (hover for its games)")
+                   + (". The <b>Trend</b> line is the player's place on the leaderboard from a year before to today "
+                      "(top percent among established, active players in the role, on a log scale so the top is spread out; "
+                      "faint guides at the top 1%, 10% and 50%"
+                      + ("" if upcoming else ", a dark tick at the draft")
+                      + "), dashed while they hadn't played for a year; hover it for the numbers. "
+                      "<b>top N%</b> next to a seat win is the same standing at that date.")
                    + " Hover a seat win for its range. <span class=\"bad\">new</span>: no games in that role before.</p>")
         versions = {"Picks": sorted(picks)} if picks else {}
         sheet = Path("data/draft_picks") / f"{dr['key']}.csv"
@@ -656,8 +873,9 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                 versions.setdefault(f"Version {r['version']}", []).append(
                     (int(r["pick"]), int(r["round"]), f"Slot {r['slot']}", r["player"], pid))
             versions = {k: sorted(v) for k, v in versions.items()}
-        pick_html = picks_html(versions, H, day, end, cuts_at, plink, e, pct, table) if versions and not upcoming else ""
-        body = "\n".join(lead + [pick_html] + sections + [explain, team_html])
+        pick_html = picks_html(versions, H, day, end, S, plink, e, pct, table) if versions and not upcoming else ""
+        since = since_html(H, S, pool, teams, picks, day, end, e, names, scene) if not upcoming else ""
+        body = "\n".join(lead + [pick_html] + sections + [explain, since, team_html])
         (out / "drafts" / f"{dr['key']}.html").write_text(ctx["page"](dr["name"], body, 1, updated))
         winner = next((t for p_, t, s_ in scored if t.get("rank") == 1), None) if teams else None
         index_rows.append((when, [e(when), f'<a href="drafts/{dr["key"]}.html">{e(dr["name"])}</a>', slink(dr["host"]).replace("../", ""),
