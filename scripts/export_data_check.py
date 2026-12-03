@@ -11,7 +11,8 @@ The explanations come from the same evidence and rules as kqtrueskill/tournament
 outcome of each queen rule is traced from the real inference run (resolve_games(trace=True));
 the "why not" text re-reads the evidence that rule looked at.
 
-Writes results/data_check.json (read by scripts/build_site.py for tournaments/<id>-check.html)
+Writes results/data_check.json (read by scripts/build_site.py for tournaments/<id>-check.html and the
+data debug on each player page)
 and results/roster_recheck.json (tournaments whose HiveMind rosters the next fetch rechecks,
 so a fix made on HiveMind is picked up).
 
@@ -150,20 +151,20 @@ def drone_problem(why: str, members: list[int], names: dict, outsiders: list[int
         return dict(problem=why, text=(
             f"HiveMind lists only {len(members)} player(s) on this team ({name_list(members, names)}), so at least two "
             "seats in these games can't be filled." + add),
-            fix="Add the missing players to the team on HiveMind (or have them log in at the cabinet next time).")
+            fix="List the whole team on the tournament's team sheet (or have them log in at the cabinet next time).")
     if why == "roster has extra subs":
         return dict(problem=why, text=(
             f"More roster players are left than open drone seats in these games ({len(members)} on the roster), and "
             "logins don't clearly show which of them played. Subs are only picked when logins clearly separate "
             "regulars from subs." + add),
-            fix=("Remove players who didn't play from the team's HiveMind roster, and add anyone missing. "
+            fix=("Take players who didn't play off the team on the tournament's team sheet, and add anyone missing. "
                  "Logging in at the cabinet fixes it for future games."))
     if why == "queen also logged in as drone":
         who = "; ".join(f"{nm(names, q)} (from “{RULE_LABEL[rule]}”, {n} games)" for (rule, q), n in picks.most_common(3))
         return dict(problem=why, text=(
             f"The player our rules picked as queen ({who or 'see above'}) was logged in at a drone seat in these games, "
             "so someone else queened them and we don't know who."),
-            fix=f"Add {CROWN} to the name of whoever queened those games on the team's HiveMind roster, if one person did.")
+            fix=f"Put {CROWN} next to whoever queened those games on the tournament's team sheet, if one person did.")
     return dict(problem=why, text=why, fix="")
 
 
@@ -179,18 +180,18 @@ def match_problem(reason: str, bn: str, gn: str, tour_names: list[str], day: str
     missing = [n for n in (bn, gn) if norm_name(n) not in norm_here]
     if reason.startswith("ambiguous: two teams"):
         return dict(text="Two teams at this tournament share one of these names, so the games can't be assigned.",
-                    fix="Rename one of the teams on HiveMind so each name is unique.")
+                    fix="The maintainer can tie these games to the right team by hand.")
     if reason.startswith("ambiguous"):
         return dict(text="Both team names fit more than one tournament in the same few days.",
-                    fix="Make the team names unique between the overlapping tournaments on HiveMind.")
+                    fix="The maintainer can tie these games to the right tournament by hand.")
     if "window" in reason:
         return dict(text=(f"HiveMind dates this tournament {tour_date}, but these games were played {day}; games "
                           f"must fall within {-MATCH_WINDOW_DAYS[0]} days before to {MATCH_WINDOW_DAYS[1]} days after."),
-                    fix="Correct the tournament's date on HiveMind.")
+                    fix="The maintainer can tie these games to the tournament by hand.")
     if missing:
         which = "; ".join(f"“{n}”{close(n)}" for n in missing)
         return dict(text=f"The cabinet recorded a team name that isn't one of this tournament's HiveMind teams: {which}.",
-                    fix="Rename the team on HiveMind to the name the cabinet used (or register it), so the names match exactly.")
+                    fix="The maintainer can tie these games to the team by hand.")
     return dict(text=reason, fix="")
 
 
@@ -204,10 +205,11 @@ def main() -> None:
     tours = pd.read_csv(DEFAULT_SHEETS_DIR / "hivemind/tournaments.csv").set_index("tournament_id")
     team_rows = json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/team.json"))
     # the name each player has on the team's HiveMind roster, which is what a volunteer will look for there
+    # (an unlinked entry tied to an account by name, alias or logins is listed under that account, with its roster name)
     roster_name = {}
-    for p in json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json")):
+    for p in sorted(json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json")), key=lambda p: not p["user"]):
         if p["team"] is not None and p["name"]:
-            uid = int(p["user"]) if p["user"] else -int(p["id"])
+            uid = int(p["user"]) if p["user"] else ctx.rosters.entry_user.get(int(p["id"]), -int(p["id"]))
             roster_name.setdefault((int(p["team"]), uid), p["name"].strip())
     team_name = {int(t["id"]): t["name"] for t in team_rows}
     tour_teams = defaultdict(list)
@@ -249,7 +251,7 @@ def main() -> None:
             continue
         gids = set(by_tour.get(tour, []))
         resolved = resolve_games(ctx, InferenceStats(), only=gids, trace=True) if gids else []
-        per_team = defaultdict(lambda: dict(games=0, rated=0, own=Counter(), opp=0, sources=Counter(),
+        per_team = defaultdict(lambda: dict(games=0, rated=0, own=Counter(), opp=0, solo=0, sources=Counter(),
                                             picks=Counter()))
         rated = 0
         for r, sides in resolved:
@@ -261,6 +263,7 @@ def main() -> None:
                 t["rated"] += ok
                 if side is None:
                     t["own"][why] += 1
+                    t["solo"] += all(o is not None for j, (_, o, _, _, _) in enumerate(sides) if j != i)
                     t["picks"].update((step, q) for step, q, outcome in trace if outcome.startswith("logged in at a drone"))
                 else:
                     t["sources"][qsrc] += 1
@@ -280,8 +283,8 @@ def main() -> None:
             problems = []
             if t["own"].get("queen unknown"):
                 q, qwhy = likely_queen(ctx, team, members, names)
-                fix = (f"If {nm(names, q)} queened, add {CROWN} to their name on this team's HiveMind roster."
-                       if q is not None else f"Add {CROWN} to the queen's name on this team's HiveMind roster.")
+                fix = (f"If {nm(names, q)} queened, put {CROWN} next to their name on the tournament's team sheet."
+                       if q is not None else f"Put {CROWN} next to the queen's name on the tournament's team sheet.")
                 problems.append(dict(problem="queen unknown", games=t["own"]["queen unknown"],
                                      text="None of the rules below could tell who queened the games nobody logged in at queen.",
                                      rules=[{**r, "label": RULE_LABEL[r["rule"]]} for r in queen_rules(ctx, team, members, names, has_sheet)],
@@ -294,9 +297,18 @@ def main() -> None:
                 recheck[tour] += sum(t["own"].values())
             teams_out.append(dict(
                 team_id=team, name=team_name.get(team, str(team)), games=t["games"], rated=t["rated"],
-                blocked_by_opponent=t["opp"], roster=[dict(id=u, name=nm(names, u)) for u in members if not is_anonymous(u)],
+                blocked_by_opponent=t["opp"],
+                # games only this team's lineup kept out (the opponent's was known): fixing this team alone adds them
+                only_this_team=t["solo"],
+                # by_name: an unlinked roster entry tied to this account by its name alone (kqtrueskill.tournament)
+                roster=[dict(id=u, name=nm(names, u), **({"by_name": True} if (team, u) in ctx.rosters.name_linked else {}))
+                        for u in members if not is_anonymous(u)],
                 roster_from_logins=team in ctx.login_roster_teams,
                 queen_sources={RULE_LABEL.get(k, k): v for k, v in t["sources"].most_common()},
+                # per player: games logged in for this team at this tournament (any seat, then at queen),
+                # for each player page's data debug (scripts/build_site.py), roster or not
+                logins={str(u): n for u, n in ctx.appear[team].most_common() if n > 0 and not is_anonymous(u)},
+                queen_logins={str(u): n for u, n in ctx.votes[team].most_common() if n > 0 and not is_anonymous(u)},
                 problems=problems))
         teams_out.sort(key=lambda x: (-(x["games"] - x["rated"]), x["name"].lower()))
 

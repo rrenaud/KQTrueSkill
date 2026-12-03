@@ -71,6 +71,7 @@ struct Stream<'a> {
     queen_p: &'a [f64], // [n, 2]
     user: &'a [u32],    // [n, 2, 5]
     fsw: &'a [bool],    // [n, 2, 5]: this seat's user is in Game.first_sw
+    roles: Option<&'a [f64]>, // [n, 6]: Game.roles, NaN where unknown; None when not passed
     n_users: usize,
     n_maps: usize,
 }
@@ -93,6 +94,9 @@ struct WengLinConfig {
     legacy_queen_p: f64,
     sw_credit: f64,
     mu_halflife: f64,
+    b_dwork: f64,
+    b_dtime: f64,
+    b_wtime: f64,
     // queen_weight, the queen's sigma0 and tau are all Python ints, so a new queen's
     // weight ** 2 * (sigma0 ** 2 + tau ** 2) is an int, which Python's sum() adds differently
     int_queen_var: bool,
@@ -150,7 +154,17 @@ fn wenglin_run(s: &Stream, cfg: WengLinConfig, out: &mut [f64]) {
         }
         let m = s.map[i] as usize;
         let c = (tvar[0] + tvar[1] + 2.0).sqrt();
-        let p = sigmoid((mean[0] - mean[1]) / c + bias[m]);
+        let mut x = (mean[0] - mean[1]) / c + bias[m];
+        // team roles: same expression and order as raters.WengLin.predict
+        if cfg.b_dwork != 0.0 || cfg.b_dtime != 0.0 || cfg.b_wtime != 0.0 {
+            if let Some(r) = s.roles {
+                let r = &r[6 * i..6 * i + 6];
+                if !r[0].is_nan() {
+                    x = x + (cfg.b_dwork * (r[0] - r[3]) - cfg.b_dtime * (r[1] - r[4]) - cfg.b_wtime * (r[2] - r[5]));
+                }
+            }
+        }
+        let p = sigmoid(x);
         out[i] = p;
 
         let side_resid = s.won[i] - p;
@@ -242,6 +256,7 @@ fn stream<'a>(
     queen_p: &'a PyReadonlyArray2<f64>,
     user: &'a PyReadonlyArray3<u32>,
     fsw: &'a PyReadonlyArray3<bool>,
+    roles: Option<&'a PyReadonlyArray2<f64>>,
 ) -> PyResult<Stream<'a>> {
     let s = Stream {
         day: day.as_slice()?,
@@ -251,12 +266,16 @@ fn stream<'a>(
         queen_p: queen_p.as_slice()?,
         user: user.as_slice()?,
         fsw: fsw.as_slice()?,
+        roles: match roles {
+            Some(r) => Some(r.as_slice()?),
+            None => None,
+        },
         n_users: user.as_slice()?.iter().map(|&u| u as usize + 1).max().unwrap_or(0),
         n_maps: map.as_slice()?.iter().map(|&m| m as usize + 1).max().unwrap_or(0),
     };
     let n = s.len();
     let ok = s.map.len() == n && s.won.len() == n && s.legacy.len() == n && s.queen_p.len() == 2 * n
-        && s.user.len() == 10 * n && s.fsw.len() == 10 * n;
+        && s.user.len() == 10 * n && s.fsw.len() == 10 * n && s.roles.map_or(true, |r| r.len() == 6 * n);
     if !ok {
         return Err(pyo3::exceptions::PyValueError::new_err("stream arrays have inconsistent shapes"));
     }
@@ -282,7 +301,10 @@ fn run_all<C: Copy + Send + Sync>(
 }
 
 /// Weng-Lin predictions for every config; config arrays are per-config hyperparameters.
+/// `roles` ([n, 6], NaN rows where unknown) is optional so older callers keep working, and so
+/// are config rows without the three team-role columns (their betas are then 0).
 #[pyfunction]
+#[pyo3(signature = (day, map, won, legacy, queen_p, user, fsw, configs, out, roles=None))]
 #[allow(clippy::too_many_arguments)]
 fn wenglin_grid(
     py: Python<'_>,
@@ -293,10 +315,11 @@ fn wenglin_grid(
     queen_p: PyReadonlyArray2<f64>,
     user: PyReadonlyArray3<u32>,
     fsw: PyReadonlyArray3<bool>,
-    configs: PyReadonlyArray2<f64>, // [C, 11]: columns as in kqtrueskill/fast.py
+    configs: PyReadonlyArray2<f64>, // [C, 11 or 14]: columns as in kqtrueskill/fast.py
     mut out: PyReadwriteArray2<f64>,
+    roles: Option<PyReadonlyArray2<f64>>,
 ) -> PyResult<()> {
-    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw)?;
+    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, roles.as_ref())?;
     let cfgs = configs
         .as_array()
         .rows()
@@ -313,6 +336,9 @@ fn wenglin_grid(
             sw_credit: c[8],
             mu_halflife: c[9],
             int_queen_var: c[10] != 0.0,
+            b_dwork: if c.len() > 13 { c[11] } else { 0.0 },
+            b_dtime: if c.len() > 13 { c[12] } else { 0.0 },
+            b_wtime: if c.len() > 13 { c[13] } else { 0.0 },
         })
         .collect();
     run_all(py, &s, cfgs, &mut out, wenglin_run)
@@ -333,7 +359,7 @@ fn elo_grid(
     configs: PyReadonlyArray2<f64>,
     mut out: PyReadwriteArray2<f64>,
 ) -> PyResult<()> {
-    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw)?;
+    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, None)?;
     let cfgs = configs
         .as_array()
         .rows()

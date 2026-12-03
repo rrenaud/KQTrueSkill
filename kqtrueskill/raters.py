@@ -109,6 +109,11 @@ class WengLin:
     sw_credit: after a game, the team's first speed warrior (Game.first_sw, from event logs)
     takes a (1 + sw_credit) larger share of the team's mean update; predictions are unchanged.
     mu_halflife_days: mu decays toward 0 by half over that many days without a game.
+
+    Team roles (Game.roles, from event-log profiles): the prediction's logit gains
+    b_dwork * Δ(designated drone's work) - b_dtime * Δ(its time not as a warrior)
+    - b_wtime * Δ(warriors' time not as a warrior), blue minus gold. A productive drone helps;
+    a drone or warriors who spend more time off warrior than that needs hurt. Updates are unchanged.
     """
 
     BETA = 1.0
@@ -117,8 +122,10 @@ class WengLin:
     def __init__(self, sigma0: float = 1.0, sigma0_queen: float | None = None, tau: float = 0.01,
                  tau_day: float = 0.0, queen_weight: float = 1.0, k_side: float = 0.01,
                  split_roles: bool = True, legacy_queen_p: float = 0.0, sw_credit: float = 0.0,
-                 mu_halflife_days: float = math.inf):
+                 mu_halflife_days: float = math.inf, b_dwork: float = 0.0, b_dtime: float = 0.0,
+                 b_wtime: float = 0.0):
         self.split_roles = split_roles
+        self.b_dwork, self.b_dtime, self.b_wtime = b_dwork, b_dtime, b_wtime
         self.legacy_queen_p = legacy_queen_p
         self.sw_credit, self.mu_halflife = sw_credit, mu_halflife_days
         self.sigma0 = {"drone": sigma0, "queen": sigma0 if sigma0_queen is None else sigma0_queen, "legacy": sigma0}
@@ -166,7 +173,11 @@ class WengLin:
         _, _, mb, vb = self._team(g, g.blue, day)
         _, _, mg, vg = self._team(g, g.gold, day)
         c = math.sqrt(vb + vg + 2 * self.BETA ** 2)
-        return sigmoid((mb - mg) / c + self.side(g))
+        x = (mb - mg) / c + self.side(g)
+        r = g.roles
+        if r and (self.b_dwork or self.b_dtime or self.b_wtime):
+            x = x + (self.b_dwork * (r[0] - r[3]) - self.b_dtime * (r[1] - r[4]) - self.b_wtime * (r[2] - r[5]))
+        return sigmoid(x)
 
     def update(self, g: Game) -> None:
         side_resid = float(g.blue_won) - self.predict(g)

@@ -85,7 +85,7 @@ def test_fast_mode_reads_what_full_mode_reads(export, monkeypatch):
 
     assert not data.slim_mode()
     full = everything()
-    write_snapshot(scan(pd.read_csv(export / "game.csv"), pd.read_csv(export / "usergame.csv")), None)
+    write_snapshot(scan(pd.read_csv(export / "game.csv"), pd.read_csv(export / "usergame.csv")), None, None)
     monkeypatch.setenv("KQ_HM", "slim")
     assert data.slim_mode()
     assert sorted(data.read_hivemind("game.csv").id) == [1, 2, 3, 5, 6]

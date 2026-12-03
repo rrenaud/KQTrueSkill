@@ -19,7 +19,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff, log_loss  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
 from progressive import evaluate  # noqa: E402
@@ -28,7 +28,7 @@ HALF_LIVES = [math.inf, 5840, 2920, 1460, 1095, 730, 547, 365, 180, 90]
 
 
 def main() -> None:
-    prod = latest_params()
+    prod = production_params()
     base = {k: [v] for k, v in prod.items()} | {"tau_day": [0, 0.01, 0.03], "legacy_queen_p": [0.0, 0.8, 2.0]}
     raters = [(str(h), "WengLin", base | {"mu_halflife_days": [h]}) for h in HALF_LIVES]
     games, _ = load_stream()

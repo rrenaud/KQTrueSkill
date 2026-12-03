@@ -1,10 +1,10 @@
 """Final Weng-Lin queen/drone ratings on the HM + inferred tournament stream, as JSON for display.
 
-Uses the hyperparameters the rolling validation selected for its last period.
+Uses the fixed production settings (kqtrueskill/grids.py PRODUCTION).
 Each rating is also expressed as "seat win %": P(win) for a team of
 established average players with this player swapped into that role.
 
-    python scripts/export_ratings.py   # reads results/progressive_periods.json
+    python scripts/export_ratings.py
 """
 
 from __future__ import annotations
@@ -22,9 +22,10 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.data import seats  # noqa: E402
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.raters import WengLin, sigmoid  # noqa: E402
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, display_names, is_anonymous  # noqa: E402
+from kqtrueskill.scenes import play_scenes, scene_timeline  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, display_names, is_anonymous, scene_plays  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
 
 RATER = "Weng-Lin, queen/drone split"
@@ -32,11 +33,10 @@ RATER = "Weng-Lin, queen/drone split"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--periods", type=Path, default=Path("results/progressive_periods.json"))
     ap.add_argument("--out", type=Path, default=Path("results/ratings.json"))
     args = ap.parse_args()
 
-    params = latest_params(RATER, "hm+tourn", args.periods)
+    params = production_params()  # fixed settings (kqtrueskill/grids.py)
     print("params", params)
 
     games, tstats = load_stream()  # includes 2016-2020 games from the old spreadsheets
@@ -57,7 +57,19 @@ def main() -> None:
     end = games[-1].start
     end_day = end.timestamp() / 86400
 
-    name, scene = display_names()  # most common login name, else roster name
+    name, hm_scene = display_names()  # most common login name, else roster name
+    tours = pd.read_csv(DEFAULT_SHEETS_DIR / "hivemind/tournaments.csv").set_index("tournament_id").name.to_dict()
+    # a stale HiveMind scene gives way to where the player plays at home (kqtrueskill/scenes.py)
+    plays = scene_plays(games, tstats)
+    scene, moved = play_scenes(plays, hm_scene)
+    timeline = scene_timeline(plays, hm_scene)  # moves are listed here; the site reads scene_history.json
+    for uid, why in sorted(moved.items(), key=lambda kv: -kv[1]["days"]):
+        print(f"scene: {name.get(uid, uid)} {why['hivemind'] or '(none)'} -> {why['home']} "
+              f"({why['days']} of {why['home_play_days']} home-play days in the past year)")
+    for uid, line in timeline.items():
+        if len(line) > 1:
+            print(f"scene moves: {name.get(uid, uid)} " + " -> ".join(
+                f"{s}{f' from {d}' if d.year > 1 else ''}" for d, s in line))
 
     # reference scale: an established average team (median variance of players with 20+ games)
     est = [r.var[m] for m in r.var if count[m] >= 20 and m[1] != "legacy"]
@@ -74,6 +86,7 @@ def main() -> None:
         sigma = math.sqrt(r._prior(m, end_day)[1])
         players.append({
             "id": uid, "linked": uid > 0, "name": name.get(uid, f"#{uid}"), "scene": scene.get(uid, ""),
+            **({"hivemind_scene": hm_scene.get(uid, "")} if uid in moved else {}),
             "role": role, "mu": round(mu, 4), "sigma": round(sigma, 4),
             "seat_win": round(sigmoid(w[role] * mu / c), 4),
             "seat_win_lo": round(sigmoid(w[role] * (mu - sigma) / c), 4),
@@ -83,7 +96,6 @@ def main() -> None:
             "legacy_games": by_source[(uid, "legacy")]["legacy"],
             "last_played": pd.Timestamp(r.last_seen[m] * 86400, unit="s", tz="UTC").strftime("%Y-%m-%d"),
         })
-    tours = pd.read_csv(DEFAULT_SHEETS_DIR / "hivemind/tournaments.csv").set_index("tournament_id").name.to_dict()
 
     def seat(uid: int) -> dict:
         return {"id": None, "name": "(unknown)"} if is_anonymous(uid) else {"id": uid, "name": name.get(uid, f"#{uid}")}

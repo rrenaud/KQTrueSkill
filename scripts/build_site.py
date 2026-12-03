@@ -25,16 +25,23 @@ import math
 import random
 import shutil
 import statistics
-from collections import defaultdict
+import sys
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
 from site_drafts import CSS as DRAFT_CSS, History, build_drafts
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from kqtrueskill.scenes import HOST_SCENE  # noqa: E402  (standard library only, like this script)
+
 
 OUT = Path("site")
 MIN_BOARD_GAMES = 25
+# the leaderboards also need play at majors in the role, so a rating made almost entirely in one local
+# pool isn't ranked against everyone (locals still count toward the rating; this is only about mixing)
+MIN_BOARD_MAJOR_GAMES, MIN_BOARD_MAJORS = 30, 2
 # team names on player pages are cut to this many characters (the 98th percentile of tournament team
 # names, so only the rare joke-length name gets an ellipsis; the full name is in the link's tooltip)
 TEAM_NAME_MAX = 37
@@ -45,10 +52,6 @@ NEARBY_DAYS = 60  # rating chart hover: tournaments within this many days of the
 TOP_PCTS = (1, 5, 10, 25, 50)
 SIM_NOTE = "Teams sharing two or more of this team's core players (in a quarter or more of its games), closest first."
 NO_SIM_NOTE = "No other team shares two of this team's core players."
-# HiveMind tournament scene (the host's URL slug) -> the player scene code the leaderboards show
-HOST_SCENE = {"kqpdx": "PDX", "fpkql": "DFW", "dfw": "DFW", "nyc": "NYC", "bmore": "BMOR", "mpls": "MPLS",
-              "sf": "SF", "slc": "SLC", "chi": "CHI", "sea": "SEA", "cha": "CHA", "sfl": "SFL", "indy": "INDY",
-              "phil": "PHL", "jax": "JAX", "mke": "MKE", "dc": "DC", "clt": "CLT", "stl": "STL"}
 # a major draws a broad field: this many teams, with rated players from this many scenes
 MAJOR_TEAMS, MAJOR_SCENES = 8, 5
 TOP_FINISH = 3  # "top finish": a top-three finish (a knockout finish whose best place is 3rd or better)
@@ -57,11 +60,13 @@ MAX_MINORS_SHOWN = 10  # scene pages list this many newest minors; the rest sit 
 CSS = """
 :root { --bg: #fbfaf7; --fg: #1d1c1a; --muted: #6b675f; --line: #e3ded4; --panel: #ffffff;
   --accent: #8a5a00; --good: #1f7a3f; --bad: #a3322a; --blue: #2f6fd6; --gold: #c18a00;
-  --s-queen: #2a78d6; --s-drone: #eb6834; --hl: rgba(193, 138, 0, 0.13); }
+  --s-queen: #2a78d6; --s-drone: #eb6834; --hl: rgba(193, 138, 0, 0.13);
+  --sc1: #257de0; --sc2: #f47230; --sc3: #00b894; --sc4: #f2a600; --sc-other: #9a958c; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #161513; --fg: #ece8e1; --muted: #a29d93; --line: #34312c; --panel: #1f1d1a;
     --accent: #e0b057; --good: #6fcf8f; --bad: #f08a80; --blue: #7aa7f0; --gold: #e3b341;
-    --s-queen: #3987e5; --s-drone: #d95926; --hl: rgba(227, 179, 65, 0.14); } }
+    --s-queen: #3987e5; --s-drone: #d95926; --hl: rgba(227, 179, 65, 0.14);
+    --sc1: #338ced; --sc2: #e76624; --sc3: #00a888; --sc4: #d28e05; --sc-other: #77726a; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums; }
@@ -85,8 +90,19 @@ td.w { white-space: normal; min-width: 18ch; text-align: left; }
 .blue { border-color: var(--blue); } .gold { border-color: var(--gold); }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
 .grid2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid2[hidden] { display: none; }
 .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .stat b { display: block; font-size: 22px; font-weight: 500; }
+.dropped { border-color: var(--bad); }
+.find { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 600; }
+.find input { font: inherit; font-weight: 400; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--fg); min-width: 16em; max-width: 100%; }
+.split { font-size: 14px; }
+.dropped-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.dropped-head > b { font-size: 44px; line-height: 1; font-weight: 600; color: var(--bad); }
+.dropped-head span { max-width: 60ch; }
+.meter { height: 10px; border-radius: 5px; background: var(--bad); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--good); border-right: 2px solid var(--panel); }
 input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); width: min(100%, 20em); }
 .queen { font-weight: 600; }
 .chart { padding: 8px 4px 4px; }
@@ -103,7 +119,11 @@ input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--l
 tr.inrange td { background: var(--hl); }
 tr.focus td { box-shadow: inset 0 1px var(--accent), inset 0 -1px var(--accent); }
 .rankhint { min-height: 1.5em; }
-.chart .top10 { width: 100%; min-width: 560px; height: 420px; }
+.chart .top10 { width: 100%; min-width: 640px; height: 540px; }
+.chart .who { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 4px; font-size: 13px; align-items: center; }
+.chart .who button { font: inherit; display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); cursor: pointer; }
+.chart .who button i { width: 8px; height: 8px; border-radius: 50%; }
+.chart .who button[aria-pressed="true"] { background: var(--hl); font-weight: 600; }
 .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .tabs button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--fg); padding: 4px 14px; cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -119,7 +139,14 @@ details.explain > summary h2 { display: inline; }
 .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 12px; background: var(--line); color: var(--fg); }
 .tag.major { background: var(--accent); color: var(--bg); }
 .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.scenes svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.scenes svg text { font-size: 11px; fill: var(--muted); }
+.scenes svg .col:hover rect.hit { fill: var(--hl); }
+.scenes .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 4px 8px 6px; font-size: 13px; }
+.scenes .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.dbg { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 4px; font-size: 14px; }
+.dbg ul { margin: 0; padding-left: 20px; }
 details.more[open] > summary { margin-bottom: 8px; }
 .names { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
 .mu-sides { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
@@ -293,46 +320,131 @@ document.querySelectorAll('table.ranked').forEach((tb) => {
   }));
   tb.addEventListener('mouseleave', clear);
 });
+// leaderboard scope: active (played in the past year) or all time
+document.querySelectorAll('[data-scope]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('[data-board]').forEach((g) => { g.hidden = g.dataset.board !== b.dataset.scope; });
+}));
+"""
+
+DEBUG_JS = """
+// a link to a player's #data-debug opens it; the "find your games" box goes to a player's data debug
+(function () {
+  if (location.hash === "#data-debug") { const d = document.getElementById("data-debug"); if (d) d.open = true; }
+  document.querySelectorAll("input.find-player").forEach(inp => {
+    const go = () => { const m = /#(-?\\d+)$/.exec(inp.value.trim()); if (m) location.href = inp.dataset.base + "players/" + m[1] + ".html#data-debug"; };
+    inp.addEventListener("change", go);
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") go(); });
+  });
+})();
 """
 
 TOP10_JS = """
+// Top 5 over time: every qualifying player on one shared rank axis, so lines cross where one passed another.
+// The line is the player's expected rank; highlighting a player (hover, tap, or the name buttons) fades the
+// others and shows that player's band of plausible ranks. Data: scripts/export_rank_history.py via build_site.py.
 document.querySelectorAll('.chart .top10').forEach((el) => {
   if (!window.Plotly) return;
   const all = JSON.parse(el.parentElement.querySelector('script').textContent);
+  const keys = el.parentElement.querySelector('.who');
   const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
-  const pal = ['#2a78d6', '#eb6834', '#1f9e5a', '#c23b6e', '#8a5a00', '#7a4fd6', '#d6a400', '#2aa6a6', '#a3322a', '#6b8e23'];
-  let role = 'queen';
+  const rgba = (hex, a) => { const n = parseInt(hex.replace('#', ''), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const PAL = dark ? ['#5b9bf0', '#f08a4b', '#4cc38a', '#e05a5a', '#a68af0', '#d9b23c', '#45c4c4', '#e889c0', '#b8946a', '#9aa5b1']
+                   : ['#2a6fd6', '#e8731f', '#1f9e5a', '#cc3333', '#7a4fd6', '#b08a00', '#1f9a9a', '#d0559b', '#8c6239', '#6b7785'];
+  const L = Math.log10, esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let role = 'queen', pinned = new Set();
   const draw = () => {
-    const series = all[role];
-    const traces = series.map((s, k) => ({
-      x: s.m, y: s.rank, mode: 'lines+markers', name: s.name, line: {color: pal[k % pal.length], width: 2}, marker: {size: 4},
-      error_y: {type: 'data', symmetric: false, array: s.rank.map((r, i) => s.hi[i] - r), arrayminus: s.rank.map((r, i) => r - s.lo[i]),
-                visible: false, color: pal[k % pal.length], thickness: 1.5, width: 3},
-      customdata: s.m.map((_, i) => [s.lo[i], s.hi[i], s.sw[i], s.g[i], s.rank[i]]),
-      hovertemplate: '<b>' + s.name.replace(/</g, '&lt;') + '</b> · %{x|%b %Y}<br>Rank %{customdata[4]} of these · plausibly %{customdata[0]}–%{customdata[1]}'
-        + '<br>Seat win %{customdata[2]:.1%} · %{customdata[3]:,} games so far<extra></extra>'}));
-    const n = series.length, ms = series.flatMap((s) => s.m).sort();
+    const d = all[role], ps = d.players, clip = d.clip;
+    // colours: greedy, so players whose careers overlap never share one
+    const span = ps.map((p) => [d.x[p.m[0]], d.x[p.m[p.m.length - 1]]]), col = [];
+    ps.forEach((p, k) => {
+      const used = new Set(ps.slice(0, k).map((_, j) => j).filter((j) => span[j][0] <= span[k][1] + 3 && span[k][0] <= span[j][1] + 3).map((j) => col[j]));
+      col.push(PAL.find((c) => !used.has(c)) || PAL[k % PAL.length]);
+    });
+    const traces = [], owner = [], kind = [], notes = [], noteOwner = [];
+    ps.forEach((p, k) => {
+      // runs of consecutive pool months where the player was in the race: a 10%+ chance of the top 5
+      const runs = [];
+      let prev = -2;
+      p.m.forEach((m, i) => {
+        if (p.pk[i] < d.race) return;
+        if (prev === i - 1 && d.idx[m] === d.idx[p.m[prev]] + 1 && !d.cut.includes(m)) runs[runs.length - 1].push(i); else runs.push([i]);
+        prev = i;
+      });
+      runs.splice(0, runs.length, ...runs.filter((run) => run.length >= 2));  // a lone month in the race is a blip
+      const c = (r) => Math.min(r, clip);
+      // drawn line: expected rank smoothed over neighbouring months (1-2-1 on the log scale) within a run,
+      // so month-to-month wobble doesn't read as passing; the hover keeps each month's own numbers
+      const smooth = (run, f = (t) => p.er[t]) => run.map((i, j) => {
+        const w = [[run[j - 1], 1], [i, 2], [run[j + 1], 1]].filter(([t]) => t !== undefined);
+        return Math.exp(w.reduce((a, [t, wt]) => a + wt * Math.log(f(t)), 0) / w.reduce((a, [, wt]) => a + wt, 0));
+      });
+      runs.forEach((run) => {
+        const xs = run.length > 1 ? run.map((i) => d.x[p.m[i]]) : [d.x[p.m[run[0]]] - 0.35, d.x[p.m[run[0]]] + 0.35];
+        const at = (j) => { const y = smooth(run, (t) => p.q[t][j]).map(c); return run.length > 1 ? y : [y[0], y[0]]; };
+        [[0, 8, 0.12], [2, 6, 0.22]].forEach(([lo, hi, a]) => {
+          traces.push({x: [...xs, ...xs.slice().reverse()], y: [...at(hi), ...at(lo).reverse()],
+            fill: 'toself', fillcolor: rgba(col[k], a), line: {width: 0}, mode: 'lines', hoverinfo: 'skip', visible: false});
+          owner.push(k); kind.push('band');
+        });
+      });
+      runs.forEach((run) => {
+        const xs = run.map((i) => d.x[p.m[i]]);
+        traces.push({x: xs, y: smooth(run).map((r) => (r > clip ? null : r)), mode: run.length > 1 ? 'lines' : 'markers',
+          line: {color: col[k], width: 2.2}, marker: {color: col[k], size: 6},
+          customdata: run.map((i) => [d.label[p.m[i]], p.er[i], Math.round(p.q[i][2]), Math.round(p.q[i][6]), Math.round(p.q[i][0]),
+            Math.round(p.q[i][8]), p.pk[i], p.p1[i], p.sw[i], p.g[i], d.pool[d.idx[p.m[i]]]]),
+          hovertemplate: '<b>' + esc(p.name) + '</b> · %{customdata[0]}<br>Expected rank %{customdata[1]:.1f} of %{customdata[10]}'
+            + '<br>Half the time %{customdata[2]}–%{customdata[3]}, 9 in 10 %{customdata[4]}–%{customdata[5]}'
+            + '<br>Top ' + d.k + ' %{customdata[6]:.0%} · #1 %{customdata[7]:.0%}<br>Seat win %{customdata[8]:.1%} · %{customdata[9]:,} games<extra></extra>'});
+        owner.push(k); kind.push('line');
+        // name at the end of each stretch of 6+ months, so lines can be read without a legend
+        const last = run[run.length - 1], yl = smooth(run)[run.length - 1];
+        if (run.length >= 6 && yl <= clip) {
+          noteOwner.push(k);
+          notes.push({x: d.x[p.m[last]], y: L(yl), xanchor: 'left', xshift: 5, showarrow: false, text: esc(p.name),
+            font: {size: 11, color: col[k]}, bgcolor: rgba(v('--panel'), 0.7)});
+        }
+      });
+    });
+    d.gaps.forEach(([x0, x1, label]) => { noteOwner.push(-1); notes.push({xref: 'x', yref: 'paper', x: (x0 + x1) / 2, y: 1, yanchor: 'bottom', yshift: 2,
+      showarrow: false, text: label, font: {size: 10, color: v('--muted')}}); });
     Plotly.newPlot(el, traces, {
-      margin: {l: 36, r: 130, t: 8, b: 28}, hovermode: 'closest', dragmode: false, showlegend: false,
-      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+      annotations: notes, showlegend: false, hovermode: 'closest', dragmode: false,
+      margin: {l: 34, r: 96, t: 22, b: 28}, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
       font: {family: 'system-ui, sans-serif', size: 12, color: v('--muted')},
       hoverlabel: {bgcolor: v('--panel'), bordercolor: v('--line'), font: {color: v('--fg')}},
-      xaxis: {gridcolor: v('--line'), zeroline: false, fixedrange: true, range: [ms[0], ms[ms.length - 1]]},
-      yaxis: {autorange: false, range: [n + 0.5, 0.5], dtick: 1, gridcolor: v('--line'), zeroline: false, fixedrange: true},
-      annotations: series.map((s, k) => ({x: s.m[s.m.length - 1], y: s.rank[s.rank.length - 1], text: s.name.replace(/</g, '&lt;'),
-        xanchor: 'left', xshift: 8, showarrow: false, font: {color: pal[k % pal.length], size: 12}})),
+      shapes: [{type: 'rect', xref: 'paper', x0: 0, x1: 1, y0: L(0.75), y1: L(d.k + 0.5), fillcolor: v('--hl'), line: {width: 0}, layer: 'below'},
+        ...d.gaps.map(([x0, x1]) => ({type: 'rect', xref: 'x', yref: 'paper', x0, x1, y0: 0, y1: 1, fillcolor: v('--line'), opacity: 0.6, line: {width: 0}, layer: 'below'}))],
+      xaxis: {range: [d.xrange[0], d.xrange[1] + 1], tickvals: d.ticks.map((t) => t[0]), ticktext: d.ticks.map((t) => t[1]),
+              showgrid: true, gridcolor: v('--line'), zeroline: false, fixedrange: true, ticks: ''},
+      yaxis: {type: 'log', range: [L(clip), L(0.75)], tickvals: [1, 2, 3, 4, 5, 7, 10, 15, 20].filter((t) => t < clip),
+              showgrid: true, gridcolor: v('--line'), zeroline: false, fixedrange: true, title: {text: 'Rank', standoff: 4}},
     }, {displayModeBar: false, responsive: true, scrollZoom: false, doubleClick: false});
-    let cur = -1;
-    const focus = (k) => {
-      if (k === cur) return; cur = k;
-      Plotly.restyle(el, {opacity: series.map((_, i) => (k < 0 || i === k ? 1 : 0.15)),
-                          'error_y.visible': series.map((_, i) => i === k)});
+    // highlight: the hovered player, or else the pinned ones; others fade, highlighted players show their bands
+    const focus = (hover) => {
+      const on = hover >= 0 ? new Set([...pinned, hover]) : pinned;
+      Plotly.restyle(el, {opacity: owner.map((k, i) => (kind[i] === 'band' ? 1 : !on.size || on.has(k) ? 1 : 0.13)),
+                          visible: owner.map((k, i) => kind[i] === 'line' || on.has(k))});
+      const upd = {};
+      noteOwner.forEach((k, i) => { if (k >= 0) upd[`annotations[${i}].opacity`] = !on.size || on.has(k) ? 1 : 0.2; });
+      Plotly.relayout(el, upd);
+      keys.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(pinned.has(+b.dataset.k))));
     };
-    el.on('plotly_hover', (ev) => focus(ev.points[0].curveNumber));
+    el.on('plotly_hover', (ev) => focus(owner[ev.points[0].curveNumber]));
     el.on('plotly_unhover', () => focus(-1));
+    el.on('plotly_click', (ev) => { const k = owner[ev.points[0].curveNumber]; pinned.has(k) ? pinned.delete(k) : pinned.add(k); focus(-1); });
+    keys.innerHTML = ps.map((p, k) => `<button type="button" data-k="${k}" aria-pressed="false" style="border-color:${col[k]}"><i style="background:${col[k]}"></i>${esc(p.name)}</button>`).join('')
+      + ' <a href="#" data-clear>clear</a>';
+    keys.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const k = +b.dataset.k; pinned.has(k) ? pinned.delete(k) : pinned.add(k); focus(-1);
+    }));
+    keys.querySelector('[data-clear]').addEventListener('click', (ev) => { ev.preventDefault(); pinned.clear(); focus(-1); });
+    if (pinned.size) focus(-1);
   };
   document.querySelectorAll('[data-top10]').forEach((b) => b.addEventListener('click', () => {
-    role = b.dataset.top10;
+    role = b.dataset.top10; pinned = new Set();
     document.querySelectorAll('[data-top10]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     draw();
   }));
@@ -414,7 +526,7 @@ def page(title: str, body: str, depth: int, updated: str) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · KQ Ratings</title><link rel="stylesheet" href="{up}style.css"></head>
 <body><main>
-<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 10 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
+<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 5 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
 {body}
 <p class="muted">Data from HiveMind (kqhivemind.com) through {e(updated)}. Tournament lineups are inferred from rosters unless all ten players signed in, so a seat can be wrong.</p>
 </main><script src="{up}site.js"></script></body></html>
@@ -422,6 +534,107 @@ def page(title: str, body: str, depth: int, updated: str) -> str:
 
 
 PLOTLY = "https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"
+
+
+SCENE_SLOTS = ["var(--sc1)", "var(--sc2)", "var(--sc3)", "var(--sc4)"]  # then var(--sc-other)
+
+
+def scene_summary(h: dict) -> str:
+    """One brief line: a mover's scenes with dates ("NYC until 2024-01, then SF"), else the scenes they play in
+    at home with a tenth or more of their days ("CHI / PDX")."""
+    line = h["timeline"]
+    if len(line) > 1:
+        return ", then ".join(e(sc) + (f" until {e(line[i + 1][0][:7])}" if i + 1 < len(line) else "")
+                              for i, (_, sc) in enumerate(line))
+    total = {sc: sum(v) for sc, v in h["days"].items() if sum(v)}
+    n = sum(total.values()) or 1
+    main = [sc for sc in sorted(total, key=lambda sc: -total[sc]) if total[sc] >= 0.1 * n][:3]
+    if line and line[-1][1] not in main:
+        main.insert(0, line[-1][1])
+    return " / ".join(e(sc) for sc in main)
+
+
+def scene_chart(h: dict) -> str:
+    """A multi-scene player's home play by scene, quarter by quarter (stacked bars; majors on top, faint),
+    over a strip of the scene the timeline gives them (results/scene_history.json, scripts/export_scene_history.py)."""
+    qs, trav, line = h["quarters"], h.get("travel") or [0] * len(h["quarters"]), h["timeline"]
+    days = {**{sc: [0] * len(qs) for _, sc in line}, **h["days"]}  # a timeline scene can come from the HiveMind profile alone
+    total = {sc: sum(v) for sc, v in days.items()}
+    order = sorted({sc for _, sc in line}, key=lambda sc: -total.get(sc, 0))
+    order += [sc for sc in sorted(total, key=lambda sc: -total[sc]) if sc not in order]
+    color = {sc: SCENE_SLOTS[i] if i < len(SCENE_SLOTS) else "var(--sc-other)" for i, sc in enumerate(order)}
+    W, top, plot_h, left, right = 720, 8, 110, 30, 8
+    strip_y = top + plot_h + 22
+    H = strip_y + 34
+    n = len(qs)
+    step = (W - left - right) / n
+    bw = max(3.0, min(22.0, step - 3))
+    ymax = max(sum(days[sc][i] for sc in days) + trav[i] for i in range(n)) or 1
+    k = plot_h / ymax
+    base = top + plot_h
+
+    def x0(i):
+        return left + i * step + (step - bw) / 2
+
+    parts = []
+    # recessive grid: a baseline and one line at the max
+    parts.append(f'<line x1="{left}" x2="{W - right}" y1="{base}" y2="{base}" stroke="var(--line)"/>')
+    parts.append(f'<line x1="{left}" x2="{W - right}" y1="{top}" y2="{top}" stroke="var(--line)" stroke-dasharray="2 3"/>'
+                 f'<text x="{left - 4}" y="{top + 4}" text-anchor="end">{ymax}</text><text x="{left - 4}" y="{base}" text-anchor="end">0</text>')
+    for i, q in enumerate(qs):
+        segs = [(sc, days[sc][i]) for sc in order if days[sc][i]]
+        y = base
+        rects = []
+        stack = [(color[sc], v, 1.0) for sc, v in segs] + ([("var(--muted)", trav[i], 0.35)] if trav[i] else [])
+        for j, (c, v, op) in enumerate(stack):
+            hgt = v * k
+            gap = 2 if j else 0  # 2px surface gap between stacked fills
+            r = min(4.0, bw / 2, max(hgt - gap, 0)) if j == len(stack) - 1 else 0  # rounded data end on the top segment
+            yy, hh = y - hgt + (0 if j == len(stack) - 1 else 0), max(hgt - gap, 0.8)
+            xa = x0(i)
+            if r:
+                d = (f"M{xa:.1f},{y - gap:.1f} V{yy + r:.1f} Q{xa:.1f},{yy:.1f} {xa + r:.1f},{yy:.1f} H{xa + bw - r:.1f} "
+                     f"Q{xa + bw:.1f},{yy:.1f} {xa + bw:.1f},{yy + r:.1f} V{y - gap:.1f} Z")
+                rects.append(f'<path d="{d}" fill="{c}" fill-opacity="{op}"/>')
+            else:
+                rects.append(f'<rect x="{xa:.1f}" y="{yy:.1f}" width="{bw:.1f}" height="{hh:.1f}" fill="{c}" fill-opacity="{op}"/>')
+            y -= hgt
+        tip = f"{q[:4]} Q{q[-1]}: " + (", ".join(f"{sc} {v} day{'s' * (v != 1)}" for sc, v in segs) or "no home play")
+        tip += f" · majors {trav[i]} day{'s' * (trav[i] != 1)}" if trav[i] else ""
+        parts.append(f'<g class="col"><title>{e(tip)}</title><rect class="hit" x="{left + i * step:.1f}" y="{top}" '
+                     f'width="{step:.1f}" height="{plot_h}" fill="transparent"/>{"".join(rects)}</g>')
+        if q.endswith("Q1") or i == 0:
+            parts.append(f'<text x="{left + i * step + 1:.1f}" y="{base + 14}">{q[:4]}</text>')
+    # the timeline strip: the scene the player counts in, from each move's date
+    def xq(d):  # date string -> x within its quarter
+        y, m = int(d[:4]), int(d[5:7])
+        qi = qs.index(f"{y}Q{(m - 1) // 3 + 1}") if f"{y}Q{(m - 1) // 3 + 1}" in qs else (0 if d < qs[0] else n - 1)
+        return left + (qi + ((m - 1) % 3 + int(d[8:10]) / 31) / 3) * step
+    starts = [left if not d else max(left, min(W - right, xq(d))) for d, _ in line]
+    ends = starts[1:] + [W - right]
+    for (d, sc), xa, xb in zip(line, starts, ends):
+        parts.append(f'<rect x="{xa:.1f}" y="{strip_y}" width="{max(xb - xa - 2, 1):.1f}" height="10" rx="3" fill="{color[sc]}"/>')
+        label = f"{sc}" + (f" from {d[:7]}" if d else "")
+        parts.append(f'<text x="{xa + 2:.1f}" y="{strip_y + 24}">{e(label)}</text>')
+    svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Home play by scene per quarter">'
+           + "".join(parts) + "</svg>")
+    legend = "".join(f'<span><i style="background:{color[sc]}"></i>{e(sc)} <span class="muted">'
+                     f'{f"{total[sc]} day" + "s" * (total[sc] != 1) if total[sc] else "HiveMind profile scene, no home play"}</span></span>'
+                     for sc in order[:len(SCENE_SLOTS)])
+    if len(order) > len(SCENE_SLOTS):
+        legend += ('<span><i style="background:var(--sc-other)"></i>Other <span class="muted">'
+                   + ", ".join(f"{e(sc)} {total[sc]}" for sc in order[len(SCENE_SLOTS):])
+                   + (" day" if sum(total[sc] for sc in order[len(SCENE_SLOTS):]) == 1 else " days") + "</span></span>")
+    if sum(trav):
+        legend += f'<span><i style="background:var(--muted);opacity:.35"></i>majors <span class="muted">{sum(trav)} day{"s" * (sum(trav) != 1)}</span></span>'
+    # table view: days by year
+    years = sorted({q[:4] for q in qs})
+    rows = [[e(sc)] + [str(sum(v for q, v in zip(qs, days[sc]) if q[:4] == y) or "") for y in years] for sc in order]
+    if sum(trav):
+        rows.append(["majors"] + [str(sum(v for q, v in zip(qs, trav) if q[:4] == y) or "") for y in years])
+    tbl = table(["Scene"] + years, rows, left={0})
+    return (f'<div class="chart scenes">{svg}<div class="legend">{legend}</div></div>'
+            f'<details class="more"><summary>Days by year</summary>{tbl}</details>')
 
 
 def rating_chart(series: list[dict], finishes: list[tuple[date, str]] = (), scene_marks: bool = False,
@@ -555,11 +768,28 @@ def table(headers: list[str], rows: list[list[str]], tid: str = "", left: set[in
 KNOWN_QUEENS_EDIT = "https://github.com/rrenaud/KQTrueSkill/edit/master/data/known_queens.csv"
 
 
-def check_body(tid: int, c: dict, has_tour_page: bool) -> str:
+def check_fix(p: dict, t: dict, ts: str) -> str:
+    """The fix for one of a team's problems on its data check, as a team sheet edit (`ts`: "the team sheet", linked)."""
+    k = p["problem"]
+    if k == "queen unknown":
+        return (f"If {e(p['likely'])} queened, put 👑 next to their name on {ts}." if p.get("likely")
+                else f"Put 👑 next to the queen's name on {ts}.")
+    if k == "roster too small":
+        return f"List the whole team on {ts}."
+    if k == "roster has extra subs":
+        return (f"Take players who didn't play off the team on {ts}, and use HiveMind names there "
+                "(a name that matches no account can look like an extra player).")
+    if k == "queen also logged in as drone":
+        return f"Put 👑 next to whoever queened those games on {ts}."
+    return ""
+
+
+def check_body(tid: int, c: dict, has_tour_page: bool, sheets: list[dict] = ()) -> str:
     """tournaments/<id>-check.html: why this tournament's games are missing from the ratings, and how to fix it
     (results/data_check.json, from scripts/export_data_check.py)."""
     missing = c["games"] - c["rated"] + c["unmatched_games"]
-    links = [f'<a href="{e(c["url"])}">Tournament on HiveMind ↗</a>'] if c["url"] else []
+    ts = sheet_ref(list(sheets))
+    links = [f'<a href="{e(sh["url"])}">Team sheet{f": {e(sh["name"])}" if sh.get("name") else ""} ↗</a>' for sh in sheets] or [NO_SHEET]
     if has_tour_page:
         links.insert(0, f'<a href="{tid}.html">Tournament results</a>')
     parts = [f"""<h1>Data check: {e(c['name'])}</h1>
@@ -567,14 +797,12 @@ def check_body(tid: int, c: dict, has_tour_page: bool) -> str:
 <b>{missing} missing</b></p><div class="links">{''.join(links)}</div>
 <div class="card note"><h2>How to help</h2>
 <p>A game only counts toward the ratings when we know all ten players and who queened. Games where everyone logged in
-at the cabinet are easy. For the rest, we work the lineup out from the team's HiveMind roster, and this page explains,
+at the cabinet are easy. For the rest, we work the lineup out from the team's roster, and this page explains,
 team by team, where that broke down.</p>
-<p><b>The most useful fix is a 👑 on the queen.</b> If you know who queened for a team below, add 👑 to
-their name on the team's HiveMind roster (whoever manages the team or tournament on HiveMind can edit it). Each ratings
-refresh rechecks the rosters of the tournaments on these pages, and the team's games are added then. A 👑
-next to the player's name on the tournament's signup sheet counts too, but only once the maintainer re-downloads
-the sheet, which doesn't happen automatically yet.</p>
-<p>No HiveMind access? With a GitHub account you can <a href="{KNOWN_QUEENS_EDIT}">add a line to the hand-checked
+<p><b>The most useful fix is a 👑 on the queen.</b> If you know who queened for a team below, put 👑 next to
+their name on {ts}{"" if sheets else " (" + NO_SHEET + ")"}, and fix the team's players there if they're wrong. The
+sheet's changes count once it is downloaded again for a ratings refresh.</p>
+<p>With a GitHub account you can also <a href="{KNOWN_QUEENS_EDIT}">add a line to the hand-checked
 queen list</a>; each team below shows the exact line.</p></div>"""]
     bad = [t for t in c["teams"] if t["problems"]]
     if bad:
@@ -583,7 +811,7 @@ queen list</a>; each team below shows the exact line.</p></div>"""]
         roster = ", ".join(e(m["name"]) for m in t["roster"]) or "none"
         head = (f'<h3 style="margin:0">{e(t["name"])}</h3><p class="muted">{t["rated"]} of {t["games"]} games rated'
                 + (f' ({t["blocked_by_opponent"]} more lost to the opponent\'s problems)' if t["blocked_by_opponent"] else "")
-                + f' · roster: {roster}{" (from cabinet logins: HiveMind has no roster)" if t["roster_from_logins"] else ""}</p>')
+                + f' · roster: {roster}{" (from cabinet logins: no roster was registered)" if t["roster_from_logins"] else ""}</p>')
         body = []
         for p in t["problems"]:
             if p["problem"] == "queen unknown":
@@ -598,33 +826,42 @@ queen list</a>; each team below shows the exact line.</p></div>"""]
                 line = buf.getvalue()
                 ids = ", ".join(f'{e(m["name"])} {m["id"]}' for m in t["roster"])
                 body.append(f"""<p><b>Queen unknown in {p['games']} games.</b> {e(p['text'])}</p><ul>{rules}</ul>{likely}
-<p><b>Fix:</b> {e(p['fix'])}</p>
+<p><b>Fix:</b> {check_fix(p, t, ts)}</p>
 <details class="more"><summary>Line for the hand-checked queen list</summary><pre style="white-space:pre-wrap">{e(line)}</pre>
 <p class="muted">Player ids on this roster: {ids or 'none'}. Use the queen's id; a negative id is a roster entry not linked to a HiveMind account.</p></details>""")
             else:
+                fx = check_fix(p, t, ts)
                 body.append(f"<p><b>{e(p['problem'].capitalize())} in {p['games']} games.</b> {e(p['text'])}</p>"
-                            + (f"<p><b>Fix:</b> {e(p['fix'])}</p>" if p.get("fix") else ""))
-        parts.append(f'<div class="card note">{head}{"".join(body)}</div>')
+                            + (f"<p><b>Fix:</b> {fx}</p>" if fx else ""))
+        parts.append(f'<div class="card note" id="team-{t["team_id"]}">{head}{"".join(body)}</div>')
     if c["unmatched"]:
-        rows = [[e(u["day"]), f'{e(u["blue"])} vs {e(u["gold"])}', str(u["games"]), e(u["text"]), e(u["fix"]),
+        rows = [[e(u["day"]), f'{e(u["blue"])} vs {e(u["gold"])}', str(u["games"]), e(u["text"]),
                  f'<a href="https://kqhivemind.com/game/{u["first_game"]}">game {u["first_game"]}</a>'] for u in c["unmatched"]]
         parts.append("<h2>Games not tied to this tournament</h2>"
                      "<p class=\"muted\">Games the cabinet tagged as tournament games, with a team name that fits this tournament, "
-                     "but that couldn't be assigned to it.</p>"
-                     + table(["Day", "Teams (as the cabinet recorded them)", "Games", "Why", "Fix", "Example"], rows,
-                             left={0, 1, 3, 4, 5}))
+                     "but that couldn't be assigned to it. The maintainer can tie them to the tournament by hand.</p>"
+                     + table(["Day", "Teams (as the cabinet recorded them)", "Games", "Why", "Example"], rows,
+                             left={0, 1, 3, 4}))
     ok = [t for t in c["teams"] if not t["problems"]]
     if ok:
         rows = [[e(t["name"]), f'{t["rated"]} of {t["games"]}', e(", ".join(f"{k} ({v})" for k, v in t["queen_sources"].items()))]
                 for t in ok]
+        ok_attrs = [f' id="team-{t["team_id"]}"' for t in ok]
         parts.append("<h2>Teams whose lineups we could work out</h2>"
                      "<p class=\"muted\">Games short of the total were lost to the opponent's problems. "
                      "The last column is how the queen was known, in how many games.</p>"
-                     + table(["Team", "Games rated", "Queen known from"], rows, left={0, 2}))
+                     + table(["Team", "Games rated", "Queen known from"], rows, left={0, 2}, row_attrs=ok_attrs))
     return "\n".join(parts)
 
 
-def check_index_body(checks: dict) -> str:
+def find_box(players: list[tuple[int, str, str]], base: str = "") -> str:
+    """A name box that jumps to a player's data debug: players (id, name, scene) with one."""
+    opts = "".join(f'<option value="{e(n)}{f" ({e(sc)})" if sc else ""} #{pid}">' for pid, n, sc in sorted(players, key=lambda x: x[1].lower()))
+    return (f'<label class="find">Find your games: <input class="find-player" list="find-players" data-base="{base}" '
+            f'placeholder="type your name" autocomplete="off"></label><datalist id="find-players">{opts}</datalist>')
+
+
+def check_index_body(checks: dict, finder: str = "") -> str:
     """data-check.html: every tournament with games missing from the ratings, most missing first."""
     rows = []
     for tid, c in sorted(checks.items(), key=lambda kv: -(kv[1]["games"] - kv[1]["rated"] + kv[1]["unmatched_games"])):
@@ -634,10 +871,250 @@ def check_index_body(checks: dict) -> str:
             rows.append([e(c["date"]), f'<a href="tournaments/{tid}-check.html">{e(c["name"])}</a>',
                          str(c["games"] + c["unmatched_games"]), str(c["rated"]), str(missing), str(q or "")])
     return (f"<h1>Data check</h1><p>Tournament games that aren't in the ratings yet, and why. Each tournament's page explains, "
-            f"in plain terms, what's missing and how anyone who was there can fix it, usually by adding 👑 to the "
-            "queen's name on HiveMind.</p>"
+            f"in plain terms, what's missing and how anyone who was there can fix it, usually by putting 👑 next to the "
+            "queen's name on the tournament's team sheet.</p>"
+            f"<p>Only care about your own games? {finder} Each player's page lists their teams' missing games, "
+            "whether their own team or the opponent kept them out, and fixes that count on their own first.</p>"
             + table(["Date", "Tournament", "Games", "Rated", "Missing", "Missing a queen (team-games)"], rows,
                     tid="checks", left={0, 1}))
+
+
+ROSTER_ADDITIONS_EDIT = "https://github.com/rrenaud/KQTrueSkill/edit/master/data/roster_additions.csv"
+DEBUG_ROWS = 25  # tournaments listed in a player's data debug, worst first; the rest are summed up
+
+
+def player_teams_index(checks: dict) -> dict:
+    """player id -> [(tournament id, data-check team)] for every team the player is on the HiveMind roster
+    of, or logged in for at the cabinet (results/data_check.json)."""
+    out = defaultdict(list)
+    for tid, c in checks.items():
+        for t in c["teams"]:
+            ids = {m["id"] for m in t["roster"]} | {int(u) for u in t.get("logins", {})}
+            for pid in ids:
+                if pid > 0:
+                    out[pid].append((tid, t))
+    return out
+
+
+PLAYER_ALIASES_EDIT = "https://github.com/rrenaud/KQTrueSkill/edit/master/data/player_aliases.csv"
+
+
+def roster_label(m: dict) -> str:
+    """The name a data-check roster entry has on the HiveMind roster ("Ian" of "Ian (HiveMind account: sparrow)")."""
+    return m["name"].split(" (HiveMind account:")[0]
+
+
+def sheet_ref(sheets: list[dict]) -> str:
+    """ "the team sheet", linked to the tournament's Google team sheet when there is one."""
+    if not sheets:
+        return "the team sheet"
+    return "the " + " / ".join(f'<a href="{e(sh["url"])}">team sheet{f" ({e(sh["name"])})" if len(sheets) > 1 else ""} ↗</a>'
+                               for sh in sheets)
+
+
+NO_SHEET = '<span class="bad">No team sheet found for this tournament.</span>'
+
+
+def debug_row(pid: int, tid: int, c: dict, t: dict, counted: int, my_names: set[str] = frozenset(),
+              sheets: list[dict] = ()) -> dict:
+    """One tournament team in a player's data debug: how many of the team's games count with this player in
+    them, and the plain-language reasons and fixes, most useful first (player-specific where it can be).
+    Each fix is (kind, text, games it could add); `my_names`: lowercase first words of the player's names."""
+    g = t["games"]
+    missing = max(g - counted, 0)
+    logins, qlogins = t.get("logins", {}).get(str(pid), 0), t.get("queen_logins", {}).get(str(pid), 0)
+    me = next((m for m in t["roster"] if m["id"] == pid), None)
+    ts = sheet_ref(list(sheets))
+    on_roster = me is not None
+    why, fix = [], []
+    if me and me.get("by_name"):
+        why.append(f"You're on this roster because its unlinked entry “{e(roster_label(me))}” matched your name, not "
+                   "because the entry is tied to your HiveMind account.")
+        fix.append(("identity", f"If that was you, write your name as it is on HiveMind on {ts}; "
+                                f"if it wasn't, <a href=\"{PLAYER_ALIASES_EDIT}\">add a line to player_aliases.csv</a> "
+                                f"for “{e(roster_label(me))}” at tournament {tid} with the right account.", 0))
+    if logins and not on_roster:
+        lookalike = [m for m in t["roster"] if m.get("by_name") and m["id"] != pid
+                     and (roster_label(m).split() or [""])[0].lower() in my_names]
+        if lookalike:
+            m = lookalike[0]
+            why.append(f"You logged in for {logins} of this team's games. Its roster lists an unlinked “{e(roster_label(m))}”, "
+                       f"which we matched by name to another account (#{m['id']}), so you aren't on it.")
+            fix.append(("identity", f"Write your HiveMind name in place of “{e(roster_label(m))}” on {ts}, or "
+                                    f'<a href="{PLAYER_ALIASES_EDIT}">add a line to player_aliases.csv</a> for it at tournament {tid}.',
+                        missing))
+        else:
+            why.append(f"You logged in for {logins} of this team's games but aren't on its roster, so the "
+                       "games nobody logged in can't put you in a seat.")
+            fix.append(("roster", f"Add yourself to this team on {ts} "
+                        f'(or <a href="{ROSTER_ADDITIONS_EDIT}">add a line to roster_additions.csv</a>).', missing))
+    for p in t["problems"]:
+        k, n = p["problem"], p["games"]
+        if k == "queen unknown":
+            if p.get("likely_id") == pid:
+                why.append(f"Nobody is known to have queened {n} games. The rules' best guess is you "
+                           f"({e(p['likely_why'].replace(' their ', ' your '))}), but a guess isn't enough to count them.")
+                fix.append(("crown", f"If you queened, put 👑 next to your name on {ts}; if not, next to whoever did.", n))
+            elif p.get("likely"):
+                why.append(f"Nobody is known to have queened {n} games; the likely queen is {e(p['likely'])}.")
+                fix.append(("crown", f"If {e(p['likely'])} queened, put 👑 next to their name on {ts}.", n))
+            else:
+                why.append(f"Nobody is known to have queened {n} games, and the roster gives no strong hint.")
+                fix.append(("crown", f"Put 👑 next to the queen's name on {ts}.", n))
+        elif k == "roster too small":
+            src = ", from cabinet logins: no roster was registered" if t.get("roster_from_logins") else ""
+            why.append(f"The roster is missing players (only {len(t['roster'])} known{src}), so {n} games have empty seats.")
+            fix.append(("roster", f"List the whole team on {ts}.", n))
+        elif k == "roster has extra subs":
+            why.append(f"The roster lists more players than seats, and logins don't show who sat out ({n} games).")
+            fix.append(("subs", f"Take players who didn't play off the team on {ts}, and use HiveMind names there "
+                                "(a name that matches no account can look like an extra player).", n))
+        elif k == "queen also logged in as drone":
+            why.append(f"The likely queen was logged in at drone in {n} games, so someone else queened them.")
+            fix.append(("crown", f"Put 👑 next to whoever queened those games on {ts}.", n))
+        else:
+            why.append(f"{e(k.capitalize())} ({n} games).")
+    if t["blocked_by_opponent"]:
+        why.append(f"{t['blocked_by_opponent']} games are missing because the opponent's lineup is unknown.")
+        fix.append(("opponent", f'Fix the opponents on the <a href="../tournaments/{tid}-check.html">tournament\'s data check</a>.',
+                    t["blocked_by_opponent"]))
+    if on_roster and t["rated"] > counted:
+        why.append(f"The team's lineup is known in {t['rated']} games, but you're in only {counted}: with "
+                   f"{len(t['roster'])} players on the roster, the lineup rules seated other roster players in those games.")
+        fix.append(("benched", f"If you played those games, take whoever sat out off the team on {ts} "
+                               "(logging in at the cabinet settles it for future games).", t["rated"] - counted))
+    own = sum(pr["games"] for pr in t["problems"])          # games this team's own lineup kept out
+    solo = min(t.get("only_this_team", 0), own)             # ...of which the opponent's lineup was known
+    benched = max(t["rated"] - counted, 0) if on_roster else 0  # rated without this player in the lineup
+    return dict(tid=tid, c=c, t=t, games=g, counted=counted, missing=missing, logins=logins,
+                qlogins=qlogins, on_roster=on_roster, why=why, fix=fix, own=own, solo=solo,
+                both=own - solo, opp=t["blocked_by_opponent"], alone=solo + benched)
+
+
+OWN_FIXES = {"crown", "roster", "subs", "identity"}  # fixes to the player's own team's lineup
+
+
+def split_line(r: dict) -> str:
+    """Whose lineup kept a team's games out: just this team's (fixing it alone counts them), both, the opponents'."""
+    parts = []
+    if r["own"]:
+        parts.append(f'<b>Your team</b> kept out {r["own"]}'
+                     + (f': <span class="good">{r["solo"]} count as soon as your team is fixed</span>' if r["solo"] else ""))
+    elif r["opp"]:
+        parts.append('<b>Your team</b> was fine')
+    if r["opp"]:
+        parts.append(f'<b>opponents</b> kept out {r["opp"]} more' if r["own"] else f'<b>opponents</b> kept out {r["opp"]}')
+    if r["alone"] - r["solo"] > 0:
+        parts.append(f'{r["alone"] - r["solo"]} rated without you in the lineup')
+    return " · ".join(parts)
+
+
+def data_debug_html(pid: int, entries: list, counted_of: dict, team_sheets: dict, team_page: dict,
+                    my_names: set[str] = frozenset()) -> str:
+    """A player page's data debug: the tournaments they played (on a roster or logged in) where the fewest of
+    their team's games count toward the ratings, why, and what would fix it. `counted_of`: HiveMind team id ->
+    games this player is in the rated lineup (results/teams.json); `team_page`: team id -> its page file."""
+    rows = [debug_row(pid, tid, c, t, counted_of.get(t["team_id"], 0), my_names, team_sheets.get(tid, []))
+            for tid, c, t in entries]
+    rows = [r for r in rows if r["games"]]
+    if not rows:
+        return ""
+    games, counted = sum(r["games"] for r in rows), sum(r["counted"] for r in rows)
+    logins = sum(r["logins"] for r in rows)
+    # fixes your own team can make count first: games only your team's lineup kept out
+    bad = sorted((r for r in rows if r["missing"]),
+                 key=lambda r: (-r["alone"], r["counted"] / r["games"], -r["missing"], r["c"]["date"]))
+    if not bad:
+        return ""
+    # the fixes that would add the most games, summed over this player's teams
+    gain = defaultdict(lambda: [0, 0])  # kind -> games it could add (each team's capped at its missing games), teams
+    for r in bad:
+        per = defaultdict(float)
+        for k, _, n in r["fix"]:
+            # a fix to your own team's lineup only adds the games the opponent's lineup didn't also keep out
+            per["subs" if k == "benched" else k] += n * (r["solo"] / r["own"] if k in OWN_FIXES and r["own"] else 1)
+        for k, n in per.items():
+            if round(n):
+                gain[k][0] += round(min(n, r["missing"]))
+                gain[k][1] += 1
+    label = {"crown": "name the queen (👑 on the team sheet)", "roster": "list the whole team on the team sheet (you or teammates missing)",
+             "subs": "take players who didn't play off the team sheet", "opponent": "fix the opponents' lineups",
+             "identity": "use HiveMind names on the team sheet"}  # "benched" credits fold into "subs"
+    top = "".join(f"<li><b>{label[k]}</b>: up to {n} games on {m} team{'s' * (m > 1)}</li>"
+                  for k, (n, m) in sorted(gain.items(), key=lambda kv: -kv[1][0]))
+    alone, both, opp = (sum(r[k] for r in bad) for k in ("alone", "both", "opp"))
+    n_alone = sum(1 for r in bad if r["alone"])
+    cards = []
+    for r in bad[:DEBUG_ROWS]:
+        c, t, tid = r["c"], r["t"], r["tid"]
+        team = e(t["name"])
+        if t["team_id"] in team_page:
+            team = f'<a href="../teams/{team_page[t["team_id"]]}.html">{team}</a>'
+        links = [f'<a href="{e(sh["url"])}">Team sheet: {e(sh.get("name") or "signup sheet")} ↗</a>' for sh in team_sheets.get(tid, [])]
+        links = (links or [NO_SHEET]) + [f'<a href="../tournaments/{tid}-check.html#team-{t["team_id"]}">Data check</a>']
+        you = f"you logged in for {r['logins']}" + (f" ({r['qlogins']} at queen)" if r["qlogins"] else "")
+        if not r["on_roster"]:
+            you += ' · <span class="bad">not on the roster</span>'
+        fixes = "".join(f"<li>{f}</li>" for f in dict.fromkeys(f for _, f, _ in r["fix"]))
+        cards.append(f"""<div class="dbg"><div><b>{team}</b> · {e(c["name"])} · {e(c["date"])}</div>
+<div><b class="{"bad" if r["counted"] == 0 else ""}">{r["counted"]} of {r["games"]} games count ({r["counted"] / r["games"]:.0%})</b> <span class="muted">· {you}</span></div>
+<div class="split">{split_line(r)}</div>
+<div>{" ".join(r["why"]) or "–"}</div>{f"<ul>{fixes}</ul>" if fixes else ""}<div class="links">{"".join(links)}</div></div>""")
+    more = len(bad) - DEBUG_ROWS
+    ok = len(rows) - len(bad)
+    return f"""<details class="card note explain" id="data-debug"><summary><h2>Data debug</h2> <span class="muted">{counted:,} of {games:,} of your teams' tournament games count ({counted / games:.0%}) · {len(bad)} team{'s' * (len(bad) > 1)} with games missing</span></summary>
+<p>A tournament game only counts toward the ratings when we know all ten players and who queened, <b>on both teams</b>.
+So each team below shows whose lineup kept its games out: yours, the opponent's, or both. Teams where fixing
+<b>your own team alone</b> gets games counted come first.</p>
+<p class="split">{f"<b>{alone:,} games</b> would count as soon as your teams are fixed ({n_alone} team{'s' * (n_alone != 1)}). " if alone else ""}Fixing
+any of your teams' sheets helps: games that also need the opponent fixed count once their sheet is fixed too.{f" {opp:,} games are only the opponents' problem." if opp else ""}</p>
+<p><b>What would add the most games right away</b> <span class="muted">(own-team fixes count only games where the opponent was known)</span><b>:</b></p><ul style="margin:0">{top}</ul>
+<p>For future tournaments, <b>log in at the cabinet every game</b>: a login always beats roster guesswork, and a
+queen login names the queen for the team's other games too. You logged in for {logins:,} of these {games:,} team games ({logins / games:.0%}).</p>
+<p class="muted">Teams are ordered by the games fixing your team alone would count, then by the share of games counted;
+team games include games you sat out as a sub, so 100% isn't always possible.
+A 👑 or a fixed roster on the team sheet counts once the sheet is downloaded again for a ratings refresh. Each
+team's data check explains the queen rules that failed and has a ready-made line for the hand-checked queen list.
+{f"{ok} more of your tournament teams have every game counted. " if ok else ""}{f"{more} more teams with missing games aren't shown." if more > 0 else ""}</p>
+{"".join(cards)}
+</details>"""
+
+
+def dropped_html(checks: dict, updated: str, finder: str = "") -> str:
+    """The front page's headline: how many HiveMind tournament games the ratings can't use, and why
+    (results/data_check.json)."""
+    if not checks:
+        return ""
+    def tally(cs):
+        g = sum(c["games"] + c["unmatched_games"] for c in cs)
+        return g, g - sum(c["rated"] for c in cs)
+    games, missing = tally(checks.values())
+    if not games:
+        return ""
+    cut = (date.fromisoformat(updated[:10]) - timedelta(days=365)).isoformat()
+    yg, ym = tally([c for c in checks.values() if c["date"] >= cut])
+    why = Counter()
+    for c in checks.values():
+        for t in c["teams"]:
+            for pr in t["problems"]:
+                why[pr["problem"]] += pr["games"]
+        why["not tied to a tournament"] += c["unmatched_games"]
+    label = {"queen unknown": "nobody knows who queened", "roster too small": "players missing from the roster",
+             "roster has extra subs": "more players on the roster than seats", "queen also logged in as drone":
+             "the likely queen played drone", "not tied to a tournament": "games not tied to a tournament"}
+    reasons = "; ".join(f"{label.get(k, k)} {v:,}" for k, v in why.most_common() if v)
+    share = missing / games
+    return f"""<div class="card note dropped">
+<div class="dropped-head"><b>{share:.0%}</b><span>of HiveMind tournament games are <b>missing from the ratings</b>:
+{missing:,} of {games:,}, because we don't know all ten players and who queened.{f" In the past year: {ym / yg:.0%} ({ym:,} of {yg:,})." if yg else ""}</span></div>
+<div class="meter" role="img" aria-label="{games - missing:,} rated, {missing:,} missing"><i style="width:{100 * (1 - share):.1f}%"></i></div>
+<div class="muted"><span class="good">■</span> {games - missing:,} rated · <span class="bad">■</span> {missing:,} missing.
+Main reasons, in team-games: {e(reasons)}.</div>
+<p>{finder}</p>
+<p><b>Help fill them in:</b> the <a href="data-check.html">data check</a> lists every tournament's missing games, and each
+player's page has a <i>Data debug</i> section for their own teams, showing whether their team or the opponent kept them out. The most useful fix is a 👑 next to the queen's
+name on the tournament's team sheet; logging in at the cabinet every game prevents the problem.</p></div>
+"""
 
 
 def model_scale(ratings_doc: dict) -> tuple[float, dict]:
@@ -726,6 +1203,8 @@ def main() -> None:
     games = json.load(open("results/games.json"))
     aliases = {r["id"]: r["aliases"] for r in json.load(open("results/aliases.json"))} \
         if Path("results/aliases.json").exists() else {}
+    roles_doc = json.load(open("results/role_profiles.json")) if Path("results/role_profiles.json").exists() else None
+    role_prof = {p["id"]: p for p in roles_doc["players"]} if roles_doc else {}
     stats = {(r["id"], r["role"]): r for r in json.load(open("results/player_stats.json"))} \
         if Path("results/player_stats.json").exists() else {}
     # rating over time (scripts/export_player_history.py: one row per player, role and day played)
@@ -780,6 +1259,15 @@ def main() -> None:
     for p in ratings:
         names.setdefault(p["id"], p["name"])
     scene = {p["id"]: p["scene"] for p in ratings if p.get("scene")}
+    # multi-scene players: home play by scene per quarter and their scene timeline (scripts/export_scene_history.py)
+    scene_hist = {int(k): v for k, v in json.load(open("results/scene_history.json")).items()} \
+        if Path("results/scene_history.json").exists() else {}
+    scene_moves = {}  # earlier scenes, for the page header
+    for pid_, h in scene_hist.items():
+        line = h["timeline"]
+        if len(line) > 1:
+            scene_moves[pid_] = ' <span class="muted">(' + ", ".join(
+                f"{e(sc)} until {e(line[i + 1][0][:7])}" for i, (_, sc) in enumerate(line[:-1])) + ")</span>"
     tfile = {t["key"]: team_file(t["key"]) for t in teams}
     tid_of = {t["key"]: t["tournament_id"] for t in teams}
     team_by_ev = {(t["event"], t["name"]): t for t in teams}
@@ -798,6 +1286,9 @@ def main() -> None:
             if t:
                 games_by_team[t["key"]].append((g, side))
     has_page = {pid for pid in names if pid > 0}
+    debug_teams = player_teams_index(checks)  # player -> data-check teams, for the data debug on player pages
+    debug_players = []  # (id, name, scene) of players with a data debug, for the "find your games" box
+    team_page = {int(t["key"]): tfile[t["key"]] for t in teams if t["key"].isdigit()}
 
     def plink(pid, name=None, depth=1, cls=""):
         name = name or names.get(pid, f"#{pid}")
@@ -835,7 +1326,7 @@ def main() -> None:
         (OUT / d).mkdir(parents=True)
     (OUT / "style.css").write_text(CSS + DRAFT_CSS)
     # page scripts, shared by every page (each acts only on the elements it finds) so the browser caches them once
-    (OUT / "site.js").write_text(FILTER_JS + CHART_JS + RANK_JS + TOP10_JS)
+    (OUT / "site.js").write_text(FILTER_JS + CHART_JS + RANK_JS + TOP10_JS + DEBUG_JS)
     (OUT / "marks.json").write_text(json.dumps(marks_doc, separators=(",", ":")))
     (OUT / ".nojekyll").write_text("")
 
@@ -953,6 +1444,16 @@ def main() -> None:
             parts.append(f'<div class="stat">First speed warrior<b>{pct(ds["first_sw"])}</b>'
                          f'<span class="muted">of {ds["stat_games"]} logged drone games · first to take speed {pct(ds.get("first_speed"))} · '
                          f'speed warrior {pct(ds["speed_warrior_share"])} of the time</span></div>')
+        rp = role_prof.get(pid)
+        if rp:
+            mn = roles_doc["means"]
+            pts = rp["warrior_points"]
+            parts.append(f'<div class="stat">Objective pusher<b>{pct(rp["time"])}</b>'
+                         f'<span class="muted">of drone time spent off warrior (average {pct(mn["time"])}) · {rp["berries"]:.1f} berries and {rp["snail"]:.0f} px of snail '
+                         f'per drone game (average {mn["berries"]:.1f} and {mn["snail"]:.0f}) · {rp["n"]} logged drone games through '
+                         f'{e(roles_doc["through"])}<br>As one of a team&#39;s three warriors, this moves the team&#39;s win chance '
+                         f'<b class="{"good" if pts > 0.05 else "bad" if pts < -0.05 else ""}" style="display:inline;font-size:inherit">{pts:+.1f} points</b> '
+                         f'in the ratings; as the team&#39;s designated drone (its most berries and snail) it doesn&#39;t count.</span></div>')
         al = aliases.get(pid, [])
         al_txt = ""
         if al:
@@ -1015,13 +1516,31 @@ def main() -> None:
             legacy_html = (f"<h2>Before HiveMind (2016–2020)</h2><p class=\"muted\">From the old KQTrueSkill spreadsheets, "
                            f"where this player is listed as {e(' / '.join(lg['names']))}. Record is the team's game wins and losses.</p>"
                            + table(["Date", "Tournament", "Team", "Listed as", "Team games"], lrows, left={0, 1, 2, 3}))
+        scenes_html = ""
+        if pid in scene_hist:
+            scenes_html = (f'<details class="card note explain"><summary><h2>Scenes</h2> <span class="muted">'
+                           f'{scene_summary(scene_hist[pid])}</span></summary>{scene_chart(scene_hist[pid])}'
+                           '<p class="muted">Days this player played at home, by scene, each quarter: casual games at the '
+                           "cabinet's scene (the scene most of its regulars claim) and local tournaments at the host's. "
+                           "Majors, drawing players from five or more scenes, are travel and sit faint on top. The strip "
+                           "below is the scene the player counts in: a move needs a clear new home (10+ days, 60% of their "
+                           "home play over the past year) two quarters running, or one when it matches the scene they "
+                           "picked on HiveMind, and is dated from their first day there. Hover a quarter for its days.</p></details>")
+        counted_of = {int(t["key"]): m["queen"] + m["drone"] for t, m in player_teams.get(pid, []) if t["key"].isdigit()}
+        my_names = {w.split()[0].lower() for w in [names.get(pid, "")] + [a["name"] for a in aliases.get(pid, [])] if w.split()}
+        debug_html = data_debug_html(pid, [(tid, checks[tid], t) for tid, t in debug_teams.get(pid, [])],
+                                     counted_of, team_sheets, team_page, my_names)
+        if debug_html:
+            debug_players.append((pid, names.get(pid, str(pid)), scene.get(pid, "")))
         body = f"""<h1>{e(names.get(pid))}</h1>
-<p>{slink(scene.get(pid, ''))}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a></p>
+<p>{slink(scene.get(pid, ''))}{scene_moves.get(pid, '')}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a></p>
 {al_txt}<div class="stats">{''.join(parts) or '<p class="muted">Too few games for a rating.</p>'}</div>
-<p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.</p>
+<p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
+{scenes_html}
 {f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed line is a rank, not a win chance: the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), or the top 1% band once they are in it. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
 {mates_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
+{debug_html}
 {legacy_html}"""
         (OUT / "players" / f"{pid}.html").write_text(page(names.get(pid, str(pid)), body, 1, updated))
 
@@ -1054,11 +1573,6 @@ def main() -> None:
     # ---- scene pages: tournaments a scene hosted (major or minor), its top players, and its
     # best finishes anywhere by teams with two or more of its players
     cutoff = (date.fromisoformat(updated) - timedelta(days=365)).isoformat()
-    board_rank = {}  # (id, role) -> place on the full leaderboard (same rule as the index boards)
-    for role in ("queen", "drone"):
-        rs = sorted((p for p in ratings if p["role"] == role and p["games"] >= MIN_BOARD_GAMES and p["last_played"] >= cutoff
-                     and p["id"] in has_page), key=lambda p: -p["seat_win_lo"])
-        board_rank.update({(p["id"], role): i for i, p in enumerate(rs, 1)})
     tours = {}  # tournament id -> facts for the scene pages
     for tid, ts in by_tour.items():
         t0 = ts[0]
@@ -1067,6 +1581,46 @@ def main() -> None:
         tours[tid] = {"t0": t0, "teams": ts, "scenes": field, "host": HOST_SCENE.get(t0["scene"], ""),
                       "major": t0["n_teams"] >= MAJOR_TEAMS and len(field) >= MAJOR_SCENES,
                       "winner": next((x for x in ts if x["place"] == 1 or finish_rank(x) == 1), None)}
+    # play at majors per (id, role): games in the role, and the majors those games were at
+    ev_tid = {t["event"]: t["tournament_id"] for t in teams}
+    major_games, majors_played = Counter(), defaultdict(set)
+    for g in games:
+        tid = ev_tid.get(g["event"])
+        if tid is None or not tours[tid]["major"]:
+            continue
+        for side in ("blue", "gold"):
+            for i, x in enumerate(g[side]):
+                if x["id"] is not None:
+                    key = (x["id"], "queen" if i == 0 else "drone")
+                    major_games[key] += 1
+                    majors_played[key].add(tid)
+    # and at 2016-2020 majors (the old spreadsheets: team game counts, queen when inferred as the rater uses it)
+    q_cut = ratings_doc["params"].get("legacy_queen_p", 0.8)
+    for lt in legacy["tournaments"]:
+        if len(lt["teams"]) < MAJOR_TEAMS or len({m["scene"] for t in lt["teams"] for m in t["members"] if m["scene"]}) < MAJOR_SCENES:
+            continue
+        for t in lt["teams"]:
+            lq = legacy_queen.get((lt["code"], t["name"]))
+            queen = lq["queen"] if lq and float(lq["p_queen"] or 0) >= q_cut else None
+            for m in t["members"]:
+                if m["id"] is not None:
+                    key = (m["id"], "queen" if m["name"] == queen else "drone")
+                    major_games[key] += t["games_won"] + t["games_lost"]
+                    majors_played[key].add(lt["code"])
+
+    def mixed(p):
+        """Enough play at majors in the role for the leaderboards."""
+        key = (p["id"], p["role"])
+        return major_games[key] >= MIN_BOARD_MAJOR_GAMES and len(majors_played[key]) >= MIN_BOARD_MAJORS
+
+    def on_board(p, active_only=True):
+        return (p["games"] >= MIN_BOARD_GAMES and mixed(p) and p["id"] in has_page
+                and (not active_only or p["last_played"] >= cutoff))
+
+    board_rank = {}  # (id, role) -> place on the full leaderboard (same rule as the index boards)
+    for role in ("queen", "drone"):
+        rs = sorted((p for p in ratings if p["role"] == role and on_board(p)), key=lambda p: -p["seat_win_lo"])
+        board_rank.update({(p["id"], role): i for i, p in enumerate(rs, 1)})
 
     def winner_cell(tid, depth=1):
         w = tours[tid]["winner"]
@@ -1166,7 +1720,9 @@ def main() -> None:
         sections = [f'<p class="kicker">Scene</p><h1>{e(code)}</h1>',
                     f'<div class="stats">{stats_html}</div>',
                     f'<p class="muted">A major has {MAJOR_TEAMS}+ teams and rated players from {MAJOR_SCENES}+ scenes; any other tournament is a minor. '
-                    "A player's scene is the one they sign in to HiveMind with most. Hosted tournaments are those on this scene's HiveMind page.</p>"]
+                    "A player's scene is the one they sign in to HiveMind with most, unless they clearly play elsewhere: "
+                    "10+ days and 60%+ of their home play in the past two years at another scene's locals and tournaments "
+                    "(events drawing players from 5+ scenes don't count as home play). Hosted tournaments are those on this scene's HiveMind page.</p>"]
         sections.append(f"<h2>Major tournaments held</h2>" + (tour_table(majors, True) if majors else f'<p class="muted">{e(code)} hasn&rsquo;t hosted a major with rated games.</p>'))
         if not minors:
             minors_html = '<p class="muted">No minors with rated games.</p>'
@@ -1184,7 +1740,8 @@ def main() -> None:
             sections.append(f'<details class="more"><summary>Top finishes at minors ({len(minor_tops)})</summary>{finish_table(minor_tops)}</details>')
         sections.append(f'<h2>Top players</h2><p class="muted">Ranked like the leaderboard: by the low end of the seat win range, '
                         f"among players with {MIN_BOARD_GAMES}+ games in the role who played in the past year. "
-                        "Overall is the place on the full leaderboard.</p>"
+                        f"Overall is the place on the full leaderboard, which also needs {MIN_BOARD_MAJOR_GAMES}+ games in the role "
+                        f"at {MIN_BOARD_MAJORS}+ majors (– if not).</p>"
                         f'<div class="grid2">{"".join(boards)}</div>')
         if lrows:
             sections.append(f'<h2>Before HiveMind (2016–2020)</h2>' + table(["Date", "Tournament", "Teams"], lrows, left={0, 1}))
@@ -1206,37 +1763,54 @@ def main() -> None:
     (OUT / "scenes.html").write_text(page("Scenes", body, 0, updated).replace('href="../', 'href="'))
 
     # ---- index
-    boards, top_sw, full_board = [], {}, {}
-    for role in ("queen", "drone"):
-        full = sorted((p for p in ratings if p["role"] == role and p["games"] >= MIN_BOARD_GAMES and p["last_played"] >= cutoff
-                       and p["id"] in has_page), key=lambda p: -p["seat_win_lo"])
-        full_board[role] = full
-        # plausible ranks over the whole board, not just the 50 shown
-        rr = rank_ranges(full)
-        rs = full[:50]
-        top_sw[role] = max((p["seat_win"] for p in rs[:5]), default=None)
-        idle = "Hover a player to shade where they plausibly rank."
-        boards.append(f"<div><h2>{'Queens' if role == 'queen' else 'Drones'}</h2>"
-                      f'<p class="muted rankhint" id="hint-{role}" data-idle="{idle}">{idle}</p>' + table(
-            ["#", "Player", "Scene", "Seat win", "Range", "Games"],
-            [[str(i), plink(p["id"], depth=0), slink(p["scene"], 0), pct(p["seat_win"]),
-              f'{pct(p["seat_win_lo"])}–{pct(p["seat_win_hi"])}', str(p["games"])] for i, p in enumerate(rs, 1)],
-            left={0, 1, 2}, cls="ranked", attrs=f' data-hint="hint-{role}"',
-            row_attrs=[f' data-lo="{lo}" data-hi="{hi}" data-name="{e(p["name"])}" title="Plausibly #{lo}–#{hi}"'
-                       for p, (lo, hi) in zip(rs, rr)]) + "</div>")
+    boards, top_sw, full_board = {"active": [], "all": []}, {}, {}
+    for scope in ("active", "all"):
+        for role in ("queen", "drone"):
+            full = sorted((p for p in ratings if p["role"] == role and on_board(p, scope == "active")),
+                          key=lambda p: -p["seat_win_lo"])
+            # who'd make the shown 50 but for too little play at majors
+            bar = full[49]["seat_win_lo"] if len(full) >= 50 else -1.0
+            unmixed = [p for p in ratings if p["role"] == role and p["games"] >= MIN_BOARD_GAMES and p["id"] in has_page
+                       and (scope == "all" or p["last_played"] >= cutoff) and not mixed(p) and p["seat_win_lo"] > bar]
+            unmixed.sort(key=lambda p: -p["seat_win_lo"])
+            if scope == "active":
+                full_board[role] = full
+            # plausible ranks over the whole board, not just the 50 shown
+            rr = rank_ranges(full)
+            rs = full[:50]
+            if scope == "active":
+                top_sw[role] = max((p["seat_win"] for p in rs[:5]), default=None)
+            idle = "Hover a player to shade where they plausibly rank."
+            heads = ["#", "Player", "Scene", "Seat win", "Range", "Games"] + (["Last"] if scope == "all" else [])
+            boards[scope].append(f"<div><h2>{'Queens' if role == 'queen' else 'Drones'}</h2>"
+                                 f'<p class="muted rankhint" id="hint-{role}-{scope}" data-idle="{idle}">{idle}</p>' + table(
+                heads,
+                [[str(i), plink(p["id"], depth=0), slink(p["scene"], 0), pct(p["seat_win"]),
+                  f'{pct(p["seat_win_lo"])}–{pct(p["seat_win_hi"])}', str(p["games"])]
+                 + ([f'<span class="{"" if p["last_played"] >= cutoff else "muted"}">{e(p["last_played"][:7])}</span>'] if scope == "all" else [])
+                 for i, p in enumerate(rs, 1)],
+                left={0, 1, 2}, cls="ranked", attrs=f' data-hint="hint-{role}-{scope}"',
+                row_attrs=[f' data-lo="{lo}" data-hi="{hi}" data-name="{e(p["name"])}" title="Plausibly #{lo}–#{hi}"'
+                           for p, (lo, hi) in zip(rs, rr)])
+                                 + (f'<p class="muted">Not ranked for too little play at majors (would make this top 50): ' + ", ".join(
+                                     f'{plink(p["id"], depth=0)} ({major_games[(p["id"], role)]} games at '
+                                     f'{len(majors_played[(p["id"], role)])} major{"" if len(majors_played[(p["id"], role)]) == 1 else "s"})'
+                                     for p in unmixed) + ".</p>" if unmixed else "") + "</div>")
     tour_rows.sort(key=lambda r: r[0], reverse=True)
     body = f"""<h1>KQ Ratings</h1>
-<p>Separate queen and drone ratings for Killer Queen players, from {ratings_doc['games']:,} HiveMind games: fully logged-in games plus tournament games whose lineups were inferred from team rosters. Ratings start from {ratings_doc['sources'].get('legacy', 0):,} games of 2016–2020 tournaments (see <a href="#before-hivemind">Before HiveMind</a>). Ranked by the low end of each player's seat win range (players with {MIN_BOARD_GAMES}+ games in the role who played in the past year).</p>
+{dropped_html(checks, updated, find_box(debug_players))}<p>Separate queen and drone ratings for Killer Queen players, from {ratings_doc['games']:,} HiveMind games: fully logged-in games plus tournament games whose lineups were inferred from team rosters. Ratings start from {ratings_doc['sources'].get('legacy', 0):,} games of 2016–2020 tournaments (see <a href="#before-hivemind">Before HiveMind</a>). Ranked by the low end of each player's seat win range (players with {MIN_BOARD_GAMES}+ games in the role, {MIN_BOARD_MAJOR_GAMES}+ of them at {MIN_BOARD_MAJORS}+ majors, so everyone ranked has been tested against the wider field; local games still count toward every rating; <b>Active</b> shows those who played in the past year, <b>All time</b> everyone).</p>
 <details class="card note explain"><summary><h2>Explain Seat Win Percentage</h2></summary>
 <p><b>Seat win</b> is the chance a team wins a game with this player in that seat, when the other four teammates and all five opponents are average established players. 50% is average. A 65% drone, dropped into an otherwise even game, makes their team a 65–35 favorite on their own.</p>
 <p>It is not the player's win rate: it credits or discounts each result by the strength of the teammates and opponents, so a strong player on a weak team can rate well while losing often, and the reverse.</p>
 <p>Queens and drones are rated separately, and a queen swings far more games than any one drone: the best queens are near {pct(top_sw.get('queen'))} while the best drones are near {pct(top_sw.get('drone'))}. Compare queens with queens and drones with drones.</p>
 <p>The <b>range</b> is the rating plus or minus one standard deviation, so there is about a two-in-three chance the player's true seat win is inside it. It narrows as they play more and widens a little while they are away. The tables rank by the low end, so a few lucky games aren't enough to reach the top.</p></details>
-<p><b><a href="top10.html">Top 10 over time →</a></b> <span class="muted">How today's top queens and drones climbed, month by month.</span></p>
+<p><b><a href="top10.html">Top 5 over time →</a></b> <span class="muted">Everyone who spent real time near the top, and when.</span></p>
 <p><b><a href="data-check.html">Data check →</a></b> <span class="muted">Tournament games missing from the ratings, and how to help add them.</span></p>
 <p><b><a href="drafts.html">Drafts →</a></b> <span class="muted">Each major draft's pool, rated as it stood going in, and how everyone did after.</span></p>
 <p><b><a href="matchup.html">Matchup Win% Calculator →</a></b> <span class="muted">Pit any two lineups against each other: chances to win a game, a Bo3 or a Bo5.</span></p>
-<div class="grid2">{''.join(boards)}</div>
+<div><div class="tabs" role="group" aria-label="Players shown"><button type="button" data-scope="active" aria-pressed="true">Active (past year)</button><button type="button" data-scope="all" aria-pressed="false">All time</button></div></div>
+<div class="grid2" data-board="active">{''.join(boards['active'])}</div>
+<div class="grid2" data-board="all" hidden>{''.join(boards['all'])}</div>
 <p class="muted">Hover a row (or tap it) to shade the ranks that player plausibly holds: the middle {RANK_Q:.0%} of their ranks when every listed player's skill is redrawn {RANK_DRAWS} times from their rating and its uncertainty. Wide shading means the order there is mostly noise.</p>
 <h2 id="tournaments">Tournaments</h2>
 <input type="search" placeholder="Filter tournaments" data-filter="#tour-table" aria-label="Filter tournaments">
@@ -1246,40 +1820,39 @@ def main() -> None:
 {table(['Date', 'Tournament', 'Scene', 'Teams', 'Best game record'], legacy_rows, 'legacy-table', left={0, 1, 2, 4})}"""
     (OUT / "index.html").write_text(page("Leaderboard", body, 0, updated).replace('href="../', 'href="'))
 
-    # ---- top 10 over time: today's top 10 per role, ranked among themselves at each month end
-    hist_rows = json.load(open("results/rating_history.json")) if Path("results/rating_history.json").exists() else []
-    by_key = defaultdict(list)
-    for h in hist_rows:
-        by_key[h["key"]].append(h)
-    top10 = {}
-    for role in ("queen", "drone"):
-        top = [p for p in full_board[role] if f'{p["id"]}:{role}' in by_key][:10]
-        months = defaultdict(list)
-        for p in top:
-            for h in by_key[f'{p["id"]}:{role}']:
-                months[h["month"]].append(h)
-        pts = {}
-        for mth, hs in months.items():
-            hs.sort(key=lambda h: -h["seat_win_lo"])
-            rr = rank_ranges(hs, seed=int(mth.replace("-", "")))
-            for i, (h, (lo, hi)) in enumerate(zip(hs, rr), 1):
-                pts[(h["key"], mth)] = (i, lo, hi, h["seat_win"], h["games"])
-        top10[role] = []
-        for p in top:
-            key = f'{p["id"]}:{role}'
-            ms = sorted(h["month"] for h in by_key[key])
-            vals = [pts[(key, mth)] for mth in ms]
-            top10[role].append({"name": p["name"], "m": [mth + "-15" for mth in ms], "rank": [x[0] for x in vals],
-                                "lo": [x[1] for x in vals], "hi": [x[2] for x in vals], "sw": [x[3] for x in vals],
-                                "g": [x[4] for x in vals]})
-    blob = json.dumps(top10, ensure_ascii=False).replace("<", "\\u003c")
-    body = f"""<h1>Top 10 over time</h1>
-<p>Today's top 10 queens and drones from the <a href="index.html">leaderboard</a>, ranked among themselves at the end of each month, counting only those who had played by then.</p>
+    # ---- top 5 over time: everyone who plausibly spent real time in the top 5 (scripts/export_rank_history.py)
+    rank_doc = json.load(open("results/rank_history.json")) if Path("results/rank_history.json").exists() else {}
+    top10, top_k = {}, 5
+    for role, rd in rank_doc.items():
+        top_k = rd["top_k"]
+        months = rd["months"]
+        mi = lambda m: int(m[:4]) * 12 + int(m[5:]) - 1
+        gap_w = 4  # a cut-out gap keeps this many months of width: room for its label, and plainly a cut
+        xs, shift, cut, gaps = {}, 0, [], []
+        for i, m in enumerate(months):
+            a = months[i - 1] if i else None
+            if a and mi(m) - mi(a) >= 6:
+                shift += mi(m) - mi(a) - gap_w
+                cut.append(m)
+                gaps.append([xs[a] + 0.5, mi(m) - shift - 0.5, f"no games {a[:4]}–{m[:4]}" if a[:4] != m[:4] else "no games"])
+            xs[m] = mi(m) - shift
+        ticks = []
+        for m in months:  # one tick per year, at its first month with games, unless it crowds the last
+            if (not ticks or m[:4] != ticks[-1][2]) and (not ticks or xs[m] - ticks[-1][0] >= 5):
+                ticks.append([xs[m], m[:4], m[:4]])
+        label = {m: date(int(m[:4]), int(m[5:]), 1).strftime("%b %Y") for m in months}
+        players = [{**p, "href": f"players/{p['id']}.html"} for p in rd["players"]]
+        top10[role] = {"x": xs, "idx": {m: i for i, m in enumerate(months)}, "pool": rd["pool"], "cut": cut, "gaps": gaps,
+                       "ticks": [t[:2] for t in ticks], "label": label, "xrange": [xs[months[0]] - 0.5, xs[months[-1]] + 0.5],
+                       "k": top_k, "clip": 20.5, "race": 0.2, "players": players}
+    blob = json.dumps(top10, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    body = f"""<h1>Top {top_k} over time</h1>
+<p>Every queen and drone who spent at least six months as a real contender for the top {top_k}, and where each probably ranked at the end of every month, among everyone with {MIN_BOARD_GAMES}+ games in the role who had played in the past year.</p>
 <div class="tabs" role="group" aria-label="Role"><button type="button" data-top10="queen" aria-pressed="true">Queens</button><button type="button" data-top10="drone" aria-pressed="false">Drones</button></div>
-<div class="card chart"><div class="top10" role="img" aria-label="Monthly rank of today's top 10"></div><script type="application/json">{blob}</script></div>
-<p class="muted">Hover a line to highlight that player. Its error bars show the plausible rank range each month: the middle {RANK_Q:.0%} of ranks when every shown player's skill is redrawn {RANK_DRAWS} times from their rating and its uncertainty. The line ranks by the cautious low end of seat win (as the leaderboard does), so a player with few games can sit below their bar.</p>
+<div class="card chart"><div class="top10" role="img" aria-label="Expected monthly rank of players who spent real time in the top {top_k}"></div><div class="who" aria-label="Highlight players"></div><script type="application/json">{blob}</script></div>
+<p class="muted">A rating is a best guess with an uncertainty, so a rank is too. Each month every player&#39;s skill is redrawn 4,000 times from their rating and its uncertainty, and the whole pool is ranked each time. The line is the player&#39;s expected rank over those draws (averaged on the log scale the axis uses, and lightly smoothed with the months either side), so where two lines cross, one player passed the other; a player the ratings are unsure of drifts toward the middle rather than sitting at a precise spot. Hover or tap a line, or press names under the chart, to pick out players: the rest fade and the picked players get their shading, darkest over the middle half of their ranks and paler out to nine draws in ten. A player keeps the same draw from month to month, so each draw is one believable history rather than noise. The tinted strip is the top {top_k}; the axis is stretched near the top so moves among the top few show, and a player&#39;s line only runs while they were in the race, with at least a 20% chance of the top {top_k} for two months or more in a row. A player earns a line with six or more months as a real contender, at least a 40% chance of the top {top_k}, counting only months with 20+ players in the pool. The stretch with no games (COVID) is cut out of the time axis and doesn&#39;t count as time away. Drones get wider shading than queens: there are three to four times as many of them, so neighbouring ratings crowd closer.</p>
 <script src="{PLOTLY}"></script>"""
-    (OUT / "top10.html").write_text(page("Top 10 over time", body, 0, updated).replace('href="../', 'href="'))
+    (OUT / "top10.html").write_text(page(f"Top {top_k} over time", body, 0, updated).replace('href="../', 'href="'))
 
     # ---- matchup: pick two lineups (or load tournament teams) and predict games and series, in the browser
     (OUT / "matchup.js").write_text(Path("site_src/matchup.js").read_text())
@@ -1310,8 +1883,9 @@ def main() -> None:
     # ---- data check: per tournament, why games are missing and how to fix them
     tour_pages = {int(t["tournament_id"]) for t in teams}
     for tid, c in checks.items():
-        (OUT / "tournaments" / f"{tid}-check.html").write_text(page(f"Data check: {c['name']}", check_body(tid, c, tid in tour_pages), 1, updated))
-    (OUT / "data-check.html").write_text(page("Data check", check_index_body(checks), 0, updated))
+        (OUT / "tournaments" / f"{tid}-check.html").write_text(page(f"Data check: {c['name']}",
+                                                                    check_body(tid, c, tid in tour_pages, team_sheets.get(tid, [])), 1, updated))
+    (OUT / "data-check.html").write_text(page("Data check", check_index_body(checks, find_box(debug_players)), 0, updated))
     (OUT / "matchup.html").write_text(page("Matchup Win% Calculator", matchup_body(ratings_doc, teams, has_page, mh), 0, updated)
                                       .replace('href="../', 'href="'))
 

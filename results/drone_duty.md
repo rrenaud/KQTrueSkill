@@ -1,20 +1,28 @@
-# Drone duty and warriors who drone (log loss in bits, 2023+)
+# Drone work and warriors who drone (log loss in bits, 2023+)
 
-Drone rate = share of game time not as a warrior, from earlier event logs, shrunk toward the mean (0.59) with 10 pseudo-games. On each team the drone with the highest rate is the designated drone (duty D = its rate); the other three are the warriors. Two terms are tested on top of production Weng-Lin, each tuned per half-year: a penalty when D is below a threshold t, and a term in the warriors' mean drone rate.
+Averages per drone seat: 0.59 of game time not as a warrior, 1.07 berries, 107 px of snail. Drone work = berries and snail relative to those averages (1 = average). Each variant's betas are tuned per half-year; production Weng-Lin otherwise.
 
-| Term | Games | n | Weng-Lin | With term | Δ [95% CI] |
+| Variant | Games | n | Weng-Lin | With terms | Δ [95% CI] |
 |---|---|---|---|---|---|
-| drone duty | logged-in | 2,592 | 0.8656 | 0.8656 | +0.0000 [+0.0000, +0.0000] |
-| drone duty | tournament | 10,926 | 0.8478 | 0.8478 | +0.0000 [+0.0000, +0.0000] |
-| drone duty | logged-in, a team with D < 0.6 | 705 | 0.8264 | 0.8264 | +0.0000 [+0.0000, +0.0000] |
-| drone duty | tournament, a team with D < 0.6 | 4,869 | 0.8355 | 0.8355 | +0.0000 [+0.0000, +0.0000] |
-| warriors' drone rate | logged-in | 2,592 | 0.8656 | 0.8622 | -0.0035 [-0.0084, +0.0022] |
-| warriors' drone rate | tournament | 10,926 | 0.8478 | 0.8442 | -0.0036 [-0.0058, -0.0014] |
-| warriors' drone rate | logged-in, a team with D < 0.6 | 705 | 0.8264 | 0.8251 | -0.0013 [-0.0105, +0.0070] |
-| warriors' drone rate | tournament, a team with D < 0.6 | 4,869 | 0.8355 | 0.8355 | +0.0000 [-0.0031, +0.0029] |
+| warriors' time | logged-in | 2,592 | 0.8654 | 0.8595 | -0.0059 [-0.0111, -0.0004] |
+| warriors' time | tournament | 12,860 | 0.8517 | 0.8479 | -0.0038 [-0.0058, -0.0018] |
+| drone work | logged-in | 2,592 | 0.8654 | 0.8661 | +0.0007 [-0.0006, +0.0022] |
+| drone work | tournament | 12,860 | 0.8517 | 0.8523 | +0.0006 [+0.0000, +0.0011] |
+| drone work + warriors' time | logged-in | 2,592 | 0.8654 | 0.8596 | -0.0058 [-0.0109, -0.0002] |
+| drone work + warriors' time | tournament | 12,860 | 0.8517 | 0.8484 | -0.0034 [-0.0055, -0.0013] |
+| drone work + drone time + warriors' time | logged-in | 2,592 | 0.8654 | 0.8591 | -0.0063 [-0.0120, -0.0002] |
+| drone work + drone time + warriors' time | tournament | 12,860 | 0.8517 | 0.8484 | -0.0033 [-0.0057, -0.0011] |
+| no productive drone (penalty) | logged-in | 2,592 | 0.8654 | 0.8657 | +0.0003 [-0.0000, +0.0007] |
+| no productive drone (penalty) | tournament | 12,860 | 0.8517 | 0.8518 | +0.0001 [-0.0001, +0.0004] |
 
-Weng-Lin + drone duty, chosen per half-year: 2023H1 beta=0.0, threshold=0.6; 2023H2 beta=0.0, threshold=0.6; 2024H1 beta=0.0, threshold=0.6; 2024H2 beta=0.0, threshold=0.6; 2025H1 beta=0.0, threshold=0.6; 2025H2 beta=0.0, threshold=0.6; 2026H1 beta=0.0, threshold=0.6; 2026H2 beta=0.0, threshold=0.6
+warriors' time, chosen per half-year: 2023H1 b_wtime=3; 2023H2 b_wtime=3; 2024H1 b_wtime=3; 2024H2 b_wtime=2; 2025H1 b_wtime=2; 2025H2 b_wtime=2; 2026H1 b_wtime=3; 2026H2 b_wtime=3
 
-Weng-Lin + warriors' drone rate, chosen per half-year: 2023H1 beta_warriors=1.5; 2023H2 beta_warriors=3; 2024H1 beta_warriors=3; 2024H2 beta_warriors=2; 2025H1 beta_warriors=2; 2025H2 beta_warriors=2; 2026H1 beta_warriors=3; 2026H2 beta_warriors=3
+drone work, chosen per half-year: 2023H1 b_dwork=0.1; 2023H2 b_dwork=0; 2024H1 b_dwork=0; 2024H2 b_dwork=0; 2025H1 b_dwork=0; 2025H2 b_dwork=0; 2026H1 b_dwork=0; 2026H2 b_dwork=0
 
-Team duty D across rated games: median 0.71; 24% of team-games below 0.6. Warriors' mean drone rate: median 0.53, middle half 0.50–0.57.
+drone work + warriors' time, chosen per half-year: 2023H1 b_dwork=0.1, b_wtime=3; 2023H2 b_dwork=0, b_wtime=3; 2024H1 b_dwork=0, b_wtime=3; 2024H2 b_dwork=0, b_wtime=2; 2025H1 b_dwork=0, b_wtime=2; 2025H2 b_dwork=0, b_wtime=2; 2026H1 b_dwork=0, b_wtime=3; 2026H2 b_dwork=0, b_wtime=3
+
+drone work + drone time + warriors' time, chosen per half-year: 2023H1 b_dwork=0.1, b_dtime=0, b_wtime=4; 2023H2 b_dwork=0.1, b_dtime=1, b_wtime=4; 2024H1 b_dwork=0.1, b_dtime=1, b_wtime=3; 2024H2 b_dwork=0, b_dtime=0, b_wtime=2; 2025H1 b_dwork=0, b_dtime=0, b_wtime=2; 2025H2 b_dwork=0, b_dtime=0, b_wtime=2; 2026H1 b_dwork=0.1, b_dtime=1, b_wtime=3; 2026H2 b_dwork=0.1, b_dtime=1, b_wtime=3
+
+no productive drone (penalty), chosen per half-year: 2023H1 b_duty=0.5, threshold=1.5; 2023H2 b_duty=0.25, threshold=0.5; 2024H1 b_duty=0, threshold=0.5; 2024H2 b_duty=0, threshold=0.5; 2025H1 b_duty=0, threshold=0.5; 2025H2 b_duty=0, threshold=0.5; 2026H1 b_duty=0, threshold=0.5; 2026H2 b_duty=0, threshold=0.5
+
+Designated drone's work: median 3.31, middle half 2.21–4.74. Warriors' time not as a warrior: median 0.54, middle half 0.50–0.58.

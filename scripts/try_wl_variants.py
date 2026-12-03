@@ -24,7 +24,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff, log_loss  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
 from progressive import evaluate  # noqa: E402
@@ -35,7 +35,7 @@ HL = [INF, 2920, 1460, 730]
 
 
 def main() -> None:
-    prod = latest_params()
+    prod = production_params()
     base = {k: [v] for k, v in prod.items()} | {"tau_day": [0, 0.01, 0.03], "legacy_queen_p": [0.0, 0.8, 2.0]}
     raters = [("base", "WengLin", base),
               ("+sw", "WengLin", base | {"sw_credit": SW}),

@@ -1,190 +1,293 @@
 {
  "summary": {
-  "Weng-Lin + drone duty | logged-in": {
+  "warriors' time | logged-in": {
    "n": 2592,
-   "base": 0.865647431206828,
-   "with": 0.865647431206828,
-   "d": 0.0,
-   "lo": 0.0,
-   "hi": 0.0
+   "base": 0.865405676481963,
+   "with": 0.859540193020392,
+   "d": -0.0058654834615709285,
+   "lo": -0.011086210535795402,
+   "hi": -0.0004391618265931397
   },
-  "Weng-Lin + drone duty | tournament": {
-   "n": 10926,
-   "base": 0.8477759272177648,
-   "with": 0.8477759272177648,
-   "d": 0.0,
-   "lo": 0.0,
-   "hi": 0.0
+  "warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8479116271718535,
+   "d": -0.003812527578566582,
+   "lo": -0.005795319029845206,
+   "hi": -0.0017857051266208278
   },
-  "Weng-Lin + drone duty | logged-in, a team with D < 0.6": {
-   "n": 705,
-   "base": 0.8263517785392551,
-   "with": 0.8263517785392551,
-   "d": 0.0,
-   "lo": 0.0,
-   "hi": 0.0
-  },
-  "Weng-Lin + drone duty | tournament, a team with D < 0.6": {
-   "n": 4869,
-   "base": 0.8354521394575335,
-   "with": 0.8354521394575335,
-   "d": 0.0,
-   "lo": 0.0,
-   "hi": 0.0
-  },
-  "Weng-Lin + warriors' drone rate | logged-in": {
+  "drone work | logged-in": {
    "n": 2592,
-   "base": 0.865647431206828,
-   "with": 0.8621787090719929,
-   "d": -0.00346872213483504,
-   "lo": -0.00842486822596699,
-   "hi": 0.0022208485043474237
+   "base": 0.865405676481963,
+   "with": 0.8660848782888145,
+   "d": 0.0006792018068515966,
+   "lo": -0.0006462002229827623,
+   "hi": 0.0022450521214074115
   },
-  "Weng-Lin + warriors' drone rate | tournament": {
-   "n": 10926,
-   "base": 0.8477759272177648,
-   "with": 0.8441866609386597,
-   "d": -0.003589266279105231,
-   "lo": -0.005813173527098088,
-   "hi": -0.001407969689888613
+  "drone work | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8522899526179912,
+   "d": 0.0005657978675712446,
+   "lo": 2.933544940224962e-05,
+   "hi": 0.0011381676958471109
   },
-  "Weng-Lin + warriors' drone rate | logged-in, a team with D < 0.6": {
-   "n": 705,
-   "base": 0.8263517785392551,
-   "with": 0.8251013388754687,
-   "d": -0.0012504396637863682,
-   "lo": -0.010471857365401498,
-   "hi": 0.007014792965974066
+  "drone work + warriors' time | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.859606247089091,
+   "d": -0.005799429392871869,
+   "lo": -0.010917268207016134,
+   "hi": -0.00017831104516247706
   },
-  "Weng-Lin + warriors' drone rate | tournament, a team with D < 0.6": {
-   "n": 4869,
-   "base": 0.8354521394575335,
-   "with": 0.8354741255337793,
-   "d": 2.1986076245805387e-05,
-   "lo": -0.003091040747028824,
-   "hi": 0.0029497224013503706
+  "drone work + warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8483546534119432,
+   "d": -0.0033695013384768984,
+   "lo": -0.005462751565389446,
+   "hi": -0.0013228904236920476
+  },
+  "drone work + drone time + warriors' time | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.8591164306934661,
+   "d": -0.006289245788496705,
+   "lo": -0.011978007165582134,
+   "hi": -0.0002261678770756438
+  },
+  "drone work + drone time + warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8483942071239605,
+   "d": -0.003329947626459523,
+   "lo": -0.005650392521441104,
+   "hi": -0.0010578511345660682
+  },
+  "no productive drone (penalty) | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.8656890484628937,
+   "d": 0.00028337198093080325,
+   "lo": -2.1915142496288555e-06,
+   "hi": 0.0006960752278088031
+  },
+  "no productive drone (penalty) | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.851794926268228,
+   "d": 7.077151780795612e-05,
+   "lo": -0.00012077153797022952,
+   "hi": 0.00035324941545690795
   }
  },
  "chosen": {
-  "Weng-Lin + drone duty": [
+  "warriors' time": [
    {
     "period": "2023H1",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 3
    },
    {
     "period": "2023H2",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 3
    },
    {
     "period": "2024H1",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 3
    },
    {
     "period": "2024H2",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 2
    },
    {
     "period": "2025H1",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 2
    },
    {
     "period": "2025H2",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 2
    },
    {
     "period": "2026H1",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 3
    },
    {
     "period": "2026H2",
-    "beta": 0.0,
-    "threshold": 0.6
+    "b_wtime": 3
    }
   ],
-  "Weng-Lin + warriors' drone rate": [
+  "drone work": [
    {
     "period": "2023H1",
-    "beta_warriors": 1.5
+    "b_dwork": 0.1
    },
    {
     "period": "2023H2",
-    "beta_warriors": 3
+    "b_dwork": 0
    },
    {
     "period": "2024H1",
-    "beta_warriors": 3
+    "b_dwork": 0
    },
    {
     "period": "2024H2",
-    "beta_warriors": 2
+    "b_dwork": 0
    },
    {
     "period": "2025H1",
-    "beta_warriors": 2
+    "b_dwork": 0
    },
    {
     "period": "2025H2",
-    "beta_warriors": 2
+    "b_dwork": 0
    },
    {
     "period": "2026H1",
-    "beta_warriors": 3
+    "b_dwork": 0
    },
    {
     "period": "2026H2",
-    "beta_warriors": 3
+    "b_dwork": 0
+   }
+  ],
+  "drone work + warriors' time": [
+   {
+    "period": "2023H1",
+    "b_dwork": 0.1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2023H2",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H1",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H2",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H1",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H2",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2026H1",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2026H2",
+    "b_dwork": 0,
+    "b_wtime": 3
+   }
+  ],
+  "drone work + drone time + warriors' time": [
+   {
+    "period": "2023H1",
+    "b_dwork": 0.1,
+    "b_dtime": 0,
+    "b_wtime": 4
+   },
+   {
+    "period": "2023H2",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 4
+   },
+   {
+    "period": "2024H1",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H2",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H1",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H2",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2026H1",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2026H2",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   }
+  ],
+  "no productive drone (penalty)": [
+   {
+    "period": "2023H1",
+    "b_duty": 0.5,
+    "threshold": 1.5
+   },
+   {
+    "period": "2023H2",
+    "b_duty": 0.25,
+    "threshold": 0.5
+   },
+   {
+    "period": "2024H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2024H2",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2025H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2025H2",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2026H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2026H2",
+    "b_duty": 0,
+    "threshold": 0.5
    }
   ]
  },
- "duty_hist": [
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  39,
-  252,
-  748,
-  5704,
-  3588,
-  3087,
-  3022,
-  2276,
-  3000,
-  2861,
-  2676,
-  791
- ],
- "warrior_hist": [
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  113,
-  1463,
-  6098,
-  10220,
-  6789,
-  2210,
-  759,
-  326,
-  52,
-  10,
-  4,
-  0,
-  0
- ]
+ "means": {
+  "time": 0.592996114633729,
+  "berries_all": 1.0663476983602052,
+  "snail_px": 107.34967974322193
+ }
 }

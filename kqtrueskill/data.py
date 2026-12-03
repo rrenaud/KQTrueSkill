@@ -121,6 +121,9 @@ class Game:
     blue_queen_p: float = 1.0  # confidence in Team.queen; below 1 only for inferred pre-HiveMind queens
     gold_queen_p: float = 1.0
     first_sw: frozenset[int] = frozenset()  # drones who were their team's first speed warrior (kqtrueskill/roles.py)
+    # team roles from event-log profiles (kqtrueskill/roles.py): blue's then gold's designated drone's
+    # work, its time not as a warrior, and the warriors' mean time not as a warrior; () when unknown
+    roles: tuple[float, ...] = ()
 
     @property
     def duration_s(self) -> float:

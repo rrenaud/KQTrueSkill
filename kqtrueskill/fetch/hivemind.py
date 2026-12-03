@@ -24,7 +24,9 @@ A cached roster or match list is final once fetched at least FINAL_AFTER days af
 tournament's date; until then each run refetches it. Older rosters are also rechecked when the
 site's data check (results/roster_recheck.json) lists their tournament as missing games, so a
 fix made on HiveMind long after the event (a 👑 on the queen's name, a missing player) is
-picked up: up to RECHECK_MAX per run, each at most once every RECHECK_DAYS.
+picked up: up to RECHECK_MAX per run, each at most once every RECHECK_DAYS. A final match
+list is also refetched when a game from the last ACTIVE_DAYS names a match it lacks and was
+played after the list was fetched (leagues add matches for weeks after their start date).
 """
 
 from __future__ import annotations
@@ -332,21 +334,62 @@ def matches_path(c: Cache, tid: int) -> Path:
     return c.dir / "hivemind" / "matches_by_tournament" / f"{tid}.json"
 
 
-def match_targets(c: Cache, tours: dict[int, dict], today: date) -> list[int]:
-    """Tournaments up to today whose match list is missing, not final yet, or live."""
+def _start(g: dict) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(g.get("start_time")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def outdated_match_lists(c: Cache, today: date, log: Log = _log) -> set[int]:
+    """Tournaments whose cached match list was fetched before a game of the last ACTIVE_DAYS that
+    names a match the list lacks (a league adding matches long after its start date, say).
+
+    Each such match's tournament comes from /tournament/match/<id>/ (cache/hivemind/match_by_id)."""
+    known: set[int] = set()
+    for f in (c.dir / "hivemind" / "matches_by_tournament").glob("*.json"):
+        known.update(int(m["id"]) for m in c.load(f) or [] if isinstance(m, dict) and "id" in m)
+    cutoff = datetime.combine(today - timedelta(days=ACTIVE_DAYS), datetime.min.time(), tzinfo=timezone.utc)
+    orphans: dict[int, datetime] = {}  # match id -> latest start of a game naming it
+    for n in reversed(cached_pages(c)):
+        games = (c.load(page_path(c, n)) or {}).get("results", [])
+        starts = [s for s in map(_start, games) if s is not None]
+        if starts and max(starts) < cutoff:
+            break
+        for g in games:
+            mid, st = g.get("tournament_match"), _start(g)
+            if mid and int(mid) not in known and st is not None and st >= cutoff:
+                orphans[int(mid)] = max(st, orphans.get(int(mid), st))
+    out = set()
+    for mid, st in orphans.items():
+        url = f"{API}/tournament/match/{mid}/"
+        m = c.get(c.dir / "hivemind" / "match_by_id" / f"{mid}.json", url, lambda: c.read_json(url))
+        tid = ((m or {}).get("tournament") or {}).get("id")
+        at = c.fetched_at(matches_path(c, int(tid))) if tid else None
+        if tid and (at is None or at < st):
+            out.add(int(tid))
+    log(f"matches: {len(orphans)} matches of recent games are in no cached list; "
+        f"{len(out)} tournaments' lists predate those games")
+    return out
+
+
+def match_targets(c: Cache, tours: dict[int, dict], today: date, log: Log = _log) -> list[int]:
+    """Tournaments up to today whose match list is missing, not final yet, live, or outdated
+    (see outdated_match_lists)."""
+    outdated = outdated_match_lists(c, today, log)
     out = []
     for tid, t in sorted(tours.items()):
         day = day_of(t)
         if day is None or day.year < 2015 or day.date() > today:
             continue
-        if is_live(t, today) or not is_final(c, matches_path(c, tid), day):
+        if is_live(t, today) or tid in outdated or not is_final(c, matches_path(c, tid), day):
             out.append(tid)
     return out
 
 
 def fetch_matches(c: Cache, tours: dict[int, dict], today: date, limit: int | None = None,
                   log: Log = _log) -> list[int]:
-    todo = match_targets(c, tours, today)
+    todo = match_targets(c, tours, today, log)
     todo = todo[:limit] if limit is not None else todo
     log(f"matches: {len(todo)} tournaments to (re)fetch")
     for tid in todo:

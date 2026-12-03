@@ -75,11 +75,17 @@ def _run_config(args: tuple[int, str, dict]) -> np.ndarray:
 def run_grids(jobs: list[tuple[str, dict[str, list], list[Game]]],
               workers: int | None = None) -> list[tuple[list[dict], np.ndarray]]:
     """Progressive predictions for every config of several (rater name, grid, games) jobs:
-    per job, (configs, preds of shape [configs, games]).
+    per job, (configs, preds of shape [configs, games])."""
+    return run_configs([(name, expand_grid(grid), games) for name, grid, games in jobs], workers)
+
+
+def run_configs(jobs: list[tuple[str, list[dict], list[Game]]],
+                workers: int | None = None) -> list[tuple[list[dict], np.ndarray]]:
+    """run_grids for explicit config lists.
 
     Elo and Weng-Lin go through the Rust kernel (kqtrueskill/fast.py) when it is built. All
     other configs share one process pool, longest game stream first, running alongside the kernel."""
-    configs = [expand_grid(grid) for _, grid, _ in jobs]
+    configs = [c for _, c, _ in jobs]
     preds = [np.empty((len(c), len(games))) for c, (_, _, games) in zip(configs, jobs)]
     streams = list({id(games): games for _, _, games in jobs}.values())
     stream_of = {id(games): k for k, games in enumerate(streams)}

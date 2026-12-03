@@ -14,7 +14,7 @@
 # Leave it out (scripts/refresh_all.sh prep fit reports) to refresh offline from the cache.
 # prep turns HiveMind, the API cache, the tournament sheets and the old spreadsheets into the
 # rating stream and ends by writing data/corpus/; it fits nothing. fit grid-searches the raters
-# (scripts/progressive.py, in the Rust kernel) and runs the chosen Weng-Lin once for the exported
+# (scripts/progressive.py, in the Rust kernel) and runs the fixed production Weng-Lin once for the exported
 # ratings and histories. scipy/sklearn are only needed by the benchmark-only RollingLogistic.
 #
 # Fast mode (KQ_HM=slim, or the HiveMind export not on disk): prep reads the slim snapshot
@@ -72,15 +72,18 @@ fit() {
     fi
     step pytest_fit $PY -m pytest -q tests/test_raters.py tests/test_fast.py
     step progressive $PY scripts/progressive.py > results/progressive.log   # grid search -> results/progressive_periods.json
-    step export_ratings $PY scripts/export_ratings.py   # the chosen Weng-Lin over the whole stream -> ratings.json, games.json
+    step export_ratings $PY scripts/export_ratings.py   # production Weng-Lin (fixed settings) over the whole stream -> ratings.json, games.json
     step export_rating_history $PY scripts/export_rating_history.py
+    step export_rank_history $PY scripts/export_rank_history.py   # plausible monthly ranks for the Top 5 over time page
     step export_player_history $PY scripts/export_player_history.py
     step export_matchup_history $PY scripts/export_matchup_history.py
 }
 
 reports() {
     step export_player_stats $PY scripts/export_player_stats.py
+    step export_role_profiles $PY scripts/export_role_profiles.py   # drone profile and its production effect, for player pages
     step export_teams $PY scripts/export_teams.py
+    step export_scene_history $PY scripts/export_scene_history.py   # multi-scene players' home play by quarter, for player pages
     step export_tournament_sheets $PY scripts/export_tournament_sheets.py   # tournament -> Google team sheet links for the site
     step kq50_report $PY scripts/kq50_report.py > /dev/null
     step queen_worklist $PY scripts/queen_worklist.py > results/queen_worklist.log

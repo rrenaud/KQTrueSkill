@@ -42,7 +42,7 @@ John Koutroulakis,0.4225,0.2486,455,250
 Billy Faldo,0.4187,0.2487,429,1050
 Steve Halili,0.4185,0.2489,364,73
 Kayla Grothaus,0.4132,0.2487,422,
-Aaron Tran,0.4070,0.2484,523,
+Aaron Tran,0.4070,0.2484,523,692
 Jorge Hernandez,0.4057,0.2489,378,
 Rishi Khullar,0.3684,0.2493,244,591
 Marian Wu,0.3684,0.2482,597,608
@@ -73,7 +73,7 @@ Richard Chan,0.2630,0.2491,313,1083
 Charles Pratt,0.2594,0.2489,350,
 Jack Salaski,0.2574,0.2492,259,
 DRay Williams,0.2560,0.2492,252,94
-Lex Wilkins,0.2556,0.2495,174,552
+Lex Wilkins,0.2556,0.2495,174,
 Dan Miller,0.2479,0.2494,211,
 John Colby Cook,0.2391,0.2488,397,
 Joe Miller,0.2340,0.2494,195,
@@ -91,7 +91,7 @@ Jenn Gilbert,0.1956,0.2487,424,1515
 Matt Woelfel,0.1947,0.2495,178,2688
 "Matthew ""Arde"" Zwilling",0.1927,0.2492,281,147
 Nick Larsen,0.1842,0.2494,187,
-Dan Shupp,0.1832,0.2492,271,
+Dan Shupp,0.1832,0.2492,271,67
 Karl Nann,0.1809,0.2495,165,2685
 Jesse Sorensen,0.1758,0.2495,182,
 Daphane Love,0.1722,0.2492,270,95
@@ -115,7 +115,7 @@ Nathan Palmer,0.1343,0.2486,452,93
 Quinn Mazure,0.1335,0.2494,204,903
 Andrew Dotson,0.1331,0.2490,327,69
 Jason Mann,0.1330,0.2496,119,10
-Spencer Burton,0.1328,0.2497,106,
+Spencer Burton,0.1328,0.2497,106,1077
 Ryan Palach,0.1303,0.2496,140,157
 Connor Venteicher,0.1300,0.2495,167,258
 Ben Mills,0.1296,0.2491,286,
@@ -139,7 +139,7 @@ Yennhi Vo,0.0869,0.2495,168,3045
 Brian Susman,0.0866,0.2494,202,
 AyLi Burling,0.0850,0.2499,42,
 Kaylee Perkizas,0.0837,0.2495,159,
-Gino Miglio,0.0812,0.2493,187,
+Gino Miglio,0.0812,0.2493,187,81
 Belia Portillo,0.0806,0.2488,413,243
 Andrew Griner,0.0806,0.2487,418,225
 Asher Toback,0.0776,0.2498,73,1622
@@ -189,7 +189,7 @@ Rachel Kryzak,0.0274,0.2497,73,
 Eric W,0.0274,0.2497,73,
 Showtime (Michael F),0.0261,0.2499,26,
 Brett Stilwell,0.0249,0.2498,51,
-Tyler Fordice,0.0248,0.2495,174,
+Tyler Fordice,0.0248,0.2495,174,1764
 Jes,0.0223,0.2499,34,
 Nick Monger,0.0218,0.2488,373,261
 David Pavao,0.0217,0.2499,24,
@@ -338,7 +338,7 @@ Brian Malloy,-0.0137,0.2500,12,
 Ashley,-0.0137,0.2500,9,
 Jenna Reynolds,-0.0141,0.2496,137,
 Mark Nelson,-0.0143,0.2496,128,
-Andrew Seery,-0.0148,0.2498,73,
+Andrew Seery,-0.0148,0.2498,73,1601
 Barry Kidd,-0.0150,0.2498,68,
 Ro Kidd,-0.0150,0.2498,68,
 Evan Ritscher,-0.0151,0.2498,55,
@@ -516,7 +516,7 @@ Brendan Smythe,-0.0384,0.2499,21,
 Alex P - SLC,-0.0384,0.2499,21,
 Sean Brody,-0.0388,0.2500,13,
 Taylor Kope,-0.0389,0.2499,21,1359
-Laurel Relkayg,-0.0389,0.2499,21,
+Laurel Relkayg,-0.0389,0.2499,21,1984
 Gabriel Brown,-0.0392,0.2500,15,
 Robert Miller,-0.0392,0.2500,15,
 Nate Fitzgerald,-0.0392,0.2500,15,
@@ -580,7 +580,7 @@ Jonny Weiss,-0.0480,0.2500,13,
 Josh Kermond,-0.0480,0.2500,13,38
 Josh Raab,-0.0480,0.2500,13,
 Kaylan Ellis,-0.0482,0.2499,34,
-Cute Don,-0.0482,0.2499,47,
+Cute Don,-0.0482,0.2499,47,355
 John Pollard,-0.0489,0.2500,15,
 Stephen G,-0.0490,0.2499,33,
 Kyle DeGoey,-0.0499,0.2499,18,
@@ -695,7 +695,7 @@ Natalie Crawford,-0.0659,0.2499,21,
 Anuhia Reimann,-0.0659,0.2499,21,
 Joseph Galligan,-0.0659,0.2499,21,
 Hunter Hatch,-0.0659,0.2499,21,
-Josh Howlett,-0.0664,0.2498,61,
+Josh Howlett,-0.0664,0.2498,61,1804
 Amanda Norris,-0.0664,0.2497,102,
 Eric Van Kirk,-0.0669,0.2500,16,
 Ryan Lee Toms,-0.0669,0.2499,34,
@@ -759,7 +759,7 @@ San,-0.0804,0.2499,42,
 Michael Ohr,-0.0808,0.2499,25,
 Megan Richards,-0.0809,0.2499,33,
 Sarah Mack,-0.0810,0.2499,32,
-Spencer Kern,-0.0811,0.2495,154,1077
+Spencer Kern,-0.0811,0.2495,154,
 Monica West,-0.0812,0.2499,38,
 Matt Stevenson,-0.0812,0.2499,38,
 Matthew Anderson,-0.0813,0.2499,21,912
@@ -777,7 +777,7 @@ Meagan Schneider,-0.0838,0.2499,28,
 Kaitlyn Pace,-0.0839,0.2499,28,
 Stephen Renfroe,-0.0839,0.2499,28,293
 Hayden Cacace,-0.0840,0.2499,39,
-Eric Clarkson,-0.0843,0.2496,129,13
+Eric Clarkson,-0.0843,0.2496,129,
 Mark Larson,-0.0843,0.2499,38,
 Lyndsy Showers,-0.0844,0.2499,24,
 Haley Sinklair,-0.0844,0.2499,24,

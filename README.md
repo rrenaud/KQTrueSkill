@@ -63,7 +63,7 @@ Positions: 1 = gold queen, 2 = blue queen, odd = gold, even = blue.
   API games, aliases, the old spreadsheets, lineup checks, and finally `data/corpus/`. Fits
   nothing. `KQ_HM=slim scripts/refresh_all.sh prep` runs it from the snapshot.
 - **fit** (+ the Rust kernel `kqfast`): `progressive.py` grid-searches every rater, then the
-  chosen Weng-Lin runs once over the stream for `ratings.json`, `games.json` and the
+  production Weng-Lin (fixed settings, `PRODUCTION` in `kqtrueskill/grids.py`) runs once over the stream for `ratings.json`, `games.json` and the
   histories. Stops if `kqfast` isn't built, unless `KQ_ALLOW_SLOW=1`. The grid search also
   runs from the corpus alone (`KQ_CORPUS=1`).
 - **reports**: player stats, teams, worklists, KQ50, the dashboard JSON.
@@ -112,6 +112,21 @@ curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path 
 cd fast && PATH=~/.cargo/bin:$PATH VIRTUAL_ENV=~/envs/pytorch ~/envs/pytorch/bin/maturin develop --release
 ```
 
+## Production settings
+
+The published ratings use one fixed Weng-Lin configuration, `PRODUCTION` in `kqtrueskill/grids.py`
+(`sigma0` 0.5, `sigma0_queen` 0.5, `tau` 0, `tau_day` 0, queen weight 2, `k_side` 0.01,
+`legacy_queen_p` 0.8, no decay, `b_wtime` 2), not the latest half-year's grid choice. The loss
+surface is flat: forcing any single value moves 2023+ log loss by under 0.002 bits, except a few
+values that are clearly worse and were pruned from the grid. Re-choosing every half-year picked
+queen weights 1-4 and `sigma0_queen` 0.25-1 with no pattern. Frozen over 2023+, the fixed settings
+score the same as re-choosing: +0.0005 [-0.0042, +0.0052] on logged-in games and -0.0002
+[-0.0027, +0.0023] on tournament games. Fixed settings also keep ratings from shifting between
+refreshes for reasons unrelated to games. `progressive.py` scores them as
+"Weng-Lin, production (fixed)" next to the tuned rater. Change them only for a gain beyond the
+confidence interval. Evidence: `results/hparam_profile.md` (`scripts/hparam_profile.py`); modeling
+breaks and COVID didn't help either (`results/breaks_and_covid.md`).
+
 ## First results (2026-11-26)
 
 Test window: 1,293 games, 187 sessions. Log loss in nats (this early benchmark predates the switch to bits; current reports use bits, where a coin flip scores 1); lower is better.
@@ -128,7 +143,8 @@ Test window: 1,293 games, 187 sessions. Log loss in nats (this early benchmark p
 - The queen/drone split helps: −0.011 [−0.021, −0.001] for Elo, −0.005 [−0.013, +0.004]
   for Weng-Lin (paired, 95% CI).
 - Queens dominate team strength. Tuned Elo moves queen ratings ~4× faster than drone
-  ratings (k 0.15 vs 0.035), and tuned Weng-Lin weights the queen 4× in the team sum.
+  ratings (k 0.15 vs 0.035). (This early run also picked a 4× queen weight for Weng-Lin; later
+  sweeps show any weight from 0.5 to 4 scores the same, see `results/queen_weight_sweep.md`.)
 - Elo and Weng-Lin (split) are tied: −0.0001 [−0.0035, +0.0033].
 - Side advantage is negligible (blue 50.5%); per-map side terms don't help.
 - The rolling logistic model is clearly worse (+0.027 vs Weng-Lin), probably because a
@@ -143,13 +159,27 @@ tournament date. Then it fills each queen from that game's logins, the team's us
 the event, a crown on the signup sheet (`kq_tournament_sheets/sheets`), or the roster
 member with by far the most queen games. Drones come from the remaining roster.
 Of 36,821 tournament games, 33,088 match one tournament and 9,769 get a full lineup.
+Unlinked roster names ("Rob", "Ian") are tied to accounts with care, since first names repeat across
+scenes: a player who logged in for the team under a fitting name takes the entry; otherwise the
+one matching account from the team's scene at the time (its linked players' majority, else the host's) does,
+and a common name whose only exact match plays in another scene stays unlinked (a name only one
+account has, like "Asher", still links). A name-only link to someone who logged in for another
+team at that tournament, never this one, is undone. Signup-sheet 👑s match short names ("👑 Josh"
+for JoshB) by the teammates listed next to them.
+Scenes change as people move: `kqtrueskill/scenes.py` tracks each player's home scene quarter by
+quarter from where they log in to play (cabinet scenes, local events; majors are travel), slow to
+change (a new home must hold two quarters, or one when it matches the player's HiveMind scene; a
+home unconfirmed for two years gives way to the HiveMind scene). Signup-sheet scene columns are
+never read, since people put joke scenes there; HiveMind sign-up scene codes only place a player
+with no home play when two agree. Player pages show earlier scenes (`scene_history` in ratings.json).
 On logged-in tournament games with their logins hidden, 98.4% of inferred queens and
 92.5% of inferred drones are right (`scripts/validate_inference.py`).
 
 The site's **Data check** pages (`data-check.html`, `tournaments/<id>-check.html`, from
 `scripts/export_data_check.py`) explain each tournament's missing games in plain language for
 organizers and players: which queen rule failed for each team and why, the likely queen, and
-the fix (a 👑 on the queen's HiveMind roster name, or a `data/known_queens.csv` line). The fetch
+the fix (a 👑 on the queen's HiveMind roster name, or a `data/known_queens.csv` line; when a roster
+lists subs who sat out, a `data/known_lineups.csv` entry naming who played each day). The fetch
 rechecks the rosters of flagged tournaments (`results/roster_recheck.json`, up to 60 per run, each
 weekly), so a fix made on HiveMind is picked up on the next refresh. Signup sheets aren't
 re-downloaded automatically (Google returns 410 to scripted exports from prune), so a 👑 added to a
