@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import bisect
 import csv
+import json
 import math
 import re
 from collections import defaultdict
@@ -665,8 +666,35 @@ def pick_fixes(key: str) -> dict:
     path = Path("data/draft_pick_matches.csv")
     if not path.exists():
         return {}
-    return {_compact(r["player"]): int(r["user_id"]) for r in csv.DictReader(open(path))
-            if r["key"] == key and r["user_id"].strip().lstrip("-").isdigit()}
+    return {_compact(r["player"]): int(r["user_id"]) if r["user_id"].strip().lstrip("-").isdigit() else None
+            for r in csv.DictReader(open(path)) if r["key"] == key}
+
+
+def _surname_fits(player: str, pid: int, known: dict) -> bool:
+    """A loose (first-name) match is kept only if a known name for `pid` agrees with the sheet's surname as far as both
+    go: "Jason Galginaitis" fits "Jason G", "Jason Mann" doesn't fit "Jason G". Single-word sheet names always fit."""
+    ws = re.sub(r"[^a-z0-9 ]", " ", player.lower()).split()
+    if len(ws) < 2:
+        return True
+    for n in known.get(pid, ()):
+        nw = re.sub(r"[^a-z0-9 ]", " ", n.lower()).split()
+        if len(nw) > 1 and (nw[1].startswith(ws[1]) or ws[1].startswith(nw[1])):
+            return True
+    return False
+
+
+_KNOWN: dict[int, set] = {}
+
+
+def known_names() -> dict:
+    """Every name a player is known by: current names (results/ratings.json) and aliases (results/aliases.json)."""
+    if not _KNOWN:
+        for p in json.load(open("results/ratings.json"))["players"]:
+            _KNOWN.setdefault(p["id"], set()).add(p["name"])
+        if Path("results/aliases.json").exists():
+            for a in json.load(open("results/aliases.json")):
+                _KNOWN.setdefault(a["id"], set()).update(x["name"] for x in a["aliases"])
+    return _KNOWN
 
 
 def load_drafts(path: Path = Path("data/draft_tournaments.csv")) -> list[dict]:
@@ -761,7 +789,14 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
             by_cap = defaultdict(list)
             fixes = pick_fixes(dr["key"])
             for r in rows:
-                pid = int(float(r["id"])) if r["id"] else fixes.get(_compact(r["player"]))
+                key_ = _compact(r["player"])
+                if key_ in fixes:  # a hand fix wins over the sheet's own match
+                    pid = fixes[key_]
+                else:
+                    pid = int(float(r["id"])) if r["id"] else None
+                    # the sheet's matcher guessed some first names among several players: keep a guess only if the surname fits
+                    if pid is not None and "ambiguous" in r.get("match", "") and not _surname_fits(r["player"], pid, known_names()):
+                        pid = None
                 by_cap[r["captain"]].append((r, pid))
                 if r["is_captain"] != "1" and r["pick"]:
                     picks.append((int(float(r["pick"])), int(r["round"]), r["captain"], r["player"], pid))
