@@ -1,0 +1,4032 @@
+[
+{
+"id": "split:158",
+"kind": "split",
+"score": 3.81,
+"account": {
+"id": 158,
+"name": "J",
+"home": "CHI",
+"n": 21,
+"queen": 0.0,
+"names": [
+"j",
+"j sisk"
+]
+},
+"cut": 0.07,
+"sides": [
+[
+{
+"label": "KQ 40 - Middle Age, Middle Rage / The Boopbonic Plague",
+"date": "2024-06-21",
+"scene": "CHI",
+"as_name": "j",
+"how": "account"
+},
+{
+"label": "MN Gate Fair 2024 / Incornito",
+"date": "2024-08-24",
+"scene": "MPLS",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "Hive City Classic 5 - 2025 / Nerd Cluster",
+"date": "2025-02-22",
+"scene": "SFL",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "KQ 45 / Smooth Sack",
+"date": "2025-06-28",
+"scene": "CHI",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "Killer Queen and Friends 4 / Oops! Wrong roles",
+"date": "2025-10-09",
+"scene": "BMOR",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "MN Gate Fair 2026 - Bumble Slam / Cab Rats",
+"date": "2026-08-29",
+"scene": "MPLS",
+"as_name": "j",
+"how": "account"
+},
+{
+"label": "KQ MPLS Fall League 2026 (Season 5) / Connor's Team",
+"date": "2026-10-25",
+"scene": "MPLS",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "KQ50 / Cab Rats",
+"date": "2026-11-07",
+"scene": "CHI",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "Queens Gone Wild 2019 / Drinking Required",
+"date": "2019-02-09",
+"scene": "SFL",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "The Buds and the Bees / Smoking a J",
+"date": "2019-04-20",
+"scene": "MAD",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "KQ30 / Shots Fired",
+"date": "2019-06-30",
+"scene": "CHI",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "MN Gate Fair 2 / Reeeeeeee",
+"date": "2019-08-26",
+"scene": "MPLS",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+}
+],
+[
+{
+"label": "MN Gate Fair 2025 / No Vacancy",
+"date": "2025-08-23",
+"scene": "MPLS",
+"as_name": "j sisk",
+"how": "account"
+},
+{
+"label": "KQ20 / Oh, You Betcha!",
+"date": "2017-06-24",
+"scene": "CHI",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "Bumblebash 2 / Salve Pszczoły",
+"date": "2017-10-06",
+"scene": "PDX",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "Cactus Clash 1 / Fons Pszczoly",
+"date": "2018-02-03",
+"scene": "PHX",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "KQ25 / Goats",
+"date": "2018-06-23",
+"scene": "CHI",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "MN Gate Fair 1 / Purple Reign",
+"date": "2018-08-25",
+"scene": "MPLS",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+},
+{
+"label": "Bumblebash 3 / Purple Reign",
+"date": "2018-10-20",
+"scene": "PDX",
+"as_name": "j sisk",
+"how": "legacy:full name + scene + 3 teammates"
+}
+]
+]
+},
+{
+"id": "entry:1844:hm:6066",
+"kind": "entry",
+"score": 3.5,
+"account": {
+"id": 1844,
+"name": "Dani",
+"home": "JAX",
+"n": 6,
+"queen": 0.0,
+"names": [
+"dani"
+]
+},
+"team": {
+"key": "hm:6066",
+"label": "HCC Monday Draft / Ram [Dani, Jose, Joyce, Wyatt]",
+"date": "2026-02-23",
+"scene": "SFL",
+"as_name": "dani",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 973,
+"name": "Sheep Man 🐏💿🌈",
+"role": "Q",
+"knows": false
+},
+{
+"id": 551,
+"name": "Jose Velasco",
+"role": "",
+"knows": false
+},
+{
+"id": 505,
+"name": "Joyce",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 7,
+"name": "Von Ghoul",
+"home": "BMOR",
+"n": 40,
+"queen": 0.22,
+"names": [
+"dan",
+"dan phl",
+"shtone cold shteve asian",
+"vampire ghoul",
+"von ghoul"
+],
+"knows": 0.67
+}
+]
+},
+{
+"id": "entry:1007:hm:3381",
+"kind": "entry",
+"score": 3.3,
+"account": {
+"id": 1007,
+"name": "Chris",
+"home": "DFW",
+"n": 2,
+"queen": null,
+"names": [
+"chris"
+]
+},
+"team": {
+"key": "hm:3381",
+"label": "Assassination City Roller Derby Takeover / UKillLele",
+"date": "2024-08-23",
+"scene": "DFW",
+"as_name": "chris",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1690,
+"name": "UKillLele",
+"role": "",
+"knows": false
+},
+{
+"id": 1008,
+"name": "Stormwooper",
+"role": "Q",
+"knows": false
+},
+{
+"id": 1691,
+"name": "Doc Slaughter",
+"role": "",
+"knows": false
+},
+{
+"id": 379,
+"name": "Jerry Garcia",
+"role": "",
+"knows": false
+},
+{
+"id": 382,
+"name": "Lincoln’s Dad",
+"role": "",
+"knows": false
+},
+{
+"id": 937,
+"name": "GRIMora",
+"role": "",
+"knows": false
+},
+{
+"id": 336,
+"name": "Randmman13",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 213,
+"name": "Chris Delp",
+"home": "DFW",
+"n": 172,
+"queen": 0.18,
+"names": [
+"chris delp"
+],
+"knows": 1.0
+}
+]
+},
+{
+"id": "entry:1007:hm:6333",
+"kind": "entry",
+"score": 3.3,
+"account": {
+"id": 1007,
+"name": "Chris",
+"home": "DFW",
+"n": 2,
+"queen": null,
+"names": [
+"chris"
+]
+},
+"team": {
+"key": "hm:6333",
+"label": "Tuesday Taps 91 / KT",
+"date": "2026-04-28",
+"scene": "DFW",
+"as_name": "chris",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 456,
+"name": "KT",
+"role": "Q",
+"knows": false
+},
+{
+"id": 950,
+"name": "Xanther",
+"role": "",
+"knows": false
+},
+{
+"id": 1880,
+"name": "DairBair",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 213,
+"name": "Chris Delp",
+"home": "DFW",
+"n": 172,
+"queen": 0.18,
+"names": [
+"chris delp"
+],
+"knows": 1.0
+}
+]
+},
+{
+"id": "clash:318:242",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 318,
+"name": "Eduardo",
+"home": "DFW",
+"n": 97,
+"queen": 0.43,
+"names": [
+"eduardo",
+"eduardo martinez",
+"edurd0 mrtine"
+]
+},
+"event": "FPKQL Nikita Cup (Season 8)",
+"teams": [
+{
+"key": "hm:1700",
+"label": "FPKQL Nikita Cup (Season 8) / Take It Beezy",
+"date": "2023-08-20",
+"scene": "DFW",
+"as_name": "eduardo",
+"how": "login",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 304,
+"name": "Captain Eric",
+"role": "Q",
+"knows": true
+},
+{
+"id": 273,
+"name": "¿oɹᴉɯɐɹ",
+"role": "",
+"knows": true
+},
+{
+"id": 299,
+"name": "Go 'Way...Baitin'",
+"role": "",
+"knows": true
+},
+{
+"id": 403,
+"name": "honeybree",
+"role": "",
+"knows": true
+},
+{
+"id": 1280,
+"name": "Wyatt Shadowfang",
+"role": "",
+"knows": false
+},
+{
+"id": 957,
+"name": "Techman",
+"role": "",
+"knows": true
+},
+{
+"id": 458,
+"name": "Mollifera",
+"role": "",
+"knows": true
+},
+{
+"id": 956,
+"name": "Vispa",
+"role": "",
+"knows": true
+}
+]
+},
+{
+"key": "hm:1699",
+"label": "FPKQL Nikita Cup (Season 8) / The Wanna Bees",
+"date": "2023-08-20",
+"scene": "DFW",
+"as_name": "eduardo",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 294,
+"name": "Rosalinda",
+"role": "Q",
+"knows": true
+},
+{
+"id": 1331,
+"name": "Fritz",
+"role": "",
+"knows": true
+},
+{
+"id": 368,
+"name": "OBDre🦁👑",
+"role": "",
+"knows": true
+},
+{
+"id": 213,
+"name": "Chris Delp",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:69:41",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 69,
+"name": "Dotson ",
+"home": "SF",
+"n": 25,
+"queen": 0.28,
+"names": [
+"andrew",
+"dotson",
+"drew",
+"drew sf"
+]
+},
+"event": "KQSF Retreat 2022",
+"teams": [
+{
+"key": "hm:220",
+"label": "KQSF Retreat 2022 / Jesus Chroist",
+"date": "2022-07-15",
+"scene": "SF",
+"as_name": "drew",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 94,
+"name": "㊙️ DRay 😪",
+"role": "Q",
+"knows": true
+},
+{
+"id": 70,
+"name": "Keoni",
+"role": "",
+"knows": false
+},
+{
+"id": 67,
+"name": "Dangief",
+"role": "",
+"knows": true
+},
+{
+"id": 79,
+"name": "Kendra K",
+"role": "",
+"knows": true
+}
+]
+},
+{
+"key": "hm:222",
+"label": "KQSF Retreat 2022 / Need a Friend",
+"date": "2022-07-15",
+"scene": "SF",
+"as_name": "dotson",
+"how": "login",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 82,
+"name": "Rob Neuhaus 🍑🐌😬",
+"role": "Q",
+"knows": false
+},
+{
+"id": 71,
+"name": "Ben",
+"role": "",
+"knows": true
+},
+{
+"id": 61,
+"name": "Felix Yuan",
+"role": "",
+"knows": true
+},
+{
+"id": 76,
+"name": "Matthew 🐶",
+"role": "",
+"knows": true
+},
+{
+"id": 428,
+"name": "Jasmine Deng",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:608:111",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 608,
+"name": "BerryInn",
+"home": "NYC",
+"n": 100,
+"queen": 0.0,
+"names": [
+"berryinn",
+"maid marian lol",
+"marian"
+]
+},
+"event": "Wonderville February BYOT",
+"teams": [
+{
+"key": "hm:631",
+"label": "Wonderville February BYOT / Edward 40hands",
+"date": "2023-02-04",
+"scene": "NYC",
+"as_name": "berryinn",
+"how": "login",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 617,
+"name": "maddawg",
+"role": "Q",
+"knows": true
+},
+{
+"id": 637,
+"name": "ColetteMonAmour",
+"role": "",
+"knows": false
+},
+{
+"id": 1064,
+"name": "hp",
+"role": "",
+"knows": true
+},
+{
+"id": 855,
+"name": "Jack",
+"role": "",
+"knows": false
+}
+]
+},
+{
+"key": "hm:629",
+"label": "Wonderville February BYOT / Weird Worm",
+"date": "2023-02-04",
+"scene": "NYC",
+"as_name": "marian",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 247,
+"name": "Sam",
+"role": "Q",
+"knows": true
+},
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": true
+},
+{
+"id": 95,
+"name": "DAPH",
+"role": "",
+"knows": true
+},
+{
+"id": 1083,
+"name": "Richard Chan",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:608:906",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 608,
+"name": "BerryInn",
+"home": "NYC",
+"n": 100,
+"queen": 0.0,
+"names": [
+"berryinn",
+"maid marian lol",
+"marian"
+]
+},
+"event": "April 2026 BYOT",
+"teams": [
+{
+"key": "hm:6229",
+"label": "April 2026 BYOT / 🅱️",
+"date": "2026-04-04",
+"scene": "NYC",
+"as_name": "marian",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1050,
+"name": "Billy",
+"role": "Q",
+"knows": true
+},
+{
+"id": 1859,
+"name": "Cots",
+"role": "",
+"knows": true
+},
+{
+"id": 1443,
+"name": "Leo",
+"role": "",
+"knows": true
+},
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": true
+}
+]
+},
+{
+"key": "hm:6229",
+"label": "April 2026 BYOT / 🤜🤛",
+"date": "2026-04-04",
+"scene": "NYC",
+"as_name": "marian",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 617,
+"name": "maddawg",
+"role": "Q",
+"knows": true
+},
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": true
+},
+{
+"id": 1083,
+"name": "Richard Chan",
+"role": "",
+"knows": true
+},
+{
+"id": 254,
+"name": "Wyatt Yeong",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:3:906",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 3,
+"name": "tyler13",
+"home": "NYC",
+"n": 63,
+"queen": 0.15,
+"names": [
+"sir tyler of house moloney",
+"tyler",
+"tyler moloney",
+"tyler13"
+]
+},
+"event": "April 2026 BYOT",
+"teams": [
+{
+"key": "hm:6229",
+"label": "April 2026 BYOT / 🅱️",
+"date": "2026-04-04",
+"scene": "NYC",
+"as_name": "tyler",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1050,
+"name": "Billy",
+"role": "Q",
+"knows": true
+},
+{
+"id": 1859,
+"name": "Cots",
+"role": "",
+"knows": true
+},
+{
+"id": 1443,
+"name": "Leo",
+"role": "",
+"knows": true
+},
+{
+"id": 608,
+"name": "BerryInn",
+"role": "",
+"knows": true
+}
+]
+},
+{
+"key": "hm:6229",
+"label": "April 2026 BYOT / 🤜🤛",
+"date": "2026-04-04",
+"scene": "NYC",
+"as_name": "tyler",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 617,
+"name": "maddawg",
+"role": "Q",
+"knows": true
+},
+{
+"id": 608,
+"name": "BerryInn",
+"role": "",
+"knows": true
+},
+{
+"id": 1083,
+"name": "Richard Chan",
+"role": "",
+"knows": true
+},
+{
+"id": 254,
+"name": "Wyatt Yeong",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:1601:390",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 1601,
+"name": "Andrew I",
+"home": "PDX",
+"n": 60,
+"queen": 0.0,
+"names": [
+"andrew i",
+"captainfunny"
+]
+},
+"event": "June '24 Mixer",
+"teams": [
+{
+"key": "hm:2948",
+"label": "June '24 Mixer / Bueno's Team",
+"date": "2024-06-03",
+"scene": "PDX",
+"as_name": "andrew i",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 387,
+"name": "✨Alacrity 🎀 ✨",
+"role": "Q",
+"knows": true
+},
+{
+"id": 266,
+"name": "Lexi 🍑",
+"role": "",
+"knows": true
+},
+{
+"id": 156,
+"name": "Dylan Lee ⭐️",
+"role": "",
+"knows": true
+},
+{
+"id": 277,
+"name": "Bueno",
+"role": "",
+"knows": true
+}
+]
+},
+{
+"key": "hm:2945",
+"label": "June '24 Mixer / Mel B's Team",
+"date": "2024-06-03",
+"scene": "PDX",
+"as_name": "andrew i",
+"how": "login",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 265,
+"name": "Mel B",
+"role": "Q",
+"knows": true
+},
+{
+"id": 725,
+"name": "Julie",
+"role": "",
+"knows": true
+},
+{
+"id": 137,
+"name": "Javan",
+"role": "",
+"knows": true
+},
+{
+"id": 1061,
+"name": "Jay Steckey",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "clash:756:733",
+"kind": "clash",
+"score": 3.0,
+"account": {
+"id": 756,
+"name": "Jen B",
+"home": "PDX",
+"n": 10,
+"queen": 0.0,
+"names": [
+"jen b"
+]
+},
+"event": "August '25 CC",
+"teams": [
+{
+"key": "hm:5294",
+"label": "August '25 CC / Yo soy Gabba Gabba!",
+"date": "2025-08-17",
+"scene": "PDX",
+"as_name": "jen",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 163,
+"name": "Imandra 💋🖕",
+"role": "Q",
+"knows": true
+},
+{
+"id": 1061,
+"name": "Jay Steckey",
+"role": "",
+"knows": false
+},
+{
+"id": 437,
+"name": "Lev",
+"role": "",
+"knows": true
+},
+{
+"id": 883,
+"name": "Gab",
+"role": "",
+"knows": false
+}
+]
+},
+{
+"key": "hm:5301",
+"label": "August '25 CC / A Ragtag Volunteer Army in Need of a Shower",
+"date": "2025-08-17",
+"scene": "PDX",
+"as_name": "jen b",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 237,
+"name": "Kevin J 🩺",
+"role": "Q",
+"knows": true
+},
+{
+"id": 2020,
+"name": "Ronnie",
+"role": "",
+"knows": false
+},
+{
+"id": 755,
+"name": "David Boring",
+"role": "",
+"knows": true
+}
+]
+}
+]
+},
+{
+"id": "entry:82:hm:632",
+"kind": "entry",
+"score": 3.0,
+"account": {
+"id": 82,
+"name": "Rob Neuhaus 🍑🐌😬",
+"home": "SF",
+"n": 52,
+"queen": 0.45,
+"names": [
+"rob neuhaus",
+"robert neuhaus"
+]
+},
+"team": {
+"key": "hm:632",
+"label": "Wonderville February BYOT / Need a Noob!",
+"date": "2023-02-04",
+"scene": "NYC",
+"as_name": "rob",
+"how": "alias",
+"entry_scene": null,
+"role": "queen",
+"mates": [
+{
+"id": 848,
+"name": "Alice",
+"role": "",
+"knows": false
+},
+{
+"id": 472,
+"name": "Prashant",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 592,
+"name": "Robe guy",
+"home": "PDX",
+"n": 69,
+"queen": 0.33,
+"names": [
+"ian von doom",
+"microbe guy",
+"robe guy",
+"robespierre"
+],
+"knows": 0.5
+}
+]
+},
+{
+"id": "entry:1331:hm:2628",
+"kind": "entry",
+"score": 2.55,
+"account": {
+"id": 1331,
+"name": "Fritz",
+"home": "DFW",
+"n": 40,
+"queen": 0.23,
+"names": [
+"fritz"
+]
+},
+"team": {
+"key": "hm:2628",
+"label": "Total BeeClipse / Damn, sun",
+"date": "2024-04-05",
+"scene": "DFW",
+"as_name": "sam",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 2,
+"name": "Blue Chris",
+"role": "Q",
+"knows": false
+},
+{
+"id": 305,
+"name": "Mark",
+"role": "",
+"knows": false
+},
+{
+"id": 81,
+"name": "Gino",
+"role": "",
+"knows": false
+},
+{
+"id": 107,
+"name": "Ryan Piaget",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 19,
+"name": "Sam",
+"home": "SF",
+"n": 45,
+"queen": 0.0,
+"names": [
+"chocobo sam",
+"sam"
+],
+"knows": 0.75
+},
+{
+"id": 247,
+"name": "Sam",
+"home": "NYC",
+"n": 28,
+"queen": 0.85,
+"names": [
+"sam",
+"sam beckman",
+"samo"
+],
+"knows": 0.5
+},
+{
+"id": 1358,
+"name": "Sam🦑",
+"home": "PDX",
+"n": 7,
+"queen": 0.0,
+"names": [
+"sam"
+],
+"knows": 0.25
+}
+]
+},
+{
+"id": "entry:1515:hm:2381",
+"kind": "entry",
+"score": 2.55,
+"account": {
+"id": 1515,
+"name": "Jenn",
+"home": "PDX",
+"n": 22,
+"queen": 0.0,
+"names": [
+"jenn"
+]
+},
+"team": {
+"key": "hm:2381",
+"label": "February '24 CC / 69 days until 4/20",
+"date": "2024-02-11",
+"scene": "PDX",
+"as_name": "jenn",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 265,
+"name": "Mel B",
+"role": "Q",
+"knows": false
+},
+{
+"id": 552,
+"name": "Lex 🤘💀",
+"role": "",
+"knows": false
+},
+{
+"id": 1104,
+"name": "&i",
+"role": "",
+"knows": false
+},
+{
+"id": 1094,
+"name": "Roylito",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 756,
+"name": "Jen B",
+"home": "PDX",
+"n": 10,
+"queen": 0.0,
+"names": [
+"jen b"
+],
+"knows": 0.75
+}
+]
+},
+{
+"id": "entry:78:hm:5633",
+"kind": "entry",
+"score": 2.5,
+"account": {
+"id": 78,
+"name": "Chrisk",
+"home": "SEA",
+"n": 6,
+"queen": 0.0,
+"names": [
+"chris k",
+"chrisk"
+]
+},
+"team": {
+"key": "hm:5633",
+"label": "Halloweve - 4Bs 2025 / Ghosted All Year",
+"date": "2025-10-30",
+"scene": "SEA",
+"as_name": "chrisk",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 543,
+"name": "Taylor",
+"role": "",
+"knows": false
+},
+{
+"id": 2423,
+"name": "Trevor",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 699,
+"name": "Red Chris",
+"home": "PDX",
+"n": 45,
+"queen": 0.0,
+"names": [
+"chris",
+"red chris"
+],
+"knows": 0.5
+}
+]
+},
+{
+"id": "entry:715:old:BBrawl4:This Gate Was Made For Me",
+"kind": "entry",
+"score": 2.3,
+"account": {
+"id": 715,
+"name": "David",
+"home": "BMOR",
+"n": 4,
+"queen": null,
+"names": [
+"david"
+]
+},
+"team": {
+"key": "old:BBrawl4:This Gate Was Made For Me",
+"label": "Baltimore Brawl 4 / This Gate Was Made For Me",
+"date": "2019-09-06",
+"scene": "BMOR",
+"as_name": "david tien",
+"how": "legacy:full name + scene + 2 teammates",
+"entry_scene": "BMOR",
+"role": null,
+"mates": [
+{
+"id": 39,
+"name": "Sejo",
+"role": "",
+"knows": false
+},
+{
+"id": 14,
+"name": "Chris Preisinger",
+"role": "",
+"knows": false
+},
+{
+"id": 119,
+"name": "Michael",
+"role": "",
+"knows": true
+}
+]
+},
+"knows": 0.33,
+"rivals": [
+{
+"id": 126,
+"name": "David t",
+"home": "BMOR",
+"n": 4,
+"queen": null,
+"names": [
+"david t"
+],
+"knows": 1.0
+}
+]
+},
+{
+"id": "entry:141:hm:6714",
+"kind": "entry",
+"score": 2.25,
+"account": {
+"id": 141,
+"name": "Sam Tregillus",
+"home": "BMOR",
+"n": 18,
+"queen": 0.2,
+"names": [
+"sam tregillus"
+]
+},
+"team": {
+"key": "hm:6714",
+"label": "CampKQ 2026 / Sam's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "sam",
+"how": "alias",
+"entry_scene": "DEN",
+"role": "queen",
+"mates": [
+{
+"id": 725,
+"name": "Julie",
+"role": "",
+"knows": false
+},
+{
+"id": 456,
+"name": "KT",
+"role": "",
+"knows": false
+},
+{
+"id": 164,
+"name": "Nick",
+"role": "",
+"knows": false
+},
+{
+"id": 2301,
+"name": "Belle 🦄",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 729,
+"name": "SAMARUS",
+"home": "DFW",
+"n": 4,
+"queen": 0.0,
+"names": [
+"samarus"
+],
+"knows": 0.25
+}
+]
+},
+{
+"id": "entry:578:hm:2822",
+"kind": "entry",
+"score": 1.8,
+"account": {
+"id": 578,
+"name": "Meowlanie",
+"home": "PDX",
+"n": 47,
+"queen": 0.08,
+"names": [
+"mellie",
+"meowlanie",
+"my names dylan lee"
+]
+},
+"team": {
+"key": "hm:2822",
+"label": "May '24 CC / Escarhoes",
+"date": "2024-05-12",
+"scene": "PDX",
+"as_name": "mellie",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 163,
+"name": "Imandra 💋🖕",
+"role": "Q",
+"knows": true
+},
+{
+"id": 137,
+"name": "Javan",
+"role": "",
+"knows": true
+},
+{
+"id": 1399,
+"name": "Mat",
+"role": "",
+"knows": false
+},
+{
+"id": 1094,
+"name": "Roylito",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.5,
+"rivals": [
+{
+"id": 265,
+"name": "Mel B",
+"home": "PDX",
+"n": 165,
+"queen": 0.28,
+"names": [
+"mel",
+"mel b",
+"melinoe the blessed"
+],
+"knows": 1.0
+}
+]
+},
+{
+"id": "entry:1045:hm:2924",
+"kind": "entry",
+"score": 1.8,
+"account": {
+"id": 1045,
+"name": "Alex Panait",
+"home": "NYC",
+"n": 16,
+"queen": 0.0,
+"names": [
+"alex panait"
+]
+},
+"team": {
+"key": "hm:2924",
+"label": "Wonderville June 2024 BYOT / JL Paradox",
+"date": "2024-06-01",
+"scene": "NYC",
+"as_name": "alex",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 886,
+"name": "🖤💀 Dark Sky 💀🖤",
+"role": "Q",
+"knows": false
+},
+{
+"id": 1214,
+"name": "Tony",
+"role": "",
+"knows": false
+},
+{
+"id": 1078,
+"name": "callison",
+"role": "",
+"knows": false
+},
+{
+"id": 97,
+"name": "DVDA",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 306,
+"name": "alex",
+"home": "SLC",
+"n": 20,
+"queen": 0.0,
+"names": [
+"alex"
+],
+"knows": 0.5
+},
+{
+"id": 201,
+"name": "Alex Hogan",
+"home": "CHI",
+"n": 37,
+"queen": 0.88,
+"names": [
+"alex",
+"alex hogan"
+],
+"knows": 0.5
+},
+{
+"id": 1859,
+"name": "Cots",
+"home": "PHL",
+"n": 11,
+"queen": 0.14,
+"names": [
+"alex cots",
+"cots"
+],
+"knows": 0.25
+}
+]
+},
+{
+"id": "entry:1026:hm:6123",
+"kind": "entry",
+"score": 1.8,
+"account": {
+"id": 1026,
+"name": "Brian McFadden",
+"home": "NYC",
+"n": 17,
+"queen": 0.08,
+"names": [
+"brian mcfadden"
+]
+},
+"team": {
+"key": "hm:6123",
+"label": "March 2026 BYOT / XY till we die",
+"date": "2026-03-07",
+"scene": "NYC",
+"as_name": "brian",
+"how": "name",
+"entry_scene": null,
+"role": "queen",
+"mates": [
+{
+"id": 81,
+"name": "Gino",
+"role": "",
+"knows": false
+},
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": false
+},
+{
+"id": 1533,
+"name": "marnie milky",
+"role": "",
+"knows": true
+},
+{
+"id": 2704,
+"name": "Miles",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.25,
+"rivals": [
+{
+"id": 192,
+"name": "Brian Aston",
+"home": "SFL",
+"n": 41,
+"queen": 0.05,
+"names": [
+"brian aston"
+],
+"knows": 0.75
+}
+]
+},
+{
+"id": "entry:388:hm:2315",
+"kind": "entry",
+"score": 1.8,
+"account": {
+"id": 388,
+"name": "Matt Martinez",
+"home": "SFL",
+"n": 2,
+"queen": null,
+"names": [
+"galaga gregg",
+"matt martinez"
+]
+},
+"team": {
+"key": "hm:2315",
+"label": "Killer Heat 27 / Team Jason",
+"date": "2024-01-27",
+"scene": "SFL",
+"as_name": "matt",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 819,
+"name": "Jason",
+"role": "Q",
+"knows": false
+},
+{
+"id": 188,
+"name": "Jabin",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 162,
+"name": "Matt A",
+"home": "PDX",
+"n": 118,
+"queen": 0.0,
+"names": [
+"matt a",
+"matt a pdx"
+],
+"knows": 0.5
+}
+]
+},
+{
+"id": "entry:974:hm:5518",
+"kind": "entry",
+"score": 1.8,
+"account": {
+"id": 974,
+"name": "Michael Lyons",
+"home": "NYC",
+"n": 3,
+"queen": 0.0,
+"names": [
+"michael",
+"michael lyons"
+]
+},
+"team": {
+"key": "hm:5518",
+"label": "Wonderville October 2025 BYOT / the life of a speed warrior",
+"date": "2025-10-04",
+"scene": "NYC",
+"as_name": "michael",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 95,
+"name": "DAPH",
+"role": "Q",
+"knows": false
+},
+{
+"id": 1064,
+"name": "hp",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": [
+{
+"id": 693,
+"name": "Michael Roman",
+"home": "CHI",
+"n": 17,
+"queen": 0.14,
+"names": [
+"michael roman",
+"mike roman"
+],
+"knows": 0.5
+},
+{
+"id": 647,
+"name": "Michael Floyd",
+"home": "SFL",
+"n": 7,
+"queen": 0.0,
+"names": [
+"michael floyd",
+"showtime"
+],
+"knows": 0.5
+}
+]
+},
+{
+"id": "entry:259:old:MGF2:Trash",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 259,
+"name": "Micah",
+"home": "CHA",
+"n": 22,
+"queen": 0.0,
+"names": [
+"micah"
+]
+},
+"team": {
+"key": "old:MGF2:Trash",
+"label": "MN Gate Fair 2 / Trash",
+"date": "2019-08-26",
+"scene": "MPLS",
+"as_name": "micah wallace",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "CHA",
+"role": null,
+"mates": [
+{
+"id": 432,
+"name": "Toshi",
+"role": "",
+"knows": false
+},
+{
+"id": 431,
+"name": "Rachel",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:261:hm:6717",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 261,
+"name": "Nick Longer",
+"home": "BMOR",
+"n": 42,
+"queen": 0.0,
+"names": [
+"nick longer",
+"nick monger"
+]
+},
+"team": {
+"key": "hm:6717",
+"label": "CampKQ 2026 / Jonathan's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "nick m",
+"how": "alias",
+"entry_scene": "CLT",
+"role": "drone",
+"mates": [
+{
+"id": 1581,
+"name": "Jonathan",
+"role": "Q",
+"knows": false
+},
+{
+"id": 530,
+"name": "CH3CK3RS!",
+"role": "",
+"knows": false
+},
+{
+"id": 437,
+"name": "Lev",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:253:old:Coro19:(Be)gin Second Fa(mine)",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 253,
+"name": "ShipWash",
+"home": "SFL",
+"n": 45,
+"queen": 0.93,
+"names": [
+"shipwash"
+]
+},
+"team": {
+"key": "old:Coro19:(Be)gin Second Fa(mine)",
+"label": "The Brooklyn Coronation 2019 / (Be)gin Second Fa(mine)",
+"date": "2019-04-27",
+"scene": "NYC",
+"as_name": "kyle shipwash",
+"how": "legacy:first or last name + 2 teammates",
+"entry_scene": "CLT",
+"role": null,
+"mates": [
+{
+"id": 61,
+"name": "Felix Yuan",
+"role": "",
+"knows": false
+},
+{
+"id": 1045,
+"name": "Alex Panait",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:70:hm:3226",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 70,
+"name": "Keoni",
+"home": "SF",
+"n": 9,
+"queen": 0.0,
+"names": [
+"keoni"
+]
+},
+"team": {
+"key": "hm:3226",
+"label": "Camp KQ 2024 / Billy's Team",
+"date": "2024-07-27",
+"scene": "PDX",
+"as_name": "keoni",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1050,
+"name": "Billy",
+"role": "Q",
+"knows": false
+},
+{
+"id": 267,
+"name": "KatieDFW",
+"role": "",
+"knows": false
+},
+{
+"id": 437,
+"name": "Lev",
+"role": "",
+"knows": false
+},
+{
+"id": 968,
+"name": "Caroline",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:346:hm:6711",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 346,
+"name": "Cece",
+"home": "MPLS",
+"n": 17,
+"queen": 0.0,
+"names": [
+"cece",
+"cecelia"
+]
+},
+"team": {
+"key": "hm:6711",
+"label": "CampKQ 2026 / Dan's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "cecelia",
+"how": "name",
+"entry_scene": "MPLS",
+"role": "drone",
+"mates": [
+{
+"id": 7,
+"name": "Von Ghoul",
+"role": "Q",
+"knows": false
+},
+{
+"id": 578,
+"name": "Meowlanie",
+"role": "",
+"knows": false
+},
+{
+"id": 552,
+"name": "Lex 🤘💀",
+"role": "",
+"knows": false
+},
+{
+"id": 1320,
+"name": "Tyler Vane",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:306:old:GDC4:Crossfaded and Scared in Troutdale",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 306,
+"name": "alex",
+"home": "SLC",
+"n": 20,
+"queen": 0.0,
+"names": [
+"alex"
+]
+},
+"team": {
+"key": "old:GDC4:Crossfaded and Scared in Troutdale",
+"label": "KQ at GDC 2019 / Crossfaded and Scared in Troutdale",
+"date": "2019-03-23",
+"scene": "SF",
+"as_name": "alex simchuk",
+"how": "legacy:first or last name + 3 teammates",
+"entry_scene": "PDX",
+"role": null,
+"mates": [
+{
+"id": 162,
+"name": "Matt A",
+"role": "",
+"knows": false
+},
+{
+"id": 725,
+"name": "Julie",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:19:old:QGW20:S,FL",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 19,
+"name": "Sam",
+"home": "SF",
+"n": 45,
+"queen": 0.0,
+"names": [
+"chocobo sam",
+"sam"
+]
+},
+"team": {
+"key": "old:QGW20:S,FL",
+"label": "Queens Gone Wild 2020 / S,FL",
+"date": "2020-02-08",
+"scene": "SFL",
+"as_name": "sam weddle",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "SF",
+"role": null,
+"mates": [
+{
+"id": 247,
+"name": "Sam",
+"role": "",
+"knows": false
+},
+{
+"id": 248,
+"name": "Tiana",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:501:hm:5980",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 501,
+"name": "Coppola",
+"home": "CHI",
+"n": 30,
+"queen": 0.43,
+"names": [
+"coppola",
+"king coopa",
+"mayor mcnocheese",
+"snowppola"
+]
+},
+"team": {
+"key": "hm:5980",
+"label": "February 2026 BYOT / Bad Bumpies",
+"date": "2026-02-07",
+"scene": "NYC",
+"as_name": "coppola",
+"how": "name",
+"entry_scene": null,
+"role": "queen",
+"mates": [
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": false
+},
+{
+"id": 1279,
+"name": "Frogilan",
+"role": "",
+"knows": false
+},
+{
+"id": 248,
+"name": "Tiana",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:248:hm:5980",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 248,
+"name": "Tiana",
+"home": "CHI",
+"n": 31,
+"queen": 0.0,
+"names": [
+"t",
+"tiana"
+]
+},
+"team": {
+"key": "hm:5980",
+"label": "February 2026 BYOT / Bad Bumpies",
+"date": "2026-02-07",
+"scene": "NYC",
+"as_name": "t",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 501,
+"name": "Coppola",
+"role": "Q",
+"knows": false
+},
+{
+"id": 3,
+"name": "tyler13",
+"role": "",
+"knows": false
+},
+{
+"id": 1279,
+"name": "Frogilan",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:248:old:QGW19:A Stinch In Time",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 248,
+"name": "Tiana",
+"home": "CHI",
+"n": 31,
+"queen": 0.0,
+"names": [
+"t",
+"tiana"
+]
+},
+"team": {
+"key": "old:QGW19:A Stinch In Time",
+"label": "Queens Gone Wild 2019 / A Stinch In Time",
+"date": "2019-02-09",
+"scene": "SFL",
+"as_name": "tiana tan",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "NYC",
+"role": null,
+"mates": [
+{
+"id": 82,
+"name": "Rob Neuhaus 🍑🐌😬",
+"role": "",
+"knows": false
+},
+{
+"id": 390,
+"name": "Chacko",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:692:old:BB4:Keeper of the Shades™",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 692,
+"name": "Aaron",
+"home": "SF",
+"n": 23,
+"queen": 0.0,
+"names": [
+"aaron"
+]
+},
+"team": {
+"key": "old:BB4:Keeper of the Shades™",
+"label": "Bumblebash 4 / Keeper of the Shades™",
+"date": "2019-10-11",
+"scene": "CHA",
+"as_name": "aaron tran",
+"how": "legacy:first or last name + scene + 2 teammates",
+"entry_scene": "CLT",
+"role": null,
+"mates": [
+{
+"id": 1045,
+"name": "Alex Panait",
+"role": "",
+"knows": false
+},
+{
+"id": 243,
+"name": "belia",
+"role": "",
+"knows": false
+},
+{
+"id": 1109,
+"name": "Anna",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:137:old:KQXXV:quave",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 137,
+"name": "Javan",
+"home": "PDX",
+"n": 170,
+"queen": 0.01,
+"names": [
+"javan"
+]
+},
+"team": {
+"key": "old:KQXXV:quave",
+"label": "KQ25 / quave",
+"date": "2018-06-23",
+"scene": "CHI",
+"as_name": "javan ivey",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "PDX",
+"role": null,
+"mates": [
+{
+"id": 131,
+"name": "Brian Lee",
+"role": "",
+"knows": false
+},
+{
+"id": 138,
+"name": "Chris Baldwin",
+"role": "",
+"knows": false
+},
+{
+"id": 243,
+"name": "belia",
+"role": "",
+"knows": false
+},
+{
+"id": 1050,
+"name": "Billy",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:390:old:MCS-MPLS:Budget Cuts",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 390,
+"name": "Chacko",
+"home": "PDX",
+"n": 74,
+"queen": 0.62,
+"names": [
+"chacko"
+]
+},
+"team": {
+"key": "old:MCS-MPLS:Budget Cuts",
+"label": "Midwest Circuit Minneapolis 2018 / Budget Cuts",
+"date": "2018-04-22",
+"scene": "MPLS",
+"as_name": "dexter chacko",
+"how": "legacy:first or last name + 3 teammates",
+"entry_scene": "MPLS",
+"role": null,
+"mates": [
+{
+"id": 2685,
+"name": "Karl",
+"role": "",
+"knows": false
+},
+{
+"id": 2688,
+"name": "Matt Woelfel",
+"role": "",
+"knows": false
+},
+{
+"id": 157,
+"name": "Ryan Palach",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:390:old:QGW19:A Stinch In Time",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 390,
+"name": "Chacko",
+"home": "PDX",
+"n": 74,
+"queen": 0.62,
+"names": [
+"chacko"
+]
+},
+"team": {
+"key": "old:QGW19:A Stinch In Time",
+"label": "Queens Gone Wild 2019 / A Stinch In Time",
+"date": "2019-02-09",
+"scene": "SFL",
+"as_name": "dexter chacko",
+"how": "legacy:first or last name + 3 teammates",
+"entry_scene": "MPLS",
+"role": null,
+"mates": [
+{
+"id": 82,
+"name": "Rob Neuhaus 🍑🐌😬",
+"role": "",
+"knows": false
+},
+{
+"id": 248,
+"name": "Tiana",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:905:hm:6698",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 905,
+"name": "CrabRaygun",
+"home": "DFW",
+"n": 34,
+"queen": 0.31,
+"names": [
+"crabraygun",
+"doom md"
+]
+},
+"team": {
+"key": "hm:6698",
+"label": "CampKQ 2026 / Antonio's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "antonio",
+"how": "alias",
+"entry_scene": "HTX",
+"role": "queen",
+"mates": [
+{
+"id": 505,
+"name": "Joyce",
+"role": "",
+"knows": false
+},
+{
+"id": 1,
+"name": "✨Abby 🌈🦄🧜‍♀️",
+"role": "",
+"knows": false
+},
+{
+"id": 286,
+"name": "Alee",
+"role": "",
+"knows": false
+},
+{
+"id": 393,
+"name": "Marsh🐌",
+"role": "",
+"knows": false
+},
+{
+"id": 1987,
+"name": "Chels🤗",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:896:hm:6720",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 896,
+"name": "DeGlom Spplomberbat",
+"home": "DFW",
+"n": 81,
+"queen": 0.6,
+"names": [
+"deglom spplomberbat",
+"half of a diph1",
+"hero of ages",
+"timothy",
+"timothy lowe",
+"ᛏᛁᚴᛚᚢᛉ ᛋᛒᛚᚢᛉᛒᛣᛒᛅᛏ"
+]
+},
+"team": {
+"key": "hm:6720",
+"label": "CampKQ 2026 / Timothy's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "timothy",
+"how": "alias",
+"entry_scene": "DFW",
+"role": "queen",
+"mates": [
+{
+"id": 1091,
+"name": "Mickey 🗝️",
+"role": "",
+"knows": false
+},
+{
+"id": 1911,
+"name": "beets",
+"role": "",
+"knows": false
+},
+{
+"id": 282,
+"name": "Xtos",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:534:old:CC3:Hollywood Reboot",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 534,
+"name": "LingLing",
+"home": "CHI",
+"n": 36,
+"queen": 0.0,
+"names": [
+"helenlingling",
+"lingling",
+"linglinghelen"
+]
+},
+"team": {
+"key": "old:CC3:Hollywood Reboot",
+"label": "Cactus Clash 3 / Hollywood Reboot",
+"date": "2020-02-01",
+"scene": "PHX",
+"as_name": "helen lau",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "CHI",
+"role": null,
+"mates": [
+{
+"id": 506,
+"name": "Monopoli",
+"role": "",
+"knows": false
+},
+{
+"id": 246,
+"name": "Tressa✌️🙃🖤",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1104:old:CC1:BYE FELIXIA",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1104,
+"name": "&i",
+"home": "PDX",
+"n": 58,
+"queen": 0.6,
+"names": [
+"andi",
+"i",
+"queem andrea of need er lands"
+]
+},
+"team": {
+"key": "old:CC1:BYE FELIXIA",
+"label": "Cactus Clash 1 / BYE FELIXIA",
+"date": "2018-02-03",
+"scene": "PHX",
+"as_name": "andi slobodien",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "SDF",
+"role": null,
+"mates": [
+{
+"id": 306,
+"name": "alex",
+"role": "",
+"knows": false
+},
+{
+"id": 154,
+"name": "Paul Hillman",
+"role": "",
+"knows": false
+},
+{
+"id": 1170,
+"name": "Tony Hauber",
+"role": "",
+"knows": false
+},
+{
+"id": 61,
+"name": "Felix Yuan",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:589:old:BB4:Bring Ingredient",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 589,
+"name": "Joelseph",
+"home": "CHI",
+"n": 28,
+"queen": 0.0,
+"names": [
+"joel",
+"joelseph"
+]
+},
+"team": {
+"key": "old:BB4:Bring Ingredient",
+"label": "Bumblebash 4 / Bring Ingredient",
+"date": "2019-10-11",
+"scene": "CHA",
+"as_name": "joel stockard",
+"how": "legacy:first or last name + scene + 2 teammates",
+"entry_scene": "KC",
+"role": null,
+"mates": [
+{
+"id": 72,
+"name": "Hawthar",
+"role": "",
+"knows": false
+},
+{
+"id": 1666,
+"name": "Alex Kogan",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:589:old:QGW20:Haha, JK, unless...? 👀",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 589,
+"name": "Joelseph",
+"home": "CHI",
+"n": 28,
+"queen": 0.0,
+"names": [
+"joel",
+"joelseph"
+]
+},
+"team": {
+"key": "old:QGW20:Haha, JK, unless...? 👀",
+"label": "Queens Gone Wild 2020 / Haha, JK, unless...? 👀",
+"date": "2020-02-08",
+"scene": "SFL",
+"as_name": "joel stockard",
+"how": "legacy:first or last name + scene + 2 teammates",
+"entry_scene": "KC",
+"role": null,
+"mates": [
+{
+"id": 253,
+"name": "ShipWash",
+"role": "",
+"knows": false
+},
+{
+"id": 263,
+"name": "Eli",
+"role": "",
+"knows": false
+},
+{
+"id": 154,
+"name": "Paul Hillman",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1077:old:BB4:A Good Sussparilla",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1077,
+"name": "Spencer",
+"home": "CHI",
+"n": 7,
+"queen": 0.0,
+"names": [
+"spencer"
+]
+},
+"team": {
+"key": "old:BB4:A Good Sussparilla",
+"label": "Bumblebash 4 / A Good Sussparilla",
+"date": "2019-10-11",
+"scene": "CHA",
+"as_name": "spencer burton",
+"how": "legacy:first + initial + scene + 1 teammate",
+"entry_scene": "BOS",
+"role": null,
+"mates": [
+{
+"id": 263,
+"name": "Eli",
+"role": "",
+"knows": false
+},
+{
+"id": 482,
+"name": "Christina Norton",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:243:old:HH1:Day All Night",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 243,
+"name": "belia",
+"home": "CHI",
+"n": 33,
+"queen": 0.0,
+"names": [
+"belia"
+]
+},
+"team": {
+"key": "old:HH1:Day All Night",
+"label": "Red Bull Hive Hustle / Day All Night",
+"date": "2018-09-15",
+"scene": "LAX",
+"as_name": "belia portillo",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "CHI",
+"role": null,
+"mates": [
+{
+"id": 75,
+"name": "pierre",
+"role": "",
+"knows": false
+},
+{
+"id": 107,
+"name": "Ryan Piaget",
+"role": "",
+"knows": false
+},
+{
+"id": 81,
+"name": "Gino",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:570:old:BB1:Berry Home Companions",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 570,
+"name": "Endork",
+"home": "MPLS",
+"n": 7,
+"queen": 0.44,
+"names": [
+"endork",
+"john w"
+]
+},
+"team": {
+"key": "old:BB1:Berry Home Companions",
+"label": "Bumblebash 1 / Berry Home Companions",
+"date": "2016-11-04",
+"scene": "PDX",
+"as_name": "john woodruff",
+"how": "legacy:first + initial + scene + 2 teammates",
+"entry_scene": "MPLS",
+"role": null,
+"mates": [
+{
+"id": 138,
+"name": "Chris Baldwin",
+"role": "",
+"knows": false
+},
+{
+"id": 390,
+"name": "Chacko",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1198:old:ECC1:Nutssss",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1198,
+"name": "Bakonfat",
+"home": "PDX",
+"n": 70,
+"queen": 0.0,
+"names": [
+"bakonfat",
+"neal",
+"nee nee"
+]
+},
+"team": {
+"key": "old:ECC1:Nutssss",
+"label": "The Emerald City Classic 1 / Nutssss",
+"date": "2019-08-31",
+"scene": "SEA",
+"as_name": "neal smith",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "PDX",
+"role": null,
+"mates": [
+{
+"id": 542,
+"name": "Miranda S",
+"role": "",
+"knows": false
+},
+{
+"id": 506,
+"name": "Monopoli",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:973:hm:6066",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 973,
+"name": "Sheep Man 🐏💿🌈",
+"home": "NYC",
+"n": 44,
+"queen": 0.85,
+"names": [
+"ram",
+"sheep man"
+]
+},
+"team": {
+"key": "hm:6066",
+"label": "HCC Monday Draft / Ram [Dani, Jose, Joyce, Wyatt]",
+"date": "2026-02-23",
+"scene": "SFL",
+"as_name": "ram",
+"how": "name",
+"entry_scene": null,
+"role": "queen",
+"mates": [
+{
+"id": 551,
+"name": "Jose Velasco",
+"role": "",
+"knows": false
+},
+{
+"id": 505,
+"name": "Joyce",
+"role": "",
+"knows": false
+},
+{
+"id": 1844,
+"name": "Dani",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1515:old:GDC2:Whiskey Stick",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1515,
+"name": "Jenn",
+"home": "PDX",
+"n": 22,
+"queen": 0.0,
+"names": [
+"jenn"
+]
+},
+"team": {
+"key": "old:GDC2:Whiskey Stick",
+"label": "KQ at GDC 2017 / Whiskey Stick",
+"date": "2017-03-05",
+"scene": "SF",
+"as_name": "jenn gilbert",
+"how": "legacy:first or last name + scene + 2 teammates",
+"entry_scene": "MAD",
+"role": null,
+"mates": [
+{
+"id": 707,
+"name": "Sheabutter🧈",
+"role": "",
+"knows": false
+},
+{
+"id": 315,
+"name": "David Henry",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1000:hm:2450",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1000,
+"name": "Luke ☠️",
+"home": "INDY",
+"n": 5,
+"queen": null,
+"names": [
+"luke"
+]
+},
+"team": {
+"key": "hm:2450",
+"label": "March '24 Mixer / Andi's Team",
+"date": "2024-03-04",
+"scene": "PDX",
+"as_name": "luke",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1104,
+"name": "&i",
+"role": "Q",
+"knows": false
+},
+{
+"id": 156,
+"name": "Dylan Lee ⭐️",
+"role": "",
+"knows": false
+},
+{
+"id": 437,
+"name": "Lev",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1666:hm:6718",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1666,
+"name": "Alex Kogan",
+"home": "CHI",
+"n": 12,
+"queen": 0.0,
+"names": [
+"alex kogan"
+]
+},
+"team": {
+"key": "hm:6718",
+"label": "CampKQ 2026 / Keith's Team",
+"date": "2026-08-01",
+"scene": "PDX",
+"as_name": "alex k",
+"how": "alias",
+"entry_scene": "CHI",
+"role": "drone",
+"mates": [
+{
+"id": 1580,
+"name": "Keith",
+"role": "Q",
+"knows": false
+},
+{
+"id": 156,
+"name": "Dylan Lee ⭐️",
+"role": "",
+"knows": false
+},
+{
+"id": 1624,
+"name": "Michelle",
+"role": "",
+"knows": false
+},
+{
+"id": 2508,
+"name": "Raven",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1622:hm:4356",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1622,
+"name": "Asher Toback",
+"home": "SF",
+"n": 16,
+"queen": 0.72,
+"names": [
+"asher",
+"asher toback"
+]
+},
+"team": {
+"key": "hm:4356",
+"label": "March '25 Mixer / Dylan's Team",
+"date": "2025-03-03",
+"scene": "PDX",
+"as_name": "asher",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 156,
+"name": "Dylan Lee ⭐️",
+"role": "Q",
+"knows": false
+},
+{
+"id": 315,
+"name": "David Henry",
+"role": "",
+"knows": false
+},
+{
+"id": 1552,
+"name": "Tom",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:2152:old:CC3:Stat Daddies",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 2152,
+"name": "Gene",
+"home": "DFW",
+"n": 6,
+"queen": 0.0,
+"names": [
+"gene"
+]
+},
+"team": {
+"key": "old:CC3:Stat Daddies",
+"label": "Cactus Clash 3 / Stat Daddies",
+"date": "2020-02-01",
+"scene": "PHX",
+"as_name": "gene",
+"how": "legacy:single name + 2 teammates",
+"entry_scene": "SLC",
+"role": null,
+"mates": [
+{
+"id": 268,
+"name": "Ben",
+"role": "",
+"knows": false
+},
+{
+"id": 310,
+"name": "Stat Daddy Curtis Podracers",
+"role": "",
+"knows": false
+},
+{
+"id": 417,
+"name": "Jake",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1660:hm:6063",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 1660,
+"name": "Linalee",
+"home": "NYC",
+"n": 27,
+"queen": 0.0,
+"names": [
+"lina",
+"linalee"
+]
+},
+"team": {
+"key": "hm:6063",
+"label": "HCC Monday Draft / KT [MasterJoe, Lina, Michelle, Ryan]",
+"date": "2026-02-23",
+"scene": "SFL",
+"as_name": "lina",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 456,
+"name": "KT",
+"role": "Q",
+"knows": false
+},
+{
+"id": 116,
+"name": "MasterJoe",
+"role": "",
+"knows": false
+},
+{
+"id": 107,
+"name": "Ryan Piaget",
+"role": "",
+"knows": false
+},
+{
+"id": 160,
+"name": "Bombshell",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:2738:hm:4705",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 2738,
+"name": "Allie",
+"home": "PDX",
+"n": 12,
+"queen": 0.0,
+"names": [
+"allie"
+]
+},
+"team": {
+"key": "hm:4705",
+"label": "Tuesday Taps 43 / Huge Beenis",
+"date": "2025-05-13",
+"scene": "DFW",
+"as_name": "allie",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1570,
+"name": "Huge Beenis",
+"role": "Q",
+"knows": false
+},
+{
+"id": 403,
+"name": "honeybree",
+"role": "",
+"knows": false
+},
+{
+"id": 284,
+"name": "Nathan Kasten",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:2685:old:Coro18s:Karl's in Charge",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 2685,
+"name": "Karl",
+"home": "MPLS",
+"n": 8,
+"queen": 0.0,
+"names": [
+"karl"
+]
+},
+"team": {
+"key": "old:Coro18s:Karl's in Charge",
+"label": "The Brooklyn Coronation Spring 2018 / Karl's in Charge",
+"date": "2018-05-19",
+"scene": "NYC",
+"as_name": "karl nann",
+"how": "legacy:first or last name + scene + 3 teammates",
+"entry_scene": "MPLS",
+"role": null,
+"mates": [
+{
+"id": 437,
+"name": "Lev",
+"role": "",
+"knows": false
+},
+{
+"id": 1515,
+"name": "Jenn",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:75:old:CC3:Cheetoh",
+"kind": "entry",
+"score": 1.5,
+"account": {
+"id": 75,
+"name": "pierre",
+"home": "SF",
+"n": 10,
+"queen": null,
+"names": [
+"pierre"
+]
+},
+"team": {
+"key": "old:CC3:Cheetoh",
+"label": "Cactus Clash 3 / Cheetoh",
+"date": "2020-02-01",
+"scene": "PHX",
+"as_name": "pierre lafortune",
+"how": "legacy:first or last name + 2 teammates",
+"entry_scene": "SF",
+"role": null,
+"mates": [
+{
+"id": 138,
+"name": "Chris Baldwin",
+"role": "",
+"knows": false
+},
+{
+"id": 116,
+"name": "MasterJoe",
+"role": "",
+"knows": false
+},
+{
+"id": 1075,
+"name": "Cesar",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "pair:595:700",
+"kind": "pair",
+"score": 1.16,
+"a": {
+"id": 595,
+"name": "Sauce",
+"home": "CLT",
+"n": 6,
+"queen": null,
+"names": [
+"sauce"
+]
+},
+"b": {
+"id": 700,
+"name": "Sauce",
+"home": "CLT",
+"n": 2,
+"queen": null,
+"names": [
+"sauce"
+]
+},
+"overlap": 0.58,
+"shared": [
+"Clos2u",
+"Scatter",
+"Michael Biondi",
+"Beer Bee",
+"Ben Wade",
+"SuperSic",
+"folksingingrobot",
+"Cramking"
+]
+},
+{
+"id": "entry:1115:hm:2314",
+"kind": "entry",
+"score": 1.0,
+"account": {
+"id": 1115,
+"name": "Arthur",
+"home": "SFL",
+"n": 4,
+"queen": 0.0,
+"names": [
+"arthur",
+"arthurjmanning"
+]
+},
+"team": {
+"key": "hm:2314",
+"label": "Killer Heat 27 / Team Shipwash",
+"date": "2024-01-27",
+"scene": "SFL",
+"as_name": "arthur",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 253,
+"name": "ShipWash",
+"role": "Q",
+"knows": false
+},
+{
+"id": 1904,
+"name": "Orlando",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:543:hm:5633",
+"kind": "entry",
+"score": 1.0,
+"account": {
+"id": 543,
+"name": "Taylor",
+"home": "SEA",
+"n": 14,
+"queen": 0.0,
+"names": [
+"tay tay",
+"taylor"
+]
+},
+"team": {
+"key": "hm:5633",
+"label": "Halloweve - 4Bs 2025 / Ghosted All Year",
+"date": "2025-10-30",
+"scene": "SEA",
+"as_name": "taylor",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 2423,
+"name": "Trevor",
+"role": "",
+"knows": false
+},
+{
+"id": 78,
+"name": "Chrisk",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "entry:1063:hm:4005",
+"kind": "entry",
+"score": 1.0,
+"account": {
+"id": 1063,
+"name": "Victoria",
+"home": "DFW",
+"n": 4,
+"queen": 0.0,
+"names": [
+"victoria"
+]
+},
+"team": {
+"key": "hm:4005",
+"label": "Tuesday Taps Episode 23 / Worth",
+"date": "2024-12-10",
+"scene": "DFW",
+"as_name": "victoria",
+"how": "name",
+"entry_scene": null,
+"role": "drone",
+"mates": [
+{
+"id": 1387,
+"name": "Worth",
+"role": "Q",
+"knows": false
+},
+{
+"id": 337,
+"name": "Richard S",
+"role": "",
+"knows": false
+},
+{
+"id": 304,
+"name": "Captain Eric",
+"role": "",
+"knows": false
+},
+{
+"id": 291,
+"name": "Hondrakar the Emberhand LMT",
+"role": "",
+"knows": false
+}
+]
+},
+"knows": 0.0,
+"rivals": []
+},
+{
+"id": "pair:524:525",
+"kind": "pair",
+"score": 0.84,
+"a": {
+"id": 524,
+"name": "cascade",
+"home": "CLT",
+"n": 3,
+"queen": null,
+"names": [
+"cascade"
+]
+},
+"b": {
+"id": 525,
+"name": "Cascade",
+"home": "CLT",
+"n": 4,
+"queen": null,
+"names": [
+"cascade"
+]
+},
+"overlap": 0.42,
+"shared": [
+"Beer Bee",
+"Clos2u",
+"Michael Biondi",
+"folksingingrobot",
+"Scatter",
+"ChrisMiller!!!",
+"Ben Wade",
+"Sauce"
+]
+},
+{
+"id": "split:439",
+"kind": "split",
+"score": 0.81,
+"account": {
+"id": 439,
+"name": "Snek",
+"home": "CHI",
+"n": 6,
+"queen": 0.0,
+"names": [
+"snek",
+"solid snek"
+]
+},
+"cut": 0.15,
+"sides": [
+[
+{
+"label": "Spar Lake City 2023 / Why’d you put the snek up on the table? (Snek wanted to)",
+"date": "2023-05-27",
+"scene": "SLC",
+"as_name": "snek",
+"how": "account"
+},
+{
+"label": "The Brooklyn Coronation 2023 / Don't Drink and Dive",
+"date": "2023-08-05",
+"scene": "NYC",
+"as_name": "snek",
+"how": "account"
+},
+{
+"label": "Spar Lake City 2024 / The Carpal Tunnel of Love",
+"date": "2024-05-19",
+"scene": "SLC",
+"as_name": "snek",
+"how": "account"
+},
+{
+"label": "KQ 40 - Middle Age, Middle Rage / Sir Glancealot",
+"date": "2024-06-21",
+"scene": "CHI",
+"as_name": "snek",
+"how": "account"
+}
+],
+[
+{
+"label": "KQ34-2: It's Showtime Girls / Bart Harley Jarvis",
+"date": "2022-09-11",
+"scene": "CHI",
+"as_name": "snek",
+"how": "login"
+},
+{
+"label": "KQ35 / Will you, Defeat Snek",
+"date": "2023-06-12",
+"scene": "CHI",
+"as_name": "solid snek",
+"how": "account"
+}
+]
+]
+},
+{
+"id": "pair:1148:1469",
+"kind": "pair",
+"score": 0.76,
+"a": {
+"id": 1148,
+"name": "Kelon",
+"home": "DFW",
+"n": 8,
+"queen": 0.79,
+"names": [
+"kelon"
+]
+},
+"b": {
+"id": 1469,
+"name": "Kelon",
+"home": "DFW",
+"n": 10,
+"queen": 0.66,
+"names": [
+"kelon"
+]
+},
+"overlap": 0.38,
+"shared": [
+"OppoT@co",
+"Killj0y",
+"Troll Troller",
+"Stormwooper",
+"CaptTightpants",
+"Ke-Ledge",
+"Chris Delp",
+"Anubees"
+]
+},
+{
+"id": "pair:301:816",
+"kind": "pair",
+"score": 0.68,
+"a": {
+"id": 301,
+"name": "Bee Excellent",
+"home": "DFW",
+"n": 9,
+"queen": 0.49,
+"names": [
+"bee excellent"
+]
+},
+"b": {
+"id": 816,
+"name": "#BeeTiddies",
+"home": "DFW",
+"n": 4,
+"queen": 0.06,
+"names": [
+"beetiddies"
+]
+},
+"overlap": 0.34,
+"shared": [
+"Megan",
+"hary mellerman",
+"CrabRaygun",
+"KT",
+"Lincoln’s Dad",
+"VampDaddy",
+"Go 'Way...Baitin'",
+"Chris Delp"
+]
+},
+{
+"id": "pair:126:715",
+"kind": "pair",
+"score": 0.57,
+"a": {
+"id": 126,
+"name": "David t",
+"home": "BMOR",
+"n": 4,
+"queen": null,
+"names": [
+"david t"
+]
+},
+"b": {
+"id": 715,
+"name": "David",
+"home": "BMOR",
+"n": 4,
+"queen": null,
+"names": [
+"david"
+]
+},
+"overlap": 0.29,
+"shared": [
+"Chris Preisinger",
+"Michael",
+"✨Abby 🌈🦄🧜‍♀️",
+"Dom Pham",
+"Sejo",
+"Ori",
+"Sneak4boo",
+"Sean Creel"
+]
+},
+{
+"id": "split:576",
+"kind": "split",
+"score": 0.56,
+"account": {
+"id": 576,
+"name": "Shawn Masog",
+"home": "MPLS",
+"n": 9,
+"queen": 0.24,
+"names": [
+"shawn",
+"shawn masog"
+]
+},
+"cut": 0.17,
+"sides": [
+[
+{
+"label": "ECC 2025 / We're Tangled Up in Blue",
+"date": "2025-03-29",
+"scene": "SEA",
+"as_name": "shawn masog",
+"how": "account"
+},
+{
+"label": "MN Gate Fair 2025 / Mordecai and the Rigbees",
+"date": "2025-08-23",
+"scene": "MPLS",
+"as_name": "shawn masog",
+"how": "account"
+}
+],
+[
+{
+"label": "MPLS Open Pools / OLSRPY",
+"date": "2022-08-27",
+"scene": "MPLS",
+"as_name": "shawn masog",
+"how": "login"
+},
+{
+"label": "Casino Formal 2023 / Connor JJ Marian Tyler Keli",
+"date": "2023-01-29",
+"scene": "MPLS",
+"as_name": "shawn masog",
+"how": "login"
+},
+{
+"label": "MN Gate Fair 2024 / The Gate Gatsbee",
+"date": "2024-08-24",
+"scene": "MPLS",
+"as_name": "shawn",
+"how": "account"
+},
+{
+"label": "Hive City Classic 5 - 2025 / Nerd Cluster",
+"date": "2025-02-22",
+"scene": "SFL",
+"as_name": "shawn",
+"how": "account"
+},
+{
+"label": "KQ MPLS Fall League 2026 (Season 5) / Ian's Team",
+"date": "2026-10-25",
+"scene": "MPLS",
+"as_name": "shawn masog",
+"how": "account"
+},
+{
+"label": "Bumblebash 2 / #Toxic",
+"date": "2017-10-06",
+"scene": "PDX",
+"as_name": "shawn masog",
+"how": "legacy:full name + scene + 2 teammates"
+},
+{
+"label": "kqmplsupdowncab 2022-08-21",
+"date": "2022-08-21",
+"scene": "MPLS",
+"as_name": "shawn masog",
+"how": "login"
+}
+]
+]
+},
+{
+"id": "pair:105:1043",
+"kind": "pair",
+"score": 0.53,
+"a": {
+"id": 105,
+"name": "Jess ⚽️🥰",
+"home": "PDX",
+"n": 56,
+"queen": 0.67,
+"names": [
+"jess",
+"princess jess"
+]
+},
+"b": {
+"id": 1043,
+"name": "Jessie 🏳️‍⚧️🐱",
+"home": "PDX",
+"n": 20,
+"queen": 0.0,
+"names": [
+"jessie"
+]
+},
+"overlap": 0.26,
+"shared": [
+"✨Abby 🌈🦄🧜‍♀️",
+"Blue Chris",
+"Imandra 💋🖕",
+"Kevin J 🩺",
+"Jeff C",
+"Jason G",
+"ᒋohnny",
+"👁️👄👁️Heather T"
+]
+},
+{
+"id": "pair:1123:1399",
+"kind": "pair",
+"score": 0.5,
+"a": {
+"id": 1123,
+"name": "Mat K",
+"home": "SLC",
+"n": 39,
+"queen": 0.63,
+"names": [
+"jakjak",
+"mat",
+"mat k",
+"mat mcgraw"
+]
+},
+"b": {
+"id": 1399,
+"name": "Mat",
+"home": "PDX",
+"n": 40,
+"queen": 0.0,
+"names": [
+"mat"
+]
+},
+"overlap": 0.25,
+"shared": [
+"Johnmark",
+"Nick",
+"Bakonfat",
+"Jason G",
+"Mel B",
+"Imandra 💋🖕",
+"Lex 🤘💀",
+"Kevin J 🩺"
+]
+},
+{
+"id": "split:263",
+"kind": "split",
+"score": 0.41,
+"account": {
+"id": 263,
+"name": "Eli",
+"home": "CHA",
+"n": 17,
+"queen": 0.0,
+"names": [
+"eli",
+"eli azizy"
+]
+},
+"cut": 0.19,
+"sides": [
+[
+{
+"label": "MN Gate Fair 2024 / Berry Demure, Berry Cutesy.",
+"date": "2024-08-24",
+"scene": "MPLS",
+"as_name": "eli",
+"how": "account"
+},
+{
+"label": "Spring Queening 2025 / Pink Berry Club",
+"date": "2025-04-12",
+"scene": "CHA",
+"as_name": "eli azizy",
+"how": "account"
+},
+{
+"label": "Spring Queening 2025 Sunday Draft / Ship",
+"date": "2025-04-13",
+"scene": "CHA",
+"as_name": "eli",
+"how": "login"
+},
+{
+"label": "Fall Harvest 2025 / Pumpkin Beeple 🎃 🐝 ",
+"date": "2025-11-08",
+"scene": "JAX",
+"as_name": "eli",
+"how": "account"
+},
+{
+"label": "Fall Harvest 2025 Draft / Taylor",
+"date": "2025-11-09",
+"scene": "JAX",
+"as_name": "eli",
+"how": "account"
+},
+{
+"label": "The Brooklyn Coronation Spring 2018 / Berry Runner 2049",
+"date": "2018-05-19",
+"scene": "NYC",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "KQ30 / [loud daphane noises]",
+"date": "2019-06-30",
+"scene": "CHI",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "Bumblebash 4 / A Good Sussparilla",
+"date": "2019-10-11",
+"scene": "CHA",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "Queens Gone Wild 2020 / Haha, JK, unless...? 👀",
+"date": "2020-02-08",
+"scene": "SFL",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "cancan1 2023-08-27",
+"date": "2023-08-27",
+"scene": "DFW",
+"as_name": "eli",
+"how": "login"
+}
+],
+[
+{
+"label": "Bumblebash 1 / HBIC",
+"date": "2016-11-04",
+"scene": "PDX",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "KQ20 / That's My Hive, I Don't Know You!",
+"date": "2017-06-24",
+"scene": "CHI",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "Bumblebash 2 / Right Gate if Ya Nasty",
+"date": "2017-10-06",
+"scene": "PDX",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "KQ25 / Manners",
+"date": "2018-06-23",
+"scene": "CHI",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+},
+{
+"label": "Bumblebash 3 / [loud barking noises]",
+"date": "2018-10-20",
+"scene": "PDX",
+"as_name": "eli azizy",
+"how": "legacy:full name + scene + 1 teammate"
+}
+]
+]
+}
+]

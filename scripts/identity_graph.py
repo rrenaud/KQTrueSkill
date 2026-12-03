@@ -297,6 +297,51 @@ def years_overlap(a, b) -> bool:
     return a["years"] and b["years"] and not (a["years"][1] < b["years"][0] or b["years"][1] < a["years"][0])
 
 
+def write_review(review, pairs, ctxs, adj, by_user, own, qshare, home, name):
+    """results/identity_review.json: one card per question for the phone review page (site_src/identity_review.html)."""
+    def acct(u):
+        return dict(id=u, name=name(u), home=home.get(u), n=len(by_user.get(u, ())),
+                    queen=round(qshare[u], 2) if u in qshare else None,
+                    names=sorted(n for n in own.get(u, ()) if n)[:6])
+
+    def team(i, u):
+        c = ctxs[i]
+        nb = neighbors_without(adj, ctxs, u, {i})
+        mates = [dict(id=v, name=name(v), role="Q" if v in c.get("queens", ()) else "",
+                      knows=v in nb) for v in c["members"] if v != u]
+        rname, how, esc = c["members"][u]
+        return dict(key=c["key"], label=c["label"], date=c["date"], scene=c["scene"], as_name=rname, how=how,
+                    entry_scene=esc, role="queen" if u in c.get("queens", ()) else "drone" if c.get("seats") else None,
+                    mates=mates)
+
+    cards = []
+    for kind, sc, d in review:
+        if kind == "entry":
+            u, i, rivals, f1, stray = d
+            cards.append(dict(id=f"entry:{u}:{ctxs[i]['key']}", kind="entry", score=round(sc, 2), account=acct(u),
+                              team=team(i, u), knows=round(f1, 2),
+                              rivals=[dict(acct(v), knows=round(h, 2)) for h, _, v in rivals[:3]]))
+        elif kind == "clash":
+            u, t, ii = d
+            cards.append(dict(id=f"clash:{u}:{t}", kind="clash", score=sc, account=acct(u),
+                              event=ctxs[ii[0]]["label"].split(" / ")[0], teams=[team(i, u) for i in ii]))
+        elif kind == "split":
+            u, parts, cond = d
+            sides = []
+            for flag in (True, False):
+                ii = [i for i, x in parts if x == flag]
+                sides.append([dict(label=ctxs[i]["label"], date=ctxs[i]["date"], scene=ctxs[i]["scene"],
+                                   as_name=ctxs[i]["members"][u][0], how=ctxs[i]["members"][u][1]) for i in ii])
+            cards.append(dict(id=f"split:{u}", kind="split", score=round(sc, 2), account=acct(u),
+                              cut=round(cond, 2), sides=sides))
+    for j, _, a, b in pairs:
+        cards.append(dict(id=f"pair:{a}:{b}", kind="pair", score=round(2 * j, 2), a=acct(a), b=acct(b),
+                          overlap=round(j, 2),
+                          shared=[name(v) for v in sorted(set(adj[a]) & set(adj[b]), key=lambda v: -adj[a][v] - adj[b][v])][:8]))
+    cards.sort(key=lambda c: -c["score"])
+    (RES / "identity_review.json").write_text(json.dumps(cards, ensure_ascii=False, indent=0))
+
+
 def main():
     ctxs, display, acct_scene, rosters, hm_scene = load_contexts()
     adj, by_user = build_graph(ctxs)
@@ -318,6 +363,7 @@ def main():
     name = lambda u: display.get(u, f"#{u}")  # noqa: E731
 
     rows = []      # flagged contexts
+    review = []    # (kind, score, data) for the review page
     accounts = defaultdict(lambda: dict(score=0.0, notes=[]))
 
     # clash: two HiveMind teams in one tournament; two scenes on one day. Leagues and weeklies, where
@@ -343,6 +389,7 @@ def main():
             if len(ii) > 1 and loose and t not in sub_heavy:   # subs log in for several teams; a clash needs a name-made link
                 labs = "; ".join(f"{ctxs[i]['label'].split(' / ')[-1]} as {ctxs[i]['members'][u][0]!r} ({ctxs[i]['members'][u][1]})" for i in ii)
                 accounts[u]["score"] += 3
+                review.append(("clash", 3.0, (u, t, ii)))
                 accounts[u]["notes"].append(f"**clash**: two teams at {ctxs[ii[0]]['label'].split(' / ')[0]}: {labs}")
         for d, s in by_day.items():
             scenes = {x for x, _ in s}
@@ -423,6 +470,7 @@ def main():
             if rivals and rivals[0][0] - f1 < 0.34 and not stray:
                 continue   # a rival who knows barely more of the team than the account does
             accounts[u]["score"] += sc
+            review.append(("entry", sc, (u, i, rivals, f1, stray)))
             riv = "; ".join(f"{name(v)} (#{v}, {home.get(v) or acct_scene.get(v)}{', owns the name' if exact else ''}) "
                             f"knows {h:.0%}" for h, exact, v in rivals[:3])
             accounts[u]["notes"].append(
@@ -464,6 +512,7 @@ def main():
         if not (diff_scene or name_gap):
             continue   # one scene, alike names: a player whose crews didn't mix
         accounts[u]["score"] += sc
+        review.append(("split", sc, (u, [(i, bool(x)) for i, x in zip(idx, side)], cond)))
         accounts[u]["notes"].append(
             f"**split** (cut {cond:.2f}{', other scenes' if diff_scene else ''}{', same years' if overlap else ''}"
             f"{', unlike names' if name_gap else ''})<br>A: {fmt_side(a)}<br>B: {fmt_side(b)}")
@@ -512,6 +561,7 @@ def main():
 
     # ---------------------------------------------------------------- write
     pd.DataFrame(rows).to_csv(RES / "identity_graph.csv", index=False)
+    write_review(review, pairs, ctxs, adj, by_user, own, qshare, home, name)
     ranked = sorted(accounts.items(), key=lambda kv: -kv[1]["score"])
     n_ctx = Counter(c["kind"] for c in ctxs)
     out = ["# Identity check: one account, several people?", "",
