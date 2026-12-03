@@ -61,6 +61,7 @@ tr.anchor td a { color: var(--muted); }
 .bump .grid, .tchart .grid { stroke: var(--line); stroke-width: 1; }
 .bump .ln, .tchart .ln { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .bump .ln.away { stroke-dasharray: 3 3; }
+.bump .ax { fill: var(--muted); font-size: 10px; stroke: var(--bg); stroke-width: 3px; paint-order: stroke; } .bump .lead { fill: none; stroke: var(--line); stroke-width: 1; }
 .bump circle, .tchart circle { fill: var(--muted); }
 .bump .up .ln { stroke: var(--good); } .bump .up circle { fill: var(--good); }
 .bump .down .ln { stroke: var(--bad); } .bump .down circle { fill: var(--bad); }
@@ -276,52 +277,57 @@ def short(name: str, n: int = 16) -> str:
     return name if len(name) <= n else name[:n - 1].rstrip() + "…"
 
 
-def bump(H: "History", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str) -> str:
-    """Rank within a fixed group of players, every half year from the draft to today, by seat win in `role`.
-    Lines that climbed are green, fell red; dashed while a player hadn't played for a year."""
+CLIMB = 1.5  # a line is green when its top-percent shrank by this factor or more, red when it grew as much
+
+
+def bump(H: "History", S: "Standing", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str) -> str:
+    """A fixed group of players, each one's place on the whole leaderboard (top percent in `role`, the team
+    charts' scale) every half year from the draft to today. Names sit at their real height at both ends,
+    nudged apart only to stay readable. Green climbed, red fell; dashed while they hadn't played for a year."""
     ds = _samples(day, end)
-    ranks = {pid: [] for pid, _ in members}
-    for d in ds:
-        rated = [(H.at(pid, role, d), pid) for pid, _ in members]
-        rated = sorted(((r["sw"], pid, r) for r, pid in rated if r), key=lambda x: (-x[0], x[1]))
-        pos = {pid: (i, r["last"] < d - BOARD_DAYS) for i, (_, pid, r) in enumerate(rated, 1)}
-        for pid, _ in members:
-            ranks[pid].append(pos.get(pid))
-    n = max((max((r[0] for r in rs if r), default=0) for rs in ranks.values()), default=0)
-    if n < 2:
-        return ""
-    row = 20
-    lw, rw, top = 128, 140, 22
-    W = 680
-    H_ = top + row * (n - 1) + 14
+    W, lw, rw, top, ph = 680, 150, 150, 22, 230
     X = lambda i: lw + (W - lw - rw) * i / max(len(ds) - 1, 1)
-    Y = lambda k: top + row * (k - 1)
+    Y = lambda v: team_y(v, top, top + ph)
+    series = []
+    for pid, name in members:
+        pts = []
+        for i, d in enumerate(ds):
+            r = H.at(pid, role, d)
+            v = S.top(role, d, r["sw"]) if r else None
+            if v is not None:
+                pts.append((X(i), Y(v), v, r["last"] < d - BOARD_DAYS, i))
+        if pts:
+            series.append((pid, name, pts))
+    if len(series) < 2:
+        return ""
+    gap = 14
+    ly = _spread([p[2][0][1] for p in series], gap)
+    ry = _spread([p[2][-1][1] for p in series], gap)
+    Hv = max(top + ph + 10, max(ly + ry) + 8)
     out = [f'<text class="hd" x="{lw}" y="12">at the draft</text>',
            f'<text class="hd" x="{W - rw}" y="12" text-anchor="end">today</text>']
-    for i, d in enumerate(ds):
-        out.append(f'<line class="grid" x1="{X(i):.1f}" x2="{X(i):.1f}" y1="{top - 6}" y2="{H_ - 8}"/>')
-    for pid, name in members:
-        rs = ranks[pid]
-        idx = [i for i, r in enumerate(rs) if r]
-        if not idx:
-            continue
-        a, b = rs[idx[0]][0], rs[idx[-1]][0]
-        cls = "up" if b <= a - 2 else "down" if b >= a + 2 else "flat"
-        g = [f'<g class="p {cls}"><title>{e(name)}: #{a} → #{b} of {len(members)}</title>']
-        pts = [(X(i), Y(rs[i][0]), rs[i][1]) for i in idx]
-        d_ = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)
-        g.append(f'<polyline class="hit" points="{d_}"/>')
-        for (x0, y0, aw0), (x1, y1, aw1) in zip(pts, pts[1:]):
-            g.append(f'<line class="ln{" away" if aw1 else ""}" x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}"/>')
-        g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/>' for x, y, _ in pts]
+    for g in TOP_GRID + (100,):
+        out.append(f'<line class="grid" x1="{lw}" x2="{W - rw}" y1="{Y(g):.1f}" y2="{Y(g):.1f}"/>'
+                   f'<text class="ax" x="{W - rw - 2}" y="{Y(g) - 3:.1f}" text-anchor="end">{"top " if g == 1 else ""}{g}%</text>')
+    for (pid, name, pts), y_l, y_r in zip(series, ly, ry):
+        a, b = pts[0][2], pts[-1][2]
+        cls = "up" if b * CLIMB <= a else "down" if b >= a * CLIMB else "flat"
+        g = [f'<g class="p {cls}"><title>{e(name)}: {top_label(a)} at the draft → {top_label(b)} today</title>']
+        g.append(f'<polyline class="hit" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in pts)}"/>')
+        for p0, p1 in zip(pts, pts[1:]):
+            g.append(f'<line class="ln{" away" if p1[3] else ""}" x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}"/>')
+        g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/>' for x, y, *_ in pts]
         x0, y0 = pts[0][0], pts[0][1]
-        start_lab = e(short(name)) + ("" if idx[0] == 0 else " (new)")
-        g.append(f'<text x="{x0 - 8:.1f}" y="{y0 + 4:.1f}" text-anchor="end">{start_lab} <tspan class="rk">{rs[idx[0]][0]}</tspan></text>')
-        g.append(f'<text x="{pts[-1][0] + 8:.1f}" y="{pts[-1][1] + 4:.1f}"><tspan class="rk">{b}</tspan> {e(short(name))}</text>')
-        g.append("</g>")
+        x1, y1 = pts[-1][0], pts[-1][1]
+        # a short leader from the dot to its label when the label had to move
+        g.append(f'<polyline class="lead" points="{x0 - 3:.1f},{y0:.1f} {x0 - 10:.1f},{y_l:.1f} {x0 - 13:.1f},{y_l:.1f}"/>'
+                 f'<polyline class="lead" points="{x1 + 3:.1f},{y1:.1f} {x1 + 10:.1f},{y_r:.1f} {x1 + 13:.1f},{y_r:.1f}"/>')
+        new_ = "" if pts[0][4] == 0 else " (new)"
+        g.append(f'<text x="{x0 - 16:.1f}" y="{y_l + 4:.1f}" text-anchor="end">{e(short(name))}{new_}</text>')
+        g.append(f'<text x="{x1 + 16:.1f}" y="{y_r + 4:.1f}">{e(short(name))}</text></g>')
         out.append("".join(g))
     return (f'<figure class="bumpfig"><figcaption>{e(title)}</figcaption>'
-            f'<svg class="bump" viewBox="0 0 {W} {H_}" role="img" aria-label="{e(title)}: rank within the group over time">'
+            f'<svg class="bump" viewBox="0 0 {W} {Hv:.0f}" role="img" aria-label="{e(title)}: leaderboard standing over time">'
             f'{"".join(out)}</svg></figure>')
 
 
@@ -534,14 +540,14 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
                          "The queen's line is blue.</p><div class=\"teamgrid\">" + "".join(figs) + "</div>"))
     groups = [(f"Rated {i + 1}–{min(i + 10, len(rated))} going in", rated[i:i + 10]) for i in range(0, len(rated), 10)]
     if len(rated) > 10:
-        tabs.append(("By rating going in", "".join(bump(H, [(pid, nm(pid)) for pid in g], "drone", day, end, e, t) for t, g in groups)))
+        tabs.append(("By rating going in", "".join(bump(H, S, [(pid, nm(pid)) for pid in g], "drone", day, end, e, t) for t, g in groups)))
     if picks:
         rounds = defaultdict(list)
         for pk, rd, cap, name, pid in sorted(picks):
             if pid is not None:
                 rounds[rd].append(pid)
         if len(rounds) > 1:
-            tabs.append(("By round", "".join(bump(H, [(pid, nm(pid)) for pid in ps], "drone", day, end, e, f"Round {rd} picks")
+            tabs.append(("By round", "".join(bump(H, S, [(pid, nm(pid)) for pid in ps], "drone", day, end, e, f"Round {rd} picks")
                                               for rd, ps in sorted(rounds.items()))))
     by_scene = defaultdict(list)
     for pid in rated:
@@ -549,23 +555,23 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
             by_scene[scene[pid]].append(pid)
     sc = sorted(((c, ps) for c, ps in by_scene.items() if len(ps) >= 3), key=lambda x: -len(x[1]))
     if sc:
-        tabs.append(("By scene", "".join(bump(H, [(pid, nm(pid)) for pid in ps], "drone", day, end, e,
+        tabs.append(("By scene", "".join(bump(H, S, [(pid, nm(pid)) for pid in ps], "drone", day, end, e,
                                               f"{c}: {len(ps)} players") for c, ps in sc)))
     exp = sorted(rated, key=lambda pid: then[pid]["games"])
     if len(exp) >= 20:
         n = 10
         new_ = exp[:n]
         vet = exp[-n:][::-1]
-        tabs.append(("By experience", bump(H, [(pid, nm(pid)) for pid in new_], "drone", day, end, e,
+        tabs.append(("By experience", bump(H, S, [(pid, nm(pid)) for pid in new_], "drone", day, end, e,
                                            f"Newest: the {n} with the fewest drone games going in "
                                            f"({then[new_[0]]['games']}–{then[new_[-1]]['games']})")
-                     + bump(H, [(pid, nm(pid)) for pid in vet], "drone", day, end, e,
+                     + bump(H, S, [(pid, nm(pid)) for pid in vet], "drone", day, end, e,
                             f"Veterans: the {n} with the most drone games going in "
                             f"({then[vet[-1]]['games']}–{then[vet[0]]['games']})")))
     queens = sorted((pid for pid, p in pool.items() if p["queen"] and H.at(pid, "queen", day)),
                     key=lambda pid: -H.at(pid, "queen", day)["sw"])
     if len(queens) >= 3:
-        tabs.append(("Queens", bump(H, [(pid, nm(pid)) for pid in queens], "queen", day, end, e, f"The {len(queens)} queens, by queen rating")))
+        tabs.append(("Queens", bump(H, S, [(pid, nm(pid)) for pid in queens], "queen", day, end, e, f"The {len(queens)} queens, by queen rating")))
     tabs = [(k, v) for k, v in tabs if v]
     if not tabs:
         return ""
@@ -577,7 +583,7 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
           "document.querySelectorAll('[data-rt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));"
           "document.querySelectorAll('[data-rt-pane]').forEach((p) => { p.hidden = p.dataset.rtPane !== b.dataset.rt; });"
           "}));</script>")
-    intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft, in small fixed groups. In the rank charts '
+    intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft, in small fixed groups. In the group charts '
              "each line is a player's place within the group by drone rating, every half year from the draft (left) to today (right); "
              '<span class="good">green</span> climbed two or more places, <span class="bad">red</span> fell two or more, dashed means '
              "they hadn't played for a year. Hover a line to pick it out.</p>")
