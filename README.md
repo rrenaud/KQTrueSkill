@@ -186,6 +186,11 @@ re-downloaded automatically (Google returns 410 to scripted exports from prune),
 sheet needs a manual re-download. `python scripts/export_data_check.py --show <tournament id>`
 prints one tournament's check as text.
 
+`scripts/identity_graph.py` looks for accounts holding more than one person and roster names tied to the wrong
+account: it links players who share a team or a cabinet night, then flags name-made links whose teammates have
+never played with the account (and similarly named accounts who have), two-team clashes, and accounts whose
+appearances split into separate scenes. Worklist: `results/identity_graph.md`.
+
 `scripts/progressive.py` scores each half-year of 2023–2025 with settings picked from
 the 12 months before it, separately for logged-in (HM) and inferred tournament games:
 

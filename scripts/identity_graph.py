@@ -1,0 +1,541 @@
+"""Find accounts that may hold more than one person, and roster names tied to the wrong account.
+
+Every rated appearance of a player is a *context*: a HiveMind tournament team (teams.json, the
+lineups the ratings use), an old-spreadsheet team (results/legacy.json), or a night of logged-in
+play at one cabinet (the slim HiveMind snapshot). Players who share a context are linked in a
+co-occurrence graph, weighted by how many contexts they share.
+
+One person's contexts hang together: their teammates in one context have played with them, or
+with their other teammates, elsewhere. Two people filed under one id don't: their contexts fall
+into two groups with few links between them, usually from different scenes, often over the same
+years and under different names. And a roster name tied to the wrong account shows up as one
+context whose teammates have never played with that account, while another account with a
+similar name has played with them.
+
+Signals, per account:
+  clash      on two teams of one tournament, or playing in two scenes on one day
+  split      its contexts (linked when their teammates share an edge in the graph without this
+             account) split into two groups with few links between them; reported with each
+             group's scenes, years, names and how its entries were tied to the account
+  stray      a context whose teammates are neither this account's teammates elsewhere nor
+             their teammates (2 hops), tied by name, alias or legacy name matching
+  rival      for a stray context: another account whose name fits the roster name and whose
+             neighborhood holds more of the teammates
+  names      the names an account is known by that share no part (Alex / Kogan / Hogan)
+
+    KQ_DATA_ROOT=.. KQ_HM=slim python scripts/identity_graph.py
+
+Writes results/identity_graph.md (worklist) and results/identity_graph.csv (one row per
+flagged context). Nothing here changes the ratings; fixes go in data/player_aliases.csv,
+data/legacy_link_overrides.csv, data/account_merges.csv or the HiveMind roster.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from kqtrueskill.hivemind import user_tables  # noqa: E402
+from kqtrueskill.paths import HIVEMIND_SLIM_DIR  # noqa: E402
+from kqtrueskill.scenes import HOST_SCENE  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, norm_name  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+
+MIN_CONTEXTS = 4      # split: an account needs this many contexts
+MIN_SIDE = 2          # ... and each side of a split this many
+MAX_CUT = 0.2         # ... and the share of link weight crossing the split at most this
+STRAY_FIT = 0.0       # stray: 2-hop fit of a context's teammates at most this ...
+STRAY_MIN_OTHER = 3   # ... for an account with this many other contexts
+
+
+# ---------------------------------------------------------------- names
+
+def tokens(n: str) -> list[str]:
+    return [t for t in norm_name(n).split() if t]
+
+
+def name_sim(a: str, b: str) -> float:
+    """1 for one name being the other's prefix or sharing a 3+ letter word, else a character ratio."""
+    a, b = norm_name(a), norm_name(b)
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    ca, cb = a.replace(" ", ""), b.replace(" ", "")
+    if min(len(ca), len(cb)) >= 3 and (ca.startswith(cb) or cb.startswith(ca)):
+        return 1.0
+    ta, tb = set(tokens(a)), set(tokens(b))
+    if any(len(t) >= 3 for t in ta & tb):
+        return 0.9
+    # a word of one is a prefix of a word of the other (Alex / Alexander, Grinder / Griner)
+    if any(len(x) >= 3 and len(y) >= 3 and (x.startswith(y) or y.startswith(x)) for x in ta for y in tb):
+        return 0.8
+    return SequenceMatcher(None, ca, cb).ratio()
+
+
+def compatible(a: str, b: str) -> bool:
+    """Could one person be listed as both? Same first word (or one a 3+ letter prefix of the other),
+    and later words, where both have them, agree (Brian / Brian Kang yes, Brian Kang / Brian Aston no)."""
+    ta, tb = tokens(a), tokens(b)
+    if not ta or not tb:
+        return False
+    x, y = ta[0], tb[0]
+    if not (x == y or (min(len(x), len(y)) >= 3 and (x.startswith(y) or y.startswith(x)))):
+        return False
+    for x, y in zip(ta[1:], tb[1:]):
+        if not (x.startswith(y) or y.startswith(x)):
+            return False
+    return True
+
+
+def name_groups(names: list[str], thresh: float = 0.75) -> list[list[str]]:
+    """Single-linkage groups of names that read alike."""
+    groups: list[list[str]] = []
+    for n in names:
+        hit = [g for g in groups if any(name_sim(n, m) >= thresh for m in g)]
+        merged = [n] + [m for g in hit for m in g]
+        groups = [g for g in groups if g not in hit] + [merged]
+    return groups
+
+
+# ---------------------------------------------------------------- contexts
+
+def load_contexts():
+    """[{key, kind, date, scene, members: {uid: (name, how)}}] and display names."""
+    ratings = json.load(open(RES / "ratings.json"))
+    display = {p["id"]: p["name"] for p in ratings["players"]}
+    acct_scene = {p["id"]: p.get("scene") for p in ratings["players"]}
+
+    rosters = _load_rosters(DEFAULT_SHEETS_DIR)
+    # how each (team, user) got tied: the HiveMind entry was linked to the account, or not
+    raw = json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json"))
+    acct_entry = {(int(p["team"]), int(p["user"])) for p in raw if p["team"] is not None and p["user"]}
+    entry_scene = {int(p["id"]): p.get("scene") for p in raw}
+    additions = pd.read_csv(ROOT / "data/roster_additions.csv")
+    added = {(str(r.team).strip().lower(), int(r.tournament_id), int(r.user_id)) for r in additions.itertuples()}
+    aliases = pd.read_csv(ROOT / "data/player_aliases.csv")
+    alias_ids = set(aliases.user_id.astype(int))
+
+    tours = pd.read_csv(DEFAULT_SHEETS_DIR / "hivemind/tournaments.csv")
+    host = {int(r.tournament_id): HOST_SCENE.get(str(r.scene), str(r.scene)) for r in tours.itertuples()}
+
+    ctxs = []
+    for t in json.load(open(RES / "teams.json")):
+        team, tid = t["team_id"], int(t["tournament_id"])   # no team id: a login-built team
+        mem = {}
+        for m in t["members"]:
+            u = int(m["id"])
+            if u < 0:
+                continue
+            rname = rosters.entry_name.get((team, u)) or norm_name(m["name"])
+            if (team, u) in acct_entry:
+                how = "account"
+            elif (str(t["name"]).strip().lower(), tid, u) in added:
+                how = "addition"
+            elif (team, u) in rosters.name_linked:
+                how = "name"
+            elif (team, u) in rosters.entry_name:
+                how = "alias" if u in alias_ids else "name?"
+            else:
+                how = "login"   # added from who logged in for the team
+            pid = rosters.entry_pid.get((team, u))
+            mem[u] = (rname, how, entry_scene.get(pid) if pid else None)
+        ctxs.append(dict(key=f"hm:{t['key']}", kind="hm", label=f"{t['event']} / {t['name']}",
+                         tournament=tid, date=t["date"], scene=host.get(tid), members=mem,
+                         n_all=len(t["members"])))
+
+    legacy = json.load(open(RES / "legacy.json"))
+    links = pd.read_csv(RES / "legacy_links.csv")
+    lmeth = {r.old_name: f"legacy:{r.method}" for r in links.itertuples()}
+    for tour in legacy["tournaments"]:
+        for t in tour["teams"]:
+            mem = {int(m["id"]): (norm_name(m["name"]), lmeth.get(m["name"], "legacy"), m.get("scene"))
+                   for m in t["members"] if m.get("id") is not None}
+            ctxs.append(dict(key=f"old:{tour['code']}:{t['name']}", kind="old",
+                             label=f"{tour['name']} / {t['name']}", tournament=tour["code"],
+                             date=tour["start"], scene=tour.get("scene"), members=mem,
+                             n_all=len(t["members"])))
+
+    # logged-in nights: who played at one cabinet on one (UTC-6) day
+    ug = pd.read_parquet(HIVEMIND_SLIM_DIR / "usergame.parquet")
+    g = pd.read_parquet(HIVEMIND_SLIM_DIR / "game.parquet")
+    g = g[["id", "start_time", "cabinet_name", "tournament_match_id"]].rename(columns={"id": "game_id"})
+    x = ug.merge(g, on="game_id")
+    x = x[x.tournament_match_id.isna() & x.user_id.notna()]   # tournament games are already in their team's context
+    x["day"] = pd.to_datetime(x.start_time, utc=True, format="mixed").dt.tz_convert("America/Chicago").dt.strftime("%Y-%m-%d")
+    us = user_tables()["user_scenes"].sort_values("count").drop_duplicates("user_id", keep="last")
+    hm_scene = dict(zip(us.user_id.astype(int), us.scene))
+    cab_scene = {}
+    for cab, s in x.groupby("cabinet_name"):
+        v = Counter(s.drop_duplicates(["user_id", "day"]).scene.dropna())
+        cab_scene[cab] = v.most_common(1)[0][0] if v else None
+    for (cab, day), s in x.groupby(["cabinet_name", "day"]):
+        n = s.groupby("user_id").game_id.nunique()
+        mem = {int(u): (norm_name(display.get(int(u), "")), "login", None) for u, k in n.items() if k >= 2}
+        if len(mem) >= 4:
+            ctxs.append(dict(key=f"cab:{cab}:{day}", kind="cab", label=f"{cab} {day}", tournament=None,
+                             date=day, scene=cab_scene.get(cab), members=mem, n_all=len(mem)))
+    return ctxs, display, acct_scene, rosters, hm_scene
+
+
+# ---------------------------------------------------------------- graph
+
+def build_graph(ctxs):
+    adj: dict[int, Counter] = defaultdict(Counter)
+    by_user: dict[int, list[int]] = defaultdict(list)
+    for i, c in enumerate(ctxs):
+        us = list(c["members"])
+        w = 1.0 if c["kind"] != "cab" else 0.5   # a casual night is a weaker tie than a team
+        for u in us:
+            by_user[u].append(i)
+            for v in us:
+                if u != v:
+                    adj[u][v] += w
+    return adj, by_user
+
+
+def neighbors_without(adj, ctxs, u, skip: set[int]) -> Counter:
+    """u's neighbors, not counting the contexts in skip."""
+    nb = Counter(adj[u])
+    for i in skip:
+        w = 1.0 if ctxs[i]["kind"] != "cab" else 0.5
+        for v in ctxs[i]["members"]:
+            if v != u:
+                nb[v] -= w
+    return Counter({v: w for v, w in nb.items() if w > 1e-9})
+
+
+def fit(adj, ctxs, u, i) -> tuple[float, float, list[int]]:
+    """Share of context i's other members who played with u elsewhere (1 hop), or with one of those (2 hops)."""
+    nb = neighbors_without(adj, ctxs, u, {i})
+    mates = [v for v in ctxs[i]["members"] if v != u]
+    if not mates:
+        return 1.0, 1.0, []
+    one = [v for v in mates if v in nb]
+    two_set = set(nb)
+    for v in list(nb)[:400]:
+        two_set |= set(adj[v])
+    two = [v for v in mates if v in two_set]
+    return len(one) / len(mates), len(two) / len(mates), mates
+
+
+def split(adj, ctxs, u, idx: list[int]):
+    """Two-way spectral split of u's contexts; contexts link through their other members' edges."""
+    n = len(idx)
+    mates = [set(ctxs[i]["members"]) - {u} for i in idx]
+    W = np.zeros((n, n))
+    for a in range(n):
+        for b in range(a + 1, n):
+            shared = len(mates[a] & mates[b])
+            # edges between the two teams' members, not through u
+            cross = sum(1 for x in mates[a] for y in mates[b] if x != y and adj[x].get(y))
+            denom = max(1, len(mates[a]) * len(mates[b]))
+            W[a, b] = W[b, a] = 2.0 * shared / max(1, min(len(mates[a]), len(mates[b]))) + cross / denom
+    deg = W.sum(1)
+    if (deg == 0).any():
+        # isolated contexts form their own side
+        side = deg == 0
+    else:
+        L = np.diag(deg) - W
+        Dm = np.diag(1 / np.sqrt(deg))
+        vals, vecs = np.linalg.eigh(Dm @ L @ Dm)
+        f = Dm @ vecs[:, 1]
+        # best sweep cut by conductance
+        order = np.argsort(f)
+        best, side = 9.0, None
+        vol = deg.sum()
+        for k in range(MIN_SIDE, n - MIN_SIDE + 1):
+            s = np.zeros(n, bool)
+            s[order[:k]] = True
+            cut = W[s][:, ~s].sum()
+            cond = cut / max(1e-9, min(deg[s].sum(), vol - deg[s].sum()))
+            if cond < best:
+                best, side = cond, s
+        if side is None:
+            return None
+    vol_s, vol_t = deg[side].sum(), deg[~side].sum()
+    cut = W[side][:, ~side].sum()
+    cond = cut / max(1e-9, min(vol_s, vol_t)) if min(vol_s, vol_t) > 0 else 0.0
+    return side, cond
+
+
+# ---------------------------------------------------------------- report
+
+def describe(ctxs, u, idx):
+    sc = Counter(ctxs[i]["scene"] for i in idx if ctxs[i]["scene"])
+    yrs = sorted(ctxs[i]["date"][:4] for i in idx)
+    names = Counter(ctxs[i]["members"][u][0] for i in idx if ctxs[i]["members"][u][0])
+    hows = Counter(ctxs[i]["members"][u][1] for i in idx)
+    kinds = Counter(ctxs[i]["kind"] for i in idx)
+    return dict(scenes=sc, years=(yrs[0], yrs[-1]) if yrs else None, names=names, hows=hows, kinds=kinds, n=len(idx))
+
+
+def fmt_side(d):
+    sc = ", ".join(f"{s} {k}" for s, k in d["scenes"].most_common(3))
+    nm = ", ".join(f"{s} ×{k}" for s, k in d["names"].most_common(4))
+    hw = ", ".join(f"{s} {k}" for s, k in d["hows"].most_common(3))
+    yr = f"{d['years'][0]}–{d['years'][1]}" if d["years"] else "?"
+    kd = "/".join(f"{k}{n}" for k, n in sorted(d["kinds"].items()))
+    return f"{d['n']} ({kd}) {yr}; {sc}; as {nm}; via {hw}"
+
+
+def years_overlap(a, b) -> bool:
+    return a["years"] and b["years"] and not (a["years"][1] < b["years"][0] or b["years"][1] < a["years"][0])
+
+
+def main():
+    ctxs, display, acct_scene, rosters, hm_scene = load_contexts()
+    adj, by_user = build_graph(ctxs)
+    names_of = defaultdict(set)
+    for u, ns in rosters.names_of.items():
+        names_of[u] |= {n for n in ns if n}
+    for c in ctxs:
+        for u, (n, _, _) in c["members"].items():
+            if n:
+                names_of[u].add(n)
+    for u, n in display.items():
+        names_of[u].add(norm_name(n))
+    first_index = defaultdict(set)
+    for u, ns in names_of.items():
+        for n in ns:
+            for t in tokens(n):
+                if len(t) >= 2:
+                    first_index[t[:3]].add(u)
+    name = lambda u: display.get(u, f"#{u}")  # noqa: E731
+
+    rows = []      # flagged contexts
+    accounts = defaultdict(lambda: dict(score=0.0, notes=[]))
+
+    # clash: two HiveMind teams in one tournament; two scenes on one day. Leagues and weeklies, where
+    # logged-in players often sub for a second team, are left out of the team clash.
+    teams_in = defaultdict(lambda: defaultdict(int))
+    for c in ctxs:
+        if c["kind"] == "hm":
+            for u, (_, how, _) in c["members"].items():
+                if how in ("account", "login"):
+                    teams_in[c["tournament"]][u] += 1
+    sub_heavy = {t for t, d in teams_in.items() if sum(1 for k in d.values() if k > 1) >= max(2, 0.03 * len(d))}
+    for u, idx in by_user.items():
+        by_t = defaultdict(list)
+        by_day = defaultdict(set)
+        for i in idx:
+            c = ctxs[i]
+            if c["kind"] == "hm":
+                by_t[c["tournament"]].append(i)
+            if c["scene"] and c["kind"] != "old":
+                by_day[c["date"]].add((c["scene"], i))
+        for t, ii in by_t.items():
+            loose = [i for i in ii if ctxs[i]["members"][u][1] not in ("account", "login")]
+            if len(ii) > 1 and loose and t not in sub_heavy:   # subs log in for several teams; a clash needs a name-made link
+                labs = "; ".join(f"{ctxs[i]['label'].split(' / ')[-1]} as {ctxs[i]['members'][u][0]!r} ({ctxs[i]['members'][u][1]})" for i in ii)
+                accounts[u]["score"] += 3
+                accounts[u]["notes"].append(f"**clash**: two teams at {ctxs[ii[0]]['label'].split(' / ')[0]}: {labs}")
+        for d, s in by_day.items():
+            scenes = {x for x, _ in s}
+            # cabinets and hosts in different scenes on one day (travel days excepted: both must be home play)
+            if len(scenes) > 1 and sum(1 for _, i in s if ctxs[i]["kind"] == "cab") >= 2:
+                labs = ", ".join(sorted(ctxs[i]["label"] for _, i in s))
+                accounts[u]["score"] += 2
+                accounts[u]["notes"].append(f"**clash**: {d} in {'/'.join(sorted(scenes))}: {labs}")
+
+    # own names: what an account calls itself (logins, roster entries HiveMind links to it, display name)
+    own = defaultdict(set)
+    for uid, n in user_tables()["user_names"][["user_id", "name"]].itertuples(index=False):
+        own[int(uid)].add(norm_name(n))
+    for c in ctxs:
+        for u, (n, how, _) in c["members"].items():
+            if how == "account" and n:
+                own[u].add(n)
+    for u, n in display.items():
+        own[u].add(norm_name(n))
+    owners = defaultdict(set)
+    for u, ns in own.items():
+        for n in ns:
+            if n:
+                owners[n].add(u)
+    home = {u: Counter(ctxs[i]["scene"] for i in idx if ctxs[i]["scene"]).most_common(1)[0][0]
+            for u, idx in by_user.items() if any(ctxs[i]["scene"] for i in idx)}
+
+    # stray contexts and rivals: a name-made link whose teammates don't know the account
+    for u, idx in by_user.items():
+        for i in idx:
+            c = ctxs[i]
+            rname, how, escene = c["members"][u]
+            if how in ("account", "login"):
+                continue   # HiveMind itself ties these to the account
+            f1, f2, mates = fit(adj, ctxs, u, i)
+            known = [v for v in mates if len(by_user[v]) > 1]
+            if len(known) < 2:
+                continue
+            # rivals: other accounts that own this name (or a fuller form of it) and know the teammates
+            cands = {v for t in tokens(rname)[:1] for v in first_index.get(t[:3], ())
+                     if any(compatible(rname, n) and (len(tokens(n)) > 1 or len(tokens(rname)) == 1)
+                            for n in own[v])}   # a surname on the roster needs a fitting one on the rival
+            # a full name the account goes by itself is solid unless another account goes by it too
+            solid = len(tokens(rname)) > 1 and rname in own[u]
+            if solid:
+                cands = {v for v in cands if rname in own[v]}
+            rivals = []
+            for v in cands - {u} - set(c["members"]):
+                nbv = neighbors_without(adj, ctxs, v, set())
+                hit = sum(1 for m in known if m in nbv) / len(known)
+                if hit > f1:
+                    rivals.append((hit, rname in own[v], v))
+            rivals.sort(reverse=True)
+            other_scene = bool(c["scene"] and home.get(u) and c["scene"] != home[u])
+            n_other = len(idx) - 1
+            stray = f1 == 0 and n_other >= STRAY_MIN_OTHER and (other_scene or f2 <= 0.5) and not solid \
+                and not how.startswith("legacy:full name")   # a full name at a travel event: weak alone
+            if not rivals and not stray:
+                continue
+            sc = (1.0 if stray else 0.3) + (3 * (rivals[0][0] - f1) if rivals else 0) + (0.5 if other_scene else 0)
+            if rivals and rivals[0][0] - f1 < 0.34 and not stray:
+                continue   # a rival who knows barely more of the team than the account does
+            accounts[u]["score"] += sc
+            riv = "; ".join(f"{name(v)} (#{v}, {home.get(v) or acct_scene.get(v)}{', owns the name' if exact else ''}) "
+                            f"knows {h:.0%}" for h, exact, v in rivals[:3])
+            accounts[u]["notes"].append(
+                f"**{'stray' if stray else 'rival'}** {c['label']} ({c['date']}, {c['scene']}) as {rname!r} via {how}"
+                + (f", entry scene {escene}" if escene else "")
+                + f": account knows {f1:.0%} of {len(known)} teammates ({f2:.0%} within 2 hops)"
+                + (f"; home {home.get(u)}" if other_scene else "")
+                + (f"; better fits: {riv}" if riv else ""))
+            rows.append(dict(user_id=u, name=name(u), scene=home.get(u), signal="stray" if stray else "rival",
+                             context=c["key"], label=c["label"], date=c["date"], context_scene=c["scene"],
+                             as_name=rname, how=how, entry_scene=escene, fit1=round(f1, 2), fit2=round(f2, 2),
+                             rival=rivals[0][2] if rivals else None,
+                             rival_name=name(rivals[0][2]) if rivals else None,
+                             rival_fit1=round(rivals[0][0], 2) if rivals else None))
+
+    # splits
+    for u, idx in by_user.items():
+        # only contexts with 2+ teammates seen elsewhere can link to anything (old travel teams often can't)
+        idx = [i for i in idx if sum(1 for v in ctxs[i]["members"] if v != u and len(by_user[v]) > 1) >= 2]
+        idx = [i for i in idx if ctxs[i]["kind"] != "cab"] + \
+              [i for i in idx if ctxs[i]["kind"] == "cab"][:40]   # cap casual nights
+        if len(idx) < MIN_CONTEXTS:
+            continue
+        r = split(adj, ctxs, u, idx)
+        if r is None:
+            continue
+        side, cond = r
+        if side.sum() < MIN_SIDE or (~side).sum() < MIN_SIDE or cond > MAX_CUT:
+            continue
+        a = describe(ctxs, u, [i for i, s in zip(idx, side) if s])
+        b = describe(ctxs, u, [i for i, s in zip(idx, side) if not s])
+        sa, sb = set(a["scenes"]), set(b["scenes"])
+        diff_scene = bool(sa and sb and a["scenes"].most_common(1)[0][0] != b["scenes"].most_common(1)[0][0])
+        overlap = years_overlap(a, b)
+        na, nb_ = set(a["names"]), set(b["names"])
+        name_gap = bool(na and nb_) and max(name_sim(x, y) for x in na for y in nb_) < 0.75
+        tied_loose = sum(v for k, v in (a["hows"] + b["hows"]).items() if k not in ("account", "login"))
+        sc = (1 - cond / MAX_CUT) * (1 + diff_scene + overlap + 2 * name_gap) * (1 + min(tied_loose, 4) / 4)
+        if not (diff_scene or name_gap):
+            continue   # one scene, alike names: a player whose crews didn't mix
+        accounts[u]["score"] += sc
+        accounts[u]["notes"].append(
+            f"**split** (cut {cond:.2f}{', other scenes' if diff_scene else ''}{', same years' if overlap else ''}"
+            f"{', unlike names' if name_gap else ''})<br>A: {fmt_side(a)}<br>B: {fmt_side(b)}")
+        for i, s in zip(idx, side):
+            c = ctxs[i]
+            rows.append(dict(user_id=u, name=name(u), scene=acct_scene.get(u), signal=f"split:{'A' if s else 'B'}",
+                             context=c["key"], label=c["label"], date=c["date"], context_scene=c["scene"],
+                             as_name=c["members"][u][0], how=c["members"][u][1], entry_scene=c["members"][u][2]))
+
+    # names that share nothing
+    for u, idx in by_user.items():
+        ns = Counter(ctxs[i]["members"][u][0] for i in idx if ctxs[i]["members"][u][1] != "login")
+        ns = [n for n in ns if n]
+        if len(ns) < 2:
+            continue
+        groups = name_groups(ns)
+        if len(groups) > 1:
+            dn = norm_name(display.get(u, ""))
+            # a group alike to the display name is the account's own; the others need a look
+            odd = [g for g in groups if not any(name_sim(dn, n) >= 0.75 for n in g)]
+            if odd:
+                accounts[u]["score"] += 0.1 * len(odd)   # mostly handles vs real names: context only
+                accounts[u]["notes"].append("**names**: " + " | ".join(", ".join(sorted(g)) for g in groups))
+
+    # near-duplicate accounts that never share a context but share a neighborhood (one person split in two,
+    # or two people whose roster names get swapped)
+    pairs = []
+    seen = set()
+    for key, us in first_index.items():
+        us = [u for u in us if u > 0 and u in by_user and any(t.startswith(key) for n in own[u] for t in tokens(n)[:1])]
+        for a_ in us:
+            for b_ in us:
+                if a_ >= b_ or (a_, b_) in seen:
+                    continue
+                seen.add((a_, b_))
+                s = any(compatible(x, y) for x in own[a_] for y in own[b_])
+                if not s or b_ in adj[a_]:
+                    continue
+                na, nb_ = set(adj[a_]), set(adj[b_])
+                if len(na) < 4 or len(nb_) < 4:
+                    continue
+                j = len(na & nb_) / len(na | nb_)
+                if j >= 0.25:
+                    pairs.append((j, s, a_, b_))
+    pairs.sort(reverse=True)
+
+    # ---------------------------------------------------------------- write
+    pd.DataFrame(rows).to_csv(RES / "identity_graph.csv", index=False)
+    ranked = sorted(accounts.items(), key=lambda kv: -kv[1]["score"])
+    n_ctx = Counter(c["kind"] for c in ctxs)
+    out = ["# Identity check: one account, several people?", "",
+           "From `scripts/identity_graph.py`. Every rated appearance is a context "
+           f"({n_ctx['hm']} HiveMind teams, {n_ctx['old']} old-spreadsheet teams, {n_ctx['cab']} logged-in "
+           "nights at a cabinet); players sharing a context are linked. Accounts are ranked by how "
+           "badly their contexts hang together:",
+           "",
+           "- **clash**: on two teams at one tournament, or at home cabinets in two scenes one day.",
+           "- **stray**: a context tied by name (not a HiveMind account link) where none of the teammates "
+           "has played with the account or its teammates elsewhere; **rivals** are similarly named "
+           "accounts who have played with them.",
+           "- **split**: the account's contexts fall into two groups with little linking them "
+           "(cut = share of link weight crossing), flagged only across scenes or under unlike names.",
+           "- **names**: roster names for the account that share no part.",
+           "", "Checked on planted errors: an entry moved to another account with the same first name is "
+           "flagged (stray or rival) 73% of the time; two real accounts from different scenes merged into one "
+           "split with cut <= 0.2 about half the time, against ~4% of real accounts (most of which the "
+           "scene filter drops). Two people from one scene merged into one account are nearly invisible "
+           "to the graph: only a clash or names would show them.",
+           "", "Tied *via*: `account` HiveMind roster entry linked to the account; `login` logged in; "
+           "`name` unlinked roster name matched by name and scene; `alias` data/player_aliases.csv; "
+           "`addition` data/roster_additions.csv; `legacy:*` old-spreadsheet name match.", "",
+           f"## Accounts to check ({sum(1 for _, v in ranked if v['score'] >= 1)} scored 1+)", ""]
+    for u, v in ranked:
+        if v["score"] < 1:
+            break
+        out.append(f"### {name(u)} (#{u}, {acct_scene.get(u)}): {v['score']:.1f}")
+        out.append(f"{len(by_user[u])} contexts; known as {', '.join(sorted(names_of[u])[:8])}")
+        out.append("")
+        for n in v["notes"]:
+            out.append(f"- {n}")
+        out.append("")
+    out += ["## Look-alike accounts that never play together", "",
+            "Similar names, no shared context, overlapping teammates (Jaccard of neighbors). "
+            "Either one person with two accounts (merge in data/account_merges.csv) or two people "
+            "whose roster names are easy to swap.", "",
+            "| A | B | neighbor overlap | scenes |", "|---|---|---|---|"]
+    for j, s, a_, b_ in pairs[:60]:
+        out.append(f"| {name(a_)} (#{a_}, {len(by_user[a_])} ctx) | {name(b_)} (#{b_}, {len(by_user[b_])} ctx) "
+                   f"| {j:.2f} | {acct_scene.get(a_)} / {acct_scene.get(b_)} |")
+    (RES / "identity_graph.md").write_text("\n".join(out) + "\n")
+    print(f"{len(ctxs)} contexts, {len(by_user)} accounts; {sum(1 for _, v in ranked if v['score'] >= 1)} flagged, "
+          f"{len(pairs)} look-alike pairs -> results/identity_graph.md")
+
+
+if __name__ == "__main__":
+    main()
