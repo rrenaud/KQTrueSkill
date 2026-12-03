@@ -62,6 +62,8 @@ tr.anchor td a { color: var(--muted); }
 .bump .ln, .tchart .ln { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .bump .ln.away { stroke-dasharray: 3 3; }
 .bump .ax { fill: var(--muted); font-size: 10px; stroke: var(--bg); stroke-width: 3px; paint-order: stroke; } .bump .lead { fill: none; stroke: var(--line); stroke-width: 1; }
+.bump .bg .ln { stroke: var(--line); stroke-width: 1.5; } .bump:hover .bg { opacity: .5; }
+.movers { margin: 6px 0 4px; padding-left: 18px; } .movers li { margin: 2px 0; }
 .bump circle, .tchart circle { fill: var(--muted); }
 .bump .up .ln { stroke: var(--good); } .bump .up circle { fill: var(--good); }
 .bump .down .ln { stroke: var(--bad); } .bump .down circle { fill: var(--bad); }
@@ -201,7 +203,7 @@ class Standing:
 
 
 def top_label(t: float) -> str:
-    return "top 1%" if t <= 1 else f"top {t:.0f}%" if t < 50 else "bottom half" if t > 50 else "median"
+    return "top 1%" if t <= 1 else f"top {t:.0f}%" if t <= 50 else f"bottom {max(100 - t, 1):.0f}%"
 
 
 def top_y(t: float, y0: float, y1: float) -> float:
@@ -277,17 +279,37 @@ def short(name: str, n: int = 16) -> str:
     return name if len(name) <= n else name[:n - 1].rstrip() + "…"
 
 
-CLIMB = 1.5  # a line is green when its top-percent shrank by this factor or more, red when it grew as much
+CLIMB = 1.5  # an unhighlighted chart: green when the top-percent shrank by this factor or more, red when it grew as much
+MIN_SINCE = 50  # a riser or faller must have played this many games in the role since the draft
 
 
-def bump(H: "History", S: "Standing", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str) -> str:
-    """A fixed group of players, each one's place on the whole leaderboard (top percent in `role`, the team
-    charts' scale) every half year from the draft to today. Names sit at their real height at both ends,
-    nudged apart only to stay readable. Green climbed, red fell; dashed while they hadn't played for a year."""
+def movers(H: "History", pids, role: str, day: int, end: int) -> list[tuple[float, int, dict, dict]]:
+    """(seat-win change since the draft, pid, rating then, rating now) for players with MIN_SINCE+ games since, biggest gain first."""
+    out = []
+    for pid in pids:
+        a, b = H.at(pid, role, day), H.at(pid, role, end)
+        if a and b and b["games"] - a["games"] >= MIN_SINCE:
+            out.append((b["sw"] - a["sw"], pid, a, b))
+    return sorted(out, key=lambda m: -m[0])
+
+
+def standouts(H, pids, role, day, end, n_up: int, n_down: int) -> dict:
+    """pid -> "up"/"down" for the biggest risers and fallers among `pids`."""
+    ms = movers(H, pids, role, day, end)
+    up = [m[1] for m in ms if m[0] > 0][:n_up]
+    down = [m[1] for m in ms[::-1] if m[0] < 0][:n_down]
+    return {**{p: "up" for p in up}, **{p: "down" for p in down}}
+
+
+def bump(H: "History", S: "Standing", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str,
+         highlight: dict | None = None, zoom: bool = False) -> str:
+    """A fixed group of players, each one's place on the whole leaderboard (top percent in `role`) every half year
+    from the draft to today, names at their real height at both ends. With `highlight` (pid -> "up"/"down") only
+    those players are colored and labeled, everyone else a faint line for context (hover still names them). With
+    `zoom` the scale fits the group's range instead of running from the top 0.5% to 100%."""
     ds = _samples(day, end)
     W, lw, rw, top, ph = 680, 150, 150, 22, 230
     X = lambda i: lw + (W - lw - rw) * i / max(len(ds) - 1, 1)
-    Y = lambda v: team_y(v, top, top + ph)
     series = []
     for pid, name in members:
         pts = []
@@ -295,37 +317,64 @@ def bump(H: "History", S: "Standing", members: list[tuple[int, str]], role: str,
             r = H.at(pid, role, d)
             v = S.top(role, d, r["sw"]) if r else None
             if v is not None:
-                pts.append((X(i), Y(v), v, r["last"] < d - BOARD_DAYS, i))
+                pts.append([X(i), 0.0, v, r["last"] < d - BOARD_DAYS, i])
         if pts:
             series.append((pid, name, pts))
     if len(series) < 2:
         return ""
+    lo, hi = TOP_MIN, 100.0
+    if zoom:
+        vs = [p[2] for _, _, pts in series for p in pts]
+        lo, hi = max(min(vs) / 1.2, TOP_MIN), min(max(vs) * 1.2, 100.0)
+    shift = TEAM_SHIFT
+    if zoom:  # spread the scale where the group starts: a low group gets a flatter (more linear) scale
+        starts = sorted(pts[0][2] for _, _, pts in series)
+        shift = max(TEAM_SHIFT, starts[len(starts) // 2] / 2)
+    f = lambda v: math.log(v + shift)
+    Y = lambda v: top + (f(v) - f(lo)) / max(f(hi) - f(lo), 1e-9) * ph
+    for _, _, pts in series:
+        for p in pts:
+            p[1] = Y(p[2])
+    if highlight is None:
+        cls_of = {pid: ("up" if pts[-1][2] * CLIMB <= pts[0][2] else "down" if pts[-1][2] >= pts[0][2] * CLIMB else "flat")
+                  for pid, _, pts in series}
+        labeled = series
+    else:
+        cls_of = {pid: highlight.get(pid, "bg") for pid, _, _ in series}
+        labeled = [x for x in series if x[0] in highlight]
+        series = [x for x in series if x[0] not in highlight] + labeled  # highlighted lines drawn on top
     gap = 14
-    ly = _spread([p[2][0][1] for p in series], gap)
-    ry = _spread([p[2][-1][1] for p in series], gap)
-    Hv = max(top + ph + 10, max(ly + ry) + 8)
+    ly = dict(zip((x[0] for x in labeled), _spread([x[2][0][1] for x in labeled], gap)))
+    ry = dict(zip((x[0] for x in labeled), _spread([x[2][-1][1] for x in labeled], gap)))
+    Hv = max(top + ph + 10, max(list(ly.values()) + list(ry.values()) + [0]) + 8)
     out = [f'<text class="hd" x="{lw}" y="12">at the draft</text>',
            f'<text class="hd" x="{W - rw}" y="12" text-anchor="end">today</text>']
-    for g in TOP_GRID + (100,):
-        out.append(f'<line class="grid" x1="{lw}" x2="{W - rw}" y1="{Y(g):.1f}" y2="{Y(g):.1f}"/>'
-                   f'<text class="ax" x="{W - rw - 2}" y="{Y(g) - 3:.1f}" text-anchor="end">{"top " if g == 1 else ""}{g}%</text>')
-    for (pid, name, pts), y_l, y_r in zip(series, ly, ry):
+    grid = [g for g in (1, 2, 5, 10, 15, 25, 35, 50, 75, 100) if lo <= g <= hi] if zoom else list(TOP_GRID) + [100]
+    keep = []  # gridlines closer than 14px to the one above are dropped
+    for g in grid:
+        if not keep or Y(g) - Y(keep[-1]) >= 14:
+            keep.append(g)
+    grid = keep
+    for g in grid:
+        out.append(f'<line class="grid" x1="{lw}" x2="{W - rw}" y1="{Y(g):.1f}" y2="{Y(g):.1f}"/>')
+    for pid, name, pts in series:
         a, b = pts[0][2], pts[-1][2]
-        cls = "up" if b * CLIMB <= a else "down" if b >= a * CLIMB else "flat"
-        g = [f'<g class="p {cls}"><title>{e(name)}: {top_label(a)} at the draft → {top_label(b)} today</title>']
+        g = [f'<g class="p {cls_of[pid]}"><title>{e(name)}: {top_label(a)} at the draft → {top_label(b)} today</title>']
         g.append(f'<polyline class="hit" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in pts)}"/>')
         for p0, p1 in zip(pts, pts[1:]):
             g.append(f'<line class="ln{" away" if p1[3] else ""}" x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}"/>')
-        g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/>' for x, y, *_ in pts]
-        x0, y0 = pts[0][0], pts[0][1]
-        x1, y1 = pts[-1][0], pts[-1][1]
-        # a short leader from the dot to its label when the label had to move
-        g.append(f'<polyline class="lead" points="{x0 - 3:.1f},{y0:.1f} {x0 - 10:.1f},{y_l:.1f} {x0 - 13:.1f},{y_l:.1f}"/>'
-                 f'<polyline class="lead" points="{x1 + 3:.1f},{y1:.1f} {x1 + 10:.1f},{y_r:.1f} {x1 + 13:.1f},{y_r:.1f}"/>')
-        new_ = "" if pts[0][4] == 0 else " (new)"
-        g.append(f'<text x="{x0 - 16:.1f}" y="{y_l + 4:.1f}" text-anchor="end">{e(short(name))}{new_}</text>')
-        g.append(f'<text x="{x1 + 16:.1f}" y="{y_r + 4:.1f}">{e(short(name))}</text></g>')
+        if pid in ly:
+            g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5"/>' for x, y, *_ in pts]
+            x0, y0, x1, y1 = pts[0][0], pts[0][1], pts[-1][0], pts[-1][1]
+            g.append(f'<polyline class="lead" points="{x0 - 3:.1f},{y0:.1f} {x0 - 10:.1f},{ly[pid]:.1f} {x0 - 13:.1f},{ly[pid]:.1f}"/>'
+                     f'<polyline class="lead" points="{x1 + 3:.1f},{y1:.1f} {x1 + 10:.1f},{ry[pid]:.1f} {x1 + 13:.1f},{ry[pid]:.1f}"/>')
+            new_ = "" if pts[0][4] == 0 else " (new)"
+            g.append(f'<text x="{x0 - 16:.1f}" y="{ly[pid] + 4:.1f}" text-anchor="end">{e(short(name))}{new_}</text>')
+            g.append(f'<text x="{x1 + 16:.1f}" y="{ry[pid] + 4:.1f}">{e(short(name))}</text>')
+        g.append("</g>")
         out.append("".join(g))
+    for gv in grid:  # percent labels last, so no line covers them
+        out.append(f'<text class="ax" x="{W - rw - 2}" y="{Y(gv) - 3:.1f}" text-anchor="end">{"top " if gv == grid[0] else ""}{gv}%</text>')
     return (f'<figure class="bumpfig"><figcaption>{e(title)}</figcaption>'
             f'<svg class="bump" viewBox="0 0 {W} {Hv:.0f}" role="img" aria-label="{e(title)}: leaderboard standing over time">'
             f'{"".join(out)}</svg></figure>')
@@ -538,40 +587,56 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
             tabs.append(("Teams", '<p class="muted">Each team as drafted: where each player stood on the leaderboard '
                          "(top percent in the role they played there, log scale), every half year from the draft to today, best finish first. "
                          "The queen's line is blue.</p><div class=\"teamgrid\">" + "".join(figs) + "</div>"))
-    groups = [(f"Rated {i + 1}–{min(i + 10, len(rated))} going in", rated[i:i + 10]) for i in range(0, len(rated), 10)]
-    if len(rated) > 10:
-        tabs.append(("By rating going in", "".join(bump(H, S, [(pid, nm(pid)) for pid in g], "drone", day, end, e, t) for t, g in groups)))
+    def chart(pids, role, title, n_up=3, n_down=2):
+        hl = standouts(H, pids, role, day, end, n_up, n_down)
+        return bump(H, S, [(pid, nm(pid)) for pid in pids], role, day, end, e, title, highlight=hl, zoom=True)
+
+    if len(rated) >= 12:
+        half = (len(rated) + 1) // 2
+        parts = []
+        for label, g in (("Upper half", rated[:half]), ("Lower half", rated[half:])):
+            hl = standouts(H, g, "drone", day, end, 5, 3)
+            ms = {m[1]: m for m in movers(H, g, "drone", day, end)}
+            items = []
+            for kind, word in (("up", "Rose"), ("down", "Fell")):
+                for pid in sorted((p for p, k in hl.items() if k == kind), key=lambda p: -abs(ms[p][0])):
+                    gain, _, a_, b_ = ms[pid]
+                    items.append(f'<li><span class="{"good" if kind == "up" else "bad"}">{word}</span> <b>{e(short(nm(pid), 40))}</b>: '
+                                 f'{top_label(S.top("drone", day, a_["sw"]) or 100)} → {top_label(S.top("drone", end, b_["sw"]) or 100)} '
+                                 f'<span class="muted">({100 * gain:+.1f} pts, {b_["games"] - a_["games"]} games since)</span></li>')
+            lo_, hi_ = then[g[0]], then[g[-1]]
+            title = f"{label} of the pool going in: {len(g)} drones, {top_label(S.top('drone', day, lo_['sw']) or 100)} to {top_label(S.top('drone', day, hi_['sw']) or 100)}"
+            parts.append((f'<ul class="movers">{"".join(items)}</ul>' if items else "")
+                         + bump(H, S, [(pid, nm(pid)) for pid in g], "drone", day, end, e, title, highlight=hl, zoom=True))
+        tabs.insert(0, ("Risers & fallers", f'<p class="muted">The drones who changed most since the draft, in each half of the pool: '
+                        f"the biggest gains and losses in seat win (points), among players with {MIN_SINCE}+ drone games since. "
+                        "Grey lines are the rest of that half, for context; each chart is zoomed to its own range.</p>" + "".join(parts)))
     if picks:
         rounds = defaultdict(list)
         for pk, rd, cap, name, pid in sorted(picks):
             if pid is not None:
                 rounds[rd].append(pid)
         if len(rounds) > 1:
-            tabs.append(("By round", "".join(bump(H, S, [(pid, nm(pid)) for pid in ps], "drone", day, end, e, f"Round {rd} picks")
-                                              for rd, ps in sorted(rounds.items()))))
+            tabs.append(("By round", "".join(chart(ps, "drone", f"Round {rd} picks") for rd, ps in sorted(rounds.items()))))
     by_scene = defaultdict(list)
     for pid in rated:
         if scene.get(pid):
             by_scene[scene[pid]].append(pid)
     sc = sorted(((c, ps) for c, ps in by_scene.items() if len(ps) >= 3), key=lambda x: -len(x[1]))
     if sc:
-        tabs.append(("By scene", "".join(bump(H, S, [(pid, nm(pid)) for pid in ps], "drone", day, end, e,
-                                              f"{c}: {len(ps)} players") for c, ps in sc)))
+        tabs.append(("By scene", "".join(chart(ps, "drone", f"{c}: {len(ps)} players") for c, ps in sc)))
     exp = sorted(rated, key=lambda pid: then[pid]["games"])
     if len(exp) >= 20:
         n = 10
-        new_ = exp[:n]
-        vet = exp[-n:][::-1]
-        tabs.append(("By experience", bump(H, S, [(pid, nm(pid)) for pid in new_], "drone", day, end, e,
-                                           f"Newest: the {n} with the fewest drone games going in "
-                                           f"({then[new_[0]]['games']}–{then[new_[-1]]['games']})")
-                     + bump(H, S, [(pid, nm(pid)) for pid in vet], "drone", day, end, e,
-                            f"Veterans: the {n} with the most drone games going in "
-                            f"({then[vet[-1]]['games']}–{then[vet[0]]['games']})")))
+        new_, vet = exp[:n], exp[-n:][::-1]
+        tabs.append(("By experience", chart(new_, "drone", f"Newest: the {n} with the fewest drone games going in "
+                                                          f"({then[new_[0]]['games']}–{then[new_[-1]]['games']})")
+                     + chart(vet, "drone", f"Veterans: the {n} with the most drone games going in "
+                                           f"({then[vet[-1]]['games']}–{then[vet[0]]['games']})")))
     queens = sorted((pid for pid, p in pool.items() if p["queen"] and H.at(pid, "queen", day)),
                     key=lambda pid: -H.at(pid, "queen", day)["sw"])
     if len(queens) >= 3:
-        tabs.append(("Queens", bump(H, S, [(pid, nm(pid)) for pid in queens], "queen", day, end, e, f"The {len(queens)} queens, by queen rating")))
+        tabs.append(("Queens", chart(queens, "queen", f"The {len(queens)} queens, by queen rating")))
     tabs = [(k, v) for k, v in tabs if v]
     if not tabs:
         return ""
@@ -583,10 +648,11 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
           "document.querySelectorAll('[data-rt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));"
           "document.querySelectorAll('[data-rt-pane]').forEach((p) => { p.hidden = p.dataset.rtPane !== b.dataset.rt; });"
           "}));</script>")
-    intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft, in small fixed groups. In the group charts '
-             "each line is a player's place within the group by drone rating, every half year from the draft (left) to today (right); "
-             '<span class="good">green</span> climbed two or more places, <span class="bad">red</span> fell two or more, dashed means '
-             "they hadn't played for a year. Hover a line to pick it out.</p>")
+    intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft. In the line charts each line is a '
+             "player's place on the whole leaderboard (top percent among established, active players), every half year from the "
+             "draft (left) to today (right). <span class=\"good\">Green</span> and <span class=\"bad\">red</span> lines are the "
+             f"group's biggest risers and fallers in seat win ({MIN_SINCE}+ games since); grey lines are everyone else. Dashed: "
+             "not playing for a year. Hover any line to name it.</p>")
     return intro + bar + panes + js
 
 
