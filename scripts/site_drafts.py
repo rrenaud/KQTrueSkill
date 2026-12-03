@@ -250,7 +250,8 @@ def strip(H: "History", pid, role: str, start: int, event: int, end: int, S: Sta
             f'<title>{title}</title>{"".join(out)}</svg>')
 
 
-RANK_STEP = 91  # rank charts sample every quarter after the draft
+TEAMS_SHOWN = 9  # the Teams tab shows the best finishers; the rest fold away
+RANK_STEP = 182  # rank charts sample every half year after the draft
 
 
 def _samples(day: int, end: int) -> list[int]:
@@ -276,7 +277,7 @@ def short(name: str, n: int = 16) -> str:
 
 
 def bump(H: "History", members: list[tuple[int, str]], role: str, day: int, end: int, e, title: str) -> str:
-    """Rank within a fixed group of players, each quarter from the draft to today, by seat win in `role`.
+    """Rank within a fixed group of players, every half year from the draft to today, by seat win in `role`.
     Lines that climbed are green, fell red; dashed while a player hadn't played for a year."""
     ds = _samples(day, end)
     ranks = {pid: [] for pid, _ in members}
@@ -324,13 +325,21 @@ def bump(H: "History", members: list[tuple[int, str]], role: str, day: int, end:
             f'{"".join(out)}</svg></figure>')
 
 
+TEAM_SHIFT = 3  # team charts: log(top% + 3), so the bottom half keeps room (a pure log squeezes it to a sliver)
+
+
+def team_y(t: float, y0: float, y1: float) -> float:
+    lo, hi = math.log(TOP_MIN + TEAM_SHIFT), math.log(100 + TEAM_SHIFT)
+    return y0 + (math.log(t + TEAM_SHIFT) - lo) / (hi - lo) * (y1 - y0)
+
+
 def team_chart(H: "History", S: Standing, team: dict, day: int, end: int, e, names: dict) -> str:
     """One team as drafted: each player's leaderboard percentile (in the role they played there) from the
     draft to today, log scale, queen in the queen color."""
     ds = _samples(day, end)
-    W, Hh, l, r, t, b = 300, 170, 30, 92, 8, 10
+    W, Hh, l, r, t, b = 300, 200, 30, 92, 8, 10
     X = lambda i: l + (W - l - r) * i / max(len(ds) - 1, 1)
-    Y = lambda v: top_y(v, t, Hh - b)
+    Y = lambda v: team_y(v, t, Hh - b)
     out = []
     for g in TOP_GRID + (100,):
         out.append(f'<line class="grid" x1="{l}" x2="{W - r}" y1="{Y(g):.1f}" y2="{Y(g):.1f}"/>'
@@ -514,11 +523,14 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
     rated = sorted((pid for pid in drones if then[pid]), key=lambda pid: -then[pid]["sw"])
     tabs = []
     if teams:
-        figs = [team_chart(H, S, t, day, end, e, names) for t in teams]
-        figs = [f for f in figs if f]
+        ordered = sorted(teams, key=lambda t: (t.get("rank") is None, t.get("rank") or 0))
+        figs = [f for f in (team_chart(H, S, t, day, end, e, names) for t in ordered) if f]
+        if len(figs) > TEAMS_SHOWN:
+            figs = figs[:TEAMS_SHOWN] + [f'</div><details class="more"><summary>The other {len(figs) - TEAMS_SHOWN} teams</summary>'
+                                         '<div class="teamgrid">' + "".join(figs[TEAMS_SHOWN:]) + "</div></details><div>"]
         if figs:
             tabs.append(("Teams", '<p class="muted">Each team as drafted: where each player stood on the leaderboard '
-                         "(top percent in the role they played there, log scale), each quarter from the draft to today. "
+                         "(top percent in the role they played there, log scale), every half year from the draft to today, best finish first. "
                          "The queen's line is blue.</p><div class=\"teamgrid\">" + "".join(figs) + "</div>"))
     groups = [(f"Rated {i + 1}–{min(i + 10, len(rated))} going in", rated[i:i + 10]) for i in range(0, len(rated), 10)]
     if len(rated) > 10:
@@ -566,7 +578,7 @@ def since_html(H: "History", S: Standing, pool: dict, teams: list, picks: list, 
           "document.querySelectorAll('[data-rt-pane]').forEach((p) => { p.hidden = p.dataset.rtPane !== b.dataset.rt; });"
           "}));</script>")
     intro = ('<h2>Since the draft</h2><p class="muted">How the pool moved after the draft, in small fixed groups. In the rank charts '
-             "each line is a player's place within the group by drone rating, each quarter from the draft (left) to today (right); "
+             "each line is a player's place within the group by drone rating, every half year from the draft (left) to today (right); "
              '<span class="good">green</span> climbed two or more places, <span class="bad">red</span> fell two or more, dashed means '
              "they hadn't played for a year. Hover a line to pick it out.</p>")
     return intro + bar + panes + js
