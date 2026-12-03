@@ -50,6 +50,8 @@ from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, norm_name 
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
+DISTINCT = ROOT / "data/distinct_players.csv"   # pairs known to be different people (never each other's rival)
+QUEEN_OFTEN, QUEEN_RARELY = 0.3, 0.1   # queen share of tournament games: a queen seat rules out a rival who rarely queens
 
 MIN_CONTEXTS = 4      # split: an account needs this many contexts
 MIN_SIDE = 2          # ... and each side of a split this many
@@ -152,7 +154,9 @@ def load_contexts():
             mem[u] = (rname, how, entry_scene.get(pid) if pid else None)
         ctxs.append(dict(key=f"hm:{t['key']}", kind="hm", label=f"{t['event']} / {t['name']}",
                          tournament=tid, date=t["date"], scene=host.get(tid), members=mem,
-                         n_all=len(t["members"])))
+                         n_all=len(t["members"]),
+                         queens={int(m["id"]) for m in t["members"] if m.get("queen", 0) > m.get("drone", 0)},
+                         seats={int(m["id"]): (m.get("queen", 0), m.get("drone", 0)) for m in t["members"]}))
 
     legacy = json.load(open(RES / "legacy.json"))
     links = pd.read_csv(RES / "legacy_links.csv")
@@ -366,6 +370,19 @@ def main():
     home = {u: Counter(ctxs[i]["scene"] for i in idx if ctxs[i]["scene"]).most_common(1)[0][0]
             for u, idx in by_user.items() if any(ctxs[i]["scene"] for i in idx)}
 
+    # queen share of tournament seats, and pairs the maintainer says are different people
+    seats = defaultdict(lambda: [0, 0])
+    for c in ctxs:
+        for v, (q, d) in c.get("seats", {}).items():
+            seats[v][0] += q
+            seats[v][1] += d
+    qshare = {v: q / (q + d) for v, (q, d) in seats.items() if q + d >= 10}
+    distinct = defaultdict(set)
+    if DISTINCT.exists():
+        for r in pd.read_csv(DISTINCT).itertuples():
+            distinct[int(r.user_id_a)].add(int(r.user_id_b))
+            distinct[int(r.user_id_b)].add(int(r.user_id_a))
+
     # stray contexts and rivals: a name-made link whose teammates don't know the account
     for u, idx in by_user.items():
         for i in idx:
@@ -386,6 +403,10 @@ def main():
             if solid:
                 cands = {v for v in cands if rname in own[v]}
             rivals = []
+            if u in c.get("queens", ()):
+                # the entry queened: a rival who rarely queens can't have, when the account often does
+                cands = {v for v in cands if not (qshare.get(v, 0) < QUEEN_RARELY <= QUEEN_OFTEN <= qshare.get(u, 0))}
+            cands -= distinct[u]
             for v in cands - {u} - set(c["members"]):
                 nbv = neighbors_without(adj, ctxs, v, set())
                 hit = sum(1 for m in known if m in nbv) / len(known)
@@ -479,7 +500,7 @@ def main():
                     continue
                 seen.add((a_, b_))
                 s = any(compatible(x, y) for x in own[a_] for y in own[b_])
-                if not s or b_ in adj[a_]:
+                if not s or b_ in adj[a_] or b_ in distinct[a_]:
                     continue
                 na, nb_ = set(adj[a_]), set(adj[b_])
                 if len(na) < 4 or len(nb_) < 4:
@@ -511,6 +532,9 @@ def main():
            "split with cut <= 0.2 about half the time, against ~4% of real accounts (most of which the "
            "scene filter drops). Two people from one scene merged into one account are nearly invisible "
            "to the graph: only a clash or names would show them.",
+           "", "A queen seat is never given to a rival who rarely queens (under 10% of tournament seats) "
+           "when the account often does (30%+). Pairs known to be different people go in "
+           "`data/distinct_players.csv` and are never each other's rival or look-alike.",
            "", "Tied *via*: `account` HiveMind roster entry linked to the account; `login` logged in; "
            "`name` unlinked roster name matched by name and scene; `alias` data/player_aliases.csv; "
            "`addition` data/roster_additions.csv; `legacy:*` old-spreadsheet name match.", "",

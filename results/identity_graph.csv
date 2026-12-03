@@ -1,7 +1,5 @@
 user_id,name,scene,signal,context,label,date,context_scene,as_name,how,entry_scene,fit1,fit2,rival,rival_name,rival_fit1
-247,Sam,NYC,rival,hm:2925,Wonderville June 2024 BYOT / All speed no obj,2024-06-01,NYC,sam,name,,0.25,1.0,1245.0,sammi,0.67
-247,Sam,NYC,rival,hm:4517,KQNYC April 2025 BYOT / carpe diem,2025-04-05,NYC,sam,name,,0.5,1.0,1245.0,sammi,1.0
-82,Rob Neuhaus 🍑🐌😬,SF,stray,hm:632,Wonderville February BYOT / Need a Noob!,2023-02-04,NYC,rob,alias,,0.0,1.0,2635.0,Robin,0.5
+82,Rob Neuhaus 🍑🐌😬,SF,stray,hm:632,Wonderville February BYOT / Need a Noob!,2023-02-04,NYC,rob,alias,,0.0,1.0,592.0,Robe guy,0.5
 259,Micah,CHA,stray,old:MGF2:Trash,MN Gate Fair 2 / Trash,2019-08-26,MPLS,micah wallace,legacy:first or last name + scene + 3 teammates,CHA,0.0,1.0,,,
 261,Nick Longer,BMOR,stray,hm:6717,CampKQ 2026 / Jonathan's Team,2026-08-01,PDX,nick m,alias,CLT,0.0,1.0,,,
 253,ShipWash,SFL,stray,old:Coro19:(Be)gin Second Fa(mine),The Brooklyn Coronation 2019 / (Be)gin Second Fa(mine),2019-04-27,NYC,kyle shipwash,legacy:first or last name + 2 teammates,CLT,0.0,1.0,,,

@@ -9,9 +9,11 @@ From `scripts/identity_graph.py`. Every rated appearance is a context (1852 Hive
 
 Checked on planted errors: an entry moved to another account with the same first name is flagged (stray or rival) 73% of the time; two real accounts from different scenes merged into one split with cut <= 0.2 about half the time, against ~4% of real accounts (most of which the scene filter drops). Two people from one scene merged into one account are nearly invisible to the graph: only a clash or names would show them.
 
+A queen seat is never given to a rival who rarely queens (under 10% of tournament seats) when the account often does (30%+). Pairs known to be different people go in `data/distinct_players.csv` and are never each other's rival or look-alike.
+
 Tied *via*: `account` HiveMind roster entry linked to the account; `login` logged in; `name` unlinked roster name matched by name and scene; `alias` data/player_aliases.csv; `addition` data/roster_additions.csv; `legacy:*` old-spreadsheet name match.
 
-## Accounts to check (56 scored 1+)
+## Accounts to check (55 scored 1+)
 
 ### Chris (#1007, DFW): 6.6
 2 contexts; known as chris
@@ -42,12 +44,6 @@ Tied *via*: `account` HiveMind roster entry linked to the account; `login` logge
 6 contexts; known as dani
 
 - **stray** HCC Monday Draft / Ram [Dani, Jose, Joyce, Wyatt] (2026-02-23, SFL) as 'dani' via name: account knows 0% of 3 teammates (100% within 2 hops); home JAX; better fits: Von Ghoul (#7, BMOR) knows 67%
-
-### Sam (#247, NYC): 3.4
-28 contexts; known as sam, sam beckman, samo
-
-- **rival** Wonderville June 2024 BYOT / All speed no obj (2024-06-01, NYC) as 'sam' via name: account knows 25% of 3 teammates (100% within 2 hops); better fits: sammi (#1245, NYC) knows 67%; Sam Tregillus (#141, BMOR) knows 33%
-- **rival** KQNYC April 2025 BYOT / carpe diem (2025-04-05, NYC) as 'sam' via name: account knows 50% of 4 teammates (100% within 2 hops); better fits: sammi (#1245, NYC) knows 100%
 
 ### Andrew I (#1601, PDX): 3.1
 60 contexts; known as andrew, andrew i, andrew seery, captainfunny
@@ -85,7 +81,7 @@ Tied *via*: `account` HiveMind roster entry linked to the account; `login` logge
 ### Rob Neuhaus 🍑🐌😬 (#82, SF): 3.0
 52 contexts; known as rob, rob neuhaus, robert neuhaus
 
-- **stray** Wonderville February BYOT / Need a Noob! (2023-02-04, NYC) as 'rob' via alias: account knows 0% of 2 teammates (100% within 2 hops); home SF; better fits: Robin (#2635, NYC) knows 50%; Robe guy (#592, PDX) knows 50%
+- **stray** Wonderville February BYOT / Need a Noob! (2023-02-04, NYC) as 'rob' via alias: account knows 0% of 2 teammates (100% within 2 hops); home SF; better fits: Robe guy (#592, PDX) knows 50%
 
 ### Chacko (#390, PDX): 3.0
 74 contexts; known as chacko, dexter chacko
