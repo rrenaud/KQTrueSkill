@@ -185,6 +185,9 @@ weekly), so a fix made on HiveMind is picked up on the next refresh. Signup shee
 re-downloaded automatically (Google returns 410 to scripted exports from prune), so a 👑 added to a
 sheet needs a manual re-download. `python scripts/export_data_check.py --show <tournament id>`
 prints one tournament's check as text.
+`python scripts/queens.py <tournament id or name words>` lists who the ratings assume queened for each
+team there, least sure first: a sureness score from how often each queen rule is right when checked
+against hidden logins, with each queen's games by rule (`--all` adds teams whose queen always logged in).
 
 `scripts/progressive.py` scores each half-year of 2023–2025 with settings picked from
 the 12 months before it, separately for logged-in (HM) and inferred tournament games:
