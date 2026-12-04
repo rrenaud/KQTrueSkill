@@ -46,7 +46,7 @@ ul.mates li:first-child{border-top:0}
 .sides ol{margin:4px 0 0;padding-left:18px;font-size:14px}
 .ruled{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:8px;background:var(--goldbg);font-weight:600;font-size:14px}
 textarea{width:100%;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:44px}
-.answers{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18px);padding:22px 0 calc(env(safe-area-inset-bottom) + 10px);display:grid;gap:8px}
+.answers{padding:8px 0 calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:8px}
 .answers button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Barlow,sans-serif;text-align:left;padding:10px 14px}
 .answers button.g{border-color:var(--gold);background:var(--goldbg)}.answers button.bl{border-color:var(--blue);background:var(--bluebg)}
 .answers button.sel{outline:3px solid var(--ink);outline-offset:1px}
@@ -55,6 +55,16 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outlin
 .status{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}
 .empty{text-align:center;padding:40px 10px}
 pre{white-space:pre-wrap;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:40vh;overflow:auto}
+.why{font-size:16px;margin:0 0 10px}
+.guess{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--goldbg);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.guess.none{background:var(--card);border-color:var(--line)}.guess p{margin:0;font-size:15px}
+.guess button{flex:none;min-height:48px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:600 16px Barlow,sans-serif;padding:0 14px}
+.tag{font:700 12px Barlow,sans-serif;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--ink)}
+ul.hist{list-style:none;margin:4px 0 0;padding:0;font-size:14px}ul.hist li{padding:6px 0;border-top:1px solid var(--line)}
+.d{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.with{color:var(--mute)}.sh{color:var(--ink)}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:2px}
+.answers h3{font:700 17px "Barlow Condensed",sans-serif;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -65,10 +75,9 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--card);border:1px solid 
   <div class="tabs" id="tabs"></div>
 </header>
 <main id="main"><p class="empty">Loading cards…</p></main>
-<script id="data" type="application/json">/*DATA*/</script>
 <script>
 {
-const CARDS = JSON.parse(document.getElementById('data').textContent);
+let CARDS = [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = x => x == null ? '' : Math.round(x * 100) + '%';
 const docId = id => id.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -82,53 +91,71 @@ const how = h => h && h.startsWith('legacy:') ? 'old sheet: ' + h.slice(7) : (HO
 function list() {
   return CARDS.filter(c => filter === 'all' || (filter === 'open' ? !rulings[c.id] : !!rulings[c.id]) );
 }
-function acctBox(a, cls, extra) {
-  return `<div class="box acct ${cls}"><h3>${esc(a.name)} <span class="row" style="display:inline">#${a.id}</span></h3>
-  <div class="row"><span>home <b>${esc(a.home || '?')}</b></span><span><b>${a.n}</b> teams/nights</span>
-  ${a.queen != null ? `<span>queens <b>${pct(a.queen)}</b></span>` : ''}${extra || ''}</div>
-  ${a.names.length ? `<div class="row" style="margin-top:4px">goes by ${esc(a.names.join(', '))}</div>` : ''}</div>`;
+const PLINK = a => a.url ? `<a href="${esc(a.url)}">${esc(a.name)}</a>` : esc(a.name);
+const TLINK = t => t.url && /^https:\/\//.test(t.url) ? `<a href="${esc(t.url)}">${esc(t.label)}</a>` : esc(t.label);
+function hist(rows, title) {
+  if (!rows || !rows.length) return '';
+  return `<details><summary>${esc(title)}</summary><ul class="hist">${rows.map(h => `<li><span class="d">${esc(h.date)}</span>
+    ${TLINK(h)}${h.scene ? ' · ' + esc(h.scene) : ''}${h.role ? ' · <b>queen</b>' : ''}
+    <div class="with">with ${h.mates.map(m => m.shared ? `<b class="sh">${esc(m.name)}</b>` : esc(m.name)).join(', ') || '—'}</div></li>`).join('')}</ul></details>`;
+}
+function acctBox(a, cls, extra, rows, title) {
+  return `<div class="box acct ${cls}"><h3>${PLINK(a)} <span class="row" style="display:inline">#${a.id}</span></h3>
+  <div class="row"><span>home <b>${esc(a.home || '?')}</b></span><span>played <b>${esc(a.first || '?')}</b> to <b>${esc(a.last || '?')}</b></span>
+  <span><b>${a.teams}</b> teams</span>${a.queen != null ? `<span>queens <b>${pct(a.queen)}</b></span>` : ''}${extra || ''}</div>
+  ${a.scenes && a.scenes.length ? `<div class="row">mostly ${esc(a.scenes.join(', '))}</div>` : ''}
+  ${a.names.length ? `<div class="row">goes by ${esc(a.names.join(', '))}</div>` : ''}
+  ${hist(rows, title || 'Their teams around then')}</div>`;
 }
 function teamBox(t, who) {
-  return `<div class="box"><h3>${esc(t.label)}</h3>
+  return `<div class="box"><h3>${TLINK(t)}</h3>
   <div class="row"><span>${esc(t.date)}</span>${t.scene ? `<span>${esc(t.scene)}</span>` : ''}
   <span>listed as <b>“${esc(t.as_name)}”</b></span>${t.role ? `<span>played <b>${t.role}</b></span>` : ''}</div>
-  <div class="row">${esc(how(t.how))}${t.entry_scene ? ' · signed up as ' + esc(t.entry_scene) : ''}</div>
+  <div class="row">${esc(how(t.how))}${t.entry_scene ? ' · signed up from ' + esc(t.entry_scene) : ''}</div>
   <ul class="mates">${t.mates.map(m => `<li><span class="dot ${m.knows ? 'y' : ''}"></span>${esc(m.name)}
     ${m.role ? '<span class="q">queen</span>' : ''}</li>`).join('')}</ul>
-  <p class="key"><span class="dot y" style="display:inline-block"></span> has played with ${esc(who)} elsewhere</p></div>`;
+  <p class="key"><span class="dot y" style="display:inline-block"></span> has played with ${esc(who)} on another team</p></div>`;
+}
+function head(c, q) {
+  const g = c.guess ? choices(c).find(x => isGuess(c, x)) : null;
+  return `<h2>${q}</h2><p class="why">${esc(c.why)}</p>
+  <div class="guess ${g ? '' : 'none'}"><p><b>${g ? 'Best guess: ' + esc(g[1]) : 'No guess'}</b><br>${esc(c.reason || '')}</p>
+  ${g ? '<button id="accept">Accept guess</button>' : ''}</div>`;
 }
 function body(c) {
   if (c.kind === 'entry') {
     const a = c.account;
-    return `<h2>Is “${esc(c.team.as_name)}” really ${esc(a.name)}?</h2>
-    <p class="meta">${esc(a.name)} has played with ${pct(c.knows)} of these teammates on other teams.</p>
-    ${teamBox(c.team, a.name)}${acctBox(a, '', '')}
-    ${c.rivals.map(r => acctBox(r, 'b', `<span>knows <b>${pct(r.knows)}</b> of the team</span>`)).join('')}`;
+    return head(c, `Is “${esc(c.team.as_name)}” on this team really ${esc(a.name)}?`) + teamBox(c.team, a.name)
+      + acctBox(a, '', '', c.history, `${a.name}'s other teams around then`)
+      + c.rivals.map(r => acctBox(r, 'b', `<span>knows <b>${pct(r.knows)}</b> of this team</span>`, r.history,
+        `${r.name}'s teams with this team's players (in bold)`)).join('');
   }
   if (c.kind === 'clash') {
-    return `<h2>${esc(c.account.name)} on ${c.teams.length} teams at ${esc(c.event)}?</h2>
-    <p class="meta">At least one of these was linked by name, not by HiveMind.</p>
-    ${acctBox(c.account, '', '')}${c.teams.map(t => teamBox(t, c.account.name)).join('')}`;
+    return head(c, `Was ${esc(c.account.name)} really on ${c.teams.length} teams at ${esc(c.event)}?`)
+      + acctBox(c.account, '', '') + c.teams.map(t => teamBox(t, c.account.name)).join('');
   }
   if (c.kind === 'pair') {
-    return `<h2>${esc(c.a.name)} and ${esc(c.b.name)}: one person?</h2>
-    <p class="meta">Never on one team; ${pct(c.overlap)} of their teammates overlap.</p>
-    ${acctBox(c.a, '', '')}${acctBox(c.b, 'b', '')}
-    <div class="box"><h3>Teammates of both</h3><div class="row">${esc(c.shared.join(', '))}</div></div>`;
+    return head(c, `Are ${esc(c.a.name)} (#${c.a.id}) and ${esc(c.b.name)} (#${c.b.id}) the same person?`)
+      + acctBox(c.a, '', '', c.history_a, 'Their teams (shared teammates in bold)')
+      + acctBox(c.b, 'b', '', c.history_b, 'Their teams (shared teammates in bold)')
+      + `<div class="box"><h3>Teammates of both</h3><div class="row">${esc(c.shared.join(', '))}</div></div>`;
   }
-  const side = (s, n) => `<div class="box"><h3>Group ${n} (${s.length})</h3><ol>${s.map(x =>
-    `<li>${esc(x.label)} · ${esc(x.date)} · ${esc(x.scene || '?')} · “${esc(x.as_name)}”</li>`).join('')}</ol></div>`;
-  return `<h2>Is ${esc(c.account.name)} two people?</h2>
-  <p class="meta">These two groups of teams barely share teammates (link share ${c.cut}).</p>
-  ${acctBox(c.account, '', '')}<div class="sides">${side(c.sides[0], 'A')}${side(c.sides[1], 'B')}</div>`;
+  const side = (s, n) => `<div class="box"><h3>Group ${n} (${s.length} teams)</h3><ul class="hist">${s.map(x =>
+    `<li><span class="d">${esc(x.date)}</span> ${TLINK(x)} · ${esc(x.scene || '?')} · as “${esc(x.as_name)}”
+    <div class="with">with ${esc((x.mates || []).join(', '))}</div></li>`).join('')}</ul></div>`;
+  return head(c, `Is ${esc(c.account.name)} (#${c.account.id}) two different people?`)
+    + acctBox(c.account, '', '') + side(c.sides[0], 'A') + side(c.sides[1], 'B');
+}
+function isGuess(c, [v, , , t]) {
+  return !!c.guess && c.guess[0] === v && (c.guess[1] == null || String(c.guess[1]) === String(t));
 }
 function choices(c) {
   if (c.kind === 'entry') return [['right', `Yes, ${c.account.name} (#${c.account.id})`, 'g', c.account.id],
-    ...c.rivals.map(r => ['rival', `No, it's ${r.name} (#${r.id})`, 'bl', r.id]), ['other', 'No, someone else', '', null]];
-  if (c.kind === 'clash') return [['both', 'Same person on both teams', 'g', null],
-    ...c.teams.map(t => ['not_on', `Not them on ${t.label.split(' / ').pop()}`, 'bl', t.key])];
-  if (c.kind === 'pair') return [['same', 'Same person: merge', 'g', null], ['distinct', 'Different people', 'bl', null]];
-  return [['one', 'One person', 'g', null], ['two', 'Two people', 'bl', null]];
+    ...c.rivals.map(r => ['rival', `No, it's ${r.name} (#${r.id})`, 'bl', r.id]), ['other', 'No, someone else with that name', '', null]];
+  if (c.kind === 'clash') return [['both', 'Same person, on both teams', 'g', null],
+    ...c.teams.map(t => ['not_on', `Someone else on ${t.label.split(' / ').pop()}`, 'bl', t.key])];
+  if (c.kind === 'pair') return [['same', 'Same person: merge the accounts', 'g', null], ['distinct', 'Different people', 'bl', null]];
+  return [['one', 'One person', 'g', null], ['two', 'Two people share it', 'bl', null]];
 }
 function render() {
   const L = list(), done = CARDS.filter(c => rulings[c.id]).length;
@@ -146,14 +173,16 @@ function render() {
   m.innerHTML = `<p class="kind">${KINDS[c.kind]} · ${pos + 1} of ${L.length}</p>
   ${r ? `<span class="ruled">Ruled: ${esc(r.label)}</span>` : ''}${body(c)}
   <textarea id="note" rows="1" placeholder="Note (optional)">${esc(r?.note || '')}</textarea>
-  <div class="answers">${choices(c).map(([v, lab, cls, t], k) =>
-    `<button data-k="${k}" class="${cls} ${r && r.choice === v && String(r.target) === String(t) ? 'sel' : ''}">${esc(lab)}</button>`).join('')}
+  <div class="answers"><h3>Your call</h3>${choices(c).map(([v, lab, cls, t], k) =>
+    `<button data-k="${k}" class="${cls} ${r && r.choice === v && String(r.target) === String(t) ? 'sel' : ''}">${esc(lab)}${isGuess(c, [v, lab, cls, t]) ? ' <span class="tag">best guess</span>' : ''}</button>`).join('')}
     <div class="nav"><button id="prev">Back</button><button id="unsure">Not sure</button><button id="next">Skip</button></div>
     <p class="status" id="status">${db ? 'Saved to this page' : 'Saved on this phone only'}</p></div>${filter === 'done' ? exportBox() : ''}`;
   const ch = choices(c);
   m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => rule(c, ch[+b.dataset.k]));
   m.querySelector('#prev').onclick = () => { pos = Math.max(0, pos - 1); render(); scrollTo(0, 0); };
   m.querySelector('#next').onclick = () => { pos = pos + 1 < L.length ? pos + 1 : pos; render(); scrollTo(0, 0); };
+  const acc = m.querySelector('#accept');
+  if (acc) acc.onclick = () => rule(c, ch.find(x => isGuess(c, x)));
   m.querySelector('#unsure').onclick = () => rule(c, ['unsure', 'Not sure', '', null]);
   if (filter === 'done') bindExport();
 }
@@ -188,8 +217,10 @@ function tabs() {
     `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
   t.querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.f; pos = 0; tabs(); render(); });
 }
-tabs(); render();
 (async () => {
+  try { CARDS = await (await fetch('cards.json')).json(); }
+  catch (e) { document.getElementById('main').innerHTML = '<p class="empty">Could not load the cards. Reload to try again.</p>'; return; }
+  tabs(); render();
   try {
     const late = new Promise(res => setTimeout(() => res(null), 10000));
     db = window.claude ? await Promise.race([window.claude.use('db'), late]) : null;

@@ -154,7 +154,7 @@ def load_contexts():
             mem[u] = (rname, how, entry_scene.get(pid) if pid else None)
         ctxs.append(dict(key=f"hm:{t['key']}", kind="hm", label=f"{t['event']} / {t['name']}",
                          tournament=tid, date=t["date"], scene=host.get(tid), members=mem,
-                         n_all=len(t["members"]),
+                         n_all=len(t["members"]), url=t.get("team_url"),
                          queens={int(m["id"]) for m in t["members"] if m.get("queen", 0) > m.get("drone", 0)},
                          seats={int(m["id"]): (m.get("queen", 0), m.get("drone", 0)) for m in t["members"]}))
 
@@ -297,12 +297,39 @@ def years_overlap(a, b) -> bool:
     return a["years"] and b["years"] and not (a["years"][1] < b["years"][0] or b["years"][1] < a["years"][0])
 
 
+SITE = "https://rrenaud.github.io/KQTrueSkill/players/"
+
+
 def write_review(review, pairs, ctxs, adj, by_user, own, qshare, home, name):
-    """results/identity_review.json: one card per question for the phone review page (site_src/identity_review.html)."""
+    """results/identity_review.json: one card per question for the phone review page (review/identity_review.html).
+
+    Each card says in words why it came up and what the best guess is, and carries each account's
+    teams near the card's date, with teammates shared with the card's team(s) marked."""
+    pct = lambda x: f"{round(100 * x)}%"  # noqa: E731
+
     def acct(u):
-        return dict(id=u, name=name(u), home=home.get(u), n=len(by_user.get(u, ())),
+        teams = [i for i in by_user.get(u, ()) if ctxs[i]["kind"] != "cab"]
+        dates = sorted(ctxs[i]["date"] for i in by_user.get(u, ()))   # casual nights count for when they played
+        sc = Counter(ctxs[i]["scene"] for i in by_user.get(u, ()) if ctxs[i]["scene"])
+        return dict(id=u, name=name(u), home=home.get(u), n=len(by_user.get(u, ())), teams=len(teams),
                     queen=round(qshare[u], 2) if u in qshare else None,
-                    names=sorted(n for n in own.get(u, ()) if n)[:6])
+                    names=sorted(n for n in own.get(u, ()) if n)[:6],
+                    first=dates[0] if dates else None, last=dates[-1] if dates else None,
+                    scenes=[f"{k} {v}" for k, v in sc.most_common(3)], url=SITE + f"{u}.html" if u > 0 else None)
+
+    def history(u, around: str, mark: set, skip: set, k=6):
+        """u's teams with players in `mark` (flagged), then those nearest `around`."""
+        ii = [i for i in by_user.get(u, ()) if i not in skip]
+        # teams with the marked players first (the evidence), then the nearest in time
+        ii.sort(key=lambda i: (not (set(ctxs[i]["members"]) & mark),
+                               abs((pd.Timestamp(ctxs[i]["date"]) - pd.Timestamp(around)).days)))
+        out = []
+        for i in sorted(ii[:k], key=lambda i: ctxs[i]["date"]):
+            c = ctxs[i]
+            out.append(dict(date=c["date"], label=c["label"], scene=c["scene"], url=c.get("url"),
+                            role="queen" if u in c.get("queens", ()) else None,
+                            mates=[dict(name=name(v), shared=v in mark) for v in c["members"] if v != u]))
+        return out
 
     def team(i, u):
         c = ctxs[i]
@@ -311,33 +338,99 @@ def write_review(review, pairs, ctxs, adj, by_user, own, qshare, home, name):
                       knows=v in nb) for v in c["members"] if v != u]
         rname, how, esc = c["members"][u]
         return dict(key=c["key"], label=c["label"], date=c["date"], scene=c["scene"], as_name=rname, how=how,
-                    entry_scene=esc, role="queen" if u in c.get("queens", ()) else "drone" if c.get("seats") else None,
+                    entry_scene=esc, url=c.get("url"),
+                    role="queen" if u in c.get("queens", ()) else "drone" if c.get("seats") else None,
                     mates=mates)
 
     cards = []
     for kind, sc, d in review:
         if kind == "entry":
             u, i, rivals, f1, stray = d
-            cards.append(dict(id=f"entry:{u}:{ctxs[i]['key']}", kind="entry", score=round(sc, 2), account=acct(u),
-                              team=team(i, u), knows=round(f1, 2),
-                              rivals=[dict(acct(v), knows=round(h, 2)) for h, _, v in rivals[:3]]))
+            c = ctxs[i]
+            t = team(i, u)
+            mates = {m["id"] for m in t["mates"]}
+            known = [m for m in t["mates"] if len(by_user.get(m["id"], ())) > 1]
+            a = acct(u)
+            src = {"alias": "by a line in data/player_aliases.csv", "addition": "by data/roster_additions.csv",
+                   "name": "by name and scene only", "name?": "by name only"}.get(
+                t["how"], "by matching the old spreadsheet's name" if t["how"].startswith("legacy") else t["how"])
+            why = (f"The roster says “{t['as_name']}”, which was tied to {a['name']} {src}. "
+                   f"{a['name']} (home {a['home'] or '?'}) has never been on a team with "
+                   + ("any" if f1 == 0 else f"{len(known) - round(f1 * len(known))} of the {len(known)}")
+                   + " of these teammates.")
+            rv = [dict(acct(v), knows=round(h, 2), history=history(v, c["date"], mates, set()))
+                  for h, _, v in rivals[:3]]
+            if rv:
+                r0 = rv[0]
+                why += f" {r0['name']} (home {r0['home'] or '?'}) has played with {pct(r0['knows'])} of them."
+                away = c["scene"] and a["home"] == c["scene"] and r0["home"] != c["scene"]
+                if r0["knows"] >= 0.67 and r0["knows"] - f1 >= 0.5 and not away:
+                    guess, reason = ("rival", r0["id"]), f"{r0['name']} knows most of this team and {a['name']} doesn't."
+                else:
+                    guess, reason = None, ("Both accounts are plausible." if not away else
+                                           f"{r0['name']} knows the team but lives elsewhere; {a['name']} is local.")
+            elif t["entry_scene"] and a["home"] and t["entry_scene"] == a["home"]:
+                guess, reason = ("right", u), (f"The entry gives {a['home']}, {a['name']}'s home scene: likely "
+                                               f"{a['name']} on a mixed team with new people.")
+            elif t["entry_scene"] and a["home"] and t["entry_scene"] != a["home"]:
+                guess, reason = ("other", None), (f"The entry gives {t['entry_scene']}, not {a['name']}'s {a['home']}, and no "
+                                                  f"account with that name knows the team: likely another “{t['as_name']}”.")
+            else:
+                guess, reason = None, "Nothing settles it: you'll know better from the team."
+            if c["kind"] == "old":
+                why += " This is an old (2016–2020) spreadsheet team, linked by name matching."
+            cards.append(dict(id=f"entry:{u}:{c['key']}", kind="entry", score=round(sc, 2), account=a,
+                              team=t, knows=round(f1, 2), why=why, guess=guess, reason=reason,
+                              history=history(u, c["date"], mates, {i}), rivals=rv))
         elif kind == "clash":
-            u, t, ii = d
-            cards.append(dict(id=f"clash:{u}:{t}", kind="clash", score=sc, account=acct(u),
-                              event=ctxs[ii[0]]["label"].split(" / ")[0], teams=[team(i, u) for i in ii]))
+            u, t_, ii = d
+            a = acct(u)
+            teams = [team(i, u) for i in ii]
+            loose = [x for x in teams if x["how"] not in ("account", "login")]
+            firm = [x for x in teams if x["how"] in ("account", "login")]
+            why = (f"{a['name']} is on {len(teams)} teams at the same event. "
+                   + (f"HiveMind ties them to {', '.join(x['label'].split(' / ')[-1] for x in firm)}; "
+                      if firm else "")
+                   + f"{', '.join(x['label'].split(' / ')[-1] for x in loose)} only matched the name “{loose[0]['as_name']}”.")
+            if firm and len(loose) == 1:
+                guess, reason = ("not_on", loose[0]["key"]), "A name-only match on a second team is usually someone else with that name, unless they subbed."
+            else:
+                guess, reason = None, "Could be one person subbing, or two people with one name."
+            cards.append(dict(id=f"clash:{u}:{t_}", kind="clash", score=sc, account=a,
+                              event=ctxs[ii[0]]["label"].split(" / ")[0], teams=teams, why=why, guess=guess,
+                              reason=reason))
         elif kind == "split":
             u, parts, cond = d
             sides = []
             for flag in (True, False):
                 ii = [i for i, x in parts if x == flag]
                 sides.append([dict(label=ctxs[i]["label"], date=ctxs[i]["date"], scene=ctxs[i]["scene"],
-                                   as_name=ctxs[i]["members"][u][0], how=ctxs[i]["members"][u][1]) for i in ii])
-            cards.append(dict(id=f"split:{u}", kind="split", score=round(sc, 2), account=acct(u),
-                              cut=round(cond, 2), sides=sides))
+                                   url=ctxs[i].get("url"), as_name=ctxs[i]["members"][u][0],
+                                   how=ctxs[i]["members"][u][1],
+                                   mates=[name(v) for v in ctxs[i]["members"] if v != u][:4]) for i in ii])
+            a = acct(u)
+            why = (f"{a['name']}'s teams fall into two groups whose teammates hardly ever play with each other. "
+                   "That can mean two people share the account, or one person who plays in two scenes.")
+            cards.append(dict(id=f"split:{u}", kind="split", score=round(sc, 2), account=a, cut=round(cond, 2),
+                              sides=sides, why=why, guess=("one", None),
+                              reason="Both groups use the same name, so most likely one person who travels."))
     for j, _, a, b in pairs:
-        cards.append(dict(id=f"pair:{a}:{b}", kind="pair", score=round(2 * j, 2), a=acct(a), b=acct(b),
-                          overlap=round(j, 2),
-                          shared=[name(v) for v in sorted(set(adj[a]) & set(adj[b]), key=lambda v: -adj[a][v] - adj[b][v])][:8]))
+        A, B = acct(a), acct(b)
+        shared = [name(v) for v in sorted(set(adj[a]) & set(adj[b]), key=lambda v: -adj[a][v] - adj[b][v])][:8]
+        mark = set(adj[a]) & set(adj[b])
+        overlap_years = A["first"] and B["first"] and not (A["last"] < B["first"] or B["last"] < A["first"])
+        why = (f"Two accounts with alike names ({A['name']} / {B['name']}) that were never on one team, "
+               f"but {pct(j)} of their teammates are the same. "
+               + ("They were active over the same years." if overlap_years else
+                  f"One stops ({min(A['last'], B['last'])}) before the other starts ({max(A['first'], B['first'])})."))
+        same_name = norm_name(A["name"]) == norm_name(B["name"])
+        guess = ("same", None) if same_name or not overlap_years else None
+        reason = ("Same name, same crowd, never together: looks like a second account." if guess else
+                  "Different names in use at the same time: could be two people.")
+        cards.append(dict(id=f"pair:{a}:{b}", kind="pair", score=round(2 * j, 2), a=A, b=B, overlap=round(j, 2),
+                          shared=shared, why=why, guess=guess, reason=reason,
+                          history_a=history(a, B["last"] or "2026-01-01", mark, set()),
+                          history_b=history(b, A["last"] or "2026-01-01", mark, set())))
     cards.sort(key=lambda c: -c["score"])
     (RES / "identity_review.json").write_text(json.dumps(cards, ensure_ascii=False, indent=0))
 
