@@ -251,19 +251,24 @@ def main() -> None:
             continue
         gids = set(by_tour.get(tour, []))
         resolved = resolve_games(ctx, InferenceStats(), only=gids, trace=True) if gids else []
-        per_team = defaultdict(lambda: dict(games=0, rated=0, own=Counter(), opp=0, solo=0, sources=Counter(),
-                                            picks=Counter()))
-        rated = 0
+        per_team = defaultdict(lambda: dict(games=0, rated=0, own=Counter(), opp=0, solo=0, qsolo=0, sources=Counter(),
+                                            picks=Counter(), vs=Counter()))
+        rated = queen_only = 0
         for r, sides in resolved:
             ok = all(side is not None for _, side, _, _, _ in sides)
             rated += ok
+            # missing only for want of queens: naming every queen at the tournament would count it
+            queen_only += not ok and all(side is not None or why == "queen unknown" for _, side, why, _, _ in sides)
             for i, (team, side, why, qsrc, trace) in enumerate(sides):
                 t = per_team[team]
                 t["games"] += 1
                 t["rated"] += ok
+                t["vs"].update(o for j, (o, _, _, _, _) in enumerate(sides) if j != i)
                 if side is None:
                     t["own"][why] += 1
-                    t["solo"] += all(o is not None for j, (_, o, _, _, _) in enumerate(sides) if j != i)
+                    solo = all(o is not None for j, (_, o, _, _, _) in enumerate(sides) if j != i)
+                    t["solo"] += solo
+                    t["qsolo"] += solo and why == "queen unknown"
                     t["picks"].update((step, q) for step, q, outcome in trace if outcome.startswith("logged in at a drone"))
                 else:
                     t["sources"][qsrc] += 1
@@ -300,6 +305,10 @@ def main() -> None:
                 blocked_by_opponent=t["opp"],
                 # games only this team's lineup kept out (the opponent's was known): fixing this team alone adds them
                 only_this_team=t["solo"],
+                # ...of which for want of this team's queen alone: naming it adds them (the queen labeller's ranking)
+                queen_solo=t["qsolo"],
+                # opponents: team id -> games against them (the queen labeller lists a player's opponents next)
+                vs={str(o): n for o, n in t["vs"].most_common()},
                 # by_name: an unlinked roster entry tied to this account by its name alone (kqtrueskill.tournament)
                 roster=[dict(id=u, name=nm(names, u), **({"by_name": True} if (team, u) in ctx.rosters.name_linked else {}))
                         for u in members if not is_anonymous(u)],
@@ -325,7 +334,7 @@ def main() -> None:
         out[int(tour)] = dict(
             name=str(tours.name.get(tour, "")), date=tdate, url=str(tours.url.get(tour, "")),
             teams_registered=len(tour_teams.get(tour, [])), has_sheet=has_sheet,
-            games=len(gids), rated=rated, unmatched_games=sum(x["games"] for x in um),
+            games=len(gids), rated=rated, queen_only=queen_only, unmatched_games=sum(x["games"] for x in um),
             teams=teams_out, unmatched=um)
 
     if args.show is not None:

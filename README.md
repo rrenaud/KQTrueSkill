@@ -206,6 +206,23 @@ the 12 months before it, separately for logged-in (HM) and inferred tournament g
 `scripts/export_ratings.py` and `scripts/export_dashboard.py` write the leaderboard and
 validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 
+## Who queened? (crowd-sourced queens)
+
+`label.html` (`scripts/site_labels.py`, `site_src/label.js`) is the quickest fix for the biggest gap: 14,868
+tournament games are missing only because nobody logged in at queen and no rule could tell who queened.
+A player picks themselves (`label.html?p=<id>`, linked from each player's data debug) and sees the
+tournaments they played where queens are unknown, ranked by the games naming every queen there would add
+(`queen_only` in `data_check.json`; a game needs *both* queens, so most need several teams named). Their own team
+comes first, then the teams they played (`vs`), with the best guess, each roster player's queen share and
+queen logins there as hints. `queen_solo` is the games that count once just that team's queen is named.
+
+Answers go to a Google Sheet through a free Apps Script web app (`apps_script/queen_labels.gs`, setup steps
+at its top; its URL goes in `site_src/label_config.json`). The page shows earlier answers so people can agree. Nobody signs
+in, so answers are tips: `scripts/pull_queen_labels.py` sorts them into ready (all agree; `--min-votes`),
+conflicts, and manual cases ("someone else", "queens switched"), and `--apply` appends the ready ones to
+`data/known_queens.csv`. With no endpoint set, the page instead hands back `known_queens.csv` lines to paste
+into a GitHub edit.
+
 ## Ideas not yet tried
 
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win

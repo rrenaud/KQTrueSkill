@@ -32,6 +32,7 @@ from html import escape
 from pathlib import Path
 
 from site_drafts import CSS as DRAFT_CSS, History, build_drafts
+from site_labels import CSS as LABEL_CSS, build_labeller
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kqtrueskill.scenes import HOST_SCENE  # noqa: E402  (standard library only, like this script)
@@ -870,7 +871,9 @@ def check_index_body(checks: dict, finder: str = "") -> str:
             q = sum(p["games"] for t in c["teams"] for p in t["problems"] if p["problem"] == "queen unknown")
             rows.append([e(c["date"]), f'<a href="tournaments/{tid}-check.html">{e(c["name"])}</a>',
                          str(c["games"] + c["unmatched_games"]), str(c["rated"]), str(missing), str(q or "")])
-    return (f"<h1>Data check</h1><p>Tournament games that aren't in the ratings yet, and why. Each tournament's page explains, "
+    return (f"<h1>Data check</h1><p><b><a href=\"label.html\">Who queened? →</a></b> The quickest fix: name the queens "
+            "of the tournaments you played in, most games to gain first.</p>"
+            f"<p>Tournament games that aren't in the ratings yet, and why. Each tournament's page explains, "
             f"in plain terms, what's missing and how anyone who was there can fix it, usually by putting 👑 next to the "
             "queen's name on the tournament's team sheet.</p>"
             f"<p>Only care about your own games? {finder} Each player's page lists their teams' missing games, "
@@ -1068,6 +1071,7 @@ So each team below shows whose lineup kept its games out: yours, the opponent's,
 <b>your own team alone</b> gets games counted come first.</p>
 <p class="split">{f"<b>{alone:,} games</b> would count as soon as your teams are fixed ({n_alone} team{'s' * (n_alone != 1)}). " if alone else ""}Fixing
 any of your teams' sheets helps: games that also need the opponent fixed count once their sheet is fixed too.{f" {opp:,} games are only the opponents' problem." if opp else ""}</p>
+<p><b><a href="../label.html?p={pid}">Name your teams' queens →</a></b> <span class="muted">a few clicks per team, your tournaments with the most games to gain first.</span></p>
 <p><b>What would add the most games right away</b> <span class="muted">(own-team fixes count only games where the opponent was known)</span><b>:</b></p><ul style="margin:0">{top}</ul>
 <p>For future tournaments, <b>log in at the cabinet every game</b>: a login always beats roster guesswork, and a
 queen login names the queen for the team's other games too. You logged in for {logins:,} of these {games:,} team games ({logins / games:.0%}).</p>
@@ -1324,7 +1328,7 @@ def main() -> None:
         shutil.rmtree(OUT)
     for d in ("teams", "tournaments", "tournaments/legacy", "players", "scenes"):
         (OUT / d).mkdir(parents=True)
-    (OUT / "style.css").write_text(CSS + DRAFT_CSS)
+    (OUT / "style.css").write_text(CSS + DRAFT_CSS + LABEL_CSS)
     # page scripts, shared by every page (each acts only on the elements it finds) so the browser caches them once
     (OUT / "site.js").write_text(FILTER_JS + CHART_JS + RANK_JS + TOP10_JS + DEBUG_JS)
     (OUT / "marks.json").write_text(json.dumps(marks_doc, separators=(",", ":")))
@@ -1805,6 +1809,7 @@ def main() -> None:
 <p>Queens and drones are rated separately, and a queen swings far more games than any one drone: the best queens are near {pct(top_sw.get('queen'))} while the best drones are near {pct(top_sw.get('drone'))}. Compare queens with queens and drones with drones.</p>
 <p>The <b>range</b> is the rating plus or minus one standard deviation, so there is about a two-in-three chance the player's true seat win is inside it. It narrows as they play more and widens a little while they are away. The tables rank by the low end, so a few lucky games aren't enough to reach the top.</p></details>
 <p><b><a href="top10.html">Top 5 over time →</a></b> <span class="muted">Everyone who spent real time near the top, and when.</span></p>
+<p><b><a href="label.html">Who queened? →</a></b> <span class="muted">Name the queens of tournaments you played in, so their games count.</span></p>
 <p><b><a href="data-check.html">Data check →</a></b> <span class="muted">Tournament games missing from the ratings, and how to help add them.</span></p>
 <p><b><a href="drafts.html">Drafts →</a></b> <span class="muted">Each major draft's pool, rated as it stood going in, and how everyone did after.</span></p>
 <p><b><a href="matchup.html">Matchup Win% Calculator →</a></b> <span class="muted">Pit any two lineups against each other: chances to win a game, a Bo3 or a Bo5.</span></p>
@@ -1886,6 +1891,9 @@ def main() -> None:
         (OUT / "tournaments" / f"{tid}-check.html").write_text(page(f"Data check: {c['name']}",
                                                                     check_body(tid, c, tid in tour_pages, team_sheets.get(tid, [])), 1, updated))
     (OUT / "data-check.html").write_text(page("Data check", check_index_body(checks, find_box(debug_players)), 0, updated))
+    # ---- queen labeller: players name who queened their tournament teams (scripts/site_labels.py)
+    n_label = build_labeller(OUT, {"checks": checks, "names": names, "scene": scene, "ratings": ratings,
+                                   "team_sheets": team_sheets, "page": page, "e": e, "updated": updated})
     (OUT / "matchup.html").write_text(page("Matchup Win% Calculator", matchup_body(ratings_doc, teams, has_page, mh), 0, updated)
                                       .replace('href="../', 'href="'))
 
@@ -1899,7 +1907,7 @@ def main() -> None:
     n = sum(1 for _ in OUT.rglob("*.html"))
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
     print(f"wrote {OUT}/: {n} pages ({len(teams)} teams, {len(by_tour)} tournaments, {len(has_page)} players, "
-          f"{len(scene_rows)} scenes), {size:.1f} MB")
+          f"{len(scene_rows)} scenes, {n_label} players with queens to name), {size:.1f} MB")
 
 
 if __name__ == "__main__":
