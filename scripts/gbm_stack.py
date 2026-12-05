@@ -56,6 +56,9 @@ def collect(games):
             ns = [n_games[k] for k in ks]
             gaps = [day - wl.last_seen[k] if k in wl.last_seen else 365.0 for k in ks]
             dm = sorted((pr[0] for _, pr in d), reverse=True)
+            r[f"{side}_keys"] = [f"{k[0]}:{k[1]}" for k in ks]
+            r[f"{side}_seat"] = [(pr[0], math.sqrt(pr[1]), math.log1p(n), float(m[1] == "queen"))
+                                 for m, pr, n in zip(ms, priors, ns)]
             r |= {f"{side}_mean": mean, f"{side}_sd": math.sqrt(var),
                   f"{side}_q_mu": q[0][1][0] if q else np.nan, f"{side}_q_sd": math.sqrt(q[0][1][1]) if q else np.nan,
                   f"{side}_d_top": dm[0] if dm else np.nan, f"{side}_d_bot": dm[-1] if dm else np.nan,
