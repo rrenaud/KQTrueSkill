@@ -13,7 +13,8 @@ HiveMind sees at most 2 a second.
 
 `condense` turns the cache into small tables under data/game_stats/ (committed, so a plain clone
 has every stat without the cache):
-  seats/            game_id, position (1-10), one int column per by_player stat (0 when absent)
+  seats/            game_id, position (1-10), user_id (signed in, 0 if none), one int column
+                    per by_player stat (0 when absent; uptimes and queen_time in ms)
   games/            game_id, start_time, length_s, map, win_condition, blue_won, berries_used,
                     human_players, team gate control seconds, total_berries, snail_track_width
   timeline/         game_id, t (s), kind (the label with seats replaced: "{a} killed by {b}"),
@@ -128,9 +129,11 @@ def parse_label(text: str) -> tuple[str, int, int]:
 
 def seat_rows(gid: int, d: dict) -> list[dict]:
     by = d.get("by_player") or {}
+    signed = d.get("signed_in") or {}
     rows = []
     for pos in range(1, 11):
-        r = {"game_id": gid, "position": pos}
+        user = signed.get(str(pos)) or {}
+        r = {"game_id": gid, "position": pos, "user_id": int(user.get("id") or 0)}
         for stat, per in by.items():
             v = per.get(str(pos), 0) if isinstance(per, dict) else 0
             r[stat] = int(round(v)) if isinstance(v, (int, float)) else 0
@@ -169,6 +172,8 @@ def timeline_rows(gid: int, d: dict) -> list[dict]:
         flat = [p for s in series for p in s] if series and isinstance(series[0], list) else series
         for p in flat:
             text = p.get("text") if isinstance(p, dict) else None
+            if isinstance(text, list):  # "rode snail to goal" comes as a one-item list
+                text = "; ".join(str(x) for x in text)
             if not text or text in ("End of game", "Start of game"):
                 continue
             kind, a, b = parse_label(text)
@@ -189,7 +194,8 @@ def _typed(name: str, df):
     import pandas as pd
 
     if name == "seats":
-        stat_cols = [col for col in df.columns if col not in ("game_id", "position")]
+        stat_cols = [col for col in df.columns if col not in ("game_id", "position", "user_id")]
+        df["user_id"] = df["user_id"].fillna(0).astype("int64")
         df[stat_cols] = df[stat_cols].fillna(0).astype("int32")
         df["position"] = df["position"].astype("int8")
     elif name == "timeline":
