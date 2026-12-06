@@ -8,11 +8,8 @@ a set, a night and a tournament. The averages are the headline, because one game
 
 ## Status (2026-12-06)
 
-**The code and data named below are on branch `ccr-ad819a14-4hrn9b`, not yet on master.** It
-holds the stats fetcher, its tests, `kqtrueskill/performance.py`, `scripts/performance.py`, the
-first report and `data/game_stats/` with the 585 newest rated games. The fetch was stopped there
-to continue on the laptop: merge the branch, then run
-`python scripts/fetch_game_stats.py --every 500 --git-commit` (it skips games already committed).
+The fetch was stopped after the 585 newest rated games (in `data/game_stats/`). Continue it with
+`python scripts/fetch_game_stats.py --every 500 --git-commit`, which skips games already committed.
 
 | Piece | State |
 |---|---|

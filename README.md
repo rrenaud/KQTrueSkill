@@ -46,6 +46,14 @@ differ a little in fast mode (speed-warrior shares in `missing_players.py` and
 2,586 games, Nov 2021 – Dec 2025, 547 players, ~75% tournament games.
 Positions: 1 = gold queen, 2 = blue queen, odd = gold, even = blue.
 
+**Per-game stats from HiveMind:** `data/game_stats/` (committed, sharded parquet) holds each rated
+game's per-seat totals (kills, deaths, queen kills, bump assists, berries, snail, warrior uptime,
+signed-in user), game facts and labelled timelines (win probability after each event, kills,
+gates, snail), from HiveMind's `/api/game/game/{id}/stats/`, one request a game.
+`scripts/fetch_game_stats.py` fetches them (2/s, cached, resumable from the committed tables).
+They feed the "played like X" performance ratings (`scripts/performance.py`, plan and status in
+`docs/performance_rating_plan.md`).
+
 ## Refresh: fetch, prep, fit, reports
 
 `scripts/refresh_all.sh` runs four stages; name one or more to run just those
@@ -211,7 +219,8 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
   probability from the KQuity LightGBM model, as a soft outcome.
 - Per-player event stats (queen kills/deaths, berries, snail distance) as extra
-  per-role observations.
+  per-role observations. A "played like X" performance rating built on them is planned in
+  `docs/performance_rating_plan.md`.
 - A shared per-user skill plus a role offset instead of fully independent role ratings.
 - 9-login games with the anonymous seat as a high-variance per-cabinet prior, as KQuity's
   `compute_ratings.py` does.
