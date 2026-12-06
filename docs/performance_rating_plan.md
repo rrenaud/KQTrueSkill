@@ -1,176 +1,148 @@
-# Plan: "played like" performance ratings
-
-Status: plan only, nothing built yet (2026-12-06). Written in a cloud session that could not reach
-the per-player event stats (see "Inputs" below), so it could not prototype.
-
-## Goal
+# Plan: "played like X" performance ratings
 
 The KQ counterpart of chess.com's "you played like X Elo": after a game, estimate the rating that
 best explains one player's stat line (kills, deaths, queen kills, berries, snail, bump assists,
 warrior time), **given the ratings of the other 9 players**. Two queen kills against a top queen
-should say more than two against a beginner. Report it per game with an interval, and averaged
-over a set, a night and a tournament (the averages are the headline: one game is noisy).
+should say more than two against a beginner. Shown per game with an interval, and averaged over
+a set, a night and a tournament. The averages are the headline, because one game is noisy.
 
-## Approach
+## Status (2026-12-06)
 
-Chess.com scores each move by how much it changes an engine's evaluation, then maps accuracy to
-Elo. We do this in two phases:
+| Piece | State |
+|---|---|
+| Per-game stats from HiveMind: `scripts/fetch_game_stats.py`, `kqtrueskill/fetch/game_stats.py` | **Built.** Fetch in progress; batches are committed to `data/game_stats/` as they land |
+| Before-game ratings, seat table, stat models, inversion: `kqtrueskill/performance.py` | **Built** (first version) |
+| Fit, calibration, checks: `scripts/performance.py` → `results/performance_rating.md`, `results/game_performance.parquet` | **Built.** First run on a few hundred games; rerun as the fetch fills in |
+| Site pages | Not started |
+| Win-probability-added (phase 2) | Not started; its data is in `data/game_stats/timeline/` |
 
-1. **Phase 1, box-score model (this plan).** Model the stat line you'd expect for a rating in a
-   given context, then invert it: which own rating best explains what happened?
-2. **Phase 2, win-probability added (later).** Score every event by how much it moved the
-   in-game win probability (KQuity LightGBM model, `KQ_DATA_ROOT/KQuity`), and credit that change
-   to the players involved. This is the true chess.com analog: a queen kill at 2 eggs is worth
-   more than one at 3 eggs.
+### Picking up from a web session
 
-### Why invert instead of regressing rating on stats
+Everything below runs from a plain clone. No HiveMind export, event logs or synth repo are needed.
 
-Regressing μ on stats gives the posterior mean for one game. That pulls hard toward the average:
-nearly everyone would "play like" a median player, and the number would hide how well people
-actually played. The forward model (stats given ratings), inverted with a weak prior, keeps the
-spread and gives an honest interval. It also explains the number for free: "queen kills 3 vs
-1.4 expected".
+```bash
+pip install "pandas>=2.2,<3" pyarrow
+KQ_CORPUS=1 python scripts/performance.py                       # fit + report on the stats committed so far
+KQ_DATA_ROOT=.. python scripts/fetch_game_stats.py --every 500 --git-commit   # continue the fetch
+python -m pytest -q tests/test_game_stats.py
+```
 
-## Inputs
+The fetch skips every game already in `data/game_stats/`, so a new session carries on where the
+last one stopped even though the raw cache (`../kq_tournament_sheets/cache/hivemind/game_stats/`)
+is gone.
 
-| Need | Source | Available? |
+## Data: HiveMind's per-game stats endpoint
+
+`GET https://kqhivemind.com/api/game/game/{id}/stats/` returns what HiveMind's game page shows, computed
+by HiveMind from the event log, in **one request a game**. The raw `game-event` endpoint serves 20
+events a page, about 20 requests a game.
+
+- `by_player` (positions 1-10): kills, deaths, queen_kills, military_kills, military_deaths,
+  kills_as_queen / warrior / speed / vanilla, bump_assists, berries, berries_kicked,
+  berries_kicked_for_opp, snail_meters, snail_distance, eaten_by_snail, warrior_uptime,
+  speed_ and vanilla_warrior_uptime, queen_time (ms).
+- `signed_in`: the user at each position.
+- Team totals: gate control seconds, berries used, map facts.
+- Labelled timelines: `win_probability` after each event (HiveMind's own model: y = (p_blue − 0.5)
+  × 1000), queen deaths with their killer, warriors up and down, gate uses, berry deposits and
+  kick-ins, snail rides and eats.
+
+`scripts/fetch_game_stats.py` fetches at most 2 requests/s through the shared `Cache` throttle and
+caches each raw response gzipped (~6 KB). It condenses the cache into committed tables, sharded
+by `game_id // 100000` so a batch rewrites only the shards it touches:
+
+| Table | Rows | Columns |
 |---|---|---|
-| Per-seat event stats | `player_games.parquet` (`KQ_SYNTH_DIR`, killer-queen-synth-data-gen) | Laptop only. The GitHub repo is an empty stub and `data/` is gitignored |
-| ″ | `scripts/seat_roles.py` over the export's event shards (`KQ_hivemind_data/logged_in_games/gameevents_*.csv.gz`) | Full export only (laptop) |
-| ″ | `data/hivemind_slim/seat_roles.parquet` | Here, but partial: drones 3-10 only, 34,265 games; warrior time, warrior kills, speed-warrior queen kills, berries, kicks, snail px. **No deaths, no queen-seat stats, no bumps** |
-| Ratings of all 10 seats before each game | Re-run production Weng-Lin over `load_stream()`, recording `(mu, sigma)` per seat before `update` | Yes (corpus is in the repo) |
-| Seat → player | fresh logins (`kqtrueskill.data.fresh_logins`), plus the rated queen for inferred tournament lineups, as `scripts/export_player_stats.py` does | Yes in slim mode for kept games |
-| Drone job per game (runner vs warrior) | `kqtrueskill/roles.py` designated drone; or per game from warrior uptime | Yes |
-| Events after 2026-01-15 (export freeze) | Not fetched today: `kqtrueskill/fetch/` pulls game pages, not event logs | **No.** See open question 1 |
+| `data/game_stats/seats/` | game × position | user_id, every `by_player` stat |
+| `data/game_stats/games/` | game | start, length, map, win condition, winner, berries, gate seconds |
+| `data/game_stats/timeline/` | labelled point | t, kind ("{a} killed by {b}", "winprob", ...), a, b (positions), y |
+| `data/game_stats/failed.csv` | game | HTTP status of games HiveMind would not serve |
 
-## Steps
+Order: the ~17,600 rated games (`results/games.json`) newest first, then the slim snapshot's other
+~28,000 kept games (8+ logins). At about 1.7 games/s that takes ~3 h for the rated games and
+~7.5 h in all. The timeline is most of the size, about 2.5 KB a game.
 
-### 1. One event-stats table owned by this repo
+**Follow-up for the fetch:**
+- Newer games: after a `fetch` refresh, run `fetch_game_stats.py` with the new game ids. Add
+  them to `targets()`, from the game pages cache, so the refresh's `fetch` stage keeps the tables
+  current.
+- `failed.csv` games are not retried. If HiveMind 500s turn out to be transient, add
+  `--retry-failed`.
 
-Extend `scripts/seat_roles.py` rather than depend on the synth repo. It already walks every
-event shard. Add per seat (all 10 positions, queens included):
+## Method (phase 1, built)
 
-- `kills`, `deaths`, `queen_kills`, `military_kills`, `drone_kills`. `playerKill` carries killer
-  and victim positions and the victim's type; count the victim side too, for deaths.
-- `bumps` and `bump_assists`. Bump events are `glance` in the HiveMind log (verify). The assist
-  rule should match HiveMind's: a bump followed within N seconds by a kill of the bumped player.
-- `eaten_by_snail` and `snail_eats` (`snailEat`).
-- Queen-seat lives (`queen_deaths` = eggs used).
+1. **Before-game ratings** (`performance.pregame`): run the production Weng-Lin over the stream
+   and record each rated seat's (mu, sigma, earlier games) going into the game. A game never
+   informs its own label.
+2. **Seats** (`performance.seat_table`): join the stats to the rated lineup. Queens are placed by
+   side. A drone is placed only by a login at its position that matches a drone of that side's
+   rated lineup. Context comes from the lineup, which is always complete: own queen, mean of the
+   other drones, opposing queen, mean opposing drone.
+   **Job per game:** the drone with the most work (berries, kicks and snail, each relative to
+   the average drone seat) is the team's runner; the other three are warriors.
+3. **Stat models** (`performance.fit`): per job and stat, a quasi-Poisson regression on own
+   rating, context and map, with game length as exposure. Seats are weighted by 1/sigma², so
+   well-known ratings teach the most. Each stat's dispersion phi scales its log-likelihood.
+   Win/loss is deliberately left out: the stats should carry the signal, and military wins are
+   mostly queen kills, which would count them twice.
+4. **Inversion** (`performance.invert`): hold the 9 other ratings fixed and score a grid of own
+   ratings by Σ_stats temper × quasi-log-likelihood, plus a normal prior (the job's population
+   of seats). Output: posterior mean ("played like"), 80% interval, and each stat's expected
+   value at the seat's own rating, for "3 queen kills vs 1.4 expected".
+5. **Tempering:** stats overlap (kills and military kills, uptime and kills), so the summed
+   likelihood is overconfident. `temper` is chosen on the fit split so that the 80% interval
+   holds the player's rating 20 role-games later 80% of the time.
 
-Check the totals against `player_games.parquet` on the laptop (both come from the same logs), the
-way `export_player_stats.py` was checked against HiveMind's own stats. Then regenerate
-`data/hivemind_slim/seat_roles.parquet` through `scripts/scan_hivemind.py`, so fast mode and cloud
-sessions get the full columns. Size check: 34k games × 10 seats × ~20 small ints is a few MB.
+Why invert rather than regress rating on stats: the regression's per-game answer collapses toward
+the average, so everyone would "play like" a median player. The forward model keeps the spread,
+gives an interval, and explains itself stat by stat.
 
-### 2. Before-game ratings per seat: `scripts/pregame_seats.py`
+## Checks (`results/performance_rating.md`)
 
-Run `WengLin(**production_params())` over `load_stream()`. Before each `update`, write one row per
-seat: `game_id, side, position (when known), user_id, role, mu, sigma`. Write it to
-`results/pregame_seats.parquet` (or fold it into the corpus export). The ratings must come from
-**before** the game, or the graded game leaks into its own label.
+- Coverage of the later rating on the test split, per job.
+- corr(perf, mu) per seat; per player, mean perf vs mean rating (slope should approach 1 as
+  games accumulate; shrinkage keeps it below).
+- **Predictive value:** does each player's trailing mean of (perf − mu) over their last 10 games
+  improve next-game log loss on top of the Weng-Lin probability? A clear gain (with a paired
+  bootstrap CI over sessions, as in `harness.py`) is the case for feeding event stats into the
+  rater, the README's untried "per-player event stats as extra observations". Production changes
+  only for a gain beyond the CI.
 
-### 3. Training table: `kqtrueskill/performance.py`
+### First run (390 games, Nov 2026 only)
 
-One row per (game, seat) that has event stats and a known player:
+The pipeline runs end to end. One game says little about a drone: +0.1 drone rating moves its
+stat rates by only 2-5%, so a single game's drone interval is wide (about 1.2 in mu, against a
+drone population sd of ~0.2-0.5). Queens are more informative. The numbers mean little until the
+fetch covers more seasons. Rerun once the rated games are in.
 
-- Context: own `mu, sigma`; mean teammate drone `mu`; own queen `mu` (for drones); opposing queen
-  `mu`; mean opposing drone `mu`; map; game length (exposure); win condition.
-- Role: queen / designated drone / warrior (from step 1 uptimes, not just `roles.py`'s running
-  profile, so a game where the player ran gets graded as running).
-- Stats: the step-1 columns.
-- Leave **win/loss out of the features.** The stats should carry the signal, and military
-  results come almost entirely from queen kills, so including the result would count them twice.
+## Next steps
 
-Filters: games with all 10 ratings known; seats whose own sigma is below a cutoff for *training*
-(trustworthy labels); every seat for *scoring*.
-
-### 4. Forward model: expected stat line
-
-For each role and stat, fit `log E[stat] = log(length) + b0 + b1*own + b2*team + b3*opp_queen +
-b4*opp_drones + map`. Use negative binomial for counts (kills, deaths, berries, bumps); Gaussian on
-`log1p` or a Tweedie GLM for snail px and uptimes. Start linear so the coefficients can be read and
-checked ("does a better opposing queen lower your kills?"). Try LightGBM only if residual plots
-show it's needed.
-
-Stats are correlated (kills and warrior uptime, berries and snail). Two options:
-
-- (a) Treat them as independent but temper the combined likelihood (raise it to a power < 1,
-  chosen so that the intervals are calibrated in step 6). Simpler; start here.
-- (b) Fit a multivariate Gaussian on transformed residuals with a shared covariance.
-
-Time split as in `harness.py`: fit on the first 50% of games, judge on the rest.
-
-### 5. Inversion: the performance rating
-
-For each scored seat, fix the 9 other ratings and evaluate the log-likelihood of the observed stat
-line on a grid of own `mu` (for example 200 points spanning the role's 1st-99th percentile). Add a
-weak normal prior at the role's population mean. Report:
-
-- `perf_mu` (MAP), `perf_lo` / `perf_hi` (80% interval);
-- the same on the site's display scale (percentile among active players of that role, and
-  seat win rate against an average lineup, as `export_ratings.py` already does for `mu`);
-- the per-stat breakdown: observed, expected at the player's own `mu`, and the z-score.
-
-Aggregates: a set, a night or a tournament multiplies the per-game likelihoods (with the same
-tempering), so the interval narrows as games accumulate. This is the "tournament performance
-rating".
-
-### 6. Validation: `results/performance_rating.md`
-
-- **Calibration:** among high-sigma-excluded seats, how often does the 80% interval contain the
-  player's *later* rating (for example their μ 3 months on)? Tune the tempering power until the
-  answer is 80%.
-- **Tracking:** correlation between a player's season-average `perf_mu` and their production μ,
-  per role.
-- **Predictive value** (the README's "per-player event stats as extra per-role observations"):
-  does a recency-weighted average of `perf_mu` predict the next games better than μ alone?
-  Measure by progressive log loss with paired bootstrap CIs over sessions (`harness.py`). A real
-  gain is a case for feeding the stats into the rater itself. That is a separate decision under
-  the README's rule: change production only for a gain beyond the CI.
-- **Sanity checks:** a winning team's players should average above their μ. The model shouldn't
-  systematically favour one map, side or cabinet.
-
-### 7. Outputs and site
-
-- `scripts/export_performance.py` writes `results/game_performance.json` (per game and seat:
-  `perf_mu`, interval, breakdown) and `results/player_performance.json` (per player: recent and
-  per-tournament aggregates).
-- `scripts/build_site.py`: a "played like" line on game rows, a per-tournament table (each
-  player's performance rating vs their rating going in), and a section on each player page.
-- Add the export to the **reports** stage of `scripts/refresh_all.sh`. Keep `results/`
-  consistent: produce it from the same refresh as `ratings.json` (CLAUDE.md).
-
-### 8. Phase 2: win-probability added (later)
-
-Replay each game's events through the KQuity model, take the change in blue's win probability at
-each event, and split it among the players involved (killer +, victim −; depositor; snail rider
-per meter). Sum per seat for WPA. Map WPA to a rating with the same expected-given-context and
-invert approach as phase 1 (WPA becomes one more "stat", or replaces the box score). Needs the
-KQuity feature pipeline running per event, which is the main cost.
+1. **Rerun on the full rated set and read the report.** Check the signs of the `own` coefficients
+   per stat, the tempering, coverage per job, and the queen coverage (only 0.32 on the first
+   small test split, so queen intervals are too narrow or biased).
+2. **Errors in the label.** Own mu is a noisy measure of skill, which flattens its slope
+   (attenuation). Remedies: train only on sigma < 0.3 seats; use the later rating as the label;
+   or fit skill and stat models jointly.
+3. **More training seats:** the ~28k unrated kept games (8-9 logins) can train the stat models
+   with each player's rating at that date, filling a missing seat with the population mean.
+4. **Correlated stats:** replace the single temper with a per-job covariance of the stat
+   residuals (a multivariate normal on Anscombe residuals), if coverage differs a lot by job.
+5. **Aggregates and site:** per set, night and tournament (multiply the per-game likelihoods,
+   same temper). Add a tournament table (each player's performance vs their rating going in), a
+   section on the player page, and a "played like" line on game rows. Show values on the
+   leaderboard's seat-win-rate scale. Add `scripts/performance.py` to the reports stage of
+   `refresh_all.sh`, so `results/` stays consistent with `ratings.json`.
+6. **Phase 2, win-probability added:** `timeline/` has HiveMind's win probability after every
+   event plus labelled kills, gates, berries and snail. Credit each change in win probability to
+   the players in the nearest labelled event (killer +, victim −, depositor, rider), sum per seat,
+   and treat WPA as one more stat in the same model. That is the true chess.com analog: a queen
+   kill at 2 eggs counts for more than one at 3.
 
 ## Open questions
 
-1. **Events after the export freeze.** Does the HiveMind API serve a game's event log (for
-   example a game-event endpoint by `game_id`)? If it does, add it to `scripts/fetch.py` (rate
-   limit 2/s, cached like game pages) and run step 1's parser on it. Otherwise performance
-   ratings stop at 2026-01-15, and recent tournaments get none.
-2. **Inferred lineups:** drone positions are unknown unless the drone logged in, so drones in
-   many tournament games can't be scored. Accept this, or infer seats (risky)?
-3. **Speed vs vanilla warriors:** grade them as one warrior role, or split them? Decide once the
-   residuals are visible.
-4. **Display scale:** raw μ, percentile, or the site's seat-win-rate scale? The seat-win-rate
-   scale matches the leaderboard.
-
-## Order of work and rough size
-
-| Step | Where it can run | Size |
-|---|---|---|
-| 1. Extend `seat_roles.py`, check against `player_games`, refresh slim | laptop (needs the export) | half a day |
-| 2. Before-game seat ratings | anywhere (corpus) | small |
-| 3-5. Training table, forward models, inversion | anywhere once step 1's slim parquet is committed | 1-2 days |
-| 6. Validation report | anywhere | 1 day |
-| 7. Exports and site | anywhere | 1 day |
-| Open question 1 (fetching events) | network | half a day once the endpoint is known |
-
-Quickest start: do step 1 on the laptop and commit the refreshed slim `seat_roles.parquet`. A
-cloud session can then build steps 2-7 from a plain clone.
+1. Drones in inferred tournament lineups can't be scored unless they logged in. Accept this, or
+   place them by name from `signed_in`'s player names?
+2. Speed vs vanilla warriors: grade them as one job or split them? Decide once the residuals are
+   visible.
+3. Display scale: raw mu, percentile, or seat win rate. The seat-win-rate scale matches the
+   leaderboard.

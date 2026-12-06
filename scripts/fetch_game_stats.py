@@ -7,6 +7,7 @@ without the cache. See kqtrueskill/fetch/game_stats.py for the endpoint and the 
 
     python scripts/fetch_game_stats.py --max-games 20            # smoke test
     python scripts/fetch_game_stats.py --every 500 --git-commit  # long run, commit+push each 500
+    python scripts/fetch_game_stats.py --git-commit --also-push master  # ... and fast-forward master
     python scripts/fetch_game_stats.py --condense-only            # rebuild tables from the cache
 
 About 2 hours for the ~17,600 rated games, ~5 more for the other kept games.
@@ -41,7 +42,7 @@ def targets(rated_only: bool) -> list[int]:
     return rated + sorted((int(g) for g in kept if g not in seen), reverse=True)
 
 
-def git_commit(n: int) -> None:
+def git_commit(n: int, also_push: list[str]) -> None:
     """Commit and push data/game_stats only. A failure (say, another git command holding the
     index lock) is reported and left for the next batch, never fatal to a long fetch."""
     paths = ["data/game_stats"]
@@ -54,11 +55,13 @@ def git_commit(n: int) -> None:
     except subprocess.CalledProcessError as e:
         print(f"commit failed, retrying next batch: {e}", flush=True)
         return
-    for wait in (0, 5, 20, 60):
-        time.sleep(wait)
-        if subprocess.run(["git", "push", "-q", "origin", "HEAD"], cwd=ROOT).returncode == 0:
-            return
-    print("push failed; committed locally", flush=True)
+    for ref in ["HEAD"] + [f"HEAD:{b}" for b in also_push]:
+        for wait in (0, 5, 20, 60):
+            time.sleep(wait)
+            if subprocess.run(["git", "push", "-q", "origin", ref], cwd=ROOT).returncode == 0:
+                break
+        else:  # e.g. the other branch moved on: leave it to a merge
+            print(f"push of {ref} failed; committed locally", flush=True)
 
 
 def main() -> None:
@@ -68,6 +71,8 @@ def main() -> None:
     ap.add_argument("--rated-only", action="store_true", help="skip the slim snapshot's unrated games")
     ap.add_argument("--every", type=int, default=500, help="condense (and commit) after this many fetches")
     ap.add_argument("--git-commit", action="store_true", help="commit and push data/game_stats after each batch")
+    ap.add_argument("--also-push", action="append", default=[], metavar="BRANCH",
+                    help="with --git-commit, also push each batch to this branch (fast-forward only)")
     ap.add_argument("--condense-only", action="store_true")
     args = ap.parse_args()
 
@@ -76,7 +81,7 @@ def main() -> None:
     def batch() -> None:
         counts = game_stats.condense(c)
         if args.git_commit:
-            git_commit(counts["games"])
+            git_commit(counts["games"], args.also_push)
 
     if args.condense_only:
         batch()
