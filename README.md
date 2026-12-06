@@ -211,7 +211,8 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
   probability from the KQuity LightGBM model, as a soft outcome.
 - Per-player event stats (queen kills/deaths, berries, snail distance) as extra
-  per-role observations.
+  per-role observations. A "played like X" performance rating built on them is planned in
+  `docs/performance_rating_plan.md`.
 - A shared per-user skill plus a role offset instead of fully independent role ratings.
 - 9-login games with the anonymous seat as a high-variance per-cabinet prior, as KQuity's
   `compute_ratings.py` does.
