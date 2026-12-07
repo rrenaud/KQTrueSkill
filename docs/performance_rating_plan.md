@@ -8,16 +8,19 @@ a set, a night and a tournament. The averages are the headline, because one game
 
 ## Status (2026-12-06)
 
-The fetch was stopped after the 585 newest rated games (in `data/game_stats/`). Continue it with
-`python scripts/fetch_game_stats.py --every 500 --git-commit`, which skips games already committed.
+The fetch has every rated game: 17,601 games (Nov 2021 to Nov 2026) in `data/game_stats/`, one
+HiveMind failure in `failed.csv`. The ~28,000 unrated kept games (8-9 logins) are not fetched;
+`python scripts/fetch_game_stats.py --every 500 --git-commit` (without `--rated-only`) continues
+with them.
 
 | Piece | State |
 |---|---|
-| Per-game stats from HiveMind: `scripts/fetch_game_stats.py`, `kqtrueskill/fetch/game_stats.py` | **Built.** Fetch in progress; batches are committed to `data/game_stats/` as they land |
-| Before-game ratings, seat table, stat models, inversion: `kqtrueskill/performance.py` | **Built** (first version) |
-| Fit, calibration, checks: `scripts/performance.py` → `results/performance_rating.md`, `results/game_performance.parquet` | **Built.** First run on a few hundred games; rerun as the fetch fills in |
-| Site pages | Not started |
-| Win-probability-added (phase 2) | Not started; its data is in `data/game_stats/timeline/` |
+| Per-game stats from HiveMind: `scripts/fetch_game_stats.py`, `kqtrueskill/fetch/game_stats.py` | **Built.** All rated games fetched. An online refresh fetches newly rated games in the reports stage |
+| Ratings around each game, seats, WPA, stat models, inversion, aggregation: `kqtrueskill/performance.py` | **Built** |
+| Fit, variants, tempering, checks, site export: `scripts/performance.py` → `results/performance_rating.md`, `results/performance.json`, `results/game_performance.parquet` | **Built**, in the reports stage of `refresh_all.sh` |
+| Site: *Played like* on tournament pages and player pages (`scripts/build_site.py`) | **Built** |
+| Win probability added (phase 2) | **Built** as one more stat (Gaussian) |
+| Unrated games as training seats | **Built** (`unrated_seats`, variant "+ unrated games"); waits for their stats |
 
 ### Picking up from a web session
 
@@ -27,7 +30,7 @@ Everything below runs from a plain clone. No HiveMind export, event logs or synt
 pip install "pandas>=2.2,<3" pyarrow
 KQ_CORPUS=1 python scripts/performance.py                       # fit + report on the stats committed so far
 KQ_DATA_ROOT=.. python scripts/fetch_game_stats.py --every 500 --git-commit   # continue the fetch
-python -m pytest -q tests/test_game_stats.py
+python -m pytest -q tests/test_game_stats.py tests/test_performance.py
 ```
 
 The fetch skips every game already in `data/game_stats/`, so a new session carries on where the
@@ -88,13 +91,31 @@ Order: the ~17,600 rated games (`results/games.json`) newest first, then the sli
    well-known ratings teach the most. Each stat's dispersion phi scales its log-likelihood.
    Win/loss is deliberately left out: the stats should carry the signal, and military wins are
    mostly queen kills, which would count them twice.
-4. **Inversion** (`performance.invert`): hold the 9 other ratings fixed and score a grid of own
-   ratings by Σ_stats temper × quasi-log-likelihood, plus a normal prior (the job's population
-   of seats). Output: posterior mean ("played like"), 80% interval, and each stat's expected
-   value at the seat's own rating, for "3 queen kills vs 1.4 expected".
-5. **Tempering:** stats overlap (kills and military kills, uptime and kills), so the summed
-   likelihood is overconfident. `temper` is chosen on the fit split so that the 80% interval
-   holds the player's rating 20 role-games later 80% of the time.
+4. **Inversion** (`performance.curves`, `invert`): hold the 9 other ratings fixed and score a grid
+   of own ratings (one grid per role) by Σ_stats temper × quasi-log-likelihood. With the role's
+   population prior this gives the per-game posterior: mean ("played like"), 80% interval, and
+   each stat's expected value at the seat's own rating, for "3 queen kills vs 1.4 expected".
+5. **Win probability added** (`performance.wpa`): HiveMind's win probability after each event,
+   each change that lands with labelled events credited in full to every player named in them,
+   from their own side's view (a killer gains what the victim loses). Changes with no labelled
+   event at that moment are not credited. It enters as one more stat, Gaussian since it can be
+   negative.
+6. **Aggregation** (`performance.aggregate`): a player's curves over a set, night (UTC day of
+   start − 10 h) or tournament are added, then a prior. Two priors:
+   - `perf`: the role's population. What the stats say on their own, shrunk toward the average
+     seat, so weak players look like they overperformed and strong ones the reverse.
+   - `form`, which the site shows: N(rating going into the event, sigma² + tau²). It starts at the
+     player's rating and moves as far as the stats support, so the gap to the rating is unbiased.
+     tau, the night-to-night form spread, is fitted per role by the marginal likelihood of the
+     tune split's nights (`estimate_tau`).
+7. **Tempering:** stats overlap (kills and military kills, uptime and kills) and a player's style
+   repeats from game to game, so the summed likelihood is overconfident. Each role's temper is
+   chosen on the tune split to maximize the log score of each player's rating 20 role games
+   later, given their stats-only performance over a night.
+8. **Splits and variants** (`scripts/performance.py`): games are split by time into fit (50%),
+   tune (20%) and test (30%). Variants (no WPA, sigma ≤ 0.3, the later rating as the label, +
+   unrated games) are fitted on fit and scored on tune; the simplest within 0.005 nats of the best
+   is chosen, refitted on fit + tune for the report and on every game for the site.
 
 Why invert rather than regress rating on stats: the regression's per-game answer collapses toward
 the average, so everyone would "play like" a median player. The forward model keeps the spread,
@@ -102,44 +123,50 @@ gives an interval, and explains itself stat by stat.
 
 ## Checks (`results/performance_rating.md`)
 
-- Coverage of the later rating on the test split, per job.
-- corr(perf, mu) per seat; per player, mean perf vs mean rating (slope should approach 1 as
-  games accumulate; shrinkage keeps it below).
-- **Predictive value:** does each player's trailing mean of (perf − mu) over their last 10 games
-  improve next-game log loss on top of the Weng-Lin probability? A clear gain (with a paired
-  bootstrap CI over sessions, as in `harness.py`) is the case for feeding event stats into the
-  rater, the README's untried "per-player event stats as extra observations". Production changes
-  only for a gain beyond the CI.
+- Calibration against the later rating on the test split, per game, night and event: the gain in
+  log score over the prior, the spread of standardized errors (z sd, 1 when intervals are right),
+  coverage and correlations.
+- Per player, performance over all test seats vs mean rating (slope 1 = no shrinkage left).
+- **Predictive value:** each player's trailing step (summed stat score over their last 10 games
+  ÷ (information + prior precision), a one-step estimate of rating minus truth), averaged per
+  team and added to the Weng-Lin logit. Fit on tune, scored on test, 95% CI resampling days
+  (`harness.block_bootstrap_diff`). Production changes only for a gain beyond the CI.
 
-### First run (390 games, Nov 2026 only)
+### Full run (17,601 rated games, 2026-12-06)
 
-The pipeline runs end to end. One game says little about a drone: +0.1 drone rating moves its
-stat rates by only 2-5%, so a single game's drone interval is wide (about 1.2 in mu, against a
-drone population sd of ~0.2-0.5). Queens are more informative. The numbers mean little until the
-fetch covers more seasons. Rerun once the rated games are in.
+- **Variant:** the later rating as label edges out the plain model on tune (queen 0.197 vs 0.184
+  nats, drone 0.101 vs 0.098) and is chosen. WPA helps every variant a little (base without it:
+  0.169 / 0.092). Training only on sigma ≤ 0.3 doesn't help.
+- **Tempering:** queen 0.3, drone 0.15. A drone's 10-game night counts about as much as 1.5
+  independent games.
+- **Effects are small:** +0.1 own rating moves a stat's rate by 2-7% (warrior queen kills +6.4%,
+  runner kicks +7.3%, runner warrior time +7.2%, queen deaths −2.8%). Better drones fight more,
+  even as runners: fewer berries and less snail.
+- **Calibration (test, 5,281 games):** z sd 0.89-0.98 at game, night and event level, so intervals
+  are about right, slightly wide. Correlation with the later rating: one game 0.26 / 0.28 (queen /
+  drone), a night 0.64 / 0.47, an event 0.65 / 0.49. Gain per night is ~8× that of one game.
+- **Form spread tau:** queen 0.02 (the grid's floor), drone 0.4. A queen's night is consistent
+  with her rating going in, so the site's queen *played like* rarely leaves it (median shift 0.0
+  seat-win points; 3.7% of queen events have an interval clear of the rating, against 15.6% for
+  drones).
+- **Predictive value:** −0.0031 bits per game (95% CI −0.0061 to +0.0003). Close to a gain,
+  carried by drones (trailing step × 0.37; queens × 0.03), but not clear. No change to production.
 
 ## Next steps
 
-1. **Rerun on the full rated set and read the report.** Check the signs of the `own` coefficients
-   per stat, the tempering, coverage per job, and the queen coverage (only 0.32 on the first
-   small test split, so queen intervals are too narrow or biased).
-2. **Errors in the label.** Own mu is a noisy measure of skill, which flattens its slope
-   (attenuation). Remedies: train only on sigma < 0.3 seats; use the later rating as the label;
-   or fit skill and stat models jointly.
-3. **More training seats:** the ~28k unrated kept games (8-9 logins) can train the stat models
-   with each player's rating at that date, filling a missing seat with the population mean.
-4. **Correlated stats:** replace the single temper with a per-job covariance of the stat
-   residuals (a multivariate normal on Anscombe residuals), if coverage differs a lot by job.
-5. **Aggregates and site:** per set, night and tournament (multiply the per-game likelihoods,
-   same temper). Add a tournament table (each player's performance vs their rating going in), a
-   section on the player page, and a "played like" line on game rows. Show values on the
-   leaderboard's seat-win-rate scale. Add `scripts/performance.py` to the reports stage of
-   `refresh_all.sh`, so `results/` stays consistent with `ratings.json`.
-6. **Phase 2, win-probability added:** `timeline/` has HiveMind's win probability after every
-   event plus labelled kills, gates, berries and snail. Credit each change in win probability to
-   the players in the nearest labelled event (killer +, victim −, depositor, rider), sum per seat,
-   and treat WPA as one more stat in the same model. That is the true chess.com analog: a queen
-   kill at 2 eggs counts for more than one at 3.
+1. **Queen form on the site.** With tau ≈ 0 the queen *played like* is nearly her rating. Either
+   accept it (the data says queen nights don't stray), show the stats-only `perf` for queens, or
+   fit temper and tau jointly (tau's marginal likelihood uses the tempered curves).
+2. **Fetch the unrated games** (~28k, ~6 h) and score the "+ unrated games" variant.
+3. **Predictive check, drones:** the drone trailing step is near significance. Retry with more
+   games (after 2) or as a per-drone extra observation in the rater, through `harness.py`.
+4. **Per-player style.** The low drone temper says residuals repeat across a player's games. A
+   per-player, per-stat random effect would let a night count more than a flat temper allows.
+5. **Correlated stats:** a per-job covariance of the stat residuals instead of one temper.
+6. **Game rows:** a "played like" line per seat on team pages' game lists
+   (`results/game_performance.parquet` has it).
+7. **Fetch follow-ups:** `--retry-failed` for `failed.csv`; HiveMind games newer than the last
+   refresh are fetched by the next online refresh.
 
 ## Open questions
 

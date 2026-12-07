@@ -1129,6 +1129,51 @@ def model_scale(ratings_doc: dict) -> tuple[float, dict]:
     return cs[len(cs) // 2], avg_sigma
 
 
+PERF_NOTE = ("<b>Played like</b> is the player&#39;s level over the event, judged from their HiveMind stats (kills, deaths, "
+             "queen kills, berries, snail, warrior time and win probability added) given the ratings of everyone else "
+             "in each game: two queen kills against a top queen count for more than two against a beginner. It starts "
+             "from the player&#39;s rating going in and moves as far as the stats support, so a few games barely move "
+             "it; the range is an 80% interval, green when all of it is above the rating going in, red when all of it "
+             "is below. It ignores who won (the stats carry that) and uses only games where the player logged in at "
+             "the cabinet (queens are placed by side), {min_games}+ of them. Stats from {first} to {last}; "
+             "<a href=\"https://github.com/rrenaud/KQTrueSkill/blob/master/results/performance_rating.md\">how it&#39;s checked</a>.")
+
+
+def _perf_cells(r: dict) -> list[str]:
+    d = r["sw"] - r["sw_in"]
+    cls = "good" if r["sw_lo"] > r["sw_in"] else "bad" if r["sw_hi"] < r["sw_in"] else ""
+    return [str(r["games"]), pct(r["sw_in"]), f'<b>{pct(r["sw"])}</b>', f'{pct(r["sw_lo"])}–{pct(r["sw_hi"])}',
+            f'<span class="{cls}">{100 * d:+.1f}</span>']
+
+
+def played_like_tournament(perf_doc: dict, tid: str, plink) -> str:
+    rows = perf_doc["tournaments"].get(tid)
+    if not rows:
+        return ""
+    m = perf_doc["model"]
+    rows = sorted(rows, key=lambda r: -(r["sw"] - r["sw_in"]))
+    body = [[plink(r["id"]), r["role"]] + _perf_cells(r) for r in rows]
+    return (f'<h2>Played like</h2><p class="muted">Each logged-in player&#39;s performance over the tournament against '
+            f'their rating going in, most above it first. {PERF_NOTE.format(**{k: m[k] for k in ("min_games", "first", "last")})}</p>'
+            + table(["Player", "Seat", "Games", "Rating going in", "Played like", "80% range", "Points above"], body, left={0, 1}))
+
+
+def played_like_player(perf_doc: dict, pid: int, tourlink, tour_pages: set) -> str:
+    rows = perf_doc["players"].get(str(pid))
+    if not rows:
+        return ""
+    m = perf_doc["model"]
+    body = []
+    for r in rows:
+        tid = r.get("tournament_id")
+        ev = (tourlink(tid, r["event"]) if tid in tour_pages else e(r["event"])) if tid else f'Night at {e(r["cabinet"])}'
+        body.append([e(r["date"]), ev, r["role"]] + _perf_cells(r))
+    return (f'<details class="card note explain"><summary><h2>Played like</h2> <span class="muted">{len(rows)} events with '
+            f'{m["min_games"]}+ logged-in games</span></summary><p class="muted">{PERF_NOTE.format(**{k: m[k] for k in ("min_games", "first", "last")})}</p>'
+            + table(["Date", "Event", "Seat", "Games", "Rating going in", "Played like", "80% range", "Points above"], body, left={0, 1, 2})
+            + "</details>")
+
+
 def matchup_body(ratings_doc: dict, teams: list[dict], has_page: set, history: dict) -> str:
     """The Matchup page: its markup plus the ratings and team lineups that site_src/matchup.js predicts from."""
     params = ratings_doc["params"]
@@ -1289,6 +1334,8 @@ def main() -> None:
         else {"tournaments": [], "players": {}}
     # bracket winners, for tournaments whose winning team has no rated games (no team page)
     # Google team sheets per HiveMind tournament (scripts/export_tournament_sheets.py)
+    perf_doc = json.load(open("results/performance.json")) if Path("results/performance.json").exists() \
+        else {"tournaments": {}, "players": {}}  # scripts/performance.py
     checks = {int(k): v for k, v in json.load(open("results/data_check.json")).items()} \
         if Path("results/data_check.json").exists() else {}  # scripts/export_data_check.py
     team_sheets = {int(k): v for k, v in json.load(open("results/tournament_sheets.json")).items()} \
@@ -1332,6 +1379,7 @@ def main() -> None:
     by_tour = defaultdict(list)
     for t in teams:
         by_tour[t["tournament_id"]].append(t)
+    tour_pages_set = {int(k) for k in by_tour}
     player_teams = defaultdict(list)
     for t in teams:
         for m in t["members"]:
@@ -1482,6 +1530,7 @@ def main() -> None:
 <div class="links">{''.join(links)}</div>
 <h2>Teams</h2>{table(['Place', 'Team', 'Queen', 'Games', 'Won', 'Wins vs expected'], rows, left={0, 1, 2})}
 <p class="muted">Finish is where the team went out of the knockout bracket (tied places share a range, "Groups" if it didn't reach it), out of every team in the tournament, where the bracket is known. Wins vs expected compares each team's game wins with the sum of its pregame win probabilities.</p>"""
+        body += played_like_tournament(perf_doc, str(tid), plink)
         (OUT / "tournaments" / f"{tid}.html").write_text(page(t0["event"], body, 1, updated))
         winner = next((x for x in ts if x["place"] == 1), None)
         tour_rows.append((t0["date"], [e(t0["date"]), tourlink(tid, t0["event"], 0), host_link(t0, 0), str(t0["n_teams"]),
@@ -1598,6 +1647,7 @@ def main() -> None:
 {f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed line is a rank, not a win chance: the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), or the top 1% band once they are in it. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
 {mates_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
+{played_like_player(perf_doc, pid, tourlink, tour_pages_set)}
 {debug_html}
 {legacy_html}"""
         (OUT / "players" / f"{pid}.html").write_text(page(names.get(pid, str(pid)), body, 1, updated))

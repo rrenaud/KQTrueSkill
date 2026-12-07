@@ -51,8 +51,11 @@ game's per-seat totals (kills, deaths, queen kills, bump assists, berries, snail
 signed-in user), game facts and labelled timelines (win probability after each event, kills,
 gates, snail), from HiveMind's `/api/game/game/{id}/stats/`, one request a game.
 `scripts/fetch_game_stats.py` fetches them (2/s, cached, resumable from the committed tables).
-They feed the "played like X" performance ratings (`scripts/performance.py`, plan and status in
-`docs/performance_rating_plan.md`).
+They feed the "played like X" performance ratings: `scripts/performance.py` (reports stage) fits
+them, writes the checks to `results/performance_rating.md` and the site's numbers to
+`results/performance.json` (a *Played like* table on tournament pages and a section on player
+pages). Plan and status in `docs/performance_rating_plan.md`. An online refresh fetches the stats
+of newly rated games in the reports stage.
 
 ## Refresh: fetch, prep, fit, reports
 
@@ -219,8 +222,8 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
   probability from the KQuity LightGBM model, as a soft outcome.
 - Per-player event stats (queen kills/deaths, berries, snail distance) as extra
-  per-role observations. A "played like X" performance rating built on them is planned in
-  `docs/performance_rating_plan.md`.
+  per-role observations. The "played like X" performance ratings built on them (see
+  `docs/performance_rating_plan.md`) don't yet improve next-game prediction (CI just overlaps 0).
 - A shared per-user skill plus a role offset instead of fully independent role ratings.
 - 9-login games with the anonymous seat as a high-variance per-cabinet prior, as KQuity's
   `compute_ratings.py` does.

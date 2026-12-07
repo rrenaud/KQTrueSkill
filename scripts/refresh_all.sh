@@ -91,6 +91,10 @@ reports() {
     step export_data_check $PY scripts/export_data_check.py   # site data-check pages; roster_recheck.json for the next fetch
     step missing_players $PY scripts/missing_players.py > results/missing_players.log
     step match_signups $PY scripts/match_signups.py "$DATA_ROOT/kq_tournament_sheets/sheets/2027-sf-draft/Sheet1.csv" > results/sf_draft_match.log
+    if [[ " $STAGES " == *" fetch "* ]]; then  # online: HiveMind per-game stats for newly rated games (2 requests/s)
+        step fetch_game_stats $PY scripts/fetch_game_stats.py --rated-only --max-games 3000
+    fi
+    step performance $PY scripts/performance.py > /dev/null   # "played like X": performance.json for the site, performance_rating.md
     step export_dashboard $PY scripts/export_dashboard.py
 }
 
