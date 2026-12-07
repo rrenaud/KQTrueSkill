@@ -222,9 +222,26 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
   per-role observations. A "played like X" performance rating built on them is planned in
   `docs/performance_rating_plan.md`.
 - A shared per-user skill plus a role offset instead of fully independent role ratings.
-- 9-login games with the anonymous seat as a high-variance per-cabinet prior, as KQuity's
-  `compute_ratings.py` does.
 - TrueSkill Through Time, refit on a rolling basis.
+
+## Games with empty seats (experiment, 2026-12-07)
+
+`kqtrueskill/partial.py` and `scripts/partial_logins.py` (report: `results/partial_logins.md`) add the
+HiveMind games outside the stream with 5-9 seats logged in (17k in fast mode) to the rating stream.
+An empty seat is a mixture over who was at the cabinet: people logged in to the session's other games
+(kernel on the time gap, ~20 min), the cabinet's regulars (an EMA of earlier days' presence), times their
+queen/drone share, plus a per-cabinet anonymous rating for "someone else". The prediction looks only at
+the session's earlier games, since who stays on depends on who won. Over 2024+, with production settings:
+
+- Learning from these games improves tournament-game log loss by 0.011 [0.007, 0.015] bits and the
+  partial games themselves by 0.031. Logged-in casual games: −0.001 to −0.004, inside the noise.
+- Nearly all of that comes from the logged-in seats. Guessing who sat in the empty ones beats a plain
+  per-cabinet anonymous seat by only 0.0005 [−0.0005, +0.0015] on the stream and 0.0013 [−0.0039, +0.0062]
+  on partial games. The anonymous seat's best prior is average (mu 0), not weaker.
+- Fast mode only has pre-2026 casual games with 8+ logins. A full-export run would add the
+  rest, and the regulars EMA would see every login.
+
+Not in production yet: the Rust kernel, corpus and exports handle only fully known lineups.
 
 ## Publishing
 

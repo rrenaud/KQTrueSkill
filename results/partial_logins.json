@@ -1,0 +1,1232 @@
+{
+ "min_logins": 5,
+ "stream_games": 26931,
+ "partial_games": 17375,
+ "tune": [
+  "2023-01-01",
+  "2024-01-01"
+ ],
+ "hidden_seat": {
+  "session only, one-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 4.5222448032105715,
+    "top1": 0.5037726604605586,
+    "in_list": 0.774718275355218
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 13.287712379548578,
+    "top1": 0.0,
+    "in_list": 0.0
+   }
+  },
+  "session only, two-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 3.5872500925719333,
+    "top1": 0.5442430181283684,
+    "in_list": 0.8538951494365508
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 13.287712379548578,
+    "top1": 0.0,
+    "in_list": 0.0
+   }
+  },
+  "session + regulars, one-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 4.620537084759392,
+    "top1": 0.46712395884370406,
+    "in_list": 0.7950024497795198
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 9.290810009286142,
+    "top1": 0.045467907888290054,
+    "in_list": 0.43488486036256735
+   }
+  },
+  "session + regulars, two-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 3.839805881633515,
+    "top1": 0.5206271435570798,
+    "in_list": 0.8508574228319451
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 9.74309607543095,
+    "top1": 0.029495345418912296,
+    "in_list": 0.40009799118079376
+   }
+  },
+  "session + regulars, more else, one-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 4.857259150410949,
+    "top1": 0.46712395884370406,
+    "in_list": 0.7950024497795198
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 9.46981196549048,
+    "top1": 0.045467907888290054,
+    "in_list": 0.43488486036256735
+   }
+  },
+  "session + regulars, more else, two-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 4.006127866759354,
+    "top1": 0.5206271435570798,
+    "in_list": 0.8508574228319451
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 9.881305795946952,
+    "top1": 0.029495345418912296,
+    "in_list": 0.40009799118079376
+   }
+  },
+  "session + regulars, much more else, one-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 5.184731551360137,
+    "top1": 0.46712395884370406,
+    "in_list": 0.7950024497795198
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 9.691334850075963,
+    "top1": 0.045467907888290054,
+    "in_list": 0.43488486036256735
+   }
+  },
+  "session + regulars, much more else, two-sided": {
+   "seat": {
+    "seats": 10205,
+    "bits": 4.259744888349077,
+    "top1": 0.5206271435570798,
+    "in_list": 0.8508574228319451
+   },
+   "night": {
+    "seats": 10205,
+    "bits": 10.058437955628767,
+    "top1": 0.029495345418912296,
+    "in_list": 0.40009799118079376
+   }
+  }
+ },
+ "variants": {
+  "production": {
+   "guesser": null,
+   "params": {},
+   "sets": {
+    "logged-in (stream)": {
+     "games": 1696,
+     "ll": 0.8342036690149625,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tournament (stream)": {
+     "games": 12375,
+     "ll": 0.8476747099989725,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "stream, all": {
+     "games": 14071,
+     "ll": 0.8460510240129815,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial games": {
+     "games": 12991,
+     "ll": 0.9760370558939719,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial, 9 logins": {
+     "games": 1474,
+     "ll": 0.9865526340281561,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial, 8 logins": {
+     "games": 3191,
+     "ll": 0.9532549661997762,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial, 7 logins": {
+     "games": 1883,
+     "ll": 0.98377525306753,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial, 6 logins": {
+     "games": 2686,
+     "ll": 0.9721440915275307,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "partial, 5 logins": {
+     "games": 3757,
+     "ll": 0.9901661916551759,
+     "vs_production": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "anonymous seats": {
+   "guesser": null,
+   "params": {
+    "anon_mu0": 0.0
+   },
+   "sets": {
+    "logged-in (stream)": {
+     "games": 1696,
+     "ll": 0.833518833134141,
+     "vs_production": [
+      -0.00068483588082154,
+      -0.01207362653591438,
+      0.010624765104308969
+     ]
+    },
+    "tournament (stream)": {
+     "games": 12375,
+     "ll": 0.8369230188485338,
+     "vs_production": [
+      -0.010751691150438886,
+      -0.014605393663768063,
+      -0.007094778930887003
+     ]
+    },
+    "stream, all": {
+     "games": 14071,
+     "ll": 0.8365127069324219,
+     "vs_production": [
+      -0.009538317080559631,
+      -0.013120713215720597,
+      -0.005973864764241026
+     ]
+    },
+    "partial games": {
+     "games": 12991,
+     "ll": 0.9453724717393154,
+     "vs_production": [
+      -0.030664584154656557,
+      -0.03878531600644642,
+      -0.022998482733738185
+     ]
+    },
+    "partial, 9 logins": {
+     "games": 1474,
+     "ll": 0.9378105792411465,
+     "vs_production": [
+      -0.048742054787009506,
+      -0.07331245181731433,
+      -0.024748189343837157
+     ]
+    },
+    "partial, 8 logins": {
+     "games": 3191,
+     "ll": 0.920495463822485,
+     "vs_production": [
+      -0.03275950237729113,
+      -0.04843586466238226,
+      -0.017491245384534365
+     ]
+    },
+    "partial, 7 logins": {
+     "games": 1883,
+     "ll": 0.9356596448428296,
+     "vs_production": [
+      -0.04811560822470043,
+      -0.07184587769486894,
+      -0.027337316994486573
+     ]
+    },
+    "partial, 6 logins": {
+     "games": 2686,
+     "ll": 0.9449801871755659,
+     "vs_production": [
+      -0.027163904351964654,
+      -0.04366040157661331,
+      -0.012439884090912687
+     ]
+    },
+    "partial, 5 logins": {
+     "games": 3757,
+     "ll": 0.9746169996044262,
+     "vs_production": [
+      -0.015549192050749892,
+      -0.030946901403276404,
+      -0.0001071499638701684
+     ]
+    }
+   }
+  },
+  "presence guess": {
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": 0.0
+   },
+   "sets": {
+    "logged-in (stream)": {
+     "games": 1696,
+     "ll": 0.8306648210079264,
+     "vs_production": [
+      -0.0035388480070361267,
+      -0.01428385173995508,
+      0.006996099352665195
+     ],
+     "vs_anonymous": [
+      -0.002854012126214586,
+      -0.006409206198382862,
+      0.00041261526143211973
+     ]
+    },
+    "tournament (stream)": {
+     "games": 12375,
+     "ll": 0.8367262623267353,
+     "vs_production": [
+      -0.010948447672237367,
+      -0.014629571137125085,
+      -0.00751265506712162
+     ],
+     "vs_anonymous": [
+      -0.00019675652179848208,
+      -0.0012779603494002172,
+      0.0008674068813535393
+     ]
+    },
+    "stream, all": {
+     "games": 14071,
+     "ll": 0.8359956671681325,
+     "vs_production": [
+      -0.01005535684484903,
+      -0.013377576400889053,
+      -0.006818223608622554
+     ],
+     "vs_anonymous": [
+      -0.0005170397642894004,
+      -0.0015471919845731358,
+      0.0004761886659175976
+     ]
+    },
+    "partial games": {
+     "games": 12991,
+     "ll": 0.9440721960052639,
+     "vs_production": [
+      -0.03196485988870799,
+      -0.038973210477486524,
+      -0.025203474532997715
+     ],
+     "vs_anonymous": [
+      -0.0013002757340514267,
+      -0.006173913739980757,
+      0.003920009989572268
+     ]
+    },
+    "partial, 9 logins": {
+     "games": 1474,
+     "ll": 0.932204734326681,
+     "vs_production": [
+      -0.05434789970147485,
+      -0.07714952395022937,
+      -0.03171951551884442
+     ],
+     "vs_anonymous": [
+      -0.005605844914465341,
+      -0.013250721726986645,
+      0.0012839608322512642
+     ]
+    },
+    "partial, 8 logins": {
+     "games": 3191,
+     "ll": 0.9181719567130336,
+     "vs_production": [
+      -0.03508300948674248,
+      -0.04929916437941959,
+      -0.021411893821938102
+     ],
+     "vs_anonymous": [
+      -0.002323507109451338,
+      -0.009455130052810175,
+      0.004805630436313952
+     ]
+    },
+    "partial, 7 logins": {
+     "games": 1883,
+     "ll": 0.9422240871747171,
+     "vs_production": [
+      -0.04155116589281291,
+      -0.06241276911207218,
+      -0.02351591272948297
+     ],
+     "vs_anonymous": [
+      0.006564442331887519,
+      -0.004727481947110853,
+      0.018194130607135404
+     ]
+    },
+    "partial, 6 logins": {
+     "games": 2686,
+     "ll": 0.9432459676063254,
+     "vs_production": [
+      -0.028898123921205214,
+      -0.04158025506826779,
+      -0.01671239966088611
+     ],
+     "vs_anonymous": [
+      -0.001734219569240567,
+      -0.01172424176078951,
+      0.008582789536990309
+     ]
+    },
+    "partial, 5 logins": {
+     "games": 3757,
+     "ll": 0.9722434870628118,
+     "vs_production": [
+      -0.01792270459236421,
+      -0.029673499796531402,
+      -0.005988598965358763
+     ],
+     "vs_anonymous": [
+      -0.0023735125416143184,
+      -0.014217484652435462,
+      0.009361621807808777
+     ]
+    }
+   }
+  }
+ },
+ "all_configs": [
+  {
+   "variant": "production",
+   "guesser": null,
+   "params": {},
+   "tune_ll": 0.9323510428577585,
+   "test_ll": {
+    "logged-in (stream)": 0.8342036690149625,
+    "tournament (stream)": 0.8476747099989725,
+    "stream, all": 0.8460510240129815,
+    "partial games": 0.9760370558939719,
+    "partial, 9 logins": 0.9865526340281561,
+    "partial, 8 logins": 0.9532549661997762,
+    "partial, 7 logins": 0.98377525306753,
+    "partial, 6 logins": 0.9721440915275307,
+    "partial, 5 logins": 0.9901661916551759
+   }
+  },
+  {
+   "variant": "anonymous seats",
+   "guesser": null,
+   "params": {
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9170164140077992,
+   "test_ll": {
+    "logged-in (stream)": 0.833518833134141,
+    "tournament (stream)": 0.8369230188485338,
+    "stream, all": 0.8365127069324219,
+    "partial games": 0.9453724717393154,
+    "partial, 9 logins": 0.9378105792411465,
+    "partial, 8 logins": 0.920495463822485,
+    "partial, 7 logins": 0.9356596448428296,
+    "partial, 6 logins": 0.9449801871755659,
+    "partial, 5 logins": 0.9746169996044262
+   }
+  },
+  {
+   "variant": "anonymous seats",
+   "guesser": null,
+   "params": {
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9195160068932428,
+   "test_ll": {
+    "logged-in (stream)": 0.835051734329811,
+    "tournament (stream)": 0.8377223309651975,
+    "stream, all": 0.8374004397070343,
+    "partial games": 0.9470170287405834,
+    "partial, 9 logins": 0.9394694715645104,
+    "partial, 8 logins": 0.9213458166152289,
+    "partial, 7 logins": 0.9390027132669702,
+    "partial, 6 logins": 0.9451404515831139,
+    "partial, 5 logins": 0.9771403663640369
+   }
+  },
+  {
+   "variant": "anonymous seats",
+   "guesser": null,
+   "params": {
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9246694114698284,
+   "test_ll": {
+    "logged-in (stream)": 0.8367549472803288,
+    "tournament (stream)": 0.8387902665894336,
+    "stream, all": 0.8385449463173675,
+    "partial games": 0.9508944420002508,
+    "partial, 9 logins": 0.9416921820118073,
+    "partial, 8 logins": 0.9234138512652521,
+    "partial, 7 logins": 0.9444961760385873,
+    "partial, 6 logins": 0.947798122173365,
+    "partial, 5 logins": 0.983265841020526
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9143653063525343,
+   "test_ll": {
+    "logged-in (stream)": 0.8321541865852826,
+    "tournament (stream)": 0.8373512404277678,
+    "stream, all": 0.8367248312658846,
+    "partial games": 0.9453453150693195,
+    "partial, 9 logins": 0.9368235456186045,
+    "partial, 8 logins": 0.9188228131175191,
+    "partial, 7 logins": 0.9426678063860107,
+    "partial, 6 logins": 0.9428115165843288,
+    "partial, 5 logins": 0.9743689838156342
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9157976283915563,
+   "test_ll": {
+    "logged-in (stream)": 0.8327139735753957,
+    "tournament (stream)": 0.8377102459946746,
+    "stream, all": 0.8371080373369321,
+    "partial games": 0.9470836673641339,
+    "partial, 9 logins": 0.939485413496699,
+    "partial, 8 logins": 0.9198942306397818,
+    "partial, 7 logins": 0.9442952448924382,
+    "partial, 6 logins": 0.9437483330284145,
+    "partial, 5 logins": 0.9769401023729044
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9191329446163098,
+   "test_ll": {
+    "logged-in (stream)": 0.8332921354003777,
+    "tournament (stream)": 0.8381481193918735,
+    "stream, all": 0.8375628199213613,
+    "partial games": 0.9511425242543615,
+    "partial, 9 logins": 0.943102407220901,
+    "partial, 8 logins": 0.9227272544540305,
+    "partial, 7 logins": 0.9483444731986802,
+    "partial, 6 logins": 0.9472563688967406,
+    "partial, 5 logins": 0.9826121015417169
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9138565879693055,
+   "test_ll": {
+    "logged-in (stream)": 0.8308497336154557,
+    "tournament (stream)": 0.8369497094150887,
+    "stream, all": 0.8362144696342503,
+    "partial games": 0.9451380763940426,
+    "partial, 9 logins": 0.9361182331405811,
+    "partial, 8 logins": 0.9187162558592179,
+    "partial, 7 logins": 0.9426027868208153,
+    "partial, 6 logins": 0.9433398119778744,
+    "partial, 5 logins": 0.9736745061971948
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9152751767945816,
+   "test_ll": {
+    "logged-in (stream)": 0.8313950619918933,
+    "tournament (stream)": 0.837266663750705,
+    "stream, all": 0.8365589502560745,
+    "partial games": 0.9468606779995146,
+    "partial, 9 logins": 0.9387793080109549,
+    "partial, 8 logins": 0.9197049465463044,
+    "partial, 7 logins": 0.9441876752912467,
+    "partial, 6 logins": 0.9442886061505643,
+    "partial, 5 logins": 0.9762744995369858
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9186161822416526,
+   "test_ll": {
+    "logged-in (stream)": 0.8319594671611565,
+    "tournament (stream)": 0.8376616181595706,
+    "stream, all": 0.8369743288344828,
+    "partial games": 0.9509501344281656,
+    "partial, 9 logins": 0.9424149416468489,
+    "partial, 8 logins": 0.9224864912793198,
+    "partial, 7 logins": 0.948242085382465,
+    "partial, 6 logins": 0.9478620943633385,
+    "partial, 5 logins": 0.9820393256485028
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9135911306575716,
+   "test_ll": {
+    "logged-in (stream)": 0.8297410652019545,
+    "tournament (stream)": 0.8367221534452612,
+    "stream, all": 0.8358807117807993,
+    "partial games": 0.9451567634632544,
+    "partial, 9 logins": 0.9356448119006484,
+    "partial, 8 logins": 0.9188605439313429,
+    "partial, 7 logins": 0.9427476547224343,
+    "partial, 6 logins": 0.9440655612880574,
+    "partial, 5 logins": 0.9732108422311955
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9149970780309354,
+   "test_ll": {
+    "logged-in (stream)": 0.830272362941034,
+    "tournament (stream)": 0.8369972511528788,
+    "stream, all": 0.836186689685514,
+    "partial games": 0.9468641150051929,
+    "partial, 9 logins": 0.9383053930552244,
+    "partial, 8 logins": 0.9197681729320315,
+    "partial, 7 logins": 0.9442913434509862,
+    "partial, 6 logins": 0.945022633301643,
+    "partial, 5 logins": 0.9758418781145936
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session only",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9183431535671668,
+   "test_ll": {
+    "logged-in (stream)": 0.8308238962590933,
+    "tournament (stream)": 0.8373500677837498,
+    "stream, all": 0.8365634579546107,
+    "partial games": 0.9509832303966758,
+    "partial, 9 logins": 0.9419595389969929,
+    "partial, 8 logins": 0.9224992385512389,
+    "partial, 7 logins": 0.9483512459563047,
+    "partial, 6 logins": 0.9486563435920017,
+    "partial, 5 logins": 0.9816990631782818
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9130496486435407,
+   "test_ll": {
+    "logged-in (stream)": 0.8326707406951676,
+    "tournament (stream)": 0.8373077337164229,
+    "stream, all": 0.8367488295757047,
+    "partial games": 0.9441609426346781,
+    "partial, 9 logins": 0.9331945437402224,
+    "partial, 8 logins": 0.9181104081651679,
+    "partial, 7 logins": 0.9423799342397304,
+    "partial, 6 logins": 0.9419794335818142,
+    "partial, 5 logins": 0.973041671829864
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9139168206251833,
+   "test_ll": {
+    "logged-in (stream)": 0.8330961805072179,
+    "tournament (stream)": 0.8376157594892315,
+    "stream, all": 0.837071007449327,
+    "partial games": 0.9444572330103247,
+    "partial, 9 logins": 0.9339172142516046,
+    "partial, 8 logins": 0.9181613110346448,
+    "partial, 7 logins": 0.9428580990949819,
+    "partial, 6 logins": 0.9420590646710193,
+    "partial, 5 logins": 0.9734428396104612
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9156337577051123,
+   "test_ll": {
+    "logged-in (stream)": 0.8334847817271195,
+    "tournament (stream)": 0.8379800039809062,
+    "stream, all": 0.837438187696177,
+    "partial games": 0.9456780665926724,
+    "partial, 9 logins": 0.9349435081376023,
+    "partial, 8 logins": 0.9188340437891973,
+    "partial, 7 logins": 0.9445666386206644,
+    "partial, 6 logins": 0.9431443398229619,
+    "partial, 5 logins": 0.9750580040170523
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9125343067146315,
+   "test_ll": {
+    "logged-in (stream)": 0.8315945217028424,
+    "tournament (stream)": 0.8369411323824606,
+    "stream, all": 0.8362966968972334,
+    "partial games": 0.9440418991332441,
+    "partial, 9 logins": 0.9325989281397443,
+    "partial, 8 logins": 0.9180488819289581,
+    "partial, 7 logins": 0.9422240074622699,
+    "partial, 6 logins": 0.9425552297730918,
+    "partial, 5 logins": 0.9725824743424821
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9133980357189443,
+   "test_ll": {
+    "logged-in (stream)": 0.8319870581405591,
+    "tournament (stream)": 0.8372065528413121,
+    "stream, all": 0.8365774388471059,
+    "partial games": 0.9443164349077,
+    "partial, 9 logins": 0.9332864179128398,
+    "partial, 8 logins": 0.9180403762970215,
+    "partial, 7 logins": 0.94265854160479,
+    "partial, 6 logins": 0.9426257875983166,
+    "partial, 5 logins": 0.9730010342794018
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.915120573837258,
+   "test_ll": {
+    "logged-in (stream)": 0.832342902098494,
+    "tournament (stream)": 0.8375288243465763,
+    "stream, all": 0.8369037568934637,
+    "partial games": 0.945538612157097,
+    "partial, 9 logins": 0.9342893126025329,
+    "partial, 8 logins": 0.9186712265355262,
+    "partial, 7 logins": 0.9443584639065506,
+    "partial, 6 logins": 0.9437227119705934,
+    "partial, 5 logins": 0.9746615884995471
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9122097721456908,
+   "test_ll": {
+    "logged-in (stream)": 0.8306648210079264,
+    "tournament (stream)": 0.8367262623267353,
+    "stream, all": 0.8359956671681325,
+    "partial games": 0.9440721960052639,
+    "partial, 9 logins": 0.932204734326681,
+    "partial, 8 logins": 0.9181719567130336,
+    "partial, 7 logins": 0.9422240871747171,
+    "partial, 6 logins": 0.9432459676063254,
+    "partial, 5 logins": 0.9722434870628118
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9130701715674834,
+   "test_ll": {
+    "logged-in (stream)": 0.8310241068939072,
+    "tournament (stream)": 0.8369475980268799,
+    "stream, all": 0.8362336302234884,
+    "partial games": 0.9443244797958864,
+    "partial, 9 logins": 0.9328584854379347,
+    "partial, 8 logins": 0.9181034641522884,
+    "partial, 7 logins": 0.9426152057472804,
+    "partial, 6 logins": 0.9433037983240052,
+    "partial, 5 logins": 0.9726801492314308
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9147972954850608,
+   "test_ll": {
+    "logged-in (stream)": 0.8313473856707637,
+    "tournament (stream)": 0.8372270838687684,
+    "stream, all": 0.8365183944974504,
+    "partial games": 0.9455462490912369,
+    "partial, 9 logins": 0.9338384542287695,
+    "partial, 8 logins": 0.9186908895857379,
+    "partial, 7 logins": 0.9443059566831135,
+    "partial, 6 logins": 0.9444076412071623,
+    "partial, 5 logins": 0.9743848206085234
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9131895094763108,
+   "test_ll": {
+    "logged-in (stream)": 0.8329351768209068,
+    "tournament (stream)": 0.8373809944587509,
+    "stream, all": 0.8368451329909246,
+    "partial games": 0.9405443051360945,
+    "partial, 9 logins": 0.9337742920484358,
+    "partial, 8 logins": 0.916027765763321,
+    "partial, 7 logins": 0.9382288581600958,
+    "partial, 6 logins": 0.9380672420618951,
+    "partial, 5 logins": 0.9669549132017948
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9146846026852063,
+   "test_ll": {
+    "logged-in (stream)": 0.8337462697465394,
+    "tournament (stream)": 0.8379039846659266,
+    "stream, all": 0.8374028486767803,
+    "partial games": 0.9413796987393623,
+    "partial, 9 logins": 0.9354596598885052,
+    "partial, 8 logins": 0.9167380191089874,
+    "partial, 7 logins": 0.939097811627394,
+    "partial, 6 logins": 0.9381483272078225,
+    "partial, 5 logins": 0.9680855795837172
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9177259368730082,
+   "test_ll": {
+    "logged-in (stream)": 0.834552244751203,
+    "tournament (stream)": 0.838546667005644,
+    "stream, all": 0.8380652129410051,
+    "partial games": 0.9437731010054969,
+    "partial, 9 logins": 0.9376769837038083,
+    "partial, 8 logins": 0.9185349393553427,
+    "partial, 7 logins": 0.9417026835332347,
+    "partial, 6 logins": 0.9399350226787512,
+    "partial, 5 logins": 0.9713824502773204
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9128401210547492,
+   "test_ll": {
+    "logged-in (stream)": 0.8321113359781509,
+    "tournament (stream)": 0.8370735362479499,
+    "stream, all": 0.8364754343605516,
+    "partial games": 0.9404856227492324,
+    "partial, 9 logins": 0.9333099971606014,
+    "partial, 8 logins": 0.9160341638207533,
+    "partial, 7 logins": 0.938271670968048,
+    "partial, 6 logins": 0.9384596822363009,
+    "partial, 5 logins": 0.9666266994008484
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9143228286754634,
+   "test_ll": {
+    "logged-in (stream)": 0.8328503218679614,
+    "tournament (stream)": 0.8375409333917765,
+    "stream, all": 0.8369755665277021,
+    "partial games": 0.9412998035290244,
+    "partial, 9 logins": 0.9349397322666351,
+    "partial, 8 logins": 0.9166956888190942,
+    "partial, 7 logins": 0.9390894062967412,
+    "partial, 6 logins": 0.9385417615854574,
+    "partial, 5 logins": 0.9677721894031149
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9173691661743083,
+   "test_ll": {
+    "logged-in (stream)": 0.8335821484664634,
+    "tournament (stream)": 0.838123420883337,
+    "stream, all": 0.8375760540992409,
+    "partial games": 0.9437147175287715,
+    "partial, 9 logins": 0.9371182480837756,
+    "partial, 8 logins": 0.9184670998302636,
+    "partial, 7 logins": 0.9416952201637945,
+    "partial, 6 logins": 0.9403762308744233,
+    "partial, 5 logins": 0.9711457084070502
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9125987732831214,
+   "test_ll": {
+    "logged-in (stream)": 0.8313793906264069,
+    "tournament (stream)": 0.8368517784180147,
+    "stream, all": 0.8361921828175198,
+    "partial games": 0.9405200914567182,
+    "partial, 9 logins": 0.9329693920038161,
+    "partial, 8 logins": 0.9161552775917617,
+    "partial, 7 logins": 0.9384129810810551,
+    "partial, 6 logins": 0.9389287794301372,
+    "partial, 5 logins": 0.9663704521108104
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9140713297419206,
+   "test_ll": {
+    "logged-in (stream)": 0.8320455783632924,
+    "tournament (stream)": 0.8372630516651881,
+    "stream, all": 0.8366341813133996,
+    "partial games": 0.9413146322281415,
+    "partial, 9 logins": 0.9345450592904774,
+    "partial, 8 logins": 0.9167700534933351,
+    "partial, 7 logins": 0.939179747870376,
+    "partial, 6 logins": 0.9390112075094327,
+    "partial, 5 logins": 0.9675342455613883
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9171257075698068,
+   "test_ll": {
+    "logged-in (stream)": 0.8327044461765453,
+    "tournament (stream)": 0.8377868604956373,
+    "stream, all": 0.8371742690177624,
+    "partial games": 0.9437538305033651,
+    "partial, 9 logins": 0.9366874261831447,
+    "partial, 8 logins": 0.9185188485211079,
+    "partial, 7 logins": 0.9417887999988154,
+    "partial, 6 logins": 0.9408942682333422,
+    "partial, 5 logins": 0.9709887637401864
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9139901498252242,
+   "test_ll": {
+    "logged-in (stream)": 0.8330819478186496,
+    "tournament (stream)": 0.8373600729409875,
+    "stream, all": 0.8368444237186516,
+    "partial games": 0.939568327707163,
+    "partial, 9 logins": 0.9345109604331495,
+    "partial, 8 logins": 0.9158787306991938,
+    "partial, 7 logins": 0.9358521071269437,
+    "partial, 6 logins": 0.9373217032499124,
+    "partial, 5 logins": 0.9651419609408748
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.9157717183458036,
+   "test_ll": {
+    "logged-in (stream)": 0.8341989800223263,
+    "tournament (stream)": 0.8380059487707865,
+    "stream, all": 0.8375470887752361,
+    "partial games": 0.9407224808232685,
+    "partial, 9 logins": 0.9366071216913853,
+    "partial, 8 logins": 0.9168052019239289,
+    "partial, 7 logins": 0.9372664761748933,
+    "partial, 6 logins": 0.9372676489558192,
+    "partial, 5 logins": 0.966853279725863
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9195770221347929,
+   "test_ll": {
+    "logged-in (stream)": 0.8353483130548042,
+    "tournament (stream)": 0.8388216821565189,
+    "stream, all": 0.8384030314567457,
+    "partial games": 0.9437845729495482,
+    "partial, 9 logins": 0.9393564679699051,
+    "partial, 8 logins": 0.9190573063807936,
+    "partial, 7 logins": 0.9406376749015151,
+    "partial, 6 logins": 0.9392661396119668,
+    "partial, 5 logins": 0.9713315134153669
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9137775400497453,
+   "test_ll": {
+    "logged-in (stream)": 0.8324860371756501,
+    "tournament (stream)": 0.8371283939540579,
+    "stream, all": 0.8365688433111625,
+    "partial games": 0.9395561698618262,
+    "partial, 9 logins": 0.9341541701728522,
+    "partial, 8 logins": 0.915946986137509,
+    "partial, 7 logins": 0.9360398712151919,
+    "partial, 6 logins": 0.9375425132445008,
+    "partial, 5 logins": 0.9649299587443363
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.915535289327715,
+   "test_ll": {
+    "logged-in (stream)": 0.8335274850496925,
+    "tournament (stream)": 0.8377219158809575,
+    "stream, all": 0.8372163544645816,
+    "partial games": 0.940692673457473,
+    "partial, 9 logins": 0.93618452681523,
+    "partial, 8 logins": 0.9168409220037166,
+    "partial, 7 logins": 0.9374203509495566,
+    "partial, 6 logins": 0.9374872618091503,
+    "partial, 5 logins": 0.9666515411735775
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 0.5,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.9193367242929101,
+   "test_ll": {
+    "logged-in (stream)": 0.8345982441301343,
+    "tournament (stream)": 0.8384775946635274,
+    "stream, all": 0.8380100103763671,
+    "partial games": 0.9437795256618702,
+    "partial, 9 logins": 0.938881916978177,
+    "partial, 8 logins": 0.9190830135760509,
+    "partial, 7 logins": 0.9408029749610953,
+    "partial, 6 logins": 0.9395308799726639,
+    "partial, 5 logins": 0.971206289717335
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": 0.0
+   },
+   "tune_ll": 0.9136229053949398,
+   "test_ll": {
+    "logged-in (stream)": 0.8319466842337664,
+    "tournament (stream)": 0.8369441121491377,
+    "stream, all": 0.8363417642176139,
+    "partial games": 0.9396014389934418,
+    "partial, 9 logins": 0.9338715261623675,
+    "partial, 8 logins": 0.9160842114864888,
+    "partial, 7 logins": 0.9362865342291221,
+    "partial, 6 logins": 0.9378141115396658,
+    "partial, 5 logins": 0.9647630284796667
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.25
+   },
+   "tune_ll": 0.915359278061188,
+   "test_ll": {
+    "logged-in (stream)": 0.8329110164323726,
+    "tournament (stream)": 0.8374849887226908,
+    "stream, all": 0.8369336805708621,
+    "partial games": 0.9407213976254921,
+    "partial, 9 logins": 0.9358363918561609,
+    "partial, 8 logins": 0.9169478197909624,
+    "partial, 7 logins": 0.9376327688115876,
+    "partial, 6 logins": 0.9377574445625536,
+    "partial, 5 logins": 0.9664970301401621
+   }
+  },
+  {
+   "variant": "presence guess",
+   "guesser": "session + regulars, much more else",
+   "params": {
+    "alpha": 1.0,
+    "anon_mu0": -0.5
+   },
+   "tune_ll": 0.919160654827776,
+   "test_ll": {
+    "logged-in (stream)": 0.833903393407176,
+    "tournament (stream)": 0.8381820560054374,
+    "stream, all": 0.8376663420002742,
+    "partial games": 0.9438358794897344,
+    "partial, 9 logins": 0.9384838818732675,
+    "partial, 8 logins": 0.9191836053634095,
+    "partial, 7 logins": 0.941028679260672,
+    "partial, 6 logins": 0.9398477772157512,
+    "partial, 5 logins": 0.971132193560274
+   }
+  }
+ ]
+}
