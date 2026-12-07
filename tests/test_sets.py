@@ -38,3 +38,17 @@ def test_fill_kinds_and_distances():
     assert f[3][4] == (100, "both", 1, 1)
     assert f[1][5] == (300, "later", 3, None) and f[3][5] == (300, "later", 1, None)
     assert 5 not in f  # its set has no other games
+
+
+def test_new_play_session_in_a_seat_starts_a_set():
+    import pandas as pd
+    from kqtrueskill.sets import infer_sets
+    t = pd.Timestamp("2026-03-01 03:00", tz="UTC")
+    g = pd.DataFrame({"id": [1, 2, 3], "cabinet_name": "c", "map_name": "map_day", "tournament_match_id": None,
+                      "start_time": [t + pd.Timedelta(minutes=3 * i) for i in range(3)],
+                      "end_time": [t + pd.Timedelta(minutes=3 * i + 2.5) for i in range(3)]})
+    seats = {i: {3: 30} for i in (1, 2, 3)}
+    assert len(set(infer_sets(g, seats).values())) == 1
+    # the same player signs in again before game 3
+    sets = infer_sets(g, seats, sessions={1: {3: 7}, 2: {3: 7}, 3: {3: 8}})
+    assert sets[1] == sets[2] != sets[3]

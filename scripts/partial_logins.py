@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import os
 import sys
 import time
@@ -36,10 +37,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.grids import PRODUCTION  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff, log_loss  # noqa: E402
-from kqtrueskill.data import slim_manifest  # noqa: E402
-from kqtrueskill.partial import (MixtureWengLin, Presence, SeatGuesser, _logins, cabinet_scenes,  # noqa: E402
-                                 from_game, from_partial, hidden_seat_eval, load_partial_games, run_mix)
-from kqtrueskill.sets import fill_from_sets, fill_p, infer_sets  # noqa: E402
+from kqtrueskill.data import slim_manifest, slim_mode  # noqa: E402
+from kqtrueskill.partial import (BatchSetWengLin, MixtureWengLin, Presence, SeatGuesser, _logins, cabinet_scenes,  # noqa: E402
+                                 from_game, from_partial, hidden_seat_eval, load_partial_games, run_batched,
+                                 run_mix)
+from kqtrueskill.sets import fill_from_sets, fill_p, infer_sets, play_sessions  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,30 +56,45 @@ GUESSERS = {
 # guess only sets the empty seat's strength (mean and spread), so the logged-in players' updates are fair,
 # and nobody guessed is rated from the game
 ALPHAS = [0.0, 1.0]
-# variant -> (guesser labels to try, set fills, one unknown player per seat and set); production is separate
+# variant -> (guesser labels to try, set fills, one unknown player per seat and set, occupancy: bots and
+# nobody from the events); production is separate
 VARIANTS = {
-    "anonymous seats": ([None], False, False),
-    "+ set fills": ([None], True, False),
-    "+ set fills, set unknowns": ([None], True, True),
-    "presence guess": (list(GUESSERS), False, False),
-    "presence guess, set fills, set unknowns": (list(GUESSERS), True, True),
+    "anonymous seats": ([None], False, False, False),
+    "+ set fills": ([None], True, False, False),
+    "+ set fills, set unknowns": ([None], True, True, False),
+    "presence guess": (list(GUESSERS), False, False, False),
+    "presence guess, set fills, set unknowns": (list(GUESSERS), True, True, False),
+    "anonymous seats, occupancy": ([None], False, False, True),
+    "+ set fills, occupancy": ([None], True, False, True),
+    "presence guess, set fills, set unknowns, occupancy": (list(GUESSERS), True, True, True),
 }
 
+# batched per set (BatchSetWengLin, step 3 of docs/partial_logins_plan.md): variant -> (set fills, occupancy),
+# always with set unknowns and no guesser; the unknown players' spread around the cabinet's mean is tuned
+BATCHED = {
+    "+ set fills, set unknowns, batched": (True, False),
+    "+ set fills, set unknowns, batched, occupancy": (True, True),
+}
+POP_SIGMAS = [0.25, 0.5, 1.0]
+
 _G: dict = {}
+_FORK = multiprocessing.get_context("fork")  # workers read _G (Python 3.14's default start method is forkserver)
 
 
 def _build(key) -> tuple:
-    label, fills, set_anon = key
+    label, fills, set_anon, occ = key
     pred = upd = None
     if label:
         kw = GUESSERS[label]
         pred, upd = SeatGuesser(_G["pres"], two_sided=False, **kw), SeatGuesser(_G["pres"], two_sided=True, **kw)
-    return key, [from_partial(g, pred, upd, fills=fills, set_anon=set_anon) for g in _G["partial"]]
+    return key, [from_partial(g, pred, upd, fills=fills, set_anon=set_anon, occupancy=occ) for g in _G["partial"]]
 
 
 def _run(job) -> np.ndarray:
     stream_key, params, learn_partial = job
     games = _G["streams"][stream_key]
+    if "pop_sigma" in params:
+        return run_batched(BatchSetWengLin(**{**PRODUCTION, **params}), games)
     learn = None if learn_partial else np.array([g.source != "partial" for g in games])
     return run_mix(MixtureWengLin(**{**PRODUCTION, **params}), games, learn)
 
@@ -90,12 +107,16 @@ def set_checks(stream) -> dict:
                                        end_time=lambda d: pd.to_datetime(d.end_time, utc=True, format="mixed"))
     seats = {gid: dict(zip(d.position_id, d.user_id)) for gid, d in ug.groupby("game_id")}
     order = g.sort_values(["t", "id"]).id.tolist()
-    api = g[g.id > slim_manifest()["last_game_id"]]  # every game, so cabinet sequences are complete
+    # every game of a cabinet, so its sequence is complete: all of them in full mode, after the snapshot in fast mode
+    api = g[g.id > slim_manifest()["last_game_id"]] if slim_mode() else g
     tg = api[api.tournament_match_id.notna()].sort_values(["cabinet_name", "t", "id"])
     truth, cab = dict(zip(tg.id, tg.tournament_match_id)), dict(zip(tg.id, tg.cabinet_name))
-    out = {"boundaries": {}}
-    for gap in (1.5, 2.0, 3.0, 5.0):
-        pred = infer_sets(api, seats, max_gap_min=gap, use_tournament=False)
+    out = {"boundaries": {}, "boundary_games": int(len(tg))}
+    sess = play_sessions()
+    for gap in (1.5, 2.0, 3.0, 5.0, "2.0 + sign-ins", "3.0 + sign-ins"):
+        g_min = float(str(gap).split()[0])
+        pred = infer_sets(api, seats, max_gap_min=g_min, use_tournament=False,
+                          sessions=sess if isinstance(gap, str) else None)
         ids = tg.id.tolist()
         pairs = [(a, b) for a, b in zip(ids, ids[1:]) if cab[a] == cab[b]]
         tp = sum(truth[a] != truth[b] and pred[a] != pred[b] for a, b in pairs)
@@ -126,11 +147,14 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--hidden-games", type=int, default=0,
                     help="games sampled for the hidden-seat check of the guesser's identities (0: skip)")
+    ap.add_argument("--count-bots", action="store_true",
+                    help="seats the events show were a bot or nobody count toward --min-logins")
+    ap.add_argument("--tag", default="", help="write results/partial_logins_<tag>.{md,json} (side runs)")
     args = ap.parse_args()
     t0 = time.time()
 
     stream, _ = load_stream()
-    partial = load_partial_games(stream, args.min_logins)
+    partial = load_partial_games(stream, args.min_logins, count_bots=args.count_bots)
     pres = Presence.build(stream, cabinet_scenes())
     _G.update(pres=pres, partial=partial)
     print(f"{len(stream)} stream games, {len(partial)} partial games ({time.time() - t0:.0f}s)", file=sys.stderr)
@@ -149,22 +173,26 @@ def main() -> None:
 
     base = [from_game(g) for g in stream]
     order = lambda gs: sorted(gs, key=lambda g: (g.start, g.id))  # noqa: E731
-    keys = sorted({(lab, f, sa) for labs, f, sa in VARIANTS.values() for lab in labs}, key=str)
+    keys = sorted({(lab, f, sa, oc) for labs, f, sa, oc in VARIANTS.values() for lab in labs}
+                  | {(None, f, True, oc) for f, oc in BATCHED.values()}, key=str)
     streams = {}
-    with ProcessPoolExecutor(min(args.workers, len(keys))) as ex:
+    with ProcessPoolExecutor(min(args.workers, len(keys)), mp_context=_FORK) as ex:
         for key, mixed in ex.map(_build, keys):
             streams[key] = order(base + mixed)
     _G["streams"] = streams
     print(f"guessed ({time.time() - t0:.0f}s)", file=sys.stderr)
 
     # (variant, guesser, params, stream key, learn from partial games)
-    plain = (None, False, False)
+    plain = (None, False, False, False)
     jobs = [("production", None, {}, plain, False)]
-    for variant, (labs, f, sa) in VARIANTS.items():
+    for variant, (labs, f, sa, oc) in VARIANTS.items():
         for lab in labs:
             for a in (ALPHAS if lab else [1.0]):
-                jobs.append((variant, lab, {"alpha": a} if lab else {}, (lab, f, sa), True))
-    with ProcessPoolExecutor(args.workers) as ex:
+                jobs.append((variant, lab, {"alpha": a} if lab else {}, (lab, f, sa, oc), True))
+    for variant, (f, oc) in BATCHED.items():
+        for ps in POP_SIGMAS:
+            jobs.append((variant, None, {"pop_sigma": ps}, (None, f, True, oc), True))
+    with ProcessPoolExecutor(args.workers, mp_context=_FORK) as ex:
         preds = list(ex.map(_run, [(k, p, lp) for _, _, p, k, lp in jobs]))
     print(f"rated ({time.time() - t0:.0f}s)", file=sys.stderr)
 
@@ -191,11 +219,15 @@ def main() -> None:
     sets = {"logged-in (stream)": test & (src == "hm"), "tournament (stream)": test & (src == "tournament"),
             "stream, all": test & (src != "partial"), "partial games": part,
             "partial, some seats set-filled": part & (nfill > 0), "partial, no set fills": part & (nfill == 0),
-            "partial, under 5 logins (in by set fills)": part & (nlog < 5)}
-    for n in range(5, 10):
+            f"partial, under {args.min_logins} logins (in by fills or bots)": part & (nlog < args.min_logins)}
+    for n in range(args.min_logins, 10):
         sets[f"partial, {n} logins"] = part & (nlog == n)
     k0, ka = chosen["production"][0], chosen["anonymous seats"][0]
-    out = {"min_logins": args.min_logins, "stream_games": len(stream), "partial_games": len(partial),
+    nocc = np.array([len(pg[g.id].occupancy) if g.id in pg else 0 for g in ref])
+    sets["partial, a bot or nobody seat"] = part & (nocc > 0)
+    sets["partial, people only"] = part & (nocc == 0)
+    out = {"min_logins": args.min_logins, "count_bots": args.count_bots, "fast_mode": slim_mode(),
+           "partial_with_occupancy": sum(bool(g.occupancy) for g in partial), "stream_games": len(stream), "partial_games": len(partial),
            "partial_with_fills": sum(bool(g.fills) for g in partial),
            "partial_under_min": sum(g.n_logins < args.min_logins for g in partial),
            "tune": [str(TUNE[0].date()), str(TUNE[1].date())], "set_checks": checks, "hidden_seat": hidden,
@@ -217,8 +249,9 @@ def main() -> None:
                            "tune_ll": float(losses[k][tune].mean()),
                            "test_ll": {name: float(losses[k][m].mean()) for name, m in sets.items() if m.any()}}
                           for k in range(len(jobs))]
-    (ROOT / "results/partial_logins.json").write_text(json.dumps(out, indent=1) + "\n")
-    (ROOT / "results/partial_logins.md").write_text(report(out))
+    stem = ROOT / f"results/partial_logins{'_' + args.tag if args.tag else ''}"
+    stem.with_suffix(".json").write_text(json.dumps(out, indent=1) + "\n")
+    stem.with_suffix(".md").write_text(report(out))
     print(report(out))
     print(f"done ({time.time() - t0:.0f}s)", file=sys.stderr)
 
@@ -235,7 +268,10 @@ def report(out: dict) -> str:
          f"{out['stream_games']:,} stream games plus {out['partial_games']:,} HiveMind games outside it with at "
          f"least {out['min_logins']} seats known, counting seats filled from the set's logins at their probability "
          f"({out['partial_with_fills']:,} have set-filled seats; {out['partial_under_min']:,} are in only thanks to "
-         "them). In fast mode the pre-2026 casual games are those with 8+ logins (the slim snapshot); 2026 has every "
+         "them" + (", or to seats the events show were a bot or nobody" if out.get("count_bots") else "") + "). "
+         f"{out.get('partial_with_occupancy', 0):,} have an empty seat that the game's events show was a bot or "
+         "nobody for at least one life (`scripts/seat_occupancy.py`; the events stop with the export, 2026-01-15). "
+         "In fast mode the pre-2026 casual games are those with 8+ logins (the slim snapshot); 2026 has every "
          "game. Production Weng-Lin settings; each variant's own settings chosen on "
          f"{out['tune'][0]} to {out['tune'][1]}, scored after. Log loss in bits; differences are variant minus "
          "production (or minus anonymous seats), 95% CI over cabinet-day sessions; negative is better.", "",
@@ -243,7 +279,11 @@ def report(out: dict) -> str:
          "from them, each empty seat a per-cabinet unknown-player rating. *+ set fills*: an empty seat is "
          "probably the player logged in to it elsewhere in the set. *Set unknowns*: the unknown player in a seat "
          "is one rating for the whole set, starting from the cabinet's. *Presence guess*: the rest of an empty "
-         "seat is a mixture over who was at the cabinet that night and its regulars (SeatGuesser).", ""]
+         "seat is a mixture over who was at the cabinet that night and its regulars (SeatGuesser). *Occupancy*: an "
+         "empty seat that the events show was a bot (newer cabinets fill unjoined drone seats with one) or nobody "
+         "takes that share of its lives as one global bot or nobody rating, learned like the unknown players. "
+         "*Batched*: a set's games learn together when it ends; each unknown seat gets one strength for the set, "
+         "fitted jointly with the set's results, before the logged-in players are updated (BatchSetWengLin).", ""]
     variants = out["variants"]
     main_sets = ["stream, all", "tournament (stream)", "logged-in (stream)", "partial games"]
     L += ["| Variant | " + " | ".join(f"{s} (n={variants['production']['sets'][s]['games']:,})" for s in main_sets)
@@ -267,9 +307,11 @@ def report(out: dict) -> str:
         L.append(f"- {name}: {v['guesser'] or 'no guesser'}, {v['params'] or 'defaults'}")
     L += ["", "## Sets", "",
           "Sets are inferred per cabinet (`kqtrueskill/sets.py`): a new one starts after a gap over 2 minutes, at a "
-          "new tournament match, or when a login disagrees with the set's seats. Checked on 2026 tournament games "
+          "new tournament match, or when a login disagrees with the set's seats. Checked on tournament games "
           "with their match ids hidden: how many match changes start a set (recall) and how many set starts are "
-          "match changes (precision), by the gap:", "",
+          "match changes (precision), by the gap; *+ sign-ins* also starts a set when a seat's login comes from a "
+          f"new sign-in (HiveMind's play_session; 2026 games only). {sc.get('boundary_games', 0):,} games "
+          + ("(fast mode: 2026 only):" if out.get("fast_mode") else "(every year):"), "",
           "| Gap (min) | precision | recall |", "|---|---|---|"]
     for gap, r in sc["boundaries"].items():
         L.append(f"| {gap} | {r['precision']:.1%} | {r['recall']:.1%} |")

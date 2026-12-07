@@ -9,6 +9,8 @@ casual games no match id, so sets are inferred per cabinet, in start order. A ne
   - the logins disagree with the set so far: a seat signed in to by someone other than the set's
     user for it, or a set's user signed in to another seat
   - (optional, map_reset) the map goes back to Day after another map
+  - (optional, sessions) a seat's login comes from another sign-in (HiveMind's play_session, API games
+    only) than the set's for that seat: the player signed in again, so the lineup was redone
 
 Within a set, an empty seat is probably the user logged in to that seat in the set's other games
 (fill_from_sets), with a probability that depends on where those logins are (FILL_P): a login on
@@ -22,19 +24,24 @@ import pandas as pd
 
 
 def infer_sets(games: pd.DataFrame, seats: dict[int, dict[int, int]], max_gap_min: float = 2.0,
-               map_reset: bool = False, use_tournament: bool = True) -> dict[int, int]:
+               map_reset: bool = False, use_tournament: bool = True,
+               sessions: dict[int, dict[int, int]] | None = None) -> dict[int, int]:
     """Game id -> set id. `games`: id, cabinet_name, start_time, end_time, map_name, tournament_match_id
-    (times as datetimes). `seats`: game id -> {position: user} of logged-in seats."""
+    (times as datetimes). `seats`: game id -> {position: user} of logged-in seats. `sessions`: game id ->
+    {position: play_session} where known (play_sessions())."""
+    sessions = sessions or {}
     g = games.sort_values(["cabinet_name", "start_time", "id"], kind="stable")
     out: dict[int, int] = {}
     sid = -1
     prev_cab = prev_end = prev_map = prev_tm = None
     by_pos: dict[int, int] = {}
     by_user: dict[int, int] = {}
+    by_sess: dict[int, int] = {}
     for gid, cab, start, end, mp, tm in g[["id", "cabinet_name", "start_time", "end_time", "map_name",
                                           "tournament_match_id"]].itertuples(index=False):
         tm = None if pd.isna(tm) or not use_tournament else int(tm)
         s = seats.get(gid, {})
+        ss = sessions.get(gid, {})
         if cab != prev_cab:
             new = True
         elif tm is not None and tm == prev_tm:  # one tournament match: one set, whatever else says
@@ -43,23 +50,38 @@ def infer_sets(games: pd.DataFrame, seats: dict[int, dict[int, int]], max_gap_mi
             new = (tm != prev_tm
                    or (start - prev_end).total_seconds() > max_gap_min * 60
                    or any(by_pos.get(p, u) != u or by_user.get(u, p) != p for p, u in s.items())
+                   or any(by_sess.get(p, x) != x for p, x in ss.items())
                    or (map_reset and mp == "map_day" and prev_map != "map_day"))
         if new:
             sid += 1
-            by_pos, by_user = {}, {}
+            by_pos, by_user, by_sess = {}, {}, {}
         for p, u in s.items():
             by_pos.setdefault(p, u)
             by_user.setdefault(u, p)
+        for p, x in ss.items():
+            by_sess.setdefault(p, x)
         out[int(gid)] = sid
         prev_cab, prev_end, prev_map, prev_tm = cab, end, mp, tm
     return out
 
 
+def play_sessions() -> dict[int, dict[int, int]]:
+    """{game id: {position: play_session}} from data/hivemind_api/play_session.csv (scripts/build_api_games.py);
+    empty if it hasn't been built."""
+    from .data import SUPPLEMENT_DIR
+    f = SUPPLEMENT_DIR / "play_session.csv"
+    if not f.exists():
+        return {}
+    d = pd.read_csv(f)
+    return {int(g): dict(zip(x.position_id.astype(int), x.play_session.astype(int))) for g, x in d.groupby("game_id")}
+
+
 # P(the filled user really sat there), by where the set's login for the seat is: in games both before
-# and after, or only before / only after, and how many games away. From tournament games with their
-# match ids hidden, checked against the inferred lineups (themselves ~92% right on drones), so a little
-# low; scripts/partial_logins.py reports the check again.
-FILL_P = {"both": (0.95, 0.95, 0.9), "later": (0.89, 0.73, 0.35), "earlier": (0.75, 0.6, 0.3)}
+# and after, or only before / only after, and how many games away. From every year's tournament games
+# (full export) with their match ids hidden, checked against the inferred lineups (themselves ~92% right
+# on drones), so a little low; scripts/partial_logins.py reports the check again. "both" has few seats
+# (64), so it keeps its earlier values.
+FILL_P = {"both": (0.95, 0.95, 0.9), "later": (0.87, 0.67, 0.2), "earlier": (0.75, 0.56, 0.31)}
 
 
 def fill_p(kind: str, dist: int) -> float:

@@ -1,3 +1,4 @@
+import dataclasses
 import math
 
 import numpy as np
@@ -7,7 +8,7 @@ import pytest
 from kqtrueskill.data import Game, Team
 from kqtrueskill.grids import PRODUCTION
 from kqtrueskill.harness import run
-from kqtrueskill.partial import (MixtureWengLin, PartialGame, Presence, SeatGuesser, from_game, from_partial,
+from kqtrueskill.partial import (POSITIONS, MixtureWengLin, PartialGame, Presence, SeatGuesser, from_game, from_partial,
                                  play_day, run_mix)
 from kqtrueskill.raters import WengLin
 
@@ -108,3 +109,42 @@ def test_from_partial_without_guesser_is_anonymous():
     empty = [s for s in m.blue + m.gold if len(s[1]) == 1 and s[1][0][0][0] == "anon"]
     assert len(empty) == 3 and all(s[1][0][1] == 1.0 for s in empty)
     assert math.isfinite(MixtureWengLin(**PRODUCTION).predict(m))
+
+
+def test_from_partial_occupancy_bot_and_nobody():
+    pg = partial(6, {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}, 0)
+    # seat 8 a bot all game, seat 9 nobody, seat 10 a bot for one life of four
+    pg = dataclasses.replace(pg, occupancy=((8, 1.0, 0.0), (9, 0.0, 1.0), (10, 0.25, 0.0)))
+    assert from_partial(pg, None).gold == from_partial(pg, None, occupancy=False).gold
+    m = from_partial(pg, None, occupancy=True)
+    by_pos = {p: s for side, ps in (("blue", m.blue), ("gold", m.gold)) for p, s in zip(POSITIONS[side], ps)}
+    assert by_pos[8] == ("drone", ((("bot", "drone"), 1.0),))
+    assert by_pos[9] == ("drone", ((("nobody", "drone"), 1.0),))
+    comps = dict(by_pos[10][1])
+    assert comps[("bot", "drone")] == pytest.approx(0.25) and comps[("anon", "cab", "drone")] == pytest.approx(0.75)
+    r = MixtureWengLin(**PRODUCTION)
+    r.update(m)  # the blue win moves the pooled ratings like any seat
+    assert set(r.mu) >= {("bot", "drone"), ("nobody", "drone"), ("anon", "cab", "drone")}
+
+
+def test_batched_matches_online_without_sets():
+    from kqtrueskill.partial import BatchSetWengLin, run_batched
+    games = [from_game(g) for g in random_games(150)]
+    a = run_mix(MixtureWengLin(**PRODUCTION), games)
+    b = run_batched(BatchSetWengLin(**PRODUCTION), games)
+    np.testing.assert_allclose(a, b, rtol=0, atol=1e-12)
+
+
+def test_batched_set_fits_one_unknown_and_waits_for_the_set():
+    from kqtrueskill.partial import BatchSetWengLin, run_batched
+    # one set of 4 games, seat 9 (a gold drone) empty; blue wins all four with even known players: the
+    # unknown is fitted weak, and the predictions inside the set don't move
+    pgs = [dataclasses.replace(partial(100 + i, {p: p for p in range(1, 11) if p != 9}, i * 3), set_id=7)
+           for i in range(4)]
+    games = [from_partial(g, None, set_anon=True) for g in pgs]
+    r = BatchSetWengLin(**{**PRODUCTION, "k_side": 0})
+    p = run_batched(r, games)
+    assert np.allclose(p, p[0])
+    assert r.mu[("anon", "cab", "drone")] < 0 and not r.frozen
+    assert not any(k[0] == "set" for k in r.mu)
+    assert r.mu[(2, "queen")] > 0  # the logged-in blue queen still gets credit

@@ -30,6 +30,7 @@ from __future__ import annotations
 import bisect
 import json
 import math
+from pathlib import Path
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -63,6 +64,9 @@ class PartialGame:
     # empty seats the set's logins fill: ((position, user, P for the update, P for the prediction), ...);
     # the prediction's P looks only at the set's earlier games
     fills: tuple = ()
+    # empty seats the game's events show weren't (only) a person: ((position, P bot, P nobody), ...), from
+    # the share of the seat's lives spawned as a bot, or no spawn at all (scripts/seat_occupancy.py)
+    occupancy: tuple = ()
 
     @property
     def n_logins(self) -> int:
@@ -83,11 +87,35 @@ def _logins() -> tuple[pd.DataFrame, pd.DataFrame]:
     return g, ug
 
 
+OCCUPANCY = Path(__file__).resolve().parents[1] / "results" / "seat_occupancy.parquet"
+
+
+def seat_occupancy(path: Path = OCCUPANCY) -> dict[int, dict[int, tuple[float, float]]]:
+    """{game id: {position: (P bot, P nobody)}} for seats that weren't purely a person, from
+    scripts/seat_occupancy.py: a seat's P bot is its share of lives spawned as a bot, and a seat with no
+    spawn had nobody. Games without events aren't in it. Empty when the file hasn't been built."""
+    if not path.exists():
+        return {}
+    o = pd.read_parquet(path)
+    games = o.game_id.unique()
+    full = pd.MultiIndex.from_product([games, range(1, 11)], names=["game_id", "position_id"]).to_frame(index=False)
+    o = full.merge(o, how="left").fillna(0)
+    lives = o.human_spawns + o.bot_spawns
+    o = o.assign(p_bot=np.where(lives > 0, o.bot_spawns / lives.clip(lower=1), 0.0),
+                 p_none=(lives == 0).astype(float))
+    o = o[(o.p_bot > 0) | (o.p_none > 0)]
+    out: dict = {}
+    for gid, pos, pb, pn in zip(o.game_id, o.position_id, o.p_bot, o.p_none):
+        out.setdefault(int(gid), {})[int(pos)] = (float(pb), float(pn))
+    return out
+
+
 def load_partial_games(stream: list[Game], min_logins: int = 5, sets: bool = True,
-                       max_gap_min: float = 2.0) -> list[PartialGame]:
+                       max_gap_min: float = 2.0, count_bots: bool = False) -> list[PartialGame]:
     """HiveMind games outside `stream` with a winner and at least min_logins seats known: logged in, or
-    (with `sets`) expected from the set's logins (each filled seat counting its probability). A user
-    logged in to two seats keeps the first. Sorted by start."""
+    (with `sets`) expected from the set's logins (each filled seat counting its probability), or (with
+    `count_bots`) known from the events to be a bot or nobody. A user logged in to two seats keeps the
+    first. Every game carries its empty seats' occupancy (seat_occupancy). Sorted by start."""
     g, ug = _logins()
     g = g.drop_duplicates("id")
     ug = ug[~ug.duplicated(["game_id", "user_id"], keep="first")]  # one seat per user and game
@@ -97,8 +125,12 @@ def load_partial_games(stream: list[Game], min_logins: int = 5, sets: bool = Tru
         gs = g.assign(start_time=g.t, end_time=pd.to_datetime(g.end_time, utc=True, format="mixed"))
         set_of = infer_sets(gs, seat_of, max_gap_min=max_gap_min)
         fills = fill_from_sets(set_of, seat_of, gs.sort_values(["t", "id"]).id.tolist())
+    occ = seat_occupancy()
+    occ = {gid: {p: x for p, x in d.items() if p not in seat_of.get(gid, {})} for gid, d in occ.items()}
     have = {x.id for x in stream}
-    known = {gid: len(seat_of.get(gid, {})) + sum(fill_p(k, d) for _, k, d, _ in fills.get(gid, {}).values())
+    known = {gid: len(seat_of.get(gid, {})) + sum(fill_p(k, d) for p, (_, k, d, _) in fills.get(gid, {}).items()
+                                                  if p not in occ.get(gid, {}) or not count_bots)
+             + (sum(pb + pn for pb, pn in occ.get(gid, {}).values()) if count_bots else 0)
              for gid in set(seat_of) | set(fills)}
     keep = [gid for gid, n in known.items() if n >= min_logins and gid not in have]
     g = g[g.id.isin(keep) & g.winning_team.isin(["blue", "gold"])].sort_values(["t", "id"])
@@ -110,7 +142,8 @@ def load_partial_games(stream: list[Game], min_logins: int = 5, sets: bool = Tru
         out.append(PartialGame(
             id=int(r.id), start=r.t, map=r.map_name, cabinet=str(r.cabinet_name), blue_won=r.winning_team == "blue",
             seats=tuple((p, s.get(p)) for p in range(1, 11)), tournament=pd.notna(r.tournament_match_id),
-            set_id=set_of.get(r.id, -1), fills=f))
+            set_id=set_of.get(r.id, -1), fills=f,
+            occupancy=tuple((p, pb, pn) for p, (pb, pn) in sorted(occ.get(r.id, {}).items()))))
     return out
 
 
@@ -345,20 +378,25 @@ def from_game(g: Game, legacy_queen_p: float = 0.8) -> MixGame:
 
 
 def from_partial(g: PartialGame, guesser: SeatGuesser | None, upd_guesser: SeatGuesser | None = None,
-                 anon_scope: str = "cabinet", fills: bool = True, set_anon: bool = False) -> MixGame:
+                 anon_scope: str = "cabinet", fills: bool = True, set_anon: bool = False,
+                 occupancy: bool = False, scene_of: dict[str, str] | None = None) -> MixGame:
     """Known seats as themselves; an empty seat as a mixture: the set's login for it (`fills`, with its fill
     probability q), else (1 - q) the guesser's candidates and its "someone else" share, which goes to an
-    anonymous rating (per cabinet or global, per role). Without a guesser, "someone else" takes all of 1 - q.
+    anonymous rating (anon_scope: per "cabinet", per "scene" (scene_of, a cabinet without one is its own), or
+    global "*"; per role). Without a guesser, "someone else" takes all of 1 - q.
     set_anon: "someone else" in a seat is one rating for the whole set (sets.py), starting from the cabinet's
     anonymous rating: the same unknown player all set. `upd_guesser` (if given) guesses again for the update,
     and the update uses fills from the set's later games too; the prediction may not look ahead (who stays
-    on after a game depends on who won it)."""
+    on after a game depends on who won it). occupancy: a seat the events show was a bot or nobody for some
+    share of its lives takes that share as one global rating per kind, ("bot", role) and ("nobody", role),
+    and the person mixture above the rest."""
     t = g.start.timestamp()
     known = {u for _, u in g.seats if u is not None}
     empty = [p for p, u in g.seats if u is None]
-    anon = g.cabinet if anon_scope == "cabinet" else "*"
+    anon = {"cabinet": g.cabinet, "scene": (scene_of or {}).get(g.cabinet, g.cabinet), "*": "*"}[anon_scope]
     s = dict(g.seats)
     fill = {p: (u, q_upd, q_pred) for p, u, q_upd, q_pred in g.fills} if fills else {}
+    occ = {p: (pb, pn) for p, pb, pn in g.occupancy} if occupancy else {}
 
     def teams(gs, upd):
         sure = known | {u for u, qu, qp in fill.values() if (qu if upd else qp) >= 0.5}
@@ -376,13 +414,19 @@ def from_partial(g: PartialGame, guesser: SeatGuesser | None, upd_guesser: SeatG
             if q > 0:
                 comps.insert(0, ((fu, r), q))
             z = sum(p for _, p in comps)
-            return r, tuple((k, p / z) for k, p in comps)
+            pb, pn = occ.get(pos, (0.0, 0.0))
+            comps = [(k, (1 - pb - pn) * p / z) for k, p in comps if (1 - pb - pn) * p > 0]
+            comps += [(k, p) for k, p in ((("bot", r), pb), (("nobody", r), pn)) if p > 0]
+            return r, tuple(comps)
         return tuple(tuple(seat(p, s[p]) for p in POSITIONS[side]) for side in ("blue", "gold"))
 
     blue, gold = teams(guesser, False)
     bu, gu = teams(upd_guesser or guesser, True)
     return MixGame(g.id, g.start, g.map, g.blue_won, "partial", g.session, blue, gold,
                    n_guessed=len(empty), blue_upd=bu, gold_upd=gu)
+
+
+POOLED = ("anon", "set", "bot", "nobody")  # rating keys for no one person: always updated in full
 
 
 class MixtureWengLin:
@@ -409,7 +453,7 @@ class MixtureWengLin:
         if k not in self.mu:
             if k[0] == "set":  # a set's unknown player starts as the cabinet's anonymous rating
                 return self._prior(("anon", k[3], k[4]), day)
-            if k[0] == "anon":
+            if k[0] in ("anon", "bot", "nobody"):
                 return self.anon_mu0, self.anon_var0
             return self.mu.get((k[0], "legacy"), 0.0), self.sigma0[k[1]] ** 2
         return self.mu[k], self.var[k] + self.tau_day2 * max(0.0, day - self.last[k])
@@ -450,7 +494,7 @@ class MixtureWengLin:
             delta = math.sqrt(team_var) / c * team_var / c ** 2 * p * (1 - p)
             for w, comps, pri in members:
                 for (k, pj), (mu, v) in zip(comps, pri):
-                    a = pj if (pj == 1.0 or k[0] in ("anon", "set")) else self.alpha * pj
+                    a = pj if (pj == 1.0 or k[0] in POOLED) else self.alpha * pj
                     if a <= 0:
                         continue
                     if k[0] == "set" and k not in self.mu:  # the cabinet's anonymous rating learns from a set's first game
@@ -476,4 +520,126 @@ def run_mix(rater: MixtureWengLin, games: list[MixGame], learn=None) -> np.ndarr
         out[i] = rater.predict(g)
         if learn is None or learn[i]:
             rater.update(g)
+    return out
+
+
+# --- batch update per set -----------------------------------------------------------------------------
+
+def set_of_mix(g: MixGame) -> int | None:
+    """The set id of a game whose empty seats carry set keys (from_partial with set_anon), else None."""
+    for _, comps in g.blue + g.gold:
+        for k, _ in comps:
+            if k[0] == "set":
+                return k[1]
+    return None
+
+
+class BatchSetWengLin(MixtureWengLin):
+    """MixtureWengLin that learns from a set's games all at once, when the set ends.
+
+    Online, each game of a set updates everyone in turn, so the logged-in players take credit or blame
+    before the set has shown how strong its unknown players are. Here a set's games (from_partial with
+    set_anon) are each predicted from the ratings as they stand (no update from the set's own games yet,
+    so still causal), and once the set's last game has been predicted:
+
+    1. Each unknown seat of the set ("set" key) gets one strength x for the whole set, fitted jointly with
+       the set's results by a few Newton steps on the Bradley-Terry likelihood (the known players and the
+       fills held at their means), with the prior N(cabinet's unknown rating mean, its variance + pop_var):
+       the cabinet's unknown players vary around their mean by pop_sigma.
+    2. The logged-in players are updated game by game as usual, with each unknown seat fixed at its fitted
+       mean and posterior variance (not updated itself).
+    3. Each seat's estimate is folded into the cabinet's unknown rating as a noisy observation of its mean
+       (variance pop_var + the posterior's), a Kalman step.
+
+    The cabinet's unknown rating is the mean of its unknown players; between sets, a set key's prior is that
+    mean with pop_var added. Games outside sets learn online as in MixtureWengLin."""
+
+    def __init__(self, pop_sigma: float = 0.5, newton_steps: int = 6, **kw):
+        super().__init__(**kw)
+        self.pop_var, self.newton_steps = pop_sigma ** 2, newton_steps
+        self.frozen: set = set()
+
+    def _prior(self, k, day):
+        if k[0] == "set" and k not in self.mu:
+            m, v = super()._prior(("anon", k[3], k[4]), day)
+            return m, v + self.pop_var
+        return super()._prior(k, day)
+
+    def _linear(self, g: MixGame, keys: list, day: float) -> tuple[float, np.ndarray, float]:
+        """The prediction's logit as a + b @ x over the unknown seats' strengths x (keys), with the
+        normalizer c from the priors (as predict)."""
+        _, mb, vb = self._team(g.blue_upd or g.blue, day)
+        _, mg, vg = self._team(g.gold_upd or g.gold, day)
+        c = math.sqrt(vb + vg + 2 * self.BETA ** 2)
+        a, b = (mb - mg) / c + self.side.bias[g.map], np.zeros(len(keys))
+        idx = {k: i for i, k in enumerate(keys)}
+        for sign, team in ((1.0, g.blue_upd or g.blue), (-1.0, g.gold_upd or g.gold)):
+            for role, comps in team:
+                for k, p in comps:
+                    if k in idx:
+                        mu0 = self._prior(k, day)[0]
+                        w = self._w(role)
+                        a -= sign * w * p * mu0 / c  # the seat's mean is linear in x: take out its prior part
+                        b[idx[k]] += sign * w * p / c
+        return a, b, c
+
+    def end_set(self, games: list[MixGame]) -> None:
+        day = games[0].start.timestamp() / 86400.0
+        keys = sorted({k for g in games for _, comps in (g.blue_upd or g.blue) + (g.gold_upd or g.gold)
+                       for k, _ in comps if k[0] == "set"}, key=str)
+        if not keys:
+            for g in games:
+                super().update(g)
+            return
+        pri = [self._prior(k, day) for k in keys]
+        m0, v0 = np.array([m for m, _ in pri]), np.array([v for _, v in pri])
+        lin = [self._linear(g, keys, day) for g in games]
+        y = np.array([float(g.blue_won) for g in games])
+        A, B = np.array([a for a, _, _ in lin]), np.array([b for _, b, _ in lin])
+        x = m0.copy()
+        for _ in range(self.newton_steps):
+            s = 1.0 / (1.0 + np.exp(-(A + B @ x)))
+            grad = B.T @ (y - s) - (x - m0) / v0
+            H = (B * (s * (1 - s))[:, None]).T @ B + np.diag(1.0 / v0)
+            x = x + np.linalg.solve(H, grad)
+        s = 1.0 / (1.0 + np.exp(-(A + B @ x)))
+        post_var = np.diag(np.linalg.inv((B * (s * (1 - s))[:, None]).T @ B + np.diag(1.0 / v0)))
+        for k, xi, vi in zip(keys, x, post_var):
+            self.mu[k], self.var[k], self.last[k] = float(xi), float(vi), day
+            self.frozen.add(k)
+        for g in games:
+            self.update(g)
+        for k, xi, vi in zip(keys, x, post_var):  # fold into the cabinet's unknown rating
+            ak = ("anon", k[3], k[4])
+            am, av = super()._prior(ak, day)
+            gain = av / (av + self.pop_var + vi)
+            self.mu[ak], self.var[ak], self.last[ak] = am + gain * (xi - am), av * (1 - gain), day
+            del self.mu[k], self.var[k], self.last[k]
+            self.frozen.discard(k)
+
+    def update(self, g: MixGame) -> None:
+        if not self.frozen:
+            return super().update(g)
+        saved = {k: (self.mu[k], self.var[k]) for k in self.frozen}
+        super().update(g)
+        for k, (m, v) in saved.items():
+            self.mu[k], self.var[k] = m, v
+
+
+def run_batched(rater: BatchSetWengLin, games: list[MixGame]) -> np.ndarray:
+    """P(blue) for every game before its update; a set's games (set_of_mix) learn together after its last
+    game is predicted, every other game right away."""
+    sid = [set_of_mix(g) for g in games]
+    last = {s: i for i, s in enumerate(sid) if s is not None}
+    pending: dict[int, list[MixGame]] = {}
+    out = np.empty(len(games))
+    for i, g in enumerate(games):
+        out[i] = rater.predict(g)
+        s = sid[i]
+        if s is None:
+            rater.update(g)
+            continue
+        pending.setdefault(s, []).append(g)
+        if last[s] == i:
+            rater.end_set(pending.pop(s))
     return out
