@@ -226,22 +226,30 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 
 ## Games with empty seats (experiment, 2026-12-07)
 
-`kqtrueskill/partial.py` and `scripts/partial_logins.py` (report: `results/partial_logins.md`) add the
-HiveMind games outside the stream with 5-9 seats logged in (17k in fast mode) to the rating stream.
-An empty seat is a mixture over who was at the cabinet: people logged in to the session's other games
-(kernel on the time gap, ~20 min), the cabinet's regulars (an EMA of earlier days' presence), times their
-queen/drone share, plus a per-cabinet anonymous rating for "someone else". The prediction looks only at
-the session's earlier games, since who stays on depends on who won. Over 2024+, with production settings:
+`kqtrueskill/partial.py`, `kqtrueskill/sets.py` and `scripts/partial_logins.py` (report:
+`results/partial_logins.md`) add the HiveMind games outside the stream with 5+ seats known (17.7k in fast
+mode) to the rating stream. The aim is not who sat in an empty seat but how strong they were (a mean and a
+spread), so the logged-in players get a fair update; the main measure is log loss on the stream's fully
+known games. An empty seat's estimate can use:
 
-- Learning from these games improves tournament-game log loss by 0.011 [0.007, 0.015] bits and the
-  partial games themselves by 0.031. Logged-in casual games: −0.001 to −0.004, inside the noise.
-- Nearly all of that comes from the logged-in seats. Guessing who sat in the empty ones beats a plain
-  per-cabinet anonymous seat by only 0.0005 [−0.0005, +0.0015] on the stream and 0.0013 [−0.0039, +0.0062]
-  on partial games. The anonymous seat's best prior is average (mu 0), not weaker.
-- Fast mode only has pre-2026 casual games with 8+ logins. A full-export run would add the
-  rest, and the regulars EMA would see every login.
+- **Sets** (`sets.py`): consecutive games on a cabinet with the same lineup (gap under 2 minutes, logins
+  consistent, one tournament match). On 2026 tournament games with match ids hidden, set starts are 86%
+  precise with 96% recall. Within a set, a seat's login in a neighbouring game is the same player 89-95% of
+  the time (75% when only an earlier game has it), so it enters the seat at that probability.
+- **Set unknowns**: whoever sat in an empty seat is one rating for the whole set, starting from the cabinet's
+  unknown-player rating, so each game of the set sharpens it.
+- **Presence**: a mixture over who was at the cabinet that night and its regulars, plus "someone else" (a
+  per-cabinet unknown-player rating, best at average skill). The prediction looks only at the session's
+  earlier games, since who stays on depends on who won.
 
-Not in production yet: the Rust kernel, corpus and exports handle only fully known lineups.
+Over 2024+, with production settings: learning from these games improves the stream's log loss by
+0.010 [0.006, 0.013] bits (tournament games 0.011, logged-in casual games inside the noise), and the
+partial games' own by 0.030-0.035. How the missing players are estimated barely matters for the stream
+(0.8359-0.8372 across variants): almost all of the gain is the logged-in seats' results. Sets and presence
+together help the partial games themselves (0.9423 vs 0.9469 for plain unknown seats; 0.018 [0.002, 0.036]
+on games with set-filled seats). Fast mode lacks the pre-2026 casual games under 8 logins, which is where sets
+and the regulars average would have the most to work with; a full-export run would show more. Not in
+production: the Rust kernel, corpus and exports handle only fully known lineups.
 
 ## Publishing
 
