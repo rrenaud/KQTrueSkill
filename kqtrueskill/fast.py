@@ -27,7 +27,8 @@ except ImportError:
 # kernel config columns, in the order fast/src/lib.rs reads them
 _COLUMNS = {
     "WengLin": ("sigma0", "sigma0_queen", "tau", "tau_day", "queen_weight", "k_side", "split_roles",
-                "legacy_queen_p", "sw_credit", "mu_halflife_days", "int_queen_var", "b_dwork", "b_dtime", "b_wtime"),
+                "legacy_queen_p", "sw_credit", "mu_halflife_days", "int_queen_var", "b_dwork", "b_dtime", "b_wtime",
+                "partial_weight"),
     "Elo": ("k_drone", "k_queen", "k_side", "split_roles"),
 }
 _CLASSES = {"WengLin": WengLin, "Elo": Elo}
@@ -41,8 +42,8 @@ def available(name: str) -> bool:
 
 
 def encode(games: list[Game]) -> dict[str, np.ndarray]:
-    """The stream as arrays: per game day, map, outcome, legacy flag, queen confidence per side,
-    team roles (Game.roles, NaN where unknown), and per seat (side, queen then drones) a dense
+    """The stream as arrays: per game day, map, outcome, legacy and partial flags, queen confidence per
+    side, team roles (Game.roles, NaN where unknown), and per seat (side, queen then drones) a dense
     user index and whether they were first speed warrior."""
     n = len(games)
     users: dict[int, int] = {}
@@ -62,6 +63,7 @@ def encode(games: list[Game]) -> dict[str, np.ndarray]:
         "map": np.array([maps.setdefault(g.map, len(maps)) for g in games], np.uint32),
         "won": np.array([float(g.blue_won) for g in games], float),
         "legacy": np.array([g.source == "legacy" for g in games], bool),
+        "partial": np.array([g.source == "partial" for g in games], bool),
         "queen_p": np.array([(g.blue_queen_p, g.gold_queen_p) for g in games], float).reshape(n, 2),
         "user": user,
         "fsw": fsw,
@@ -91,7 +93,7 @@ def run_grid(name: str, configs: list[dict], s: dict[str, np.ndarray]) -> np.nda
     """Progressive P(blue wins) for every config over the encode()d games: shape [configs, games]."""
     out = np.empty((len(configs), len(s["day"])))
     kernel = {"WengLin": kqfast.wenglin_grid, "Elo": kqfast.elo_grid}[name]
-    extra = {"roles": s["roles"]} if name == "WengLin" else {}
+    extra = {"roles": s["roles"], "partial": s["partial"]} if name == "WengLin" else {}
     kernel(s["day"], s["map"], s["won"], s["legacy"], s["queen_p"], s["user"], s["fsw"],
            _config_rows(name, configs), out, **extra)
     return out

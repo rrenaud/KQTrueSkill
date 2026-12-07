@@ -51,6 +51,7 @@ REFINE = {
 PRODUCTION = {
     "sigma0": 0.5, "sigma0_queen": 0.5, "tau": 0, "tau_day": 0, "queen_weight": 2, "k_side": 0.01,
     "split_roles": True, "legacy_queen_p": 0.8, "mu_halflife_days": INF, "b_wtime": 2,
+    "partial_weight": 0.5,  # games with empty seats update at half strength (results/partial_buckets_mono.md)
 }
 PRODUCTION_LABEL = "Weng-Lin, production (fixed)"
 

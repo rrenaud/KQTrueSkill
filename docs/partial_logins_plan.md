@@ -18,6 +18,7 @@ as a second check.
 | Step 4, occupancy: `scripts/seat_occupancy.py` | **Done**: spawn events carry an is-bot flag; bot/nobody ratings help partial games with such seats, not the stream |
 | Step 5, sign-in sessions: `data/hivemind_api/play_session.csv` | **Done** for set boundaries (no change); not used in `stale.py` |
 | Step 6, production | **Done** with plain per-cabinet anonymous seats (the decision rule below): `data.load_partial_games`, unknown players as placeholder ids, Cabinets page |
+| Weighting (after step 6) | **Done**: partial games update at x0.5 (`partial_weight`), from `scripts/partial_quality.py` / `partial_buckets.py`; quality-score weights add nothing beyond the overall level; min logins 5 stays |
 
 Step 1's decision: no estimation variant beats anonymous seats on `stream, all` beyond its CI (best:
 presence + set fills + set unknowns + occupancy, -0.0010 [-0.0029, +0.0009]), so production uses plain

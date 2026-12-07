@@ -631,7 +631,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -651,7 +652,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -671,7 +673,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -691,7 +694,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -711,7 +715,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -731,7 +736,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -751,7 +757,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -771,7 +778,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm"
  },
@@ -2012,7 +2020,7 @@
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8617710525,
+  "ll":0.8580595548,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2023,7 +2031,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2032,7 +2041,7 @@
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8513746488,
+  "ll":0.838787206,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2043,7 +2052,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2052,7 +2062,7 @@
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9224055382,
+  "ll":0.9120226986,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2063,7 +2073,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2072,7 +2083,7 @@
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.8967333902,
+  "ll":0.890049646,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2083,7 +2094,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2092,7 +2104,7 @@
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.862836521,
+  "ll":0.8595663131,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2103,7 +2115,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2112,7 +2125,7 @@
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8179183957,
+  "ll":0.8166494347,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2123,7 +2136,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2132,7 +2146,7 @@
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.8262805773,
+  "ll":0.8122730482,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2143,7 +2157,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2152,7 +2167,7 @@
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8658770774,
+  "ll":0.8613725419,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2163,7 +2178,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2172,7 +2188,7 @@
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8360466027,
+  "ll":0.8295624572,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2183,7 +2199,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2192,7 +2209,7 @@
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.8192052421,
+  "ll":0.8211090934,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2203,7 +2220,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2212,7 +2230,7 @@
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8099579844,
+  "ll":0.8124008376,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2223,7 +2241,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2232,7 +2251,7 @@
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8488889684,
+  "ll":0.8447067353,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2243,7 +2262,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2252,7 +2272,7 @@
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.779491281,
+  "ll":0.7729652518,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2263,7 +2283,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2272,7 +2293,7 @@
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.7957086544,
+  "ll":0.7948648786,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2283,7 +2304,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2292,7 +2314,7 @@
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.8709978515,
+  "ll":0.8752243224,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2303,7 +2325,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -2312,7 +2335,7 @@
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8434385993,
+  "ll":0.8432630108,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -2323,7 +2346,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn"
  },
@@ -3564,7 +3588,7 @@
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8645397342,
+  "ll":0.8606255007,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3575,7 +3599,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3584,7 +3609,7 @@
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8760807596,
+  "ll":0.8638118362,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3595,7 +3620,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3604,7 +3630,7 @@
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9190019547,
+  "ll":0.9103342496,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3615,7 +3641,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3624,7 +3651,7 @@
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.8950181799,
+  "ll":0.8892587228,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3635,7 +3662,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3644,7 +3672,7 @@
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8640270857,
+  "ll":0.8620190699,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3655,7 +3683,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3664,7 +3693,7 @@
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8205387017,
+  "ll":0.8185327982,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3675,7 +3704,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3684,7 +3714,7 @@
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.8219991275,
+  "ll":0.8073457129,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3695,7 +3725,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3704,7 +3735,7 @@
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8666565879,
+  "ll":0.861616131,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3715,7 +3746,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3724,7 +3756,7 @@
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8432124098,
+  "ll":0.8358987813,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3735,7 +3767,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3744,7 +3777,7 @@
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.8223246135,
+  "ll":0.8247658483,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3755,7 +3788,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3764,7 +3798,7 @@
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8102175372,
+  "ll":0.8119922194,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3775,7 +3809,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3784,7 +3819,7 @@
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8488353198,
+  "ll":0.8444447243,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3795,7 +3830,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3804,7 +3840,7 @@
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.7860971738,
+  "ll":0.7807342258,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3815,7 +3851,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3824,7 +3861,7 @@
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.7933902131,
+  "ll":0.7927524948,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3835,7 +3872,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3844,7 +3882,7 @@
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.8804931749,
+  "ll":0.8876095196,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3855,7 +3893,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -3864,7 +3903,7 @@
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8434977223,
+  "ll":0.8418289993,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -3875,7 +3914,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no legacy"
  },
@@ -5127,7 +5167,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5147,7 +5188,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5167,7 +5209,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5187,7 +5230,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5207,7 +5251,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5227,7 +5272,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5247,7 +5293,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5267,7 +5314,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5287,7 +5335,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5307,7 +5356,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5327,7 +5377,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5347,7 +5398,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5367,7 +5419,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5387,7 +5440,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5407,7 +5461,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  },
@@ -5427,7 +5482,8 @@
    "split_roles":true,
    "legacy_queen_p":0.8,
    "mu_halflife_days":null,
-   "b_wtime":2
+   "b_wtime":2,
+   "partial_weight":0.5
   },
   "stream":"hm+tourn, no partial"
  }

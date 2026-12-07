@@ -43,6 +43,9 @@ from kqtrueskill.stream import load_stream  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SCORES = KQUITY_DIR / "quality_cache/game_scores.parquet"
 KQUITY_CUT = 0.3643  # KQuity's quality_filtered threshold
+# production with every partial game at weight 1: the baseline these weights are measured against (production
+# itself now uses partial_weight 0.5, this experiment's outcome)
+X1 = {**PRODUCTION, "partial_weight": 1.0}
 WINDOWS = {"2023": ("2023-01-01", "2024-01-01"), "2024+": ("2024-01-01", "2100-01-01")}
 
 
@@ -180,7 +183,7 @@ def _run(i: int) -> tuple[int, int, np.ndarray]:
 
 
 def _rate(weight, games, mode="step", pop=0.0):
-    r = WeightedWengLin(weight, mode, pop, **PRODUCTION)
+    r = WeightedWengLin(weight, mode, pop, **X1)
     out = np.empty(len(games))
     for j, g in enumerate(games):
         out[j] = r.predict(g)

@@ -1334,7 +1334,8 @@ def cabinets_body(doc: dict) -> str:
     return f"""<h1>Cabinets: who plays without logging in</h1>
 <p>Most HiveMind games have some seats nobody logged in to. Since this update the ratings learn from games with 5 to 9
 seats logged in too, and each cabinet gets one <b>unknown player</b> per role: whoever sits in an empty seat there is
-rated as that cabinet&#39;s unknown drone (or queen), learned from those games like any player. That lets the logged-in
+rated as that cabinet&#39;s unknown drone (or queen), learned from those games like any player. Those games
+count half as much as fully known ones, since their unknown seats make each result say less about who played. That lets the logged-in
 players&#39; results count fairly: beating a team of strong regulars who didn&#39;t sign in counts for more than beating
 newcomers. Learning from these games improved tournament predictions by about 0.01 bits of log loss
 (<a href="https://github.com/rrenaud/KQTrueSkill/blob/master/results/partial_logins.md">the experiment</a>).</p>

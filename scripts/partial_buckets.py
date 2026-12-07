@@ -44,7 +44,7 @@ from kqtrueskill.grids import PRODUCTION  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff, log_loss  # noqa: E402
 from kqtrueskill.roles import with_first_sw, with_team_roles  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
-from partial_quality import SCORES, WeightedWengLin  # noqa: E402
+from partial_quality import SCORES, X1, WeightedWengLin  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TUNE = ("2022-01-01", "2024-01-01")
@@ -62,7 +62,7 @@ def _run(wb: tuple) -> np.ndarray:
         keep = [g for g in _G["partial"] if wb[_G["bucket"][g.id]] > 0]
         weight = {g.id: wb[_G["bucket"][g.id]] for g in keep if wb[_G["bucket"][g.id]] != 1.0}
     games = sorted(_G["base"] + keep, key=lambda g: (g.start, g.id))
-    r = WeightedWengLin(weight, "step", **PRODUCTION)
+    r = WeightedWengLin(weight, "step", **X1)
     pred = {}
     for g in games:
         pred[g.id] = r.predict(g)
@@ -83,7 +83,7 @@ def _run_mono(cfg: tuple) -> np.ndarray:
             if w != 1.0:
                 weight[g.id] = w
     games = sorted(_G["base"] + keep, key=lambda g: (g.start, g.id))
-    r = WeightedWengLin(weight, "step", **PRODUCTION)
+    r = WeightedWengLin(weight, "step", **X1)
     pred = {}
     for g in games:
         pred[g.id] = r.predict(g)

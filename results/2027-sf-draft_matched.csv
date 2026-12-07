@@ -1,52 +1,52 @@
 signup,scene,user_id,hivemind_name,evidence,confidence,alternatives,logins,queen_logins,queen_seat_win,queen_games,drone_seat_win,drone_games,sw_share,big_top3,last_played
 Josh B,SF,,,ambiguous,,Josh B. (PDX); Josh Bird (CBUS),,,,,,,,,
-Briana,SF,1140.0,Bri,name + scene,high,,209.0,0.0,,,0.5155,271.0,0.0,1.0,2026-11-08
-Chexx,SF,1619.0,Chexx,name + scene,high,,1070.0,0.0,,,0.4253,122.0,0.055,0.0,2024-10-27
-Coki,SF,1326.0,Coki,name + scene,high,,196.0,3.0,,,0.43,201.0,0.108,0.0,2025-09-28
-Rebecca,SF,430.0,Rebecca,name + scene,high,,629.0,38.0,0.4924,22.0,0.4759,556.0,0.129,1.0,2026-11-08
-Asher,SF,1622.0,Asher Toback,name + scene,high,,35.0,35.0,0.8112,309.0,0.4946,123.0,,9.0,2026-11-09
-Drew,SF,69.0,Dotson,name + scene,high,Drew Sandquist (NYC),275.0,49.0,0.4184,56.0,0.5699,333.0,0.557,0.0,2024-09-30
-Felix,SF,61.0,Felix Yuan,name + scene,high,,217.0,0.0,,,0.614,1274.0,0.676,9.0,2026-11-09
-Prashant,SF,472.0,Prashant,name,medium,,46.0,7.0,,,0.5919,140.0,,3.0,2025-09-29
-Sam,SF,19.0,Sam,name + scene,high,Sam (NYC); Sam🦑 (PDX); Sam (CBUS),387.0,0.0,,,0.55,1212.0,0.022,3.0,2026-11-08
-mo,SF,429.0,Mo,name + scene,high,Mo (SFL),589.0,0.0,,,0.481,616.0,0.084,1.0,2026-09-28
-Steve,SF,73.0,steve h,first name + scene,medium,Steve (DC); Steve (DC),40.0,0.0,,,0.5477,724.0,,1.0,2026-09-28
-Mitch,SF,1395.0,Mitch,name + scene,high,Mitch (PDX),8.0,0.0,0.6408,333.0,0.5626,264.0,,1.0,2026-09-28
-Ian,SF,349.0,sparrow,confirmed by hand,confirmed,Robe guy (CHI),24792.0,21294.0,0.5918,1359.0,0.542,145.0,0.423,5.0,2026-11-08
-Hel,SF,690.0,Hellcat 😾,name,medium,,68.0,0.0,,,0.5575,800.0,0.091,4.0,2026-11-08
+Briana,SF,1140.0,Bri,name + scene,high,,209.0,0.0,,,0.5116,271.0,0.0,1.0,2026-11-08
+Chexx,SF,1619.0,Chexx,name + scene,high,,1070.0,0.0,,,0.4163,122.0,0.055,0.0,2024-10-27
+Coki,SF,1326.0,Coki,name + scene,high,,196.0,3.0,,,0.4247,201.0,0.108,0.0,2025-09-28
+Rebecca,SF,430.0,Rebecca,name + scene,high,,629.0,38.0,0.4959,22.0,0.469,556.0,0.129,1.0,2026-11-08
+Asher,SF,1622.0,Asher Toback,name + scene,high,,35.0,35.0,0.8113,309.0,0.5004,123.0,,9.0,2026-11-09
+Drew,SF,69.0,Dotson,name + scene,high,Drew Sandquist (NYC),275.0,49.0,0.4037,56.0,0.5693,333.0,0.557,0.0,2024-09-30
+Felix,SF,61.0,Felix Yuan,name + scene,high,,217.0,0.0,,,0.6104,1274.0,0.676,9.0,2026-11-09
+Prashant,SF,472.0,Prashant,name,medium,,46.0,7.0,,,0.5901,140.0,,3.0,2025-09-29
+Sam,SF,19.0,Sam,name + scene,high,Sam (NYC); Sam🦑 (PDX); Sam (CBUS),387.0,0.0,,,0.5462,1212.0,0.022,3.0,2026-11-08
+mo,SF,429.0,Mo,name + scene,high,Mo (SFL),589.0,0.0,,,0.4784,616.0,0.084,1.0,2026-09-28
+Steve,SF,73.0,steve h,first name + scene,medium,Steve (DC); Steve (DC),40.0,0.0,,,0.5374,724.0,,1.0,2026-09-28
+Mitch,SF,1395.0,Mitch,name + scene,high,Mitch (PDX),8.0,0.0,0.6397,333.0,0.5607,264.0,,1.0,2026-09-28
+Ian,SF,349.0,sparrow,confirmed by hand,confirmed,Robe guy (CHI),24792.0,21294.0,0.5882,1359.0,0.5323,145.0,0.423,5.0,2026-11-08
+Hel,SF,690.0,Hellcat 😾,name,medium,,68.0,0.0,,,0.549,800.0,0.091,4.0,2026-11-08
 Max,SF,,,ambiguous,,Max (NYC),,,,,,,,,
-Jasmine,SF,556.0,Jasmine,name + scene,high,Jasmine Deng (?),130.0,7.0,,,0.5226,439.0,0.088,6.0,2026-11-08
-Ryan,SF,107.0,Ryan Piaget,first name + scene,medium,Ryan R (MPLS); Ryan 🔪 (INDY); Ryan (CIN),977.0,148.0,0.6999,113.0,0.6096,1013.0,0.483,13.0,2026-11-09
-Brian M,SF,77.0,BrianM,name + scene,high,Brian McFadden (NYC),379.0,27.0,0.5487,8.0,0.5205,1238.0,0.252,7.0,2026-09-28
-Elyse,SLC,287.0,Elyse 🥚,name + scene,high,,1362.0,374.0,0.6656,414.0,0.5857,1061.0,0.318,11.0,2026-10-18
-Jeff,SLC,288.0,Jeff C,name + scene,high,Jeff H (SEA); Jeff (?); Jeff Ryan (PHL),2114.0,25.0,0.4142,13.0,0.5543,1798.0,0.202,6.0,2026-10-18
-Jason,PDX,166.0,Jason G,confirmed by hand,confirmed,Yayson (PDX); Jason (SFL); Jason Maxwell (CHA),11832.0,565.0,0.4398,350.0,0.6003,7166.0,0.286,1.0,2026-12-01
+Jasmine,SF,556.0,Jasmine,name + scene,high,Jasmine Deng (?),130.0,7.0,,,0.5332,439.0,0.088,6.0,2026-11-08
+Ryan,SF,107.0,Ryan Piaget,first name + scene,medium,Ryan R (MPLS); Ryan 🔪 (INDY); Ryan (CIN),977.0,148.0,0.6737,113.0,0.6125,1013.0,0.483,13.0,2026-11-09
+Brian M,SF,77.0,BrianM,name + scene,high,Brian McFadden (NYC),379.0,27.0,0.5403,8.0,0.5159,1238.0,0.252,7.0,2026-09-28
+Elyse,SLC,287.0,Elyse 🥚,name + scene,high,,1362.0,374.0,0.6629,414.0,0.5763,1061.0,0.318,11.0,2026-10-18
+Jeff,SLC,288.0,Jeff C,name + scene,high,Jeff H (SEA); Jeff (?); Jeff Ryan (PHL),2114.0,25.0,0.4546,13.0,0.5459,1798.0,0.202,6.0,2026-10-18
+Jason,PDX,166.0,Jason G,confirmed by hand,confirmed,Yayson (PDX); Jason (SFL); Jason Maxwell (CHA),11832.0,565.0,0.4521,350.0,0.5941,7166.0,0.286,1.0,2026-12-01
 TJ Carson,CHA,,,no match,,,,,,,,,,,
-Abby,BMOR,1.0,✨Abby 🌈🦄🧜‍♀️,name + scene,high,Abby (DC),9635.0,4627.0,0.4256,1101.0,0.4683,1329.0,0.234,0.0,2026-11-08
-Ram,NYC,973.0,Sheep Man 🐏💿🌈,name + scene,high,,4515.0,3613.0,0.5623,1567.0,0.5577,263.0,0.21,0.0,2026-11-09
-McKenna,SLC,297.0,McKilla,name + scene,high,,1102.0,287.0,0.4078,265.0,0.5638,724.0,0.223,1.0,2026-09-28
+Abby,BMOR,1.0,✨Abby 🌈🦄🧜‍♀️,name + scene,high,Abby (DC),9635.0,4627.0,0.4017,1101.0,0.4729,1329.0,0.234,0.0,2026-11-08
+Ram,NYC,973.0,Sheep Man 🐏💿🌈,name + scene,high,,4515.0,3613.0,0.5372,1567.0,0.5148,263.0,0.21,0.0,2026-11-09
+McKenna,SLC,297.0,McKilla,name + scene,high,,1102.0,287.0,0.4137,265.0,0.5374,724.0,0.223,1.0,2026-09-28
 Melanie,PDX,,,no match,,,,,,,,,,,
-Brit,PDX,2755.0,Brit 🐀,name + scene,high,,1704.0,58.0,0.2797,19.0,0.5083,1156.0,0.03,0.0,2026-12-01
-Mat,SLC,1123.0,Mat K,name + scene,high,Mat (PDX),1214.0,742.0,0.5898,761.0,0.4931,435.0,0.215,2.0,2026-09-28
-Rachel,SEA,431.0,Rachel,name + scene,high,Rachel (CHA); Rachel (DFW),1848.0,1.0,,,0.4768,1720.0,0.057,1.0,2026-11-09
-Dr00,"LOS ANGELES, CA",1074.0,dr00,name,medium,,480.0,385.0,0.6721,604.0,0.526,117.0,0.364,4.0,2026-11-08
-Don,PDX,2298.0,Don D 🦔,name + scene,high,Don (DFW); You!?(sbFM) (SFL),4118.0,896.0,0.5671,615.0,0.5759,2321.0,0.223,0.0,2026-12-01
-Belle,PDX,2301.0,Belle 🦄,name + scene,high,,1559.0,0.0,,,0.5169,1297.0,0.004,0.0,2026-11-19
-Jonathan,SEA,1581.0,Jonathan,name + scene (2nd account #2393),high,Jonathan (SEA); Jonathan Doestar (?),1020.0,206.0,0.5687,205.0,0.5698,716.0,0.38,2.0,2026-11-08
-Mark,SLC,305.0,Mark,name + scene,high,Mark (?),1876.0,442.0,0.3649,140.0,0.5602,1085.0,0.07,2.0,2026-11-08
-Jay,PDX,1061.0,Jay Steckey,first name + scene,medium,Jay (MPLS),1889.0,14.0,0.4786,12.0,0.551,1727.0,0.307,0.0,2026-10-06
+Brit,PDX,2755.0,Brit 🐀,name + scene,high,,1704.0,58.0,0.3239,19.0,0.4866,1156.0,0.03,0.0,2026-12-01
+Mat,SLC,1123.0,Mat K,name + scene,high,Mat (PDX),1214.0,742.0,0.5875,761.0,0.4798,435.0,0.215,2.0,2026-09-28
+Rachel,SEA,431.0,Rachel,name + scene,high,Rachel (CHA); Rachel (DFW),1848.0,1.0,,,0.4707,1720.0,0.057,1.0,2026-11-09
+Dr00,"LOS ANGELES, CA",1074.0,dr00,name,medium,,480.0,385.0,0.6802,604.0,0.5359,117.0,0.364,4.0,2026-11-08
+Don,PDX,2298.0,Don D 🦔,name + scene,high,Don (DFW); You!?(sbFM) (SFL),4118.0,896.0,0.5592,615.0,0.5666,2321.0,0.223,0.0,2026-12-01
+Belle,PDX,2301.0,Belle 🦄,name + scene,high,,1559.0,0.0,,,0.5091,1297.0,0.004,0.0,2026-11-19
+Jonathan,SEA,1581.0,Jonathan,name + scene (2nd account #2393),high,Jonathan (SEA); Jonathan Doestar (?),1020.0,206.0,0.5727,205.0,0.559,716.0,0.38,2.0,2026-11-08
+Mark,SLC,305.0,Mark,name + scene,high,Mark (?),1876.0,442.0,0.3583,140.0,0.5595,1085.0,0.07,2.0,2026-11-08
+Jay,PDX,1061.0,Jay Steckey,first name + scene,medium,Jay (MPLS),1889.0,14.0,0.5201,12.0,0.5474,1727.0,0.307,0.0,2026-10-06
 Kevin,PDX,,,ambiguous,,Kevin O (PDX); maddawg (NYC); Monopoli (SEA),,,,,,,,,
-Spencer,CHI,1077.0,Spencer,name + scene,high,,0.0,0.0,,,0.5401,243.0,,1.0,2026-11-08
-Toshi,SEA,432.0,Toshi,name + scene,high,,2687.0,1564.0,0.5946,1395.0,0.5527,765.0,0.177,0.0,2026-11-09
-Michelle,SLC,1624.0,Michelle,name + scene,high,Bombshell (MPLS),559.0,0.0,,,0.5219,575.0,0.113,1.0,2026-08-02
-Keoni,SF,70.0,Keoni,name + scene,high,,115.0,0.0,,,0.4772,285.0,0.451,1.0,2026-08-02
-Laurel,MPLS,1984.0,LK-Dope,name + scene,high,,966.0,79.0,,,0.442,234.0,0.323,0.0,2026-11-08
-Vi,LAX,3292.0,Vi,name + scene,high,Violet Parr (NYC),61.0,0.0,,,0.497,74.0,,0.0,2026-11-09
-Katie Kasten,DFW,267.0,KatieDFW,name + scene,high,,3947.0,0.0,,,0.5622,2720.0,0.071,10.0,2026-11-08
-Kunal,NYC,638.0,Kunal,name + scene,high,,3768.0,272.0,0.2907,60.0,0.5225,2067.0,0.257,3.0,2026-11-08
-Chris K,SEA,447.0,Chris k,name + scene (2nd account #78),high,Chrisk (SEA),8.0,0.0,0.5284,62.0,0.5714,258.0,,2.0,2026-09-28
-Gino,NYC,81.0,Gino,name + scene,high,,8617.0,2002.0,0.4856,175.0,0.5365,1654.0,0.478,0.0,2026-11-09
-Allie,SEA,2738.0,Allie,name + scene,high,,155.0,0.0,,,0.5412,177.0,0.079,1.0,2026-11-08
-Richard,DFW,337.0,Richard S,name + scene,high,🦁 Richard 🦁 (SEA); Richard (NYC); Richard (?),2842.0,1374.0,0.5379,851.0,0.5674,1227.0,0.514,2.0,2026-11-08
+Spencer,CHI,1077.0,Spencer,name + scene,high,,0.0,0.0,,,0.5399,243.0,,1.0,2026-11-08
+Toshi,SEA,432.0,Toshi,name + scene,high,,2687.0,1564.0,0.5838,1395.0,0.5413,765.0,0.177,0.0,2026-11-09
+Michelle,SLC,1624.0,Michelle,name + scene,high,Bombshell (MPLS),559.0,0.0,,,0.5101,575.0,0.113,1.0,2026-08-02
+Keoni,SF,70.0,Keoni,name + scene,high,,115.0,0.0,,,0.4737,285.0,0.451,1.0,2026-08-02
+Laurel,MPLS,1984.0,LK-Dope,name + scene,high,,966.0,79.0,,,0.4427,234.0,0.323,0.0,2026-11-08
+Vi,LAX,3292.0,Vi,name + scene,high,Violet Parr (NYC),61.0,0.0,,,0.4945,74.0,,0.0,2026-11-09
+Katie Kasten,DFW,267.0,KatieDFW,name + scene,high,,3947.0,0.0,,,0.5595,2720.0,0.071,10.0,2026-11-08
+Kunal,NYC,638.0,Kunal,name + scene,high,,3768.0,272.0,0.2906,60.0,0.5162,2067.0,0.257,3.0,2026-11-08
+Chris K,SEA,447.0,Chris k,name + scene (2nd account #78),high,Chrisk (SEA),8.0,0.0,0.5868,62.0,0.5613,258.0,,2.0,2026-09-28
+Gino,NYC,81.0,Gino,name + scene,high,,8617.0,2002.0,0.4545,175.0,0.5335,1654.0,0.478,0.0,2026-11-09
+Allie,SEA,2738.0,Allie,name + scene,high,,155.0,0.0,,,0.5296,177.0,0.079,1.0,2026-11-08
+Richard,DFW,337.0,Richard S,name + scene,high,🦁 Richard 🦁 (SEA); Richard (NYC); Richard (?),2842.0,1374.0,0.55,851.0,0.5616,1227.0,0.514,2.0,2026-11-08
 John Winters,PDX,,,no match,,,,,,,,,,,
-Chacko,PDX,390.0,Chacko,name + scene (2nd account #825),high,Chacko (PDX),1170.0,530.0,0.6328,686.0,0.5494,721.0,0.192,2.0,2026-11-16
+Chacko,PDX,390.0,Chacko,name + scene (2nd account #825),high,Chacko (PDX),1170.0,530.0,0.6448,686.0,0.5576,721.0,0.192,2.0,2026-11-16

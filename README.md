@@ -234,7 +234,9 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 The rating stream includes the HiveMind games with 5-9 seats logged in (`data.load_partial_games`,
 source `partial`, ~44k games). Each empty seat is its cabinet's **unknown player**: user id
 `CABINET_ANON_BASE - cabinet_id` (`data.cabinet_anon`), one rating per role, learned like anyone
-(it starts at the usual prior). These ids are below `tournament.ANON_BASE`, so `is_anonymous` keeps
+(it starts at the usual prior). A partial game updates at half strength (`partial_weight` 0.5 in
+`grids.PRODUCTION`: Weng-Lin's mean and variance steps and the side bias, in `raters.WengLin` and the
+Rust kernel alike). These ids are below `tournament.ANON_BASE`, so `is_anonymous` keeps
 them off leaderboards; `games.json` leaves partial games out (it would triple), `ratings.json` counts each
 player's `partial_games`, and `results/cabinets.json` (`export_ratings.py`) holds every cabinet's
 unknown players for the site's Cabinets page. The Rust kernel and corpus need nothing new: these
@@ -242,7 +244,13 @@ are ordinary games with placeholder ids. `progressive.py` also grades the stream
 (`hm+tourn, no partial`).
 
 Why: learning from these games improves tournament log loss over 2024+ by 0.012 [0.007, 0.018] bits
-(production Weng-Lin, same games scored with and without them). How the empty seats are estimated
+(production Weng-Lin, same games scored with and without them), and at half strength by about 0.002
+more (logged-in games 0.005; `progressive.py` pooled over 2023+: tournament 0.8514 without them, 0.8421
+at full strength, 0.8394 at half). The half comes from `scripts/partial_quality.py` and
+`scripts/partial_buckets.py` (fitted on 2022-2023, tested on 2024+): a flat x0.5 does as well as any
+weighting by KQuity's game quality score (powers, soft thresholds, deciles, monotone quintiles with a
+threshold) or by login count, and needs no extra data. 5 logins is the best cutoff (3, 4, 6 and 7 are
+worse at x1). How the empty seats are estimated
 barely matters, so production uses the simplest version. The experiment
 (`kqtrueskill/partial.py`, `kqtrueskill/sets.py`, `scripts/partial_logins.py`, report
 `results/partial_logins.md`; full export) compared, on the stream's fully known games:
