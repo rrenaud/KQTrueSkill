@@ -38,6 +38,7 @@ import pandas as pd
 
 from .data import BLUE_DRONES, BLUE_QUEEN, GOLD_DRONES, GOLD_QUEEN, Game, fresh_logins, read_hivemind, seats
 from .raters import _OnlineSide, sigmoid
+from .sets import fill_from_sets, fill_p, infer_sets
 from .tournament import DEFAULT_SHEETS_DIR
 
 POSITIONS = {"blue": (BLUE_QUEEN,) + BLUE_DRONES, "gold": (GOLD_QUEEN,) + GOLD_DRONES}
@@ -58,6 +59,10 @@ class PartialGame:
     seats: tuple  # ((position, user id or None), ...) for positions 1-10
     tournament: bool = False
     source: str = "partial"
+    set_id: int = -1  # inferred set (sets.py), -1 when not inferred
+    # empty seats the set's logins fill: ((position, user, P for the update, P for the prediction), ...);
+    # the prediction's P looks only at the set's earlier games
+    fills: tuple = ()
 
     @property
     def n_logins(self) -> int:
@@ -78,24 +83,34 @@ def _logins() -> tuple[pd.DataFrame, pd.DataFrame]:
     return g, ug
 
 
-def load_partial_games(stream: list[Game], min_logins: int = 5) -> list[PartialGame]:
-    """HiveMind games outside `stream` with min_logins to 9 logged-in seats (or 10 seats with a user
-    twice, whose repeat seat counts as empty), and a winner. Sorted by start."""
+def load_partial_games(stream: list[Game], min_logins: int = 5, sets: bool = True,
+                       max_gap_min: float = 2.0) -> list[PartialGame]:
+    """HiveMind games outside `stream` with a winner and at least min_logins seats known: logged in, or
+    (with `sets`) expected from the set's logins (each filled seat counting its probability). A user
+    logged in to two seats keeps the first. Sorted by start."""
     g, ug = _logins()
-    have = {x.id for x in stream}
-    ug = ug[~ug.game_id.isin(have)]
+    g = g.drop_duplicates("id")
     ug = ug[~ug.duplicated(["game_id", "user_id"], keep="first")]  # one seat per user and game
-    n = ug.groupby("game_id").position_id.nunique()
-    keep = n.index[(n >= min_logins) & (n <= 9)]
+    seat_of = {gid: dict(zip(d.position_id, d.user_id)) for gid, d in ug.groupby("game_id")}
+    set_of, fills = {}, {}
+    if sets:
+        gs = g.assign(start_time=g.t, end_time=pd.to_datetime(g.end_time, utc=True, format="mixed"))
+        set_of = infer_sets(gs, seat_of, max_gap_min=max_gap_min)
+        fills = fill_from_sets(set_of, seat_of, gs.sort_values(["t", "id"]).id.tolist())
+    have = {x.id for x in stream}
+    known = {gid: len(seat_of.get(gid, {})) + sum(fill_p(k, d) for _, k, d, _ in fills.get(gid, {}).values())
+             for gid in set(seat_of) | set(fills)}
+    keep = [gid for gid, n in known.items() if n >= min_logins and gid not in have]
     g = g[g.id.isin(keep) & g.winning_team.isin(["blue", "gold"])].sort_values(["t", "id"])
-    by_game = ug[ug.game_id.isin(g.id)].groupby("game_id")
-    seat_of = {gid: dict(zip(d.position_id, d.user_id)) for gid, d in by_game}
     out = []
     for r in g.itertuples(index=False):
-        s = seat_of[r.id]
+        s = seat_of.get(r.id, {})
+        f = tuple((p, u, fill_p(k, d), fill_p("earlier", db) if db else 0.0)
+                  for p, (u, k, d, db) in sorted(fills.get(r.id, {}).items()))
         out.append(PartialGame(
             id=int(r.id), start=r.t, map=r.map_name, cabinet=str(r.cabinet_name), blue_won=r.winning_team == "blue",
-            seats=tuple((p, s.get(p)) for p in range(1, 11)), tournament=pd.notna(r.tournament_match_id)))
+            seats=tuple((p, s.get(p)) for p in range(1, 11)), tournament=pd.notna(r.tournament_match_id),
+            set_id=set_of.get(r.id, -1), fills=f))
     return out
 
 
@@ -330,30 +345,42 @@ def from_game(g: Game, legacy_queen_p: float = 0.8) -> MixGame:
 
 
 def from_partial(g: PartialGame, guesser: SeatGuesser | None, upd_guesser: SeatGuesser | None = None,
-                 anon_scope: str = "cabinet") -> MixGame:
-    """Known seats as themselves; empty seats as the guesser's mixture, its "someone else" share going to an
-    anonymous rating (per cabinet or global, per role). Without a guesser, empty seats are all anonymous.
-    `upd_guesser` (if given) guesses again for the update: it may look at the session's later games, which
-    the prediction must not (who stays on after a game depends on who won it)."""
+                 anon_scope: str = "cabinet", fills: bool = True, set_anon: bool = False) -> MixGame:
+    """Known seats as themselves; an empty seat as a mixture: the set's login for it (`fills`, with its fill
+    probability q), else (1 - q) the guesser's candidates and its "someone else" share, which goes to an
+    anonymous rating (per cabinet or global, per role). Without a guesser, "someone else" takes all of 1 - q.
+    set_anon: "someone else" in a seat is one rating for the whole set (sets.py), starting from the cabinet's
+    anonymous rating: the same unknown player all set. `upd_guesser` (if given) guesses again for the update,
+    and the update uses fills from the set's later games too; the prediction may not look ahead (who stays
+    on after a game depends on who won it)."""
     t = g.start.timestamp()
     known = {u for _, u in g.seats if u is not None}
     empty = [p for p, u in g.seats if u is None]
     anon = g.cabinet if anon_scope == "cabinet" else "*"
     s = dict(g.seats)
+    fill = {p: (u, q_upd, q_pred) for p, u, q_upd, q_pred in g.fills} if fills else {}
 
-    def teams(gs):
-        guesses = dict(zip(empty, gs.guess(g.cabinet, t, known, [role_of(p) for p in empty]))) if gs else {}
+    def teams(gs, upd):
+        sure = known | {u for u, qu, qp in fill.values() if (qu if upd else qp) >= 0.5}
+        guesses = dict(zip(empty, gs.guess(g.cabinet, t, sure, [role_of(p) for p in empty]))) if gs else {}
 
         def seat(pos, u):
             r = role_of(pos)
             if u is not None:
                 return r, (((u, r), 1.0),)
             cand, other = guesses.get(pos, ([], 1.0))
-            return r, tuple(((c, r), p) for c, p in cand) + ((("anon", anon, r), other),)
+            fu, qu, qp = fill.get(pos, (None, 0.0, 0.0))
+            q = qu if upd else qp
+            a_key = ("set", g.set_id, pos, anon, r) if set_anon and g.set_id >= 0 else ("anon", anon, r)
+            comps = [((c, r), (1 - q) * p) for c, p in cand if c != fu] + [(a_key, (1 - q) * other)]
+            if q > 0:
+                comps.insert(0, ((fu, r), q))
+            z = sum(p for _, p in comps)
+            return r, tuple((k, p / z) for k, p in comps)
         return tuple(tuple(seat(p, s[p]) for p in POSITIONS[side]) for side in ("blue", "gold"))
 
-    blue, gold = teams(guesser)
-    bu, gu = teams(upd_guesser) if upd_guesser else (None, None)
+    blue, gold = teams(guesser, False)
+    bu, gu = teams(upd_guesser or guesser, True)
     return MixGame(g.id, g.start, g.map, g.blue_won, "partial", g.session, blue, gold,
                    n_guessed=len(empty), blue_upd=bu, gold_upd=gu)
 
@@ -380,6 +407,8 @@ class MixtureWengLin:
 
     def _prior(self, k, day):
         if k not in self.mu:
+            if k[0] == "set":  # a set's unknown player starts as the cabinet's anonymous rating
+                return self._prior(("anon", k[3], k[4]), day)
             if k[0] == "anon":
                 return self.anon_mu0, self.anon_var0
             return self.mu.get((k[0], "legacy"), 0.0), self.sigma0[k[1]] ** 2
@@ -421,9 +450,17 @@ class MixtureWengLin:
             delta = math.sqrt(team_var) / c * team_var / c ** 2 * p * (1 - p)
             for w, comps, pri in members:
                 for (k, pj), (mu, v) in zip(comps, pri):
-                    a = pj if (pj == 1.0 or k[0] == "anon") else self.alpha * pj
+                    a = pj if (pj == 1.0 or k[0] in ("anon", "set")) else self.alpha * pj
                     if a <= 0:
                         continue
+                    if k[0] == "set" and k not in self.mu:  # the cabinet's anonymous rating learns from a set's first game
+                        ak = ("anon", k[3], k[4])
+                        amu, av = self._prior(ak, day)
+                        av = av + self.tau2
+                        ashare = w * w * av / team_var
+                        self.mu[ak] = amu + a * ashare / w * omega
+                        self.var[ak] = av * max(1 - a * ashare * delta, self.KAPPA)
+                        self.last[ak] = day
                     v = v + self.tau2
                     share = w * w * v / team_var
                     self.mu[k] = mu + a * share / w * omega
