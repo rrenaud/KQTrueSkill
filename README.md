@@ -249,7 +249,8 @@ partial games' own by 0.030-0.035. How the missing players are estimated barely 
 together help the partial games themselves (0.9423 vs 0.9469 for plain unknown seats; 0.018 [0.002, 0.036]
 on games with set-filled seats). Fast mode lacks the pre-2026 casual games under 8 logins, which is where sets
 and the regulars average would have the most to work with; a full-export run would show more. Not in
-production: the Rust kernel, corpus and exports handle only fully known lineups.
+production: the Rust kernel, corpus and exports handle only fully known lineups. Next steps for a
+laptop with the export: `docs/partial_logins_plan.md`.
 
 ## Publishing
 
