@@ -48,8 +48,8 @@ TUNE = (pd.Timestamp("2023-01-01", tz="UTC"), pd.Timestamp("2024-01-01", tz="UTC
 GUESSERS = {
     "session only": dict(w_cab=0.0, session_tau_min=20, w_other=0.5),
     "session + regulars": dict(w_cab=0.01, session_tau_min=20, w_other=0.5),
-    "session + more regulars": dict(w_cab=0.05, session_tau_min=20, w_other=0.5),
     "session + regulars, more else": dict(w_cab=0.01, session_tau_min=20, w_other=2.0),
+    "session + regulars, much more else": dict(w_cab=0.01, session_tau_min=20, w_other=5.0),
 }
 RATER_GRID = {"alpha": [0.0, 0.5, 1.0], "anon_mu0": [0.0, -0.25, -0.5]}
 
@@ -141,6 +141,9 @@ def main() -> None:
             ll = float(losses[k][m].mean())
             d = block_bootstrap_diff(losses[k][m], losses[k0][m], sess[m]) if k != k0 else (0.0, 0.0, 0.0)
             v["sets"][name] = {"games": int(m.sum()), "ll": ll, "vs_production": d}
+            if variant == "presence guess":
+                ka = chosen["anonymous seats"][0]
+                v["sets"][name]["vs_anonymous"] = block_bootstrap_diff(losses[k][m], losses[ka][m], sess[m])
         out["variants"][variant] = v
     # every config's test loss, to show how flat the choice is
     out["all_configs"] = [{"variant": jobs[k][0], "guesser": jobs[k][1], "params": jobs[k][2],
@@ -169,7 +172,8 @@ def report(out: dict) -> str:
         cells = []
         for v in variants.values():
             x = v["sets"][s]
-            cells.append(f"{x['ll']:.4f}" + ("" if v is variants["production"] else f"<br>{f(x['vs_production'])}"))
+            cells.append(f"{x['ll']:.4f}" + ("" if v is variants["production"] else f"<br>{f(x['vs_production'])}")
+                         + (f"<br>vs anonymous {f(x['vs_anonymous'])}" if "vs_anonymous" in x else ""))
         L.append(f"| {s} | {variants['production']['sets'][s]['games']:,} | " + " | ".join(cells) + " |")
     L += ["", "Chosen settings:", ""]
     for name, v in variants.items():
