@@ -5,7 +5,7 @@
 <nav class="toc">
 <a href="#data">1. Data</a> <a href="#stream">2. The game stream</a> <a href="#legacy">3. Before HiveMind</a>
 <a href="#model">4. Rating model</a> <a href="#teams">5. Teams and aliases</a> <a href="#eval">6. Evaluation</a>
-<a href="#experiments">7. Experiments</a> <a href="#reproduce">8. Reproducing</a> <a href="#limits">9. Limits</a>
+<a href="#experiments">7. Experiments</a> <a href="#null">8. Null results</a> <a href="#reproduce">9. Reproducing</a> <a href="#limits">10. Limits</a>
 </nav>
 
 <h2 id="data">1. Data</h2>
@@ -114,14 +114,24 @@
 </tbody></table></div>
 <p class="muted">* 95% interval excludes zero. The first two rows compare against the stream without old games; the decay row is a fixed 8-year half-life against none, with other settings fixed. Each row was measured on the data of its day, so rows aren't strictly additive. Familiarity, fitted over all games at once: a team whose pairs had played about 2.7 times as many games together wins about 3 points more often than the ratings say (+0.11 log-odds, 95% CI +0.05 to +0.18).</p>
 
-<h2 id="reproduce">8. Reproducing</h2>
+<h2 id="null">8. Null results</h2>
+<p>Ideas that looked plausible and turned out to have nothing in them, kept here so they aren't tried again without a new reason.</p>
+<ul>
+<li><a href="no-clutch-queens.html"><b>No clutch queens.</b></a> Some queens blow more 90% leads, and some come back from 10% more often, but only as much as their ratings predict. Beyond that, the differences between queens are the size luck gives.</li>
+<li><b>Treating the COVID break specially.</b> A league-wide shock at the gap, a per-player adjustment by how soon each came back, and a "rust" penalty after any long break all lose to doing nothing. The ordinary updates absorb returning players within a few games (<code>results/breaks_and_covid.md</code>).</li>
+<li><b>Re-tuning the settings every half-year.</b> It scores the same as one fixed setting, so production uses fixed settings (<code>results/hparam_profile.md</code>).</li>
+<li><b>The designated drone's own work, and a no-productive-drone penalty</b> (section 7): nothing beyond the warriors' objective-pusher term.</li>
+<li><b>Mixing players from different scenes</b> (section 7): nothing beyond team familiarity.</li>
+</ul>
+
+<h2 id="reproduce">9. Reproducing</h2>
 <ul>
 <li>Code: <a href="https://github.com/rrenaud/KQTrueSkill">github.com/rrenaud/KQTrueSkill</a> (the 2020–21 project is kept under <code>old/</code>).</li>
 <li><b>No HiveMind download needed to fit or evaluate.</b> <code>data/corpus/</code> holds the whole stream (about 0.6 MB): each game's time, map, result, both lineups as account ids, inferred-queen confidence and first speed warrior. From a plain clone, <code>KQ_CORPUS=1 python scripts/progressive.py</code> reproduces the evaluation exactly.</li>
 <li>Rebuilding the stream itself (lineup inference, account linking) needs the raw HiveMind export and the tournament-sheet cache. <code>scripts/refresh_all.sh</code> reruns everything in about 3 minutes. Elo and Weng–Lin grids run in a Rust kernel (<code>fast/</code>) that matches the Python raters bit for bit.</li>
 </ul>
 
-<h2 id="limits">9. Limits</h2>
+<h2 id="limits">10. Limits</h2>
 <ul>
 <li>Inferred lineups are sometimes wrong (about 1% of queens, 4% of drones on the check set), and wrong seats blur ratings.</li>
 <li>Teams with no identifiable queen are dropped, so some strong finishes are missing. The Missing Games worklist tracks them.</li>

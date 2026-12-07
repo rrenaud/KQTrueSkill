@@ -9,6 +9,7 @@ Pages:
   scenes/<code>.html         a scene's major and minor tournaments, top players, best finishes
   drafts.html, drafts/<key>.html   major drafts: the pool rated as of the draft, and after (site_drafts.py)
   method.html                how the ratings are made and checked
+  no-clutch-queens.html      write-up: queens don't throw or hero beyond their ratings
 
 Run after export_ratings.py, export_teams.py and export_aliases.py.
 
@@ -1195,6 +1196,63 @@ def matchup_body(ratings_doc: dict, teams: list[dict], has_page: set, history: d
 <script src="matchup.js" defer></script>"""
 
 
+def funnel_svg(pts: list[list], title: str, xmax: int) -> str:
+    """One panel: each queen's z = (observed - expected) / sd against her opportunities, with the ±1.96 luck band."""
+    W, H, L, R, T, B = 400, 250, 30, 12, 28, 30
+    ymax = 4.0
+    xs = lambda n: L + (W - L - R) * math.log(n / 20) / math.log(xmax / 20)
+    ys = lambda z: T + (H - T - B) * (ymax - max(-ymax, min(ymax, z))) / (2 * ymax)
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(title)}" style="width:100%;height:auto">',
+           f'<text x="{L}" y="16" font-size="13" font-weight="600" fill="var(--fg)">{e(title)}</text>',
+           f'<rect x="{L}" y="{ys(1.96):.1f}" width="{W - L - R}" height="{ys(-1.96) - ys(1.96):.1f}" fill="var(--hl)"/>']
+    for z in (-3, -2, -1, 0, 1, 2, 3):
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{ys(z):.1f}" y2="{ys(z):.1f}" stroke="var(--line)" stroke-width="{1.5 if z == 0 else 0.5}"/>'
+                   f'<text x="{L - 6}" y="{ys(z) + 4:.1f}" font-size="10" text-anchor="end" fill="var(--muted)">{z:+d}</text>'.replace("+0", "0"))
+    for n in (20, 50, 100, 200, 500):
+        if n <= xmax:
+            out.append(f'<text x="{xs(n):.1f}" y="{H - 14}" font-size="10" text-anchor="middle" fill="var(--muted)">{n}</text>')
+    out.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 2}" font-size="10" text-anchor="middle" fill="var(--muted)">opportunities (log scale)</text>')
+    outside = 0
+    for _uid, name, n, O, E, V in pts:
+        z = (O - E) / math.sqrt(V) if V > 0 else 0.0
+        outside += abs(z) > 1.96
+        out.append(f'<circle cx="{xs(n):.1f}" cy="{ys(z):.1f}" r="4" fill="var(--accent)" fill-opacity="0.75" stroke="var(--panel)" stroke-width="1">'
+                   f'<title>{e(name)}: {O} vs {E:.1f} expected in {n} (z {z:+.1f})</title></circle>')
+    out.append("</svg>")
+    note = f'<p class="muted" style="padding:0 8px 6px">{outside} of {len(pts)} queens outside the band ({outside / max(1, len(pts)):.0%}; luck alone: 5%)</p>'
+    return f'<div>{"".join(out)}{note}</div>'
+
+
+def clutch_body(doc: str, c: dict) -> str:
+    """The No clutch queens write-up (site_src/no_clutch_queens.html) with its figure and tables from results/clutch.json."""
+    P = c["points"]
+    xmax = max(r[2] for v in P.values() for r in v)
+    T = round(c["T"] * 100)
+    panels = "".join(funnel_svg(P[k], t, xmax) for k, t in (
+        ("throw_raw", f"Throws, raw (lead of {T}%+)"), ("throw_adj", "Throws, skill-adjusted"),
+        ("hero_raw", f"Heroes, raw (down to {100 - T}%)"), ("hero_adj", "Heroes, skill-adjusted")))
+    funnel = (f'<div class="card chart"><div style="display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">{panels}</div></div>'
+              f'<p class="muted">One dot per queen with {c["min_n"]}+ opportunities. Height: observed minus expected, '
+              'in standard deviations (beyond ±4 drawn at the edge); the shaded band is where luck puts 95% of queens. Hover a dot for the counts.</p>')
+    rows = []
+    for r in c["sweep"]:
+        d = r["disp"]
+        cell = lambda k: f'{d[k][0]:.2f} <span class="muted">(p {d[k][1]:.2f})</span>'
+        rows.append([f'{r["T"]:.0%}', f'{r["opps"]:,}', f'{r["rate"]:.1%}', f'{r["share_games"]:.1%}',
+                     cell("throw_raw"), cell("throw_adj"), cell("hero_raw"), cell("hero_adj")])
+    sweep = ('<div class="card"><table><thead><tr><th>Nearly won at</th><th>Leads</th><th>Lost from there</th>'
+             '<th>Games with a comeback</th><th>Throws, raw</th><th>Throws, adjusted</th><th>Heroes, raw</th>'
+             '<th>Heroes, adjusted</th></tr></thead><tbody>'
+             + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in row) + "</tr>" for row in rows)
+             + '</tbody></table></div><p class="muted">Last four columns: spread between queens as a multiple of '
+               'what luck gives (1 = luck), with the share of simulated luck-only seasons at least as spread (p).</p>')
+    cal = ('<div class="card"><table><thead><tr><th>Year</th><th>Leads at 90%+</th><th>Lost from there</th>'
+           '<th>Model implies</th></tr></thead><tbody>'
+           + "".join(f"<tr><td>{y}</td><td>{n:,}</td><td>{a:.1%}</td><td>{m:.1%}</td></tr>" for y, n, a, m in c["calibration"])
+           + "</tbody></table></div>")
+    return doc.replace("<!--FUNNEL-->", funnel).replace("<!--SWEEP-->", sweep).replace("<!--CALIBRATION-->", cal)
+
+
 def main() -> None:
     ratings_doc = json.load(open("results/ratings.json"))
     ratings = ratings_doc["players"]
@@ -1892,6 +1950,10 @@ def main() -> None:
     # How it works (site_src/how_it_works.html): the one explainer page, public as written
     doc = Path("site_src/how_it_works.html").read_text()
     (OUT / "method.html").write_text(page("How it works", doc, 0, updated).replace('href="../', 'href="'))
+    # write-ups linked from How it works' Null results
+    if Path("results/clutch.json").exists():
+        body = clutch_body(Path("site_src/no_clutch_queens.html").read_text(), json.load(open("results/clutch.json")))
+        (OUT / "no-clutch-queens.html").write_text(page("No clutch queens", body, 0, updated).replace('href="../', 'href="'))
     # the former separate Methodology page now lives in How it works
     (OUT / "methodology.html").write_text('<!doctype html><meta charset="utf-8"><title>How it works</title>'
                                           '<meta http-equiv="refresh" content="0; url=method.html">'

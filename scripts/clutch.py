@@ -246,6 +246,7 @@ def main() -> None:
               "dispersion throw raw | throw adj | hero raw | hero adj |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     sweep = {}
+    sweep_json = []
     for T in THRESHOLDS:
         o = expected(opportunities(w, games, T))
         sweep[T] = o
@@ -257,6 +258,10 @@ def main() -> None:
                 taus.append(math.sqrt(tau2(per_queen(o, kind, e))))
         sh = [split_half(o, k, "e_adj") for k in ("throw", "hero")]
         disp = [dispersion_test(o, k, e) for k in ("throw", "hero") for e in ("e_raw", "e_adj")]
+        sweep_json.append({"T": T, "opps": len(o), "comebacks": int(cb.sum()), "rate": round(cb.mean(), 4),
+                           "model_rate": round(float((1 - o.p_hit).mean()), 4), "share_games": round(share_games, 4),
+                           "disp": {f"{k}_{e[2:]}": [round(r, 3), round(pv, 3)] for (k, e), (r, pv) in
+                                    zip([(k, e) for k in ("throw", "hero") for e in ("e_raw", "e_adj")], disp)}})
         lines.append(f"| {T:.2f} | {len(o):,} | {int(cb.sum()):,} | {cb.mean():.3f} | {(1 - o.p_hit).mean():.3f} | "
                      f"{share_games:.1%} | " + " | ".join(f"{x:.3f}" for x in taus) + " | "
                      + " | ".join(f"{x:+.2f}" for x in sh) + " | "
@@ -327,6 +332,17 @@ def main() -> None:
               "(negative would mean one 'clutch' trait shows on both sides).",
               f"- corr(raw shrunk throw, adjusted shrunk throw): "
               f"{tab[['throw_shrunk_raw', 'throw_shrunk_adj']].dropna().corr().iloc[0, 1]:+.2f}.", ""]
+    pts = {}
+    for (kind, e), q in tabs.items():
+        q = q[q.n >= args.min_n]
+        pts[f"{kind}_{e[2:]}"] = [[int(u), nm.get(u, f"#{u}"), int(r.n), int(r.O), round(r.E, 2), round(r.V, 3)]
+                                  for u, r in q.iterrows()]
+    cal = calibration_by_year(o)
+    doc = {"T": args.main, "games": len(g_cov), "first": g_cov.start.min()[:10], "last": g_cov.start.max()[:10],
+           "min_n": args.min_n, "sweep": sweep_json,
+           "calibration": [[y, int(r.n), round(r.comebacks, 4), round(r.model_says, 4)] for y, r in cal.iterrows()],
+           "points": pts, "point_cols": ["user_id", "name", "n", "observed", "expected", "variance"]}
+    (ROOT / f"results/clutch{'_' + args.tag if args.tag else ''}.json").write_text(json.dumps(doc, ensure_ascii=False))
     md = ROOT / f"results/clutch{'_' + args.tag if args.tag else ''}.md"
     md.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
