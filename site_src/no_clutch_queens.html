@@ -5,7 +5,7 @@
 <nav class="toc">
 <a href="#question">1. The question</a> <a href="#method">2. Method</a> <a href="#result">3. Result</a>
 <a href="#threshold">4. Choosing "nearly"</a> <a href="#model">5. Is the win probability trustworthy?</a>
-<a href="#limits">6. Limits</a> <a href="#reproduce">7. Reproducing</a>
+<a href="#planted">6. Can the method see it?</a> <a href="#limits">7. Limits</a> <a href="#reproduce">8. Reproducing</a>
 </nav>
 
 <h2 id="question">1. The question</h2>
@@ -38,16 +38,42 @@
 <h2 id="model">5. Is the win probability trustworthy?</h2>
 <p>HiveMind's running probability comes from a <a href="https://github.com/rrenaud/KQuity">KQuity</a> model, which may have been trained on some of these very games. A model that memorised its training games would show fewer comebacks than it predicts in the years it trained on, and more after. The rate is flat instead:</p>
 <!--CALIBRATION-->
-<p>It is a little underconfident at the top: from 90% only 5.1% come back, where it implies 6.4%. The recalibration in section 2 absorbs that. A sharper or out-of-fold model would mostly change <i>when</i> a side counts as nearly won, which shouldn't create a queen-level effect that isn't there. Its predictions can be swapped in with <code>--probs</code> (section 7).</p>
+<p>It is a little underconfident at the top: from 90% only 5.1% come back, where it implies 6.4%. The recalibration in section 2 absorbs that. A sharper or out-of-fold model would mostly change <i>when</i> a side counts as nearly won, which shouldn't create a queen-level effect that isn't there. Its predictions can be swapped in with <code>--probs</code> (section 8).</p>
 
-<h2 id="limits">6. Limits</h2>
+<h2 id="planted">6. Can the method see it? (for stats nerds)</h2>
+<p class="muted">Here only for the statistically curious. If you came for Killer Queen, the answer is "yes, it could have found clutch queens if there were any", and you can skip to <a href="#limits">Limits</a>.</p>
+<p>A null result is only worth something if the method could have found the effect. A test that never fires will also report "no clutch queens". So we planted fake throwers and heroes in the real data and checked whether the method finds them.</p>
+<p><b>The setup.</b> Keep every real lead from the 90% analysis: which queen was ahead, the win probability when she got there, the pregame odds, and both queens. Throw away only the outcomes. Give each queen a made-up throw tendency <i>t</i> and hero tendency <i>h</i> in log-odds, and redraw each outcome from</p>
+<p style="text-align:center"><code>logit P(comeback) = logit(expected, skill-adjusted) + t[leading queen] + h[trailing queen]</code></p>
+<p>Then run the whole pipeline unchanged on the fake seasons: refit the expectation model, compute each queen's excess, estimate the between-queen spread, shrink, and run the dispersion test. Each scenario gets 40 simulated seasons, and the no-effect case gets 200.</p>
+<div class="card"><table>
+<thead><tr><th class="l">Planted</th><th>Detected (p &lt; 0.05)</th><th>True spread → estimated</th><th>Planted queens in the top 10</th></tr></thead>
+<tbody>
+<tr><td class="l w">Nothing</td><td>4–5%</td><td>0 → 0.003</td><td>—</td></tr>
+<tr><td class="l w">Every queen varies, sd 0.2 log-odds (about 1 point of throw rate)</td><td>30–42%</td><td>0.009 → 0.008</td><td>—</td></tr>
+<tr><td class="l w">Every queen varies, sd 0.35 (about 1.6 points)</td><td>100%</td><td>0.018 → 0.018</td><td>—</td></tr>
+<tr><td class="l w">10 throwers at 1.5× the odds, 10 steady queens at 1/1.5×</td><td>40–60%</td><td>0.010 → 0.009</td><td>~47%</td></tr>
+<tr><td class="l w">10 at 2×, 10 at ½×</td><td>100%</td><td>0.019 → 0.018</td><td>~70%</td></tr>
+<tr><td class="l w">10 at 3×, 10 at ⅓×</td><td>100%</td><td>0.033 → 0.032</td><td>~85%</td></tr>
+</tbody></table></div>
+<p class="muted">Ranges cover throws and heroes, run separately. Spread is the sd of the true excess comeback rate across queens with 20+ opportunities, weighted by opportunities. Planted throwers and heroes are drawn from queens with 100+ leads or deficits.</p>
+<ul>
+<li><b>Size is right.</b> With nothing planted, the test fires 4–5% of the time, as a 5% test should.</li>
+<li><b>Power is good for moderate effects.</b> A spread of about 1.6 points of throw rate, or ten queens who throw at twice the odds, is detected every time.</li>
+<li><b>The spread estimate is close to unbiased.</b> The method-of-moments estimate lands on the planted spread in every scenario.</li>
+<li><b>Naming names is harder than detecting.</b> Even with ten real 2× throwers, about 3 of the top 10 are ordinary queens who got unlucky. Shrinkage also pulls every estimate toward zero by design (slope 0.1–0.75 against the truth, lowest when effects are small), so a "most clutch" list would be shaky even in a world where clutch exists.</li>
+<li><b>Where the real data sits.</b> Estimated spread 0.003, the same as the no-effect runs. Dispersion 1.12 for throws and 1.08 for heroes, between the no-effect runs (0.99) and the smallest planted spread (1.18–1.20). Queens may differ by up to about 1 point of throw rate around the 5% base, but not by much more.</li>
+<li><b>Best case, honestly labelled.</b> The planted effects don't feed back into the ratings. A real clutch queen's extra wins would nudge her rating up and hide part of her effect from the skill-adjusted test, so real-world power is a little lower than shown.</li>
+</ul>
+
+<h2 id="limits">7. Limits</h2>
 <ul>
 <li>The test is about queens, credited with the whole team's result. A clutch drone, or a team habit, would be spread across several queens and diluted.</li>
 <li>The pregame odds include the queen's own rating. A queen whose rating is inflated by clutch play would have that skill counted as rating, not as clutch. With throws at 5% of leads, that can only be a small share of any rating.</li>
 <li>The ±1.96 band treats counts as normal. With a handful of expected events per queen that is rough, so the dispersion test uses simulated seasons instead.</li>
-<li>No effect found means none large enough to see. Planting a true per-queen throw rate that varies with a standard deviation of 1.5 points (around the 5% base) is caught 90% of the time, and 1 point 55% of the time. Smaller real differences can't be ruled out.</li>
+<li>No effect found means none large enough to see. A spread between queens of about 1.6 points of throw rate is always caught, and one of about 1 point only a third of the time (section 6). Smaller real differences can't be ruled out.</li>
 </ul>
 
-<h2 id="reproduce">7. Reproducing</h2>
-<p><code>python scripts/clutch.py</code> (about 15 s) reads <code>data/game_stats/</code> and <code>results/games.json</code> and writes <code>results/clutch.md</code>, <code>clutch.json</code> and <code>clutch_queens.csv</code>, the per-queen table. <code>--main 0.85</code> changes the headline threshold. <code>--probs oof.json --tag kquity</code> uses KQuity's <code>export_predictions.py</code> output instead of HiveMind's probability.</p>
+<h2 id="reproduce">8. Reproducing</h2>
+<p><code>python scripts/clutch.py</code> (about 15 s) reads <code>data/game_stats/</code> and <code>results/games.json</code> and writes <code>results/clutch.md</code>, <code>clutch.json</code> and <code>clutch_queens.csv</code>, the per-queen table. <code>--main 0.85</code> changes the headline threshold. <code>--probs oof.json --tag kquity</code> uses KQuity's <code>export_predictions.py</code> output instead of HiveMind's probability. <code>python scripts/clutch_planted.py</code> (about 40 s) runs the planted-data check in section 6 and writes <code>results/clutch_planted.md</code>.</p>
 </article>
