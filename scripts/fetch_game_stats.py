@@ -32,7 +32,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def targets(rated_only: bool) -> list[int]:
-    rated = sorted({g["id"] for g in json.load(open(ROOT / "results/games.json")) if g["id"] > 0}, reverse=True)
+    # fully known lineups first; games with empty seats (source "partial") wait with the snapshot's other games
+    rated = sorted({g["id"] for g in json.load(open(ROOT / "results/games.json"))
+                    if g["id"] > 0 and g["source"] != "partial"}, reverse=True)
     if rated_only:
         return rated
     import pandas as pd

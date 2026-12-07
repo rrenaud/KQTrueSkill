@@ -50,7 +50,7 @@ Nathan Vorhees,PDX,181.0,ռǟȶɦǟռ,full name + scene + 3 teammates,4,4,,2,ռ�
 Billy Definbaugh,DC,182.0,Billy D,first + initial + scene + 3 teammates,3,4,,2,Billy D #182,,3
 Sebastian Alzate,SFL,186.0,Sebastian Alzate,full name + scene,4,1,,1,Sebastian Alzate #186,,1
 Ara Roselani,PDX,189.0,Ara,first or last name + scene + 3 teammates,1,4,1/0,2,Ara #189,Ara #1672,7
-Joe P,SFL,190.0,Joe P,full name + scene + 1 teammate,4,2,,4,Joe P #190,,3
+Joe P,SFL,190.0,Joe P,full name + scene + 2 teammates,4,3,,4,Joe P #190,,3
 Brian Aston,JAX,192.0,Brian Aston,full name + scene + 1 teammate,4,2,,5,Brian Aston #192,,3
 Matt Smith,JAX,199.0,Matt S,first + initial + scene + 1 teammate,3,2,,5,Matt S #199,,1
 Ryan Vile,CBUS,200.0,Ryan Vile,full name + scene,4,1,,6,Ryan Vile #200,,6
@@ -64,7 +64,7 @@ Belia Portillo,CHI,243.0,belia,first or last name + scene + 3 teammates,1,4,,1,b
 Sarah Stewart,MPLS,244.0,sarahsmyle,full name + scene + 3 teammates,4,4,,2,sarahsmyle #244,,14
 Tressa Points,SEA,246.0,Tressa✌️🙃🖤,full name + 1 teammate,4,1,,1,Tressa✌️🙃🖤 #246,,11
 Sam Beckman,NYC,247.0,Sam,full name + scene + 3 teammates,4,4,,7,Sam #247,,13
-Tiana Tan,NYC,248.0,Tiana,first or last name + scene + 3 teammates,1,4,1/0,2,Tiana #248,TanManVEVO #918,25
+Tiana Tan,NYC,248.0,Tiana,first or last name + scene + 3 teammates,1,4,1/0,3,Tiana #248,TanManVEVO #918,25
 John Koutroulakis,CLT,250.0,JohnnyKooch,full name + scene + 3 teammates,4,4,,4,JohnnyKooch #250,,17
 Kyle Shipwash,CLT,253.0,ShipWash,first or last name + 2 teammates,1,2,1/0,2,ShipWash #253,Kyle #822,25
 Wyatt Yeong,NYC,254.0,Wyatt Yeong,full name + scene + 3 teammates,4,4,,1,Wyatt Yeong #254,,18
@@ -82,7 +82,6 @@ Elyse Freeman,SLC,287.0,Elyse 🥚,first or last name + scene + 3 teammates,1,4,
 Ryan Hess,DFW,289.0,Ryan H,first + initial + scene + 2 teammates,3,3,,5,Ryan H #289,,1
 Stephen Renfroe,DFW,293.0,Bearon Von Buzzhousen,full name + scene,4,1,,1,Bearon Von Buzzhousen #293,,1
 Mark Howell,SLC,305.0,Mark,first or last name + scene + 2 teammates,1,3,1/0,2,Mark #305,Mark #2818,3
-Alex Simchuk,PDX,306.0,alex,first or last name + 3 teammates,1,3,1/1,8,alex #306,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,7
 Curtis Clements,SLC,310.0,Stat Daddy Curtis Podracers,first or last name + scene + 2 teammates,1,3,,1,Stat Daddy Curtis Podracers #310,,5
 David Henry,PDX,315.0,David Henry,full name + scene + 3 teammates,4,4,,6,David Henry #315,,7
 Richard T,SEA,316.0,Richard [SEA],full name,4,0,,4,Richard [SEA] #316,,2
@@ -90,12 +89,13 @@ Malloy,SFL,343.0,dammitmalloy,single name + scene,2,1,,1,dammitmalloy #343,,2
 Nick Davis,CHI,348.0,🦨 nickyD 🦨,first + initial + scene + 3 teammates,3,4,,5,🦨 nickyD 🦨 #348,,16
 JC Statt,CIN,351.0,Jc Statt,full name + scene,4,1,,1,Jc Statt #351,,2
 Cute Don,SFL,355.0,You!?(sbFM),first or last name + scene + 3 teammates,1,4,1/0,3,You!?(sbFM) #355,Don D 🦔 #2298,2
+Alex - SFL,SFL,389.0,Alex,first + initial + scene + 1 teammate,3,2,,8,Alex #389,,2
 Dexter Chacko,MPLS,390.0,Chacko,first or last name + 3 teammates,1,3,1/1,2,Chacko #390,Chacko #825,11
 Jake,SLC,417.0,Jake,single name + 2 teammates,2,2,,1,Jake #417,,1
 Rachel Rohrbach,SEA,431.0,Rachel,first or last name + scene + 3 teammates,1,4,1/1,3,Rachel #431,Rachel #3076,7
 Toshi Satow,SEA,432.0,Toshi,first or last name + scene + 3 teammates,1,4,,1,Toshi #432,,9
 Lev Bakin,MAD PDX,437.0,Lev,first + initial + scene + 3 teammates,3,4,,3,Lev #437,,22
-Steven Bartel,MAD,440.0,Stvn,full name + scene,4,1,,1,Stvn #440,,1
+Steven Bartel,MAD,440.0,Stvn,full name + scene,4,1,,2,Stvn #440,,1
 Josh Biedenweg,SF,446.0,JoshB,first + initial + scene + 3 teammates,3,4,3/0,7,JoshB #446,Josh B. #3244,13
 Chris K,SF,447.0,Chris k,full name + scene + 2 teammates,4,3,4/0,11,Chris k #447,Chrisk #78,1
 Julie Denberger,SEA,459.0,Julebee,full name + scene + 3 teammates,4,4,,4,Julebee #459,,4
@@ -206,6 +206,10 @@ Mike Dunnnn,SF,3274.0,Mike D,first + initial + scene,3,1,,3,Mike D #3274,,1
 Amanda Lee,SFL,,,full name + scene (lost to Amanda Camacho),4,1,,2,Amanda Lee #1273,,1
 Sebastian Clavero,SFL,,,full name + scene (lost to Sebastian Alzate),4,1,,1,Sebastian Alzate #186,,4
 Alex Cutlip,BMOR,,,first + initial,3,0,,9,Alex C #1714,,1
+Alex Harris,MPLS,,,first + initial,3,0,,8,Alex #389,,1
+Alex P - SLC,SLC,,,first + initial,3,0,,8,Alex #389,,1
+Alex Savadian,RED BULL,,,first + initial,3,0,,8,Alex #389,,1
+Alex Simchuk,PDX,,,first + initial,3,0,,8,Alex #389,,7
 Chris Bentley,LAX,,,first + initial,3,0,3/0,12,Red Chris #699,Chris k #447,3
 Chris Larson,PHX,,,first + initial,3,0,,12,Chris L #1409,,3
 Cody Frederickson,BVTN PDX,,,first + initial,3,0,,2,Cody F #2147,,19
@@ -264,14 +268,10 @@ Adam Windle,KC,,,first or last name,1,0,,1,Adam #795,,1
 Adrian Resquer,PDX,,,first or last name,1,0,,1,Adriana #1014,,3
 Adriana Steinberg,ATX,,,first or last name,1,0,,1,Adriana #1014,,5
 Alan Dang,LAX,,,first or last name,1,0,,1,Dangief #67,,2
-Alex - SFL,SFL,,,first or last name + scene + 1 teammate,1,2,1/0,8,Alex #389,Alex 🐌 #834,2
 Alex Gonzalez,PDX,,,first or last name + 1 teammate,1,1,1/1,8,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,alex #306,1
-Alex Harris,MPLS,,,first or last name,1,0,1/0,8,Alex 🐌 #834,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,1
 Alex Jaspersen,SF,,,first or last name + 2 teammates,1,2,1/1,8,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,Alex #1111,9
 Alex Meester,MPLS,,,first or last name + 2 teammates,1,2,1/1,8,Alexander Lee #1333,Alex 🐌 #834,9
-Alex P - SLC,SLC,,,first or last name + scene,1,1,1/0,8,alex #306,Alex 🐌 #834,1
 Alex Pilmack,BMOR,,,first or last name + scene,1,1,1/1,8,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,Alex #3281,1
-Alex Savadian,RED BULL,,,first or last name,1,0,1/0,8,Alex 🐌 #834,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,1
 Alex Valdez,MAD MKE MPLS,,,first or last name + 2 teammates,1,2,1/1,8,alex #306,Alex #389,12
 Alex Zick,JAX,,,first or last name,1,0,1/0,8,Alex 🐌 #834,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,2
 Alyssa DeMoss,PDX,,,first or last name + scene,1,1,1/0,2,Alyssa #502,Alyssa #303,12
@@ -685,6 +685,10 @@ Steve Lee,LAX,,,first or last name,1,0,1/0,4,Stvn #440,steve h #73,1
 Steve Mission,MPLS,,,first or last name + 1 teammate,1,1,1/0,4,steve h #73,Stvn #440,1
 Steve Parker,DC,,,first or last name + scene,1,1,1/0,7,Steve #130,Parker #575,8
 Steve Titra,CHI,,,first or last name + 1 teammate,1,1,1/0,4,steve h #73,Stvn #440,8
+Steven Do,PDX,,,first or last name,1,0,,1,Steve #130,,4
+Steven Hanson,CHI,,,first or last name,1,0,,1,Steve #130,,1
+Steven Pulliam,PDX,,,first or last name,1,0,,1,Steve #130,,4
+Steven Saenz,CLT,,,first or last name,1,0,,1,Steve #130,,16
 Stu Coombs,CBUS,,,first or last name + scene,1,1,,1,Sturt #1103,,1
 Sydney Niles,CLT,,,first or last name,1,0,,1,Nilesh #613,,2
 Taryn Costello,PDX,,,first or last name,1,0,,1,Taryn #179,,4
@@ -952,10 +956,6 @@ Stephen G,LAX,,,,0,0,,0,,,2
 Stephen Kahlke,ATX,,,,0,0,,0,,,1
 Stephen Novenstern,NYC,,,,0,0,,0,,,5
 Stephi Castillo,CHI CLT,,,,0,0,,0,,,17
-Steven Do,PDX,,,,0,0,,0,,,4
-Steven Hanson,CHI,,,,0,0,,0,,,1
-Steven Pulliam,PDX,,,,0,0,,0,,,4
-Steven Saenz,CLT,,,,0,0,,0,,,16
 Stuart Lightfoot,CBUS,,,,0,0,,0,,,5
 Sven Mattson,MPLS,,,,0,0,,0,,,2
 T2,PHX,,,,0,0,,0,,,1

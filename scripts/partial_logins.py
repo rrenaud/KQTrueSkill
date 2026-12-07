@@ -153,7 +153,7 @@ def main() -> None:
     args = ap.parse_args()
     t0 = time.time()
 
-    stream, _ = load_stream()
+    stream, _ = load_stream(partial=False)  # the partial games are what these variants add
     partial = load_partial_games(stream, args.min_logins, count_bots=args.count_bots)
     pres = Presence.build(stream, cabinet_scenes())
     _G.update(pres=pres, partial=partial)

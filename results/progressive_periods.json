@@ -616,118 +616,6 @@
   "stream":"hm"
  },
  {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.9328673988,
-  "params":{
-   "C":0.1,
-   "queen_scale":1,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9688351807,
-  "params":{
-   "C":0.1,
-   "queen_scale":1,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.9285751902,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8861758652,
-  "params":{
-   "C":0.03,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.9095958945,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.9349241624,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.8617440932,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.9487921737,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm"
- },
- {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2023H1",
   "source":"hm",
@@ -892,12 +780,3116 @@
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":1.003072477,
+  "ll":0.9995652561,
   "params":{
    "prior":50,
    "per_map":false
   },
   "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":1.0007106947,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9997008325,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":1.0001894811,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":1.0002781312,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.999769758,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":1.0014499643,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.9993051213,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.9991687299,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":1.0000226576,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.9998542079,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.9993917108,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":1.0022077464,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.9988872321,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":1.0022455087,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.999006795,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8868152183,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8704028895,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9117981689,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8871758063,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8678269569,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.826649578,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8353033104,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8721507058,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8440157571,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8450455947,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8529423525,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8714235387,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.8220463479,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8081451874,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8659685528,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8630756333,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8794805762,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8715868719,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9039006652,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8992578156,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8605796065,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8252308898,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8244343891,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8685074651,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8388333124,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8373114006,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8431662043,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8597522496,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7939454274,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8029243049,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8776300651,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8528399194,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8804779479,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8558968693,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9153807677,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8992814784,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8620298373,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8258789326,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8329070934,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.863606438,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8446427286,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8324317345,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8512896942,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8556705731,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7778515596,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8056492769,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8755096161,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8448741672,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.865988814,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8668340792,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9015677974,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8913545612,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8616868406,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8296880829,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.824262368,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8665996978,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8434969961,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8275150051,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8361513942,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":2920,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8521450545,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":2920,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7842089596,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8007611886,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":2.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8688136394,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":4,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8432724693,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":4,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8617710525,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8513746488,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9224055382,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8967333902,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.862836521,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8179183957,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8262805773,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8658770774,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8360466027,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8192052421,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8099579844,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8488889684,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.779491281,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.7957086544,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8709978515,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8434385993,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.9995652561,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":1.0007106947,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9997008325,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":1.0001894811,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":1.0002781312,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.999769758,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":1.0014499643,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.9993051213,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.9991687299,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":1.0000226576,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.9998542079,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.9993917108,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":1.0022077464,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.9988872321,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":1.0022455087,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.999006795,
+  "params":{
+   "prior":2,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8760682518,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8800912151,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9101070558,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8925203696,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8679122967,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.831442842,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8335552326,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8726651116,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8467599007,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8508616865,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8596596714,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8736931802,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.8268899263,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8109125442,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8669630549,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, one rating per player",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8640842869,
+  "params":{
+   "k_drone":0.035,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8796008384,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8834085251,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9075266424,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8945246385,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8560084007,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.82889143,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.1,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8210933723,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8721938034,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8429482579,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8456182412,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8487169782,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8615984867,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.01,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7998218021,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8049544021,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8807031145,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Elo, queen\/drone split",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8526420878,
+  "params":{
+   "k_drone":0.02,
+   "k_queen":0.05,
+   "k_side":0.0,
+   "split_roles":true
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8799142895,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8833729104,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9042382263,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8933696568,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8625787107,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8322598404,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8308984945,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8663006616,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.852409383,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8402620823,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8567691355,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8574784131,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7789154705,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8052006631,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.881330192,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":1,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, one rating per player",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8473023256,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":1,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":false
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8689059783,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8782434671,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.904857655,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.886779717,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8604712058,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8254454927,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8224127834,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8699470022,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8465104064,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8354848196,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0.01,
+   "queen_weight":2,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":1
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8296083318,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8504535197,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":1460,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7905371637,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.8007747294,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":3,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8746808438,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":4,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, queen\/drone split",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8436499092,
+  "params":{
+   "sigma0":0.25,
+   "sigma0_queen":0.25,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":4,
+   "k_side":0.0,
+   "split_roles":true,
+   "legacy_queen_p":0.0,
+   "mu_halflife_days":2920,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":0.8645397342,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H1",
+  "source":"tournament",
+  "n":734,
+  "ll":0.8760807596,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H2",
+  "source":"hm",
+  "n":391,
+  "ll":0.9190019547,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2023H2",
+  "source":"tournament",
+  "n":1303,
+  "ll":0.8950181799,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H1",
+  "source":"hm",
+  "n":356,
+  "ll":0.8640270857,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H1",
+  "source":"tournament",
+  "n":1780,
+  "ll":0.8205387017,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H2",
+  "source":"hm",
+  "n":399,
+  "ll":0.8219991275,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2024H2",
+  "source":"tournament",
+  "n":2726,
+  "ll":0.8666565879,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H1",
+  "source":"hm",
+  "n":353,
+  "ll":0.8432124098,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H1",
+  "source":"tournament",
+  "n":2287,
+  "ll":0.8223246135,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H2",
+  "source":"hm",
+  "n":253,
+  "ll":0.8102175372,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2025H2",
+  "source":"tournament",
+  "n":2279,
+  "ll":0.8488353198,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H1",
+  "source":"hm",
+  "n":208,
+  "ll":0.7860971738,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H1",
+  "source":"tournament",
+  "n":1412,
+  "ll":0.7933902131,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H2",
+  "source":"hm",
+  "n":127,
+  "ll":0.8804931749,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"Weng-Lin, production (fixed)",
+  "period":"2026H2",
+  "source":"tournament",
+  "n":1891,
+  "ll":0.8434977223,
+  "params":{
+   "sigma0":0.5,
+   "sigma0_queen":0.5,
+   "tau":0,
+   "tau_day":0,
+   "queen_weight":2,
+   "k_side":0.01,
+   "split_roles":true,
+   "legacy_queen_p":0.8,
+   "mu_halflife_days":null,
+   "b_wtime":2
+  },
+  "stream":"hm+tourn, no legacy"
+ },
+ {
+  "rater":"SideRate (global)",
+  "period":"2023H1",
+  "source":"hm",
+  "n":505,
+  "ll":1.003072477,
+  "params":{
+   "prior":50,
+   "per_map":false
+  },
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -909,7 +3901,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -921,7 +3913,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -933,7 +3925,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -945,7 +3937,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -957,7 +3949,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -969,7 +3961,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -981,7 +3973,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -993,7 +3985,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1005,7 +3997,7 @@
    "prior":50,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1017,7 +4009,7 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1029,7 +4021,7 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1041,7 +4033,7 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1053,7 +4045,7 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1065,7 +4057,7 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"SideRate (global)",
@@ -1077,496 +4069,496 @@
    "prior":2,
    "per_map":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8835689861,
+  "ll":0.8835954198,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8500260573,
+  "ll":0.8501486949,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9116643939,
+  "ll":0.9115809567,
   "params":{
    "k_drone":0.05,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.9037874311,
+  "ll":0.9037852399,
   "params":{
    "k_drone":0.05,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8741004896,
+  "ll":0.8740413693,
   "params":{
    "k_drone":0.05,
    "k_queen":0.05,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8364570423,
+  "ll":0.8365196907,
   "params":{
    "k_drone":0.05,
    "k_queen":0.05,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.8365371593,
+  "ll":0.8365094932,
   "params":{
    "k_drone":0.05,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8742247928,
+  "ll":0.8741816179,
   "params":{
    "k_drone":0.05,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8585175047,
+  "ll":0.8585278383,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.85944237,
+  "ll":0.8594666691,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8450090921,
+  "ll":0.8449036619,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8696116988,
+  "ll":0.8695817473,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.7905116972,
+  "ll":0.7905898924,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.8155436181,
+  "ll":0.8155360473,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.9138216066,
+  "ll":0.9139596354,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, one rating per player",
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8638314155,
+  "ll":0.8638168299,
   "params":{
    "k_drone":0.035,
    "k_queen":0.05,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8808216282,
+  "ll":0.880830482,
   "params":{
    "k_drone":0.035,
    "k_queen":0.15,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8485419935,
+  "ll":0.8486193568,
   "params":{
    "k_drone":0.035,
    "k_queen":0.15,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9155961442,
+  "ll":0.9154301535,
   "params":{
    "k_drone":0.035,
    "k_queen":0.15,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.9123476751,
+  "ll":0.912357932,
   "params":{
    "k_drone":0.035,
    "k_queen":0.15,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8798687969,
+  "ll":0.8798152311,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8410990428,
+  "ll":0.8410930106,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.0,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.8156655348,
+  "ll":0.8156644178,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8720493281,
+  "ll":0.8720810018,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8505491678,
+  "ll":0.850598,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.849197902,
+  "ll":0.8492135395,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8473084681,
+  "ll":0.8472567079,
   "params":{
    "k_drone":0.02,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8606395736,
+  "ll":0.8606378684,
   "params":{
    "k_drone":0.02,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.7817963579,
+  "ll":0.7817936628,
   "params":{
    "k_drone":0.02,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.8120476843,
+  "ll":0.8120362203,
   "params":{
    "k_drone":0.02,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.9024622868,
+  "ll":0.9025057636,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Elo, queen\/drone split",
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8638342391,
+  "ll":0.8638409524,
   "params":{
    "k_drone":0.035,
    "k_queen":0.1,
    "k_side":0.01,
    "split_roles":true
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8922840032,
+  "ll":0.8995211359,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
    "tau":0,
-   "tau_day":0.01,
+   "tau_day":0,
    "queen_weight":1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8441173584,
+  "ll":0.84118805,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
    "tau":0,
-   "tau_day":0.01,
+   "tau_day":0,
    "queen_weight":1,
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9201398328,
+  "ll":0.9201150152,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1576,14 +4568,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.9017407569,
+  "ll":0.9016809646,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1593,14 +4585,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8686278207,
+  "ll":0.8686253793,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1610,14 +4602,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.82971588,
+  "ll":0.8297045011,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1627,14 +4619,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.8181332399,
+  "ll":0.8180830699,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1644,14 +4636,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8673556521,
+  "ll":0.8674227821,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1661,14 +4653,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8443519889,
+  "ll":0.8444636485,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1678,14 +4670,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.8462282296,
+  "ll":0.8462815656,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1695,14 +4687,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8472305066,
+  "ll":0.8471624423,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":0.5,
@@ -1712,14 +4704,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8528948861,
+  "ll":0.8528944802,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":0.5,
@@ -1729,14 +4721,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.7712854131,
+  "ll":0.7712312018,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
@@ -1746,14 +4738,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.815755926,
+  "ll":0.8156849951,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
@@ -1763,14 +4755,14 @@
    "k_side":0.01,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.8767905038,
+  "ll":0.876811742,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1780,14 +4772,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, one rating per player",
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8630723945,
+  "ll":0.863087291,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1797,14 +4789,14 @@
    "k_side":0.0,
    "split_roles":false
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8614730566,
+  "ll":0.8614881767,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.25,
@@ -1817,14 +4809,14 @@
    "mu_halflife_days":null,
    "b_wtime":4
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8370103214,
+  "ll":0.8371625434,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.25,
@@ -1837,54 +4829,54 @@
    "mu_halflife_days":null,
    "b_wtime":4
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9323950135,
+  "ll":0.9276193527,
   "params":{
    "sigma0":0.5,
-   "sigma0_queen":1,
+   "sigma0_queen":0.5,
    "tau":0,
    "tau_day":0,
-   "queen_weight":1,
+   "queen_weight":3,
    "k_side":0.0,
    "split_roles":true,
-   "legacy_queen_p":0.8,
+   "legacy_queen_p":0.0,
    "mu_halflife_days":null,
    "b_wtime":4
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.8998770303,
+  "ll":0.9041739521,
   "params":{
    "sigma0":0.5,
-   "sigma0_queen":1,
+   "sigma0_queen":0.5,
    "tau":0,
    "tau_day":0,
-   "queen_weight":1,
+   "queen_weight":3,
    "k_side":0.0,
    "split_roles":true,
-   "legacy_queen_p":0.8,
+   "legacy_queen_p":0.0,
    "mu_halflife_days":null,
    "b_wtime":4
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8878447309,
+  "ll":0.8876984367,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1897,14 +4889,14 @@
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8330607884,
+  "ll":0.8335843926,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -1917,14 +4909,14 @@
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.7988514793,
+  "ll":0.7988229568,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":1,
@@ -1937,14 +4929,14 @@
    "mu_halflife_days":2920,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8694262595,
+  "ll":0.8693524312,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":1,
@@ -1957,14 +4949,14 @@
    "mu_halflife_days":2920,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8394396053,
+  "ll":0.8395856123,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":1,
@@ -1977,14 +4969,14 @@
    "mu_halflife_days":2920,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.8446010106,
+  "ll":0.8446230149,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":1,
@@ -1997,14 +4989,14 @@
    "mu_halflife_days":2920,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8323342528,
+  "ll":0.8322295695,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.25,
@@ -2017,14 +5009,14 @@
    "mu_halflife_days":1460,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.855246731,
+  "ll":0.8552452207,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.25,
@@ -2037,74 +5029,54 @@
    "mu_halflife_days":1460,
    "b_wtime":2
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.7685947598,
+  "ll":0.7685105222,
   "params":{
    "sigma0":0.25,
-   "sigma0_queen":1,
+   "sigma0_queen":0.25,
    "tau":0,
    "tau_day":0,
-   "queen_weight":1,
+   "queen_weight":4,
    "k_side":0.01,
    "split_roles":true,
    "legacy_queen_p":0.0,
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.8058368912,
+  "ll":0.8058484244,
   "params":{
    "sigma0":0.25,
-   "sigma0_queen":1,
+   "sigma0_queen":0.25,
    "tau":0,
    "tau_day":0,
-   "queen_weight":1,
+   "queen_weight":4,
    "k_side":0.01,
    "split_roles":true,
    "legacy_queen_p":0.0,
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, queen\/drone split",
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.8920244016,
-  "params":{
-   "sigma0":0.25,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":1,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":3
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8577374987,
+  "ll":0.8916270222,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
@@ -2117,2014 +5089,34 @@
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn"
+  "stream":"hm+tourn, no partial"
  },
  {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.9001078925,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8559296366,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9159900602,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9222488439,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.9022325049,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8373470967,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8124839565,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8769291254,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8321465988,
-  "params":{
-   "C":0.03,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8522477715,
-  "params":{
-   "C":0.03,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.8622421893,
-  "params":{
-   "C":0.03,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8599794902,
-  "params":{
-   "C":0.03,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7968337783,
-  "params":{
-   "C":0.1,
-   "queen_scale":3,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8215302059,
-  "params":{
-   "C":0.1,
-   "queen_scale":3,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.885223079,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
+  "rater":"Weng-Lin, queen\/drone split",
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8578007538,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8667255472,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8282051612,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9236997128,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.8982753715,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.8783524202,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8313943796,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.7993388832,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8705389528,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8389063629,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8457574024,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.8368269062,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8563698812,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7739365994,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8059266892,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.900699724,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"Weng-Lin, production (fixed)",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8534818873,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.8,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":1.003072477,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":1.0051037275,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":1.0011216954,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":1.0000716128,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":1.0004888877,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":1.0003212543,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":1.0019909797,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.9995253027,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.9989576094,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":1.0000454444,
-  "params":{
-   "prior":50,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.9996795393,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.9993702728,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":1.0033701959,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.9984785867,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":1.00354573,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"SideRate (global)",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.9986210021,
-  "params":{
-   "prior":2,
-   "per_map":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8785545541,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8724168508,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9345285924,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9113212783,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.8791206754,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8454589863,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8303715389,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8772154401,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8633663827,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.869280741,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.8510992301,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8717045463,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.8000143557,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8191347916,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.9220020949,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, one rating per player",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8650603005,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8835991502,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.875509858,
-  "params":{
-   "k_drone":0.075,
-   "k_queen":0.05,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9309574254,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.15,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9075772249,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.15,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.886827325,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.15,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8489586582,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.15,
-   "k_side":0.0,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8087628782,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8780008607,
-  "params":{
-   "k_drone":0.05,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8507863453,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8580690129,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.846285129,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8660930199,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7869186164,
-  "params":{
-   "k_drone":0.02,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8127194891,
-  "params":{
-   "k_drone":0.02,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.9107377015,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Elo, queen\/drone split",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8625852973,
-  "params":{
-   "k_drone":0.035,
-   "k_queen":0.1,
-   "k_side":0.01,
-   "split_roles":true
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8814434745,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0.03,
-   "queen_weight":1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8683361598,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0.03,
-   "queen_weight":1,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9464103114,
-  "params":{
-   "sigma0":1,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9125566933,
-  "params":{
-   "sigma0":1,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.8687015486,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0.02,
-   "tau_day":0.01,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8373286572,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0.02,
-   "tau_day":0.01,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8154244488,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8712159225,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8581646198,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8551916918,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.85609291,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8618126546,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":2,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7824061967,
+  "ll":0.8576909672,
   "params":{
    "sigma0":0.25,
    "sigma0_queen":1,
    "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8174430138,
-  "params":{
-   "sigma0":0.25,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.8824588976,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
    "tau_day":0.01,
-   "queen_weight":3,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, one rating per player",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8636113664,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":3,
-   "k_side":0.0,
-   "split_roles":false
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8645146711,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":3,
+   "queen_weight":1,
    "k_side":0.0,
    "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":4
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8613857796,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":3,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":4
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9386270729,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":4
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9016020331,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":4
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.8922969074,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":4,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
+   "legacy_queen_p":0.8,
    "mu_halflife_days":null,
    "b_wtime":3
   },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8370625998,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":4,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":3
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.7957360249,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":2920,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8716356052,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":2920,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8440590822,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":4,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8497639699,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.25,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":4,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":null,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.8323953307,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8538299303,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":3,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7772188515,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":4,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.80198307,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":0.5,
-   "tau":0,
-   "tau_day":0,
-   "queen_weight":4,
-   "k_side":0.01,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":2
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.8867459225,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":3
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Weng-Lin, queen\/drone split",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8607620888,
-  "params":{
-   "sigma0":0.5,
-   "sigma0_queen":1,
-   "tau":0,
-   "tau_day":0.01,
-   "queen_weight":2,
-   "k_side":0.0,
-   "split_roles":true,
-   "legacy_queen_p":0.0,
-   "mu_halflife_days":1460,
-   "b_wtime":3
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H1",
-  "source":"hm",
-  "n":505,
-  "ll":0.8935400746,
-  "params":{
-   "C":0.1,
-   "queen_scale":1,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H1",
-  "source":"tournament",
-  "n":734,
-  "ll":0.8989693053,
-  "params":{
-   "C":0.1,
-   "queen_scale":1,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H2",
-  "source":"hm",
-  "n":391,
-  "ll":0.9329891514,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2023H2",
-  "source":"tournament",
-  "n":1303,
-  "ll":0.9232929146,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H1",
-  "source":"hm",
-  "n":356,
-  "ll":0.908640692,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H1",
-  "source":"tournament",
-  "n":1780,
-  "ll":0.8331292613,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":null,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H2",
-  "source":"hm",
-  "n":399,
-  "ll":0.8001384412,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2024H2",
-  "source":"tournament",
-  "n":2726,
-  "ll":0.8773866995,
-  "params":{
-   "C":0.1,
-   "queen_scale":2,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H1",
-  "source":"hm",
-  "n":353,
-  "ll":0.8311029016,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H1",
-  "source":"tournament",
-  "n":2287,
-  "ll":0.8565936917,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H2",
-  "source":"hm",
-  "n":253,
-  "ll":0.8646334829,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2025H2",
-  "source":"tournament",
-  "n":2279,
-  "ll":0.8629004781,
-  "params":{
-   "C":0.1,
-   "queen_scale":1.5,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H1",
-  "source":"hm",
-  "n":208,
-  "ll":0.7956767898,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H1",
-  "source":"tournament",
-  "n":1412,
-  "ll":0.8118668795,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H2",
-  "source":"hm",
-  "n":127,
-  "ll":0.8870594911,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
- },
- {
-  "rater":"Rolling logistic, queen\/drone split",
-  "period":"2026H2",
-  "source":"tournament",
-  "n":1891,
-  "ll":0.8556925658,
-  "params":{
-   "C":0.03,
-   "queen_scale":3,
-   "halflife_days":365,
-   "refit_every":10
-  },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2023H1",
   "source":"hm",
   "n":505,
-  "ll":0.8701596139,
+  "ll":0.8666869718,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4137,14 +5129,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2023H1",
   "source":"tournament",
   "n":734,
-  "ll":0.8622141174,
+  "ll":0.8295782012,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4157,14 +5149,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2023H2",
   "source":"hm",
   "n":391,
-  "ll":0.9317952468,
+  "ll":0.9238825776,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4177,14 +5169,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2023H2",
   "source":"tournament",
   "n":1303,
-  "ll":0.8998439482,
+  "ll":0.8983489085,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4197,14 +5189,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2024H1",
   "source":"hm",
   "n":356,
-  "ll":0.8860199933,
+  "ll":0.878225361,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4217,14 +5209,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2024H1",
   "source":"tournament",
   "n":1780,
-  "ll":0.8318094328,
+  "ll":0.8319623519,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4237,14 +5229,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2024H2",
   "source":"hm",
   "n":399,
-  "ll":0.7946602469,
+  "ll":0.7993102319,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4257,14 +5249,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2024H2",
   "source":"tournament",
   "n":2726,
-  "ll":0.8704083784,
+  "ll":0.8705464147,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4277,14 +5269,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2025H1",
   "source":"hm",
   "n":353,
-  "ll":0.8440590822,
+  "ll":0.8395535437,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4297,14 +5289,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2025H1",
   "source":"tournament",
   "n":2287,
-  "ll":0.8497639699,
+  "ll":0.8457497979,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4317,14 +5309,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2025H2",
   "source":"hm",
   "n":253,
-  "ll":0.8334135772,
+  "ll":0.8371094675,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4337,14 +5329,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2025H2",
   "source":"tournament",
   "n":2279,
-  "ll":0.8569498887,
+  "ll":0.8563141456,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4357,14 +5349,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2026H1",
   "source":"hm",
   "n":208,
-  "ll":0.780165111,
+  "ll":0.7743174732,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4377,14 +5369,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2026H1",
   "source":"tournament",
   "n":1412,
-  "ll":0.8039243532,
+  "ll":0.80590053,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4397,14 +5389,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2026H2",
   "source":"hm",
   "n":127,
-  "ll":0.917884735,
+  "ll":0.9001676581,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4417,14 +5409,14 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  },
  {
   "rater":"Weng-Lin, production (fixed)",
   "period":"2026H2",
   "source":"tournament",
   "n":1891,
-  "ll":0.8484986092,
+  "ll":0.8533953477,
   "params":{
    "sigma0":0.5,
    "sigma0_queen":0.5,
@@ -4437,6 +5429,6 @@
    "mu_halflife_days":null,
    "b_wtime":2
   },
-  "stream":"hm+tourn, no legacy"
+  "stream":"hm+tourn, no partial"
  }
 ]

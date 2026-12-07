@@ -132,7 +132,8 @@ def main() -> None:
         raters = [r for r in raters if r[1] != "RollingLogistic"]
     combined, stats = load_stream()
     hm = [g for g in combined if g.source == "hm"]
-    streams = {"hm": hm, "hm+tourn": combined, "hm+tourn, no legacy": [g for g in combined if g.source != "legacy"]}
+    streams = {"hm": hm, "hm+tourn": combined, "hm+tourn, no legacy": [g for g in combined if g.source != "legacy"],
+               "hm+tourn, no partial": [g for g in combined if g.source != "partial"]}
     if args.limit:
         cutoff = streams["hm+tourn, no legacy"][: args.limit][-1].start
         streams = {k: [g for g in v if g.start <= cutoff] for k, v in streams.items()}

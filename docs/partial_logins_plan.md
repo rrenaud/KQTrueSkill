@@ -6,24 +6,25 @@ the logged-in players in the game get a fair update. The measure that decides ev
 on the stream's fully known games (`stream, all` in the report), with the partial games' own log loss
 as a second check.
 
-## Status (2026-12-07, from a web session in fast mode)
+## Status (2026-12-07, laptop, full export)
 
 | Piece | State |
 |---|---|
-| Partial-game loader, presence guesser, mixture Weng-Lin: `kqtrueskill/partial.py` | **Built**, tests in `tests/test_partial.py`. Reproduces production Weng-Lin exactly on fully known games |
-| Set inference and in-set fills: `kqtrueskill/sets.py` | **Built**, tests in `tests/test_sets.py` |
-| Evaluation: `scripts/partial_logins.py` → `results/partial_logins.{md,json}` | **Built**, run in fast mode only |
-| Full-export run | **To do** (this plan, step 1) |
-| Batch update per set | To do (step 3) |
-| Seat occupancy (empty seat vs. nobody there) | To do (step 4) |
-| Production integration | To do once a variant is chosen (step 6) |
+| Partial-game loader, presence guesser, mixture Weng-Lin: `kqtrueskill/partial.py` | Built |
+| Set inference and in-set fills: `kqtrueskill/sets.py` | Built; `FILL_P` refit on every year's tournaments |
+| Step 1, full-export run | **Done**: 45.7k partial games, `results/partial_logins.{md,json}`, ~7 min, 11 GB |
+| Step 2, sweeps: `scripts/partial_sweeps.py` | Script built and smoke-tested; full run (and min_logins 3) in progress |
+| Step 3, batch update per set: `BatchSetWengLin` | **Done**: no stream gain (+0.0007 vs anonymous seats) |
+| Step 4, occupancy: `scripts/seat_occupancy.py` | **Done**: spawn events carry an is-bot flag; bot/nobody ratings help partial games with such seats, not the stream |
+| Step 5, sign-in sessions: `data/hivemind_api/play_session.csv` | **Done** for set boundaries (no change); not used in `stale.py` |
+| Step 6, production | **Done** with plain per-cabinet anonymous seats (the decision rule below): `data.load_partial_games`, unknown players as placeholder ids, Cabinets page |
 
-Fast-mode results (2024+, production settings): learning from 17.7k partial games improves the
-stream by 0.010 [0.006, 0.013] bits (tournament games 0.011; logged-in casual games inside the
-noise). How the missing players are estimated barely matters for the stream (0.8359–0.8372 across
-variants); sets and presence help the partial games themselves (0.9423 vs 0.9469). Fast mode lacks
-every pre-2026 casual game with under 8 logins, so sets and the regulars average had little to work
-with before 2026. That is what the laptop run fixes.
+Step 1's decision: no estimation variant beats anonymous seats on `stream, all` beyond its CI (best:
+presence + set fills + set unknowns + occupancy, -0.0010 [-0.0029, +0.0009]), so production uses plain
+per-cabinet unknown seats. They are ordinary `Game`s whose empty seats carry the id
+`data.CABINET_ANON_BASE - cabinet_id`, so the corpus, the Rust kernel and the exports needed no new
+format (step 6's mixture-seat items aren't needed for this variant). Production Weng-Lin with them:
+tournament log loss over 2024+ -0.0119 [-0.0175, -0.0067].
 
 ## Step 1: full-export run
 

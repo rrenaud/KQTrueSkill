@@ -8,6 +8,7 @@ Pages:
   scenes.html                every scene: players, tournaments hosted, top finishes
   scenes/<code>.html         a scene's major and minor tournaments, top players, best finishes
   drafts.html, drafts/<key>.html   major drafts: the pool rated as of the draft, and after (site_drafts.py)
+  cabinets.html              each cabinet's unknown players: how strong whoever didn't log in plays there
   method.html                how the ratings are made and checked
   no-clutch-queens.html      write-up: queens don't throw or hero beyond their ratings
 
@@ -527,7 +528,7 @@ def page(title: str, body: str, depth: int, updated: str) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · KQ Ratings</title><link rel="stylesheet" href="{up}style.css"></head>
 <body><main>
-<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 5 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
+<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 5 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}cabinets.html">Cabinets</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
 {body}
 <p class="muted">Data from HiveMind (kqhivemind.com) through {e(updated)}. Tournament lineups are inferred from rosters unless all ten players signed in, so a seat can be wrong.</p>
 </main><script src="{up}site.js"></script></body></html>
@@ -1298,6 +1299,58 @@ def clutch_body(doc: str, c: dict) -> str:
     return doc.replace("<!--FUNNEL-->", funnel).replace("<!--SWEEP-->", sweep).replace("<!--CALIBRATION-->", cal)
 
 
+CABINET_MIN_SEATS = 200  # a cabinet's unknown drone seats (or queen seats / 4) to be in the main table
+
+
+def cabinets_body(doc: dict) -> str:
+    """Each cabinet's unknown players (results/cabinets.json, export_ratings.py): the rating that a game with
+    empty seats gives whoever sat in them, per role, on the leaderboard's seat-win scale."""
+    def cell(r):
+        if not r:
+            return "–", "–", "–"
+        rng = f'{pct(r["seat_win"])} <span class="muted">{pct(r["seat_win_lo"])}–{pct(r["seat_win_hi"])}</span>'
+        return rng, f'{round(100 * r["percentile"])}', f'{r["seats"]:,}'
+
+    def trend(r):
+        ys = sorted((r or {}).get("by_year", {}).items())
+        return " ".join(f'<span class="muted">{y[2:]}</span>&nbsp;{v:+.2f}' for y, v in ys[-5:]) if ys else ""
+
+    def rows(cabs):
+        out = []
+        for c in cabs:
+            d, q = c["roles"].get("drone"), c["roles"].get("queen")
+            dc, qc = cell(d), cell(q)
+            span = min(r["first"] for r in c["roles"].values())[:4] + "–" + max(r["last"] for r in c["roles"].values())[:4]
+            out.append([f'<b>{e(c["name"])}</b>', e(c["scene"]), f'{c["partial_games"]:,}', span,
+                        dc[0], dc[1], dc[2], qc[0], qc[1], qc[2], trend(d)])
+        return out
+    heads = ["Cabinet", "Scene", "Games", "Years", "Unknown drone: seat win", "pctile", "seats",
+             "Unknown queen: seat win", "pctile", "seats", "Drone μ by year"]
+    big = [c for c in doc["cabinets"] if c["roles"].get("drone", {}).get("seats", 0) >= CABINET_MIN_SEATS
+           or 4 * c["roles"].get("queen", {}).get("seats", 0) >= CABINET_MIN_SEATS]
+    small = [c for c in doc["cabinets"] if c not in big]
+    big.sort(key=lambda c: -c["roles"].get("drone", {}).get("seat_win", 0))
+    est = doc["established_players"]
+    return f"""<h1>Cabinets: who plays without logging in</h1>
+<p>Most HiveMind games have some seats nobody logged in to. Since this update the ratings learn from games with 5 to 9
+seats logged in too, and each cabinet gets one <b>unknown player</b> per role: whoever sits in an empty seat there is
+rated as that cabinet&#39;s unknown drone (or queen), learned from those games like any player. That lets the logged-in
+players&#39; results count fairly: beating a team of strong regulars who didn&#39;t sign in counts for more than beating
+newcomers. Learning from these games improved tournament predictions by about 0.01 bits of log loss
+(<a href="https://github.com/rrenaud/KQTrueSkill/blob/master/results/partial_logins.md">the experiment</a>).</p>
+<p>This page shows those ratings: how strong the people who don&#39;t log in play at each cabinet. <b>Seat win</b> is the
+leaderboard&#39;s scale: how often a team of established average players would win with the unknown player in that seat
+(range: ±1 σ). <b>Pctile</b> is where it falls among established rated players of the role (20+ games; {est["drone"]:,} drones,
+{est["queen"]:,} queens). It is an average over everyone who played there without logging in, weighted to the recent
+past only as much as the rating itself is, so a cabinet where strong regulars skip the login rates high.
+<b>Seats</b> counts the seat-games it was learned from; <b>Drone μ by year</b> is the unknown drone&#39;s rating at the
+end of each year. Ratings to {e(doc["data_end"])}.</p>
+<input type="search" placeholder="Filter cabinets or scenes" data-filter="#cab-table" aria-label="Filter cabinets">
+{table(heads, rows(big), "cab-table", left={0, 1, 10})}
+<details class="more"><summary>Cabinets with fewer than {CABINET_MIN_SEATS} unknown seats ({len(small)})</summary>
+{table(heads, rows(small), left={0, 1, 10})}</details>"""
+
+
 def main() -> None:
     ratings_doc = json.load(open("results/ratings.json"))
     ratings = ratings_doc["players"]
@@ -1997,6 +2050,9 @@ def main() -> None:
     (OUT / "matchup.html").write_text(page("Matchup Win% Calculator", matchup_body(ratings_doc, teams, has_page, mh), 0, updated)
                                       .replace('href="../', 'href="'))
 
+    if Path("results/cabinets.json").exists():
+        (OUT / "cabinets.html").write_text(page("Cabinets", cabinets_body(json.load(open("results/cabinets.json"))), 0, updated)
+                                           .replace('href="../', 'href="'))
     # How it works (site_src/how_it_works.html): the one explainer page, public as written
     doc = Path("site_src/how_it_works.html").read_text()
     (OUT / "method.html").write_text(page("How it works", doc, 0, updated).replace('href="../', 'href="'))

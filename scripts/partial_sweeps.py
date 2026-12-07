@@ -90,7 +90,7 @@ def main() -> None:
     args = ap.parse_args()
     t0 = time.time()
     cfgs = configs(args.only)
-    stream, _ = load_stream()
+    stream, _ = load_stream(partial=False)  # the partial games are what these variants add
     scenes = cabinet_scenes()
     partial = {}
     for key in sorted({(c["min_logins"], c["gap"]) for _, _, c in cfgs}):

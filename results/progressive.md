@@ -15,22 +15,25 @@ Tournament lineup inference: 45636 of 45818 tournament games matched to a HiveMi
 | hm | Elo, queen/drone split | 0.9053 (n=2592) | -0.0968 [-0.1208, -0.0730] | – | – |
 | hm | Weng-Lin, one rating per player | 0.9051 (n=2592) | -0.0970 [-0.1238, -0.0707] | – | – |
 | hm | Weng-Lin, queen/drone split | 0.8958 (n=2592) | -0.1063 [-0.1325, -0.0807] | – | – |
-| hm | Rolling logistic, queen/drone split | 0.9226 (n=2592) | -0.0795 [-0.1023, -0.0559] | – | – |
 | hm | Weng-Lin, production (fixed) | 0.8929 (n=2592) | -0.1092 [-0.1348, -0.0836] | – | – |
-| hm+tourn | SideRate (global) | 1.0014 (n=2592) | +0.0000 [+0.0000, +0.0000] | 0.9998 (n=14412) | +0.0000 [+0.0000, +0.0000] |
-| hm+tourn | Elo, one rating per player | 0.8661 (n=2592) | -0.1353 [-0.1640, -0.1078] | 0.8608 (n=14412) | -0.1390 [-0.1549, -0.1243] |
-| hm+tourn | Elo, queen/drone split | 0.8616 (n=2592) | -0.1398 [-0.1670, -0.1126] | 0.8583 (n=14412) | -0.1415 [-0.1567, -0.1270] |
-| hm+tourn | Weng-Lin, one rating per player | 0.8604 (n=2592) | -0.1410 [-0.1685, -0.1146] | 0.8534 (n=14412) | -0.1464 [-0.1628, -0.1310] |
-| hm+tourn | Weng-Lin, queen/drone split | 0.8544 (n=2592) | -0.1471 [-0.1761, -0.1170] | 0.8521 (n=14412) | -0.1477 [-0.1639, -0.1320] |
-| hm+tourn | Rolling logistic, queen/drone split | 0.8673 (n=2592) | -0.1341 [-0.1605, -0.1077] | 0.8605 (n=14412) | -0.1393 [-0.1553, -0.1251] |
-| hm+tourn | Weng-Lin, production (fixed) | 0.8541 (n=2592) | -0.1474 [-0.1770, -0.1177] | 0.8513 (n=14412) | -0.1485 [-0.1646, -0.1333] |
-| hm+tourn, no legacy | SideRate (global) | 1.0014 (n=2592) | +0.0000 [+0.0000, +0.0000] | 0.9998 (n=14412) | +0.0000 [+0.0000, +0.0000] |
-| hm+tourn, no legacy | Elo, one rating per player | 0.8707 (n=2592) | -0.1307 [-0.1601, -0.1029] | 0.8667 (n=14412) | -0.1331 [-0.1485, -0.1191] |
-| hm+tourn, no legacy | Elo, queen/drone split | 0.8651 (n=2592) | -0.1363 [-0.1648, -0.1080] | 0.8635 (n=14412) | -0.1363 [-0.1509, -0.1222] |
-| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.8658 (n=2592) | -0.1356 [-0.1643, -0.1084] | 0.8603 (n=14412) | -0.1395 [-0.1549, -0.1247] |
-| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.8571 (n=2592) | -0.1443 [-0.1733, -0.1149] | 0.8550 (n=14412) | -0.1448 [-0.1605, -0.1297] |
-| hm+tourn, no legacy | Rolling logistic, queen/drone split | 0.8677 (n=2592) | -0.1337 [-0.1610, -0.1075] | 0.8623 (n=14412) | -0.1375 [-0.1530, -0.1233] |
-| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.8580 (n=2592) | -0.1434 [-0.1720, -0.1144] | 0.8531 (n=14412) | -0.1467 [-0.1620, -0.1317] |
+| hm+tourn | SideRate (global) | 1.0003 (n=2592) | +0.0000 [+0.0000, +0.0000] | 0.9996 (n=14412) | +0.0000 [+0.0000, +0.0000] |
+| hm+tourn | Elo, one rating per player | 0.8647 (n=2592) | -0.1356 [-0.1631, -0.1097] | 0.8559 (n=14412) | -0.1436 [-0.1588, -0.1294] |
+| hm+tourn | Elo, queen/drone split | 0.8561 (n=2592) | -0.1442 [-0.1687, -0.1195] | 0.8513 (n=14412) | -0.1483 [-0.1621, -0.1356] |
+| hm+tourn | Weng-Lin, one rating per player | 0.8597 (n=2592) | -0.1406 [-0.1649, -0.1172] | 0.8474 (n=14412) | -0.1521 [-0.1662, -0.1397] |
+| hm+tourn | Weng-Lin, queen/drone split | 0.8519 (n=2592) | -0.1483 [-0.1727, -0.1236] | 0.8463 (n=14412) | -0.1533 [-0.1666, -0.1415] |
+| hm+tourn | Weng-Lin, production (fixed) | 0.8509 (n=2592) | -0.1494 [-0.1794, -0.1196] | 0.8421 (n=14412) | -0.1575 [-0.1727, -0.1435] |
+| hm+tourn, no legacy | SideRate (global) | 1.0003 (n=2592) | +0.0000 [+0.0000, +0.0000] | 0.9996 (n=14412) | +0.0000 [+0.0000, +0.0000] |
+| hm+tourn, no legacy | Elo, one rating per player | 0.8636 (n=2592) | -0.1367 [-0.1641, -0.1110] | 0.8593 (n=14412) | -0.1403 [-0.1548, -0.1268] |
+| hm+tourn, no legacy | Elo, queen/drone split | 0.8572 (n=2592) | -0.1431 [-0.1688, -0.1178] | 0.8544 (n=14412) | -0.1452 [-0.1583, -0.1325] |
+| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.8596 (n=2592) | -0.1407 [-0.1647, -0.1176] | 0.8514 (n=14412) | -0.1482 [-0.1612, -0.1361] |
+| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.8531 (n=2592) | -0.1472 [-0.1731, -0.1212] | 0.8476 (n=14412) | -0.1519 [-0.1652, -0.1395] |
+| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.8524 (n=2592) | -0.1479 [-0.1763, -0.1185] | 0.8439 (n=14412) | -0.1556 [-0.1704, -0.1418] |
+| hm+tourn, no partial | SideRate (global) | 1.0014 (n=2592) | +0.0000 [+0.0000, +0.0000] | 0.9998 (n=14412) | +0.0000 [+0.0000, +0.0000] |
+| hm+tourn, no partial | Elo, one rating per player | 0.8661 (n=2592) | -0.1353 [-0.1640, -0.1078] | 0.8608 (n=14412) | -0.1390 [-0.1549, -0.1244] |
+| hm+tourn, no partial | Elo, queen/drone split | 0.8616 (n=2592) | -0.1398 [-0.1670, -0.1127] | 0.8583 (n=14412) | -0.1415 [-0.1566, -0.1270] |
+| hm+tourn, no partial | Weng-Lin, one rating per player | 0.8618 (n=2592) | -0.1396 [-0.1674, -0.1129] | 0.8532 (n=14412) | -0.1466 [-0.1627, -0.1311] |
+| hm+tourn, no partial | Weng-Lin, queen/drone split | 0.8536 (n=2592) | -0.1478 [-0.1773, -0.1178] | 0.8525 (n=14412) | -0.1473 [-0.1634, -0.1317] |
+| hm+tourn, no partial | Weng-Lin, production (fixed) | 0.8542 (n=2592) | -0.1472 [-0.1767, -0.1175] | 0.8514 (n=14412) | -0.1484 [-0.1644, -0.1332] |
 
 ## By period
 
@@ -40,47 +43,56 @@ Tournament lineup inference: 45636 of 45818 tournament games matched to a HiveMi
 |---|---|---|---|---|---|---|---|---|---|
 | hm | Elo, one rating per player | 0.918 | 0.950 | 0.885 | 0.885 | 0.926 | 0.914 | 0.842 | 0.973 |
 | hm | Elo, queen/drone split | 0.918 | 0.951 | 0.887 | 0.850 | 0.919 | 0.900 | 0.863 | 0.979 |
-| hm | Rolling logistic, queen/drone split | 0.933 | 0.969 | 0.929 | 0.886 | 0.910 | 0.935 | 0.862 | 0.949 |
 | hm | SideRate (global) | 1.009 | 1.003 | 1.000 | 0.998 | 1.003 | 1.001 | 0.998 | 0.997 |
 | hm | Weng-Lin, one rating per player | 0.909 | 0.954 | 0.888 | 0.872 | 0.910 | 0.909 | 0.831 | 0.990 |
 | hm | Weng-Lin, production (fixed) | 0.899 | 0.946 | 0.885 | 0.847 | 0.901 | 0.884 | 0.837 | 0.961 |
 | hm | Weng-Lin, queen/drone split | 0.895 | 0.955 | 0.893 | 0.846 | 0.902 | 0.876 | 0.840 | 0.990 |
-| hm+tourn | Elo, one rating per player | 0.884 | 0.912 | 0.874 | 0.837 | 0.859 | 0.845 | 0.791 | 0.914 |
-| hm+tourn | Elo, queen/drone split | 0.881 | 0.916 | 0.880 | 0.816 | 0.851 | 0.847 | 0.782 | 0.902 |
-| hm+tourn | Rolling logistic, queen/drone split | 0.900 | 0.916 | 0.902 | 0.812 | 0.832 | 0.862 | 0.797 | 0.885 |
-| hm+tourn | SideRate (global) | 1.003 | 1.001 | 1.000 | 1.002 | 0.999 | 1.000 | 1.003 | 1.004 |
-| hm+tourn | Weng-Lin, one rating per player | 0.892 | 0.920 | 0.869 | 0.818 | 0.844 | 0.847 | 0.771 | 0.877 |
-| hm+tourn | Weng-Lin, production (fixed) | 0.867 | 0.924 | 0.878 | 0.799 | 0.839 | 0.837 | 0.774 | 0.901 |
-| hm+tourn | Weng-Lin, queen/drone split | 0.861 | 0.932 | 0.888 | 0.799 | 0.839 | 0.832 | 0.769 | 0.892 |
-| hm+tourn, no legacy | Elo, one rating per player | 0.879 | 0.935 | 0.879 | 0.830 | 0.863 | 0.851 | 0.800 | 0.922 |
-| hm+tourn, no legacy | Elo, queen/drone split | 0.884 | 0.931 | 0.887 | 0.809 | 0.851 | 0.846 | 0.787 | 0.911 |
-| hm+tourn, no legacy | Rolling logistic, queen/drone split | 0.894 | 0.933 | 0.909 | 0.800 | 0.831 | 0.865 | 0.796 | 0.887 |
-| hm+tourn, no legacy | SideRate (global) | 1.003 | 1.001 | 1.000 | 1.002 | 0.999 | 1.000 | 1.003 | 1.004 |
-| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.881 | 0.946 | 0.869 | 0.815 | 0.858 | 0.856 | 0.782 | 0.882 |
-| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.870 | 0.932 | 0.886 | 0.795 | 0.844 | 0.833 | 0.780 | 0.918 |
-| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.865 | 0.939 | 0.892 | 0.796 | 0.844 | 0.832 | 0.777 | 0.887 |
+| hm+tourn | Elo, one rating per player | 0.887 | 0.912 | 0.868 | 0.835 | 0.844 | 0.853 | 0.822 | 0.866 |
+| hm+tourn | Elo, queen/drone split | 0.879 | 0.904 | 0.861 | 0.824 | 0.839 | 0.843 | 0.794 | 0.878 |
+| hm+tourn | SideRate (global) | 1.000 | 1.000 | 1.000 | 1.001 | 0.999 | 1.000 | 1.002 | 1.002 |
+| hm+tourn | Weng-Lin, one rating per player | 0.880 | 0.915 | 0.862 | 0.833 | 0.845 | 0.851 | 0.778 | 0.876 |
+| hm+tourn | Weng-Lin, production (fixed) | 0.862 | 0.922 | 0.863 | 0.826 | 0.836 | 0.810 | 0.779 | 0.871 |
+| hm+tourn | Weng-Lin, queen/drone split | 0.866 | 0.902 | 0.862 | 0.824 | 0.843 | 0.836 | 0.784 | 0.869 |
+| hm+tourn, no legacy | Elo, one rating per player | 0.876 | 0.910 | 0.868 | 0.834 | 0.847 | 0.860 | 0.827 | 0.867 |
+| hm+tourn, no legacy | Elo, queen/drone split | 0.880 | 0.908 | 0.856 | 0.821 | 0.843 | 0.849 | 0.800 | 0.881 |
+| hm+tourn, no legacy | SideRate (global) | 1.000 | 1.000 | 1.000 | 1.001 | 0.999 | 1.000 | 1.002 | 1.002 |
+| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.880 | 0.904 | 0.863 | 0.831 | 0.852 | 0.857 | 0.779 | 0.881 |
+| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.865 | 0.919 | 0.864 | 0.822 | 0.843 | 0.810 | 0.786 | 0.880 |
+| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.869 | 0.905 | 0.860 | 0.822 | 0.847 | 0.830 | 0.791 | 0.875 |
+| hm+tourn, no partial | Elo, one rating per player | 0.884 | 0.912 | 0.874 | 0.837 | 0.859 | 0.845 | 0.791 | 0.914 |
+| hm+tourn, no partial | Elo, queen/drone split | 0.881 | 0.915 | 0.880 | 0.816 | 0.851 | 0.847 | 0.782 | 0.903 |
+| hm+tourn, no partial | SideRate (global) | 1.003 | 1.001 | 1.000 | 1.002 | 0.999 | 1.000 | 1.003 | 1.004 |
+| hm+tourn, no partial | Weng-Lin, one rating per player | 0.900 | 0.920 | 0.869 | 0.818 | 0.844 | 0.847 | 0.771 | 0.877 |
+| hm+tourn, no partial | Weng-Lin, production (fixed) | 0.867 | 0.924 | 0.878 | 0.799 | 0.840 | 0.837 | 0.774 | 0.900 |
+| hm+tourn, no partial | Weng-Lin, queen/drone split | 0.861 | 0.928 | 0.888 | 0.799 | 0.840 | 0.832 | 0.769 | 0.892 |
 | hm | *games* | 505 | 391 | 356 | 399 | 353 | 253 | 208 | 127 |
 | hm+tourn | *games* | 505 | 391 | 356 | 399 | 353 | 253 | 208 | 127 |
 | hm+tourn, no legacy | *games* | 505 | 391 | 356 | 399 | 353 | 253 | 208 | 127 |
+| hm+tourn, no partial | *games* | 505 | 391 | 356 | 399 | 353 | 253 | 208 | 127 |
 
 ### Inferred tournament games: log loss
 
 | Stream | Rater | 2023H1 | 2023H2 | 2024H1 | 2024H2 | 2025H1 | 2025H2 | 2026H1 | 2026H2 |
 |---|---|---|---|---|---|---|---|---|---|
-| hm+tourn | Elo, one rating per player | 0.850 | 0.904 | 0.836 | 0.874 | 0.859 | 0.870 | 0.816 | 0.864 |
-| hm+tourn | Elo, queen/drone split | 0.849 | 0.912 | 0.841 | 0.872 | 0.849 | 0.861 | 0.812 | 0.864 |
-| hm+tourn | Rolling logistic, queen/drone split | 0.856 | 0.922 | 0.837 | 0.877 | 0.852 | 0.860 | 0.822 | 0.858 |
-| hm+tourn | SideRate (global) | 1.005 | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 | 0.998 | 0.999 |
-| hm+tourn | Weng-Lin, one rating per player | 0.844 | 0.902 | 0.830 | 0.867 | 0.846 | 0.853 | 0.816 | 0.863 |
-| hm+tourn | Weng-Lin, production (fixed) | 0.828 | 0.898 | 0.831 | 0.871 | 0.846 | 0.856 | 0.806 | 0.853 |
-| hm+tourn | Weng-Lin, queen/drone split | 0.837 | 0.900 | 0.833 | 0.869 | 0.845 | 0.855 | 0.806 | 0.858 |
-| hm+tourn, no legacy | Elo, one rating per player | 0.872 | 0.911 | 0.845 | 0.877 | 0.869 | 0.872 | 0.819 | 0.865 |
-| hm+tourn, no legacy | Elo, queen/drone split | 0.876 | 0.908 | 0.849 | 0.878 | 0.858 | 0.866 | 0.813 | 0.863 |
-| hm+tourn, no legacy | Rolling logistic, queen/drone split | 0.899 | 0.923 | 0.833 | 0.877 | 0.857 | 0.863 | 0.812 | 0.856 |
-| hm+tourn, no legacy | SideRate (global) | 1.005 | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 | 0.998 | 0.999 |
-| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.868 | 0.913 | 0.837 | 0.871 | 0.855 | 0.862 | 0.817 | 0.864 |
-| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.862 | 0.900 | 0.832 | 0.870 | 0.850 | 0.857 | 0.804 | 0.848 |
-| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.861 | 0.902 | 0.837 | 0.872 | 0.850 | 0.854 | 0.802 | 0.861 |
+| hm+tourn | Elo, one rating per player | 0.870 | 0.887 | 0.827 | 0.872 | 0.845 | 0.871 | 0.808 | 0.863 |
+| hm+tourn | Elo, queen/drone split | 0.872 | 0.899 | 0.825 | 0.869 | 0.837 | 0.860 | 0.803 | 0.853 |
+| hm+tourn | SideRate (global) | 1.001 | 1.000 | 1.000 | 0.999 | 1.000 | 0.999 | 0.999 | 0.999 |
+| hm+tourn | Weng-Lin, one rating per player | 0.856 | 0.899 | 0.826 | 0.864 | 0.832 | 0.856 | 0.806 | 0.845 |
+| hm+tourn | Weng-Lin, production (fixed) | 0.851 | 0.897 | 0.818 | 0.866 | 0.819 | 0.849 | 0.796 | 0.843 |
+| hm+tourn | Weng-Lin, queen/drone split | 0.867 | 0.891 | 0.830 | 0.867 | 0.828 | 0.852 | 0.801 | 0.843 |
+| hm+tourn, no legacy | Elo, one rating per player | 0.880 | 0.893 | 0.831 | 0.873 | 0.851 | 0.874 | 0.811 | 0.864 |
+| hm+tourn, no legacy | Elo, queen/drone split | 0.883 | 0.895 | 0.829 | 0.872 | 0.846 | 0.862 | 0.805 | 0.853 |
+| hm+tourn, no legacy | SideRate (global) | 1.001 | 1.000 | 1.000 | 0.999 | 1.000 | 0.999 | 0.999 | 0.999 |
+| hm+tourn, no legacy | Weng-Lin, one rating per player | 0.883 | 0.893 | 0.832 | 0.866 | 0.840 | 0.857 | 0.805 | 0.847 |
+| hm+tourn, no legacy | Weng-Lin, production (fixed) | 0.876 | 0.895 | 0.821 | 0.867 | 0.822 | 0.849 | 0.793 | 0.843 |
+| hm+tourn, no legacy | Weng-Lin, queen/drone split | 0.878 | 0.887 | 0.825 | 0.870 | 0.835 | 0.850 | 0.801 | 0.844 |
+| hm+tourn, no partial | Elo, one rating per player | 0.850 | 0.904 | 0.837 | 0.874 | 0.859 | 0.870 | 0.816 | 0.864 |
+| hm+tourn, no partial | Elo, queen/drone split | 0.849 | 0.912 | 0.841 | 0.872 | 0.849 | 0.861 | 0.812 | 0.864 |
+| hm+tourn, no partial | SideRate (global) | 1.005 | 1.000 | 1.000 | 1.000 | 1.000 | 0.999 | 0.998 | 0.999 |
+| hm+tourn, no partial | Weng-Lin, one rating per player | 0.841 | 0.902 | 0.830 | 0.867 | 0.846 | 0.853 | 0.816 | 0.863 |
+| hm+tourn, no partial | Weng-Lin, production (fixed) | 0.830 | 0.898 | 0.832 | 0.871 | 0.846 | 0.856 | 0.806 | 0.853 |
+| hm+tourn, no partial | Weng-Lin, queen/drone split | 0.837 | 0.904 | 0.834 | 0.869 | 0.845 | 0.855 | 0.806 | 0.858 |
 | hm+tourn | *games* | 734 | 1303 | 1780 | 2726 | 2287 | 2279 | 1412 | 1891 |
 | hm+tourn, no legacy | *games* | 734 | 1303 | 1780 | 2726 | 2287 | 2279 | 1412 | 1891 |
+| hm+tourn, no partial | *games* | 734 | 1303 | 1780 | 2726 | 2287 | 2279 | 1412 | 1891 |
 
