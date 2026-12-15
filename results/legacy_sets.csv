@@ -2,23 +2,23 @@ code,bracket,team1,team2,w1,w2,date,tournament,ids1,ids2
 GDC1,KO,Queenie Queen and the Berry Bunch (SF),Golden Empire Phoenix (Mix),0,3,2016-03-19,KQ at GDC 2016,,  3274 131
 GDC1,KO,Beez Nuts (SF),Frankenteam (Mixed),0,3,2016-03-19,KQ at GDC 2016,  72 69 ,1044 
 GDC1,KO,SPORTS (CHI),OPS (Founders),3,0,2016-03-19,KQ at GDC 2016,   590,221  
-GDC1,KO,Beech Don't Kill My Hive (SF),PDX Hype Machine (PDX),2,3,2016-03-19,KQ at GDC 2016,446    ,  315 
+GDC1,KO,Beech Don't Kill My Hive (SF),PDX Hype Machine (PDX),2,3,2016-03-19,KQ at GDC 2016,446    , 387 315 
 GDC1,KO,SORRY (PDX),Mo Honey Mo Problems (SF),3,0,2016-03-19,KQ at GDC 2016, 1198 437  , 81
 GDC1,KO,Wild Thornberries (NYC),Golden Empire Phoenix (Mix),3,0,2016-03-19,KQ at GDC 2016,553 248,  3274 131
 GDC1,KO,SPORTS (CHI),The Bee Team (SF),3,1,2016-03-19,KQ at GDC 2016,   590, 61 1170
 GDC1,KO,Buzzkills (SF),Panic at the Frisco (PDX),0,3,2016-03-19,KQ at GDC 2016,  , 707 137  163
-GDC1,KO,Wild Thornberries (NYC),PDX Hype Machine (PDX),3,1,2016-03-19,KQ at GDC 2016,553 248,  315 
+GDC1,KO,Wild Thornberries (NYC),PDX Hype Machine (PDX),3,1,2016-03-19,KQ at GDC 2016,553 248, 387 315 
 GDC1,KO,Beech Don't Kill My Hive (SF),Golden Empire Phoenix (Mix),3,0,2016-03-19,KQ at GDC 2016,446    ,  3274 131
 GDC1,KO,SORRY (PDX),Frankenteam (Mixed),3,1,2016-03-19,KQ at GDC 2016, 1198 437  ,1044 
 GDC1,KO,Mo Honey Mo Problems (SF),Beez Nuts (SF),0,3,2016-03-19,KQ at GDC 2016, 81,  72 69 
 GDC1,KO,OPS (Founders),Queenie Queen and the Berry Bunch (SF),3,0,2016-03-19,KQ at GDC 2016,221  ,
 GDC1,KO,SORRY (PDX),SPORTS (CHI),3,1,2016-03-19,KQ at GDC 2016, 1198 437  ,   590
 GDC1,KO,Frankenteam (Mixed),Beech Don't Kill My Hive (SF),2,3,2016-03-19,KQ at GDC 2016,1044 ,446    
-GDC1,KO,PDX Hype Machine (PDX),Beez Nuts (SF),3,0,2016-03-19,KQ at GDC 2016,  315 ,  72 69 
+GDC1,KO,PDX Hype Machine (PDX),Beez Nuts (SF),3,0,2016-03-19,KQ at GDC 2016, 387 315 ,  72 69 
 GDC1,KO,Wild Thornberries (NYC),Panic at the Frisco (PDX),0,3,2016-03-19,KQ at GDC 2016,553 248, 707 137  163
 GDC1,KO,Buzzkills (SF),OPS (Founders),3,0,2016-03-19,KQ at GDC 2016,  ,221  
 GDC1,KO,The Bee Team (SF),Beech Don't Kill My Hive (SF),0,3,2016-03-19,KQ at GDC 2016, 61 1170,446    
-GDC1,KO,Buzzkills (SF),PDX Hype Machine (PDX),3,2,2016-03-19,KQ at GDC 2016,  ,  315 
+GDC1,KO,Buzzkills (SF),PDX Hype Machine (PDX),3,2,2016-03-19,KQ at GDC 2016,  , 387 315 
 GDC1,KO,SPORTS (CHI),Buzzkills (SF),3,1,2016-03-19,KQ at GDC 2016,   590,  
 GDC1,KO,SORRY (PDX),Panic at the Frisco (PDX),3,1,2016-03-19,KQ at GDC 2016, 1198 437  , 707 137  163
 GDC1,KO,Wild Thornberries (NYC),Beech Don't Kill My Hive (SF),3,0,2016-03-19,KQ at GDC 2016,553 248,446    
@@ -76,18 +76,18 @@ BB1,Group1,Day,Cobra Kawaii,2,0,2016-11-04,Bumblebash 1,  563  ,446
 BB1,Group1,NY Sticks,Berry Berry Sneaky,2,0,2016-11-04,Bumblebash 1,97 1026  617 ,    
 BB1,Group1,The Fascist and the Führerious,Logan United,2,0,2016-11-04,Bumblebash 1, 692   225,593    
 BB1,Group2,Southern Discomfort,Rad Hawks,2,0,2016-11-04,Bumblebash 1,253    ,201    
-BB1,Group2,Stinger Scouts,Blood Honey,1,2,2016-11-04,Bumblebash 1,156    ,    
+BB1,Group2,Stinger Scouts,Blood Honey,1,2,2016-11-04,Bumblebash 1,156 387   ,    
 BB1,Group2,Blood Honey,Full Snail University,1,2,2016-11-04,Bumblebash 1,    ,   248 
-BB1,Group2,Stinger Scouts,Southern Discomfort,2,0,2016-11-04,Bumblebash 1,156    ,253    
+BB1,Group2,Stinger Scouts,Southern Discomfort,2,0,2016-11-04,Bumblebash 1,156 387   ,253    
 BB1,Group2,Hot Dogs,Rad Hawks,2,0,2016-11-04,Bumblebash 1, 590  1075 1112,201    
 BB1,Group2,Full Snail University,Southern Discomfort,2,0,2016-11-04,Bumblebash 1,   248 ,253    
 BB1,Group2,Blood Honey,Hot Dogs,0,2,2016-11-04,Bumblebash 1,    , 590  1075 1112
-BB1,Group2,Stinger Scouts,Rad Hawks,2,0,2016-11-04,Bumblebash 1,156    ,201    
-BB1,Group2,Hot Dogs,Stinger Scouts,2,1,2016-11-04,Bumblebash 1, 590  1075 1112,156    
+BB1,Group2,Stinger Scouts,Rad Hawks,2,0,2016-11-04,Bumblebash 1,156 387   ,201    
+BB1,Group2,Hot Dogs,Stinger Scouts,2,1,2016-11-04,Bumblebash 1, 590  1075 1112,156 387   
 BB1,Group2,Blood Honey,Southern Discomfort,1,2,2016-11-04,Bumblebash 1,    ,253    
 BB1,Group2,Rad Hawks,Full Snail University,0,2,2016-11-04,Bumblebash 1,201    ,   248 
 BB1,Group2,Southern Discomfort,Hot Dogs,0,2,2016-11-04,Bumblebash 1,253    , 590  1075 1112
-BB1,Group2,Full Snail University,Stinger Scouts,2,0,2016-11-04,Bumblebash 1,   248 ,156    
+BB1,Group2,Full Snail University,Stinger Scouts,2,0,2016-11-04,Bumblebash 1,   248 ,156 387   
 BB1,Group2,Hot Dogs,Full Snail University,2,0,2016-11-04,Bumblebash 1, 590  1075 1112,   248 
 BB1,Group2,Blood Honey,Rad Hawks,2,0,2016-11-04,Bumblebash 1,    ,201    
 BB1,Group4,Team Werk,HBIC,2,0,2016-11-04,Bumblebash 1,553   254 ,250  1047  263
@@ -128,35 +128,35 @@ BB1,Group3,Berry Springer,Bee Bear Banditos,2,0,2016-11-04,Bumblebash 1,1979 690
 BB1,Group3,Oh Beehave!,Berry Home Companions,0,2,2016-11-04,Bumblebash 1,131   3274 ,138 390  570 
 BB1,Group5,"Warriors, Come Out and Play",On the Fly,2,0,2016-11-05,Bumblebash 1, 482   ,    
 BB1,Group5,Golden Hate Warriors,Bumblebasstronauts,2,0,2016-11-05,Bumblebash 1, 61 73 1170 ,3  23  
-BB1,Group5,John Beena,Beediocre,0,2,2016-11-05,Bumblebash 1,1515 1220   2843,    
+BB1,Group5,John Beena,Beediocre,0,2,2016-11-05,Bumblebash 1, 1220   2843,    
 BB1,Group5,On the Fly,Beerlung,0,2,2016-11-05,Bumblebash 1,    ,1044   608 1083
 BB1,Group5,Beediocre,"Warriors, Come Out and Play",0,2,2016-11-05,Bumblebash 1,    , 482   
-BB1,Group5,John Beena,Golden Hate Warriors,0,2,2016-11-05,Bumblebash 1,1515 1220   2843, 61 73 1170 
+BB1,Group5,John Beena,Golden Hate Warriors,0,2,2016-11-05,Bumblebash 1, 1220   2843, 61 73 1170 
 BB1,Group5,Beerlung,Bumblebasstronauts,2,0,2016-11-05,Bumblebash 1,1044   608 1083,3  23  
 BB1,Group5,On the Fly,Beediocre,1,2,2016-11-05,Bumblebash 1,    ,    
 BB1,Group5,"Warriors, Come Out and Play",Golden Hate Warriors,0,2,2016-11-05,Bumblebash 1, 482   , 61 73 1170 
 BB1,Group5,Beediocre,Beerlung,0,2,2016-11-05,Bumblebash 1,    ,1044   608 1083
-BB1,Group5,John Beena,Bumblebasstronauts,0,2,2016-11-05,Bumblebash 1,1515 1220   2843,3  23  
+BB1,Group5,John Beena,Bumblebasstronauts,0,2,2016-11-05,Bumblebash 1, 1220   2843,3  23  
 BB1,Group5,Golden Hate Warriors,On the Fly,2,0,2016-11-05,Bumblebash 1, 61 73 1170 ,    
-BB1,Group5,Beerlung,John Beena,2,0,2016-11-05,Bumblebash 1,1044   608 1083,1515 1220   2843
+BB1,Group5,Beerlung,John Beena,2,0,2016-11-05,Bumblebash 1,1044   608 1083, 1220   2843
 BB1,Group5,Beediocre,Golden Hate Warriors,1,2,2016-11-05,Bumblebash 1,    , 61 73 1170 
 BB1,Group5,Bumblebasstronauts,"Warriors, Come Out and Play",0,2,2016-11-05,Bumblebash 1,3  23  , 482   
 BB1,Group5,Golden Hate Warriors,Beerlung,0,2,2016-11-05,Bumblebash 1, 61 73 1170 ,1044   608 1083
-BB1,Group5,"Warriors, Come Out and Play",John Beena,2,0,2016-11-05,Bumblebash 1, 482   ,1515 1220   2843
+BB1,Group5,"Warriors, Come Out and Play",John Beena,2,0,2016-11-05,Bumblebash 1, 482   , 1220   2843
 BB1,Group5,On the Fly,Bumblebasstronauts,0,2,2016-11-05,Bumblebash 1,    ,3  23  
 BB1,Group5,Beerlung,"Warriors, Come Out and Play",2,1,2016-11-05,Bumblebash 1,1044   608 1083, 482   
-BB1,Group5,John Beena,On the Fly,2,0,2016-11-05,Bumblebash 1,1515 1220   2843,    
+BB1,Group5,John Beena,On the Fly,2,0,2016-11-05,Bumblebash 1, 1220   2843,    
 BB1,Group5,Beediocre,Bumblebasstronauts,2,0,2016-11-05,Bumblebash 1,    ,3  23  
 BB1,WC,Bee Bear Banditos,Berry Berry Sneaky,3,2,2016-11-05,Bumblebash 1,,    
 BB1,WC,Bumblebasstronauts,Oh Beehave!,3,0,2016-11-05,Bumblebash 1,3  23  ,131   3274 
-BB1,WC,Stinger Scouts,Rad Hawks,3,0,2016-11-05,Bumblebash 1,156    ,201    
-BB1,WC,Southern Discomfort,John Beena,3,0,2016-11-05,Bumblebash 1,253    ,1515 1220   2843
+BB1,WC,Stinger Scouts,Rad Hawks,3,0,2016-11-05,Bumblebash 1,156 387   ,201    
+BB1,WC,Southern Discomfort,John Beena,3,0,2016-11-05,Bumblebash 1,253    , 1220   2843
 BB1,WC,Berry Home Companions,Logan United,0,3,2016-11-05,Bumblebash 1,138 390  570 ,593    
 BB1,WC,Berry Springer,HBIC,3,0,2016-11-05,Bumblebash 1,1979 690   ,250  1047  263
 BB1,WC,The Fascist and the Führerious,Bay Bees,3,1,2016-11-05,Bumblebash 1, 692   225, 69   
 BB1,WC,PNWXSW,Bumblebasstronauts,3,0,2016-11-05,Bumblebash 1,707   137 315,3  23  
 BB1,WC,Beediocre,Bee Bear Banditos,3,0,2016-11-05,Bumblebash 1,    ,
-BB1,WC,Stinger Scouts,Southern Discomfort,2,3,2016-11-05,Bumblebash 1,156    ,253    
+BB1,WC,Stinger Scouts,Southern Discomfort,2,3,2016-11-05,Bumblebash 1,156 387   ,253    
 BB1,WC,Beediocre,Logan United,3,1,2016-11-05,Bumblebash 1,    ,593    
 BB1,WC,Berry Springer,The Fascist and the Führerious,0,3,2016-11-05,Bumblebash 1,1979 690   , 692   225
 BB1,WC,PNWXSW,Southern Discomfort,3,1,2016-11-05,Bumblebash 1,707   137 315,253    
@@ -194,21 +194,21 @@ BB1,KO,Team Werk,Hot Dogs,3,1,2016-11-06,Bumblebash 1,553   254 , 590  1075 1112
 BB1,KO,Excuses,Team Werk,1,4,2016-11-06,Bumblebash 1, 437 1198  ,553   254 
 BB1,KO,Team Werk,Excuses,4,1,2016-11-06,Bumblebash 1,553   254 , 437 1198  
 GDC2,KO,#SorryNotSorry,T W O . F I V E  S C E N E,2,3,2017-03-05,KQ at GDC 2017,131 3274 72  ,1044   1104 69
-GDC2,KO,Whiskey Stick,Unbumblebearable,0,3,2017-03-05,KQ at GDC 2017,707   315 1515,156 1112 243  
-GDC2,KO,Booty Town 69,Welcome to Stingapore,3,2,2017-03-05,KQ at GDC 2017, 163 2843  3244,   
+GDC2,KO,Whiskey Stick,Unbumblebearable,0,3,2017-03-05,KQ at GDC 2017,707   315 ,156 1112 243  
+GDC2,KO,Booty Town 69,Welcome to Stingapore,3,2,2017-03-05,KQ at GDC 2017,387 163 2843  3244,   
 GDC2,KO,Candy House,Beenix Rising,3,0,2017-03-05,KQ at GDC 2017,    692,3 19   
 GDC2,KO,Same,T W O . F I V E  S C E N E,3,0,2017-03-05,KQ at GDC 2017, 1198 137  437,1044   1104 69
 GDC2,KO,Cloud 9 Gaming,Unbumblebearable,1,3,2017-03-05,KQ at GDC 2017,446 61 73  ,156 1112 243  
-GDC2,KO,Olive Juice Guys,Booty Town 69,3,1,2017-03-05,KQ at GDC 2017, 1170   , 163 2843  3244
+GDC2,KO,Olive Juice Guys,Booty Town 69,3,1,2017-03-05,KQ at GDC 2017, 1170   ,387 163 2843  3244
 GDC2,KO,Full Snail University,Candy House,0,3,2017-03-05,KQ at GDC 2017, 248   1083,    692
 GDC2,KO,T W O . F I V E  S C E N E,Beenix Rising,2,3,2017-03-05,KQ at GDC 2017,1044   1104 69,3 19   
 GDC2,KO,Same,Unbumblebearable,3,2,2017-03-05,KQ at GDC 2017, 1198 137  437,156 1112 243  
 GDC2,KO,Cloud 9 Gaming,Welcome to Stingapore,3,0,2017-03-05,KQ at GDC 2017,446 61 73  ,   
-GDC2,KO,Booty Town 69,Whiskey Stick,3,0,2017-03-05,KQ at GDC 2017, 163 2843  3244,707   315 1515
+GDC2,KO,Booty Town 69,Whiskey Stick,3,0,2017-03-05,KQ at GDC 2017,387 163 2843  3244,707   315 
 GDC2,KO,Olive Juice Guys,Candy House,3,1,2017-03-05,KQ at GDC 2017, 1170   ,    692
 GDC2,KO,Full Snail University,#SorryNotSorry,3,0,2017-03-05,KQ at GDC 2017, 248   1083,131 3274 72  
 GDC2,KO,Cloud 9 Gaming,Beenix Rising,3,1,2017-03-05,KQ at GDC 2017,446 61 73  ,3 19   
-GDC2,KO,Full Snail University,Booty Town 69,3,0,2017-03-05,KQ at GDC 2017, 248   1083, 163 2843  3244
+GDC2,KO,Full Snail University,Booty Town 69,3,0,2017-03-05,KQ at GDC 2017, 248   1083,387 163 2843  3244
 GDC2,KO,Unbumblebearable,Full Snail University,3,2,2017-03-05,KQ at GDC 2017,156 1112 243  , 248   1083
 GDC2,KO,Same,Olive Juice Guys,3,0,2017-03-05,KQ at GDC 2017, 1198 137  437, 1170   
 GDC2,KO,Candy House,Cloud 9 Gaming,1,3,2017-03-05,KQ at GDC 2017,    692,446 61 73  
@@ -253,11 +253,11 @@ KQXX,Groupa,Blood HoNYC,Spicy Flies,3,0,2017-06-24,KQ20,    ,  200 261
 KQXX,Groupa,#Blessed,Salt 💯,0,3,2017-06-24,KQ20,446  61  1170,    
 KQXX,Groupa,Spicy Flies,#Blessed,0,3,2017-06-24,KQ20,  200 261 ,446  61  1170
 KQXX,Groupa,Blood HoNYC,Salt 💯,1,2,2017-06-24,KQ20,    ,    
-KQXX,Groupb,Aight,"Oh, You Betcha!",2,1,2017-06-24,KQ20, 437  1515 1050,157 2688 158 2561 
+KQXX,Groupb,Aight,"Oh, You Betcha!",2,1,2017-06-24,KQ20, 437   1050,157 2688 158 2561 
 KQXX,Groupb,Hive of the Mantis,Z,0,3,2017-06-24,KQ20,    ,1075     1666
-KQXX,Groupb,Z,Aight,1,2,2017-06-24,KQ20,1075     1666, 437  1515 1050
+KQXX,Groupb,Z,Aight,1,2,2017-06-24,KQ20,1075     1666, 437   1050
 KQXX,Groupb,Hive of the Mantis,"Oh, You Betcha!",0,3,2017-06-24,KQ20,    ,157 2688 158 2561 
-KQXX,Groupb,Aight,Hive of the Mantis,3,0,2017-06-24,KQ20, 437  1515 1050,    
+KQXX,Groupb,Aight,Hive of the Mantis,3,0,2017-06-24,KQ20, 437   1050,    
 KQXX,Groupb,Z,"Oh, You Betcha!",1,2,2017-06-24,KQ20,1075     1666,157 2688 158 2561 
 KQXX,Groupc,BDSM,Mile Hive Club,3,0,2017-06-24,KQ20, 95 1105 10 19,    
 KQXX,Groupc,"Oh, Hive Mark!",CREEPS,0,3,2017-06-24,KQ20,  23  3, 590  563 1112
@@ -316,7 +316,7 @@ KQXX,KO,Blood HoNYC,#Blessed,3,0,2017-06-25,KQ20,    ,446  61  1170
 KQXX,KO,"Oh, You Betcha!",Superteam: Return of the Private Cab,2,3,2017-06-25,KQ20,157 2688 158 2561 ,    
 KQXX,KO,Brood My Hole,FSU,1,3,2017-06-25,KQ20,692 1198   131, 248   
 KQXX,KO,Ding Dong Football,BDSM,3,1,2017-06-25,KQ20, 534   , 95 1105 10 19
-KQXX,KO,Aight,Malört & Savior,3,0,2017-06-25,KQ20, 437  1515 1050,253    1709
+KQXX,KO,Aight,Malört & Savior,3,0,2017-06-25,KQ20, 437   1050,253    1709
 KQXX,KO,Come Bump Us,Pigeon Rats,0,3,2017-06-25,KQ20,1979 690   ,97  1083 617 608
 KQXX,KO,"Tryhards, Transplants and Trolls","That's My Hive, I Don't Know You!",3,0,2017-06-25,KQ20,553  254  82,250  1047 263 
 KQXX,KO,Salt 💯,Buzzkill,1,3,2017-06-25,KQ20,    ,1040 482   
@@ -328,7 +328,7 @@ KQXX,KO,Malört & Savior,Gray Duck,0,3,2017-06-25,KQ20,253    1709,138 390
 KQXX,KO,Come Bump Us,Bodied By Jake,3,0,2017-06-25,KQ20,1979 690   ,    
 KQXX,KO,"Tryhards, Transplants and Trolls",FSU,3,1,2017-06-25,KQ20,553  254  82, 248   
 KQXX,KO,Buzzkill,Ding Dong Football,0,3,2017-06-25,KQ20,1040 482   , 534   
-KQXX,KO,CREEPS,Aight,0,3,2017-06-25,KQ20, 590  563 1112, 437  1515 1050
+KQXX,KO,CREEPS,Aight,0,3,2017-06-25,KQ20, 590  563 1112, 437   1050
 KQXX,KO,Extra Pesto,Pigeon Rats,1,3,2017-06-25,KQ20,591    ,97  1083 617 608
 KQXX,KO,"That's My Hive, I Don't Know You!",Brood My Hole,1,3,2017-06-25,KQ20,250  1047 263 ,692 1198   131
 KQXX,KO,Salt 💯,BDSM,3,0,2017-06-25,KQ20,    , 95 1105 10 19
@@ -338,27 +338,27 @@ KQXX,KO,FSU,Gray Duck,3,1,2017-06-25,KQ20, 248   ,138 390
 KQXX,KO,"Tryhards, Transplants and Trolls",Ding Dong Football,3,0,2017-06-25,KQ20,553  254  82, 534   
 KQXX,KO,Buzzkill,Come Bump Us,1,3,2017-06-25,KQ20,1040 482   ,1979 690   
 KQXX,KO,CREEPS,Brood My Hole,3,1,2017-06-25,KQ20, 590  563 1112,692 1198   131
-KQXX,KO,Aight,Pigeon Rats,3,2,2017-06-25,KQ20, 437  1515 1050,97  1083 617 608
+KQXX,KO,Aight,Pigeon Rats,3,2,2017-06-25,KQ20, 437   1050,97  1083 617 608
 KQXX,KO,Extra Pesto,Salt 💯,1,3,2017-06-25,KQ20,591    ,    
 KQXX,KO,Come Bump Us,FSU,3,1,2017-06-25,KQ20,1979 690   , 248   
 KQXX,KO,Salt 💯,CREEPS,1,3,2017-06-25,KQ20,    , 590  563 1112
 KQXX,KO,Ding Dong Football,CREEPS,0,3,2017-06-25,KQ20, 534   , 590  563 1112
-KQXX,KO,"Tryhards, Transplants and Trolls",Aight,3,0,2017-06-25,KQ20,553  254  82, 437  1515 1050
+KQXX,KO,"Tryhards, Transplants and Trolls",Aight,3,0,2017-06-25,KQ20,553  254  82, 437   1050
 KQXX,KO,Pigeon Rats,Come Bump Us,3,2,2017-06-25,KQ20,97  1083 617 608,1979 690   
 KQXX,KO,Pigeon Rats,CREEPS,0,3,2017-06-25,KQ20,97  1083 617 608, 590  563 1112
-KQXX,KO,Aight,CREEPS,1,3,2017-06-25,KQ20, 437  1515 1050, 590  563 1112
+KQXX,KO,Aight,CREEPS,1,3,2017-06-25,KQ20, 437   1050, 590  563 1112
 KQXX,KO,"Tryhards, Transplants and Trolls",CREEPS,4,2,2017-06-26,KQ20,553  254  82, 590  563 1112
 Camp17,KO,Nother Scorcher,Hentai Coordination,0,3,2017-08-14,Camp KQ 2017,138    ,1075 156 243  
 Camp17,KO,R. Kelly's Pool Party,Salute Your Shorts,3,2,2017-08-14,Camp KQ 2017,482  1040  ,3 593   
-Camp17,KO,Asterisk,JNCO Biloba,3,2,2017-08-14,Camp KQ 2017,   275 ,437 1515 1198  
-Camp17,KO,Bee in Tents,Daddy Scott's Cabin 13,3,0,2017-08-14,Camp KQ 2017,608 553 548 10 ,    
+Camp17,KO,Asterisk,JNCO Biloba,3,2,2017-08-14,Camp KQ 2017,   275 ,437  1198  
+Camp17,KO,Bee in Tents,Daddy Scott's Cabin 13,3,0,2017-08-14,Camp KQ 2017,608 553 548 10 ,387    
 Camp17,KO,I Thought It Was Tasteful,Hentai Coordination,2,3,2017-08-14,Camp KQ 2017,    263,1075 156 243  
 Camp17,KO,We Did It! Hooray!,R. Kelly's Pool Party,3,1,2017-08-14,Camp KQ 2017,    ,482  1040  
 Camp17,KO,Ben Centerfolds Five,Asterisk,1,3,2017-08-14,Camp KQ 2017, 137  707 315,   275 
 Camp17,KO,#xXxDingersOutxXx,Bee in Tents,3,2,2017-08-14,Camp KQ 2017, 590  1050 1112,608 553 548 10 
-Camp17,KO,I Thought It Was Tasteful,Daddy Scott's Cabin 13,3,0,2017-08-14,Camp KQ 2017,    263,    
+Camp17,KO,I Thought It Was Tasteful,Daddy Scott's Cabin 13,3,0,2017-08-14,Camp KQ 2017,    263,387    
 Camp17,KO,Hentai Coordination,We Did It! Hooray!,1,3,2017-08-14,Camp KQ 2017,1075 156 243  ,    
-Camp17,KO,R. Kelly's Pool Party,JNCO Biloba,3,1,2017-08-14,Camp KQ 2017,482  1040  ,437 1515 1198  
+Camp17,KO,R. Kelly's Pool Party,JNCO Biloba,3,1,2017-08-14,Camp KQ 2017,482  1040  ,437  1198  
 Camp17,KO,Ben Centerfolds Five,Salute Your Shorts,3,1,2017-08-14,Camp KQ 2017, 137  707 315,3 593   
 Camp17,KO,Asterisk,#xXxDingersOutxXx,1,3,2017-08-14,Camp KQ 2017,   275 , 590  1050 1112
 Camp17,KO,Bee in Tents,Nother Scorcher,3,1,2017-08-14,Camp KQ 2017,608 553 548 10 ,138    
@@ -433,22 +433,22 @@ BB2,Group4,Gray Duck,The Rent is Too Damn Hive,2,1,2017-10-06,Bumblebash 2,390  
 BB2,Group4,Grolss,Make It Even,3,0,2017-10-06,Bumblebash 2, 1198  137 ,1395    
 BB2,Group4,The Rent is Too Damn Hive,Grolss,0,3,2017-10-06,Bumblebash 2,1105   95 , 1198  137 
 BB2,Group4,Hot Buzz,Gray Duck,0,3,2017-10-06,Bumblebash 2, 1170   ,390  138  
-BB2,Group4,4 Queens 1 Peen,"10,000 Scrapes",3,0,2017-10-06,Bumblebash 2,  1515  ,    
-BB2,Group4,Gray Duck,4 Queens 1 Peen,3,0,2017-10-06,Bumblebash 2,390  138  ,  1515  
+BB2,Group4,4 Queens 1 Peen,"10,000 Scrapes",3,0,2017-10-06,Bumblebash 2,    ,    
+BB2,Group4,Gray Duck,4 Queens 1 Peen,3,0,2017-10-06,Bumblebash 2,390  138  ,    
 BB2,Group4,Grolss,Hot Buzz,3,0,2017-10-06,Bumblebash 2, 1198  137 , 1170   
 BB2,Group4,Make It Even,The Rent is Too Damn Hive,0,3,2017-10-06,Bumblebash 2,1395    ,1105   95 
 BB2,Group4,Hot Buzz,Make It Even,1,2,2017-10-06,Bumblebash 2, 1170   ,1395    
-BB2,Group4,4 Queens 1 Peen,Grolss,0,3,2017-10-06,Bumblebash 2,  1515  , 1198  137 
+BB2,Group4,4 Queens 1 Peen,Grolss,0,3,2017-10-06,Bumblebash 2,    , 1198  137 
 BB2,Group4,"10,000 Scrapes",Gray Duck,0,3,2017-10-06,Bumblebash 2,    ,390  138  
 BB2,Group4,Grolss,"10,000 Scrapes",3,0,2017-10-06,Bumblebash 2, 1198  137 ,    
-BB2,Group4,Make It Even,4 Queens 1 Peen,2,1,2017-10-06,Bumblebash 2,1395    ,  1515  
+BB2,Group4,Make It Even,4 Queens 1 Peen,2,1,2017-10-06,Bumblebash 2,1395    ,    
 BB2,Group4,The Rent is Too Damn Hive,Hot Buzz,3,0,2017-10-06,Bumblebash 2,1105   95 , 1170   
-BB2,Group4,4 Queens 1 Peen,The Rent is Too Damn Hive,0,3,2017-10-06,Bumblebash 2,  1515  ,1105   95 
+BB2,Group4,4 Queens 1 Peen,The Rent is Too Damn Hive,0,3,2017-10-06,Bumblebash 2,    ,1105   95 
 BB2,Group4,"10,000 Scrapes",Make It Even,0,3,2017-10-06,Bumblebash 2,    ,1395    
 BB2,Group4,Gray Duck,Grolss,1,2,2017-10-06,Bumblebash 2,390  138  , 1198  137 
 BB2,Group4,Make It Even,Gray Duck,0,3,2017-10-06,Bumblebash 2,1395    ,390  138  
 BB2,Group4,The Rent is Too Damn Hive,"10,000 Scrapes",3,0,2017-10-06,Bumblebash 2,1105   95 ,    
-BB2,Group4,Hot Buzz,4 Queens 1 Peen,1,2,2017-10-06,Bumblebash 2, 1170   ,  1515  
+BB2,Group4,Hot Buzz,4 Queens 1 Peen,1,2,2017-10-06,Bumblebash 2, 1170   ,    
 BB2,Group3,My Wife,Comfbee Cozbee,3,0,2017-10-07,Bumblebash 2, 1077  534 591,    
 BB2,Group3,Constingliere,Minnesota Mean,0,3,2017-10-07,Bumblebash 2,    ,    
 BB2,Group3,Don't Assume My Objective,Millenials are Killing Queens,0,3,2017-10-07,Bumblebash 2, 19   ,253   692 
@@ -485,20 +485,20 @@ BB2,Group6,Car Crash Baptism,Come Bump Us,0,3,2017-10-06,Bumblebash 2,    ,1979
 BB2,Group6,Mmm... Check Please,Car Crash Baptism,3,0,2017-10-06,Bumblebash 2,    ,    
 BB2,Group6,Sam'd It,Blood Honey,3,0,2017-10-06,Bumblebash 2,82 10 247  691,    
 BB2,Group6,"Speed Kills, Don'tcha Know?",BeeSEAks Box,1,2,2017-10-06,Bumblebash 2,    ,  246  
-BB2,Group8,Winging It,#SetAbsFree,1,2,2017-10-07,Bumblebash 2, 163 548 275 ,446 1104 69  
+BB2,Group8,Winging It,#SetAbsFree,1,2,2017-10-07,Bumblebash 2,387 163 548 275 ,446 1104 69  
 BB2,Group8,#Toxic,Spyglass,0,3,2017-10-07,Bumblebash 2,93 160 576  147, 590 563  593
 BB2,Group8,Bee Kind Rewind,"Objective, Your Honor",3,0,2017-10-07,Bumblebash 2,1709  3045  ,    
 BB2,Group8,Spyglass,Bee Kind Rewind,2,1,2017-10-07,Bumblebash 2, 590 563  593,1709  3045  
-BB2,Group8,"Objective, Your Honor",Winging It,0,3,2017-10-07,Bumblebash 2,    , 163 548 275 
+BB2,Group8,"Objective, Your Honor",Winging It,0,3,2017-10-07,Bumblebash 2,    ,387 163 548 275 
 BB2,Group8,#SetAbsFree,#Toxic,3,0,2017-10-07,Bumblebash 2,446 1104 69  ,93 160 576  147
 BB2,Group8,"Objective, Your Honor",Spyglass,0,3,2017-10-07,Bumblebash 2,    , 590 563  593
 BB2,Group8,Bee Kind Rewind,#SetAbsFree,1,2,2017-10-07,Bumblebash 2,1709  3045  ,446 1104 69  
-BB2,Group8,Winging It,#Toxic,3,0,2017-10-07,Bumblebash 2, 163 548 275 ,93 160 576  147
+BB2,Group8,Winging It,#Toxic,3,0,2017-10-07,Bumblebash 2,387 163 548 275 ,93 160 576  147
 BB2,Group8,#Toxic,Bee Kind Rewind,0,3,2017-10-07,Bumblebash 2,93 160 576  147,1709  3045  
 BB2,Group8,#SetAbsFree,"Objective, Your Honor",3,0,2017-10-07,Bumblebash 2,446 1104 69  ,    
-BB2,Group8,Spyglass,Winging It,2,1,2017-10-07,Bumblebash 2, 590 563  593, 163 548 275 
+BB2,Group8,Spyglass,Winging It,2,1,2017-10-07,Bumblebash 2, 590 563  593,387 163 548 275 
 BB2,Group8,"Objective, Your Honor",#Toxic,1,2,2017-10-07,Bumblebash 2,    ,93 160 576  147
-BB2,Group8,Winging It,Bee Kind Rewind,3,0,2017-10-07,Bumblebash 2, 163 548 275 ,1709  3045  
+BB2,Group8,Winging It,Bee Kind Rewind,3,0,2017-10-07,Bumblebash 2,387 163 548 275 ,1709  3045  
 BB2,Group8,Spyglass,#SetAbsFree,1,2,2017-10-07,Bumblebash 2, 590 563  593,446 1104 69  
 BB2,Group7,Bees with Benefits,Pigeon Rats,0,3,2017-10-07,Bumblebash 2,    ,617  97 608 1083
 BB2,Group7,大Trouble小Castro,Mile Hive Club,2,1,2017-10-07,Bumblebash 2,131  3274  ,    
@@ -540,18 +540,18 @@ BB2,WC,Blood Honey,Car Crash Baptism,3,0,2017-10-07,Bumblebash 2,    ,
 BB2,WC,Millenials are Killing Queens,Bumps of Lightning,3,0,2017-10-07,Bumblebash 2,253   692 ,72 100   
 BB2,WC,Right Gate if Ya Nasty,Hot Buzz,3,0,2017-10-07,Bumblebash 2,250 1047 225  263, 1170   
 BB2,WC,The Rent is Too Damn Hive,BeeSEAks Box,3,0,2017-10-07,Bumblebash 2,1105   95 ,  246  
-BB2,WC,Winging It,Free Agents,3,0,2017-10-07,Bumblebash 2, 163 548 275 , 261  
-BB2,WC,The Wild Thorntonberries,4 Queens 1 Peen,1,3,2017-10-07,Bumblebash 2, 2561 139  ,  1515  
+BB2,WC,Winging It,Free Agents,3,0,2017-10-07,Bumblebash 2,387 163 548 275 , 261  
+BB2,WC,The Wild Thorntonberries,4 Queens 1 Peen,1,3,2017-10-07,Bumblebash 2, 2561 139  ,    
 BB2,WC,Blouses,Artificial Hype,3,0,2017-10-07,Bumblebash 2, 61  73 ,    
 BB2,WC,Millenials are Killing Queens,"Oh, Hive Mark!",3,0,2017-10-07,Bumblebash 2,253   692 ,23  3  
 BB2,WC,Right Gate if Ya Nasty,Make It Even,3,0,2017-10-07,Bumblebash 2,250 1047 225  263,1395    
 BB2,WC,Bee Kind Rewind,#Toxic,0,3,2017-10-07,Bumblebash 2,1709  3045  ,93 160 576  147
 BB2,WC,The Rent is Too Damn Hive,Dearly Beeloved,3,0,2017-10-07,Bumblebash 2,1105   95 ,  243 1666 
-BB2,WC,Winging It,4 Queens 1 Peen,3,0,2017-10-07,Bumblebash 2, 163 548 275 ,  1515  
+BB2,WC,Winging It,4 Queens 1 Peen,3,0,2017-10-07,Bumblebash 2,387 163 548 275 ,    
 BB2,WC,Blood Honey,大Trouble小Castro,3,1,2017-10-07,Bumblebash 2,    ,131  3274  
 BB2,WC,Bees Didn't Start the Fire,Mmm... Check Please,2,3,2017-10-07,Bumblebash 2,    ,    
 BB2,WC,Right Gate if Ya Nasty,Blouses,0,3,2017-10-07,Bumblebash 2,250 1047 225  263, 61  73 
-BB2,WC,Winging It,#Toxic,2,3,2017-10-07,Bumblebash 2, 163 548 275 ,93 160 576  147
+BB2,WC,Winging It,#Toxic,2,3,2017-10-07,Bumblebash 2,387 163 548 275 ,93 160 576  147
 BB2,WC,The Rent is Too Damn Hive,Mmm... Check Please,2,3,2017-10-07,Bumblebash 2,1105   95 ,    
 BB2,WC,Millenials are Killing Queens,Blood Honey,3,1,2017-10-07,Bumblebash 2,253   692 ,    
 BB2,WC,Blouses,Millenials are Killing Queens,0,3,2017-10-07,Bumblebash 2, 61  73 ,253   692 
@@ -675,8 +675,8 @@ CC1,KO,Fons Pszczoly,Sedona My Face,2,4,2018-02-03,Cactus Clash 1,157 2685 158 2
 CC1,KO,Sedona My Face,Fons Pszczoly,1,4,2018-02-03,Cactus Clash 1, 590 1050 19 1198,157 2685 158 2688 
 GDC3,Group1,Mucho Tasto,Better than bots,2,0,2018-03-25,KQ at GDC 2018, 248  254 ,   
 GDC3,Group1,Mucho Tasto,Ope!,2,0,2018-03-25,KQ at GDC 2018, 248  254 ,  484  
-GDC3,Group1,Ope!,Scoo-Bee-Doo,2,0,2018-03-25,KQ at GDC 2018,  484  , 166 725  
-GDC3,Group1,Better than bots,Scoo-Bee-Doo,0,2,2018-03-25,KQ at GDC 2018,   , 166 725  
+GDC3,Group1,Ope!,Scoo-Bee-Doo,2,0,2018-03-25,KQ at GDC 2018,  484  ,387 166 725  
+GDC3,Group1,Better than bots,Scoo-Bee-Doo,0,2,2018-03-25,KQ at GDC 2018,   ,387 166 725  
 GDC3,Group2,Ruin My Hole,Earthquake Season,2,0,2018-03-25,KQ at GDC 2018, 1198 163 1112 692,67 75  542 
 GDC3,Group2,Ruin My Hole,J Crew,0,2,2018-03-25,KQ at GDC 2018, 1198 163 1112 692,1104 446  1044 1040
 GDC3,Group2,Broke Boi$ Mtn,J Crew,0,2,2018-03-25,KQ at GDC 2018,    ,1104 446  1044 1040
@@ -696,7 +696,7 @@ GDC3,KO,Mahalo,Broke Boi$ Mtn,3,1,2018-03-25,KQ at GDC 2018,69 131   ,
 GDC3,KO,J Crew,Hate & Smashberry,3,0,2018-03-25,KQ at GDC 2018,1104 446  1044 1040,23  19 1170 61
 GDC3,KO,Ope!,Double or Nothing,3,0,2018-03-25,KQ at GDC 2018,  484  ,    
 GDC3,KO,Don't. You Won't.,Earthquake Season,3,0,2018-03-25,KQ at GDC 2018,  1050  1622,67 75  542 
-GDC3,KO,T.E.A.M.,Scoo-Bee-Doo,3,0,2018-03-25,KQ at GDC 2018, 73  100 , 166 725  
+GDC3,KO,T.E.A.M.,Scoo-Bee-Doo,3,0,2018-03-25,KQ at GDC 2018, 73  100 ,387 166 725  
 GDC3,KO,Mucho Tasto,Ruin My Hole,3,1,2018-03-25,KQ at GDC 2018, 248  254 , 1198 163 1112 692
 GDC3,KO,Couples Bearapy,Queso Fresco,3,2,2018-03-25,KQ at GDC 2018,  246  , 72 94 348 
 GDC3,KO,Infinite Joust,Mahalo,3,2,2018-03-25,KQ at GDC 2018,156  137 275 315,69 131   
@@ -704,8 +704,8 @@ GDC3,KO,Better than bots,Broke Boi$ Mtn,0,3,2018-03-25,KQ at GDC 2018,   ,
 GDC3,KO,J Crew,Ope!,3,0,2018-03-25,KQ at GDC 2018,1104 446  1044 1040,  484  
 GDC3,KO,Hate & Smashberry,Double or Nothing,3,1,2018-03-25,KQ at GDC 2018,23  19 1170 61,    
 GDC3,KO,Don't. You Won't.,T.E.A.M.,3,0,2018-03-25,KQ at GDC 2018,  1050  1622, 73  100 
-GDC3,KO,Earthquake Season,Scoo-Bee-Doo,1,3,2018-03-25,KQ at GDC 2018,67 75  542 , 166 725  
-GDC3,KO,Ruin My Hole,Scoo-Bee-Doo,3,0,2018-03-25,KQ at GDC 2018, 1198 163 1112 692, 166 725  
+GDC3,KO,Earthquake Season,Scoo-Bee-Doo,1,3,2018-03-25,KQ at GDC 2018,67 75  542 ,387 166 725  
+GDC3,KO,Ruin My Hole,Scoo-Bee-Doo,3,0,2018-03-25,KQ at GDC 2018, 1198 163 1112 692,387 166 725  
 GDC3,KO,Mucho Tasto,Infinite Joust,3,1,2018-03-25,KQ at GDC 2018, 248  254 ,156  137 275 315
 GDC3,KO,Mahalo,Hate & Smashberry,3,0,2018-03-25,KQ at GDC 2018,69 131   ,23  19 1170 61
 GDC3,KO,Ope!,Broke Boi$ Mtn,3,0,2018-03-25,KQ at GDC 2018,  484  ,    
@@ -803,12 +803,12 @@ Coro18s,Groups,MAMA,Wings of Liberty,2,1,2018-05-19,The Brooklyn Coronation Spri
 Coro18s,Groups,Berry Runner 2049,The Hives Have Eyes,2,0,2018-05-19,The Brooklyn Coronation Spring 2018,156  263  ,    19
 Coro18s,Groups,The Hives Have Eyes,Wings of Liberty,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,    19,250    
 Coro18s,Groups,Berry Runner 2049,MAMA,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,156  263  , 446 61 73 
-Coro18s,Groups,Full Snail University,Karl's in Charge,2,0,2018-05-19,The Brooklyn Coronation Spring 2018, 248   ,2685  437 1515 
+Coro18s,Groups,Full Snail University,Karl's in Charge,2,0,2018-05-19,The Brooklyn Coronation Spring 2018, 248   ,2685  437  
 Coro18s,Groups,Grizzly Bees,Bonus Nap,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,1709   221 1754,253 692   551
 Coro18s,Groups,Bonus Nap,Full Snail University,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,253 692   551, 248   
-Coro18s,Groups,Karl's in Charge,Grizzly Bees,2,0,2018-05-19,The Brooklyn Coronation Spring 2018,2685  437 1515 ,1709   221 1754
+Coro18s,Groups,Karl's in Charge,Grizzly Bees,2,0,2018-05-19,The Brooklyn Coronation Spring 2018,2685  437  ,1709   221 1754
 Coro18s,Groups,Grizzly Bees,Full Snail University,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,1709   221 1754, 248   
-Coro18s,Groups,Karl's in Charge,Bonus Nap,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,2685  437 1515 ,253 692   551
+Coro18s,Groups,Karl's in Charge,Bonus Nap,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,2685  437  ,253 692   551
 Coro18s,Groups,"It's Lit, Famine",Zero Chill,2,0,2018-05-19,The Brooklyn Coronation Spring 2018,1026   635 ,  244 139 154
 Coro18s,Groups,Team Break,"It's Lit, Famine",2,0,2018-05-19,The Brooklyn Coronation Spring 2018,1044 82  254 617,1026   635 
 Coro18s,Groups,Zero Chill,Team Break,0,2,2018-05-19,The Brooklyn Coronation Spring 2018,  244 139 154,1044 82  254 617
@@ -835,20 +835,20 @@ Coro18s,KO,Up and Coming,SCUMBUS,3,0,2018-05-19,The Brooklyn Coronation Spring 2
 Coro18s,KO,2 Hot 2 Dogs,Up and Coming,2,4,2018-05-19,The Brooklyn Coronation Spring 2018,1075 590   1112,553    691
 Coro18s,KO,Team Break,Up and Coming,3,4,2018-05-19,The Brooklyn Coronation Spring 2018,1044 82  254 617,553    691
 Coro18s,KO,Up and Coming,Team Break,2,4,2018-05-20,The Brooklyn Coronation Spring 2018,553    691,1044 82  254 617
-MCS-CHI,KO,Ben.,Tonya Tryharding,3,1,2018-05-28,Midwest Circuit Chicago 2018, 534  437 1515, 1040   482
+MCS-CHI,KO,Ben.,Tonya Tryharding,3,1,2018-05-28,Midwest Circuit Chicago 2018, 534  437 , 1040   482
 MCS-CHI,KO,Toxic Avengers,Team B.L.A.K.E,3,1,2018-05-28,Midwest Circuit Chicago 2018,93 160 147 253 225, 894 201  593
 MCS-CHI,KO,quietly yeeshes,Los We’re Up!,0,3,2018-05-28,Midwest Circuit Chicago 2018,591  466 563 ,    
 MCS-CHI,KO,Crutch City,Chihards,3,1,2018-05-28,Midwest Circuit Chicago 2018,1075 590   1112, 348   
 MCS-CHI,KO,Toxic Avengers,Los We’re Up!,2,3,2018-05-28,Midwest Circuit Chicago 2018,93 160 147 253 225,    
-MCS-CHI,KO,Crutch City,Ben.,2,3,2018-05-28,Midwest Circuit Chicago 2018,1075 590   1112, 534  437 1515
+MCS-CHI,KO,Crutch City,Ben.,2,3,2018-05-28,Midwest Circuit Chicago 2018,1075 590   1112, 534  437 
 MCS-CHI,KO,Tonya Tryharding,Chihards,3,0,2018-05-28,Midwest Circuit Chicago 2018, 1040   482, 348   
 MCS-CHI,KO,Team B.L.A.K.E,quietly yeeshes,1,3,2018-05-28,Midwest Circuit Chicago 2018, 894 201  593,591  466 563 
 MCS-CHI,KO,Toxic Avengers,Tonya Tryharding,3,1,2018-05-28,Midwest Circuit Chicago 2018,93 160 147 253 225, 1040   482
-MCS-CHI,KO,Ben.,Los We’re Up!,3,2,2018-05-28,Midwest Circuit Chicago 2018, 534  437 1515,    
+MCS-CHI,KO,Ben.,Los We’re Up!,3,2,2018-05-28,Midwest Circuit Chicago 2018, 534  437 ,    
 MCS-CHI,KO,Crutch City,quietly yeeshes,0,3,2018-05-28,Midwest Circuit Chicago 2018,1075 590   1112,591  466 563 
 MCS-CHI,KO,quietly yeeshes,Toxic Avengers,3,2,2018-05-28,Midwest Circuit Chicago 2018,591  466 563 ,93 160 147 253 225
 MCS-CHI,KO,Los We’re Up!,quietly yeeshes,3,1,2018-05-28,Midwest Circuit Chicago 2018,    ,591  466 563 
-MCS-CHI,KO,Ben.,Los We’re Up!,4,3,2018-05-28,Midwest Circuit Chicago 2018, 534  437 1515,    
+MCS-CHI,KO,Ben.,Los We’re Up!,4,3,2018-05-28,Midwest Circuit Chicago 2018, 534  437 ,    
 KQXXV,GroupA,Bertiful,P.E. AbsenBees,2,1,2018-06-23,KQ25,1040 482   ,  225  
 KQXXV,GroupA,Team Break,quave,3,0,2018-06-23,KQ25, 82 1044 254 ,131 138 243 1050 137
 KQXXV,GroupA,P.E. AbsenBees,Team Break,0,3,2018-06-23,KQ25,  225  , 82 1044 254 
@@ -899,16 +899,16 @@ KQXXV,GroupF,Manners,DAAT J,2,1,2018-06-23,KQ25,250 1047  263 ,1104 1622
 KQXXV,GroupF,Hive of the Mantis,Manners,1,2,2018-06-23,KQ25,  875  ,250 1047  263 
 KQXXV,GroupF,Sam Is Coming,CHOOSE TO BE HAPPY,3,0,2018-06-23,KQ25,247   691 ,    348
 KQXXV,GroupF,DAAT J,Hive of the Mantis,3,0,2018-06-23,KQ25,1104 1622   ,  875  
-KQXXV,GroupE,FSU,🥑👞,1,2,2018-06-24,KQ25,248    617,1515 437 1198  1112
+KQXXV,GroupE,FSU,🥑👞,1,2,2018-06-24,KQ25,248    617, 437 1198  1112
 KQXXV,GroupE,Full TILT,"You're Tearing Me Apart, Lisa!",2,1,2018-06-24,KQ25, 2390   154,894   1152 593
-KQXXV,GroupE,🥑👞,Full TILT,2,1,2018-06-24,KQ25,1515 437 1198  1112, 2390   154
+KQXXV,GroupE,🥑👞,Full TILT,2,1,2018-06-24,KQ25, 437 1198  1112, 2390   154
 KQXXV,GroupE,Bee Trayl,FSU,1,2,2018-06-24,KQ25,    ,248    617
 KQXXV,GroupE,Full TILT,Bee Trayl,2,1,2018-06-24,KQ25, 2390   154,    
-KQXXV,GroupE,"You're Tearing Me Apart, Lisa!",🥑👞,0,3,2018-06-24,KQ25,894   1152 593,1515 437 1198  1112
+KQXXV,GroupE,"You're Tearing Me Apart, Lisa!",🥑👞,0,3,2018-06-24,KQ25,894   1152 593, 437 1198  1112
 KQXXV,GroupE,Bee Trayl,"You're Tearing Me Apart, Lisa!",2,1,2018-06-24,KQ25,    ,894   1152 593
 KQXXV,GroupE,FSU,Full TILT,3,0,2018-06-24,KQ25,248    617, 2390   154
 KQXXV,GroupE,"You're Tearing Me Apart, Lisa!",FSU,0,3,2018-06-24,KQ25,894   1152 593,248    617
-KQXXV,GroupE,🥑👞,Bee Trayl,3,0,2018-06-24,KQ25,1515 437 1198  1112,    
+KQXXV,GroupE,🥑👞,Bee Trayl,3,0,2018-06-24,KQ25, 437 1198  1112,    
 KQXXV,GroupG,Queen's Revenge,No More Beeroes,2,1,2018-06-23,KQ25,    ,    
 KQXXV,GroupG,Goats,Buiser's Bois,3,0,2018-06-23,KQ25,2685 2688 157 158 ,    
 KQXXV,GroupG,No More Beeroes,Goats,0,3,2018-06-23,KQ25,    ,2685 2688 157 158 
@@ -946,7 +946,7 @@ KQXXV,KO,Team Break,Checkers Your Privilege,3,0,2018-06-24,KQ25, 82 1044 254 ,25
 KQXXV,KO,Goats,Sam Is Coming,0,3,2018-06-24,KQ25,2685 2688 157 158 ,247   691 
 KQXXV,KO,DAAT J,FSU,1,3,2018-06-24,KQ25,1104 1622   ,248    617
 KQXXV,KO,Bonus 👸,Pigeon Rats,3,1,2018-06-24,KQ25,   692 551,608 97  1083 8
-KQXXV,KO,🥑👞,MN Mean,3,1,2018-06-24,KQ25,1515 437 1198  1112,147    
+KQXXV,KO,🥑👞,MN Mean,3,1,2018-06-24,KQ25, 437 1198  1112,147    
 KQXXV,KO,Yeesh,Manners,3,1,2018-06-24,KQ25,466 591  563 ,250 1047  263 
 KQXXV,KO,Pizza on my Nikes,The Five,3,0,2018-06-24,KQ25, 590   ,1979 690   
 KQXXV,KO,Checkers Your Privilege,Bee Trayl,3,1,2018-06-24,KQ25,253 163   ,    
@@ -956,7 +956,7 @@ KQXXV,KO,DAAT J,Bertiful,3,2,2018-06-24,KQ25,1104 1622   ,1040 482
 KQXXV,KO,Pigeon Rats,Not So Safe,3,2,2018-06-24,KQ25,608 97  1083 8,1395    
 KQXXV,KO,4337 6300 7298 1425,Sam Is Coming,0,3,2018-06-24,KQ25, 1075 534  ,247   691 
 KQXXV,KO,Goats,Full TILT,3,0,2018-06-24,KQ25,2685 2688 157 158 , 2390   154
-KQXXV,KO,Bonus 👸,🥑👞,0,3,2018-06-24,KQ25,   692 551,1515 437 1198  1112
+KQXXV,KO,Bonus 👸,🥑👞,0,3,2018-06-24,KQ25,   692 551, 437 1198  1112
 KQXXV,KO,MN Mean,quave,3,0,2018-06-24,KQ25,147    ,131 138 243 1050 137
 KQXXV,KO,Manners,P.E. AbsenBees,3,1,2018-06-24,KQ25,250 1047  263 ,  225  
 KQXXV,KO,Yeesh,Pizza on my Nikes,3,0,2018-06-24,KQ25,466 591  563 , 590   
@@ -966,7 +966,7 @@ KQXXV,KO,Goats,Queen's Revenge,3,1,2018-06-24,KQ25,2685 2688 157 158 ,
 KQXXV,KO,MN Mean,Pigeon Rats,3,1,2018-06-24,KQ25,147    ,608 97  1083 8
 KQXXV,KO,The Five,Manners,3,0,2018-06-24,KQ25,1979 690   ,250 1047  263 
 KQXXV,KO,FSU,Goats,3,1,2018-06-24,KQ25,248    617,2685 2688 157 158 
-KQXXV,KO,Team Break,🥑👞,1,3,2018-06-24,KQ25, 82 1044 254 ,1515 437 1198  1112
+KQXXV,KO,Team Break,🥑👞,1,3,2018-06-24,KQ25, 82 1044 254 , 437 1198  1112
 KQXXV,KO,Bonus 👸,The Five,3,2,2018-06-24,KQ25,   692 551,1979 690   
 KQXXV,KO,Pizza on my Nikes,MN Mean,3,0,2018-06-24,KQ25, 590   ,147    
 KQXXV,KO,Sam Is Coming,Yeesh,3,2,2018-06-24,KQ25,247   691 ,466 591  563 
@@ -974,37 +974,37 @@ KQXXV,KO,4337 6300 7298 1425,Checkers Your Privilege,3,0,2018-06-24,KQ25, 1075 5
 KQXXV,KO,Bonus 👸,FSU,1,3,2018-06-24,KQ25,   692 551,248    617
 KQXXV,KO,Pizza on my Nikes,4337 6300 7298 1425,3,2,2018-06-24,KQ25, 590   , 1075 534  
 KQXXV,KO,Yeesh,FSU,3,2,2018-06-24,KQ25,466 591  563 ,248    617
-KQXXV,KO,🥑👞,Sam Is Coming,1,3,2018-06-24,KQ25,1515 437 1198  1112,247   691 
+KQXXV,KO,🥑👞,Sam Is Coming,1,3,2018-06-24,KQ25, 437 1198  1112,247   691 
 KQXXV,KO,Team Break,Pizza on my Nikes,3,2,2018-06-24,KQ25, 82 1044 254 , 590   
 KQXXV,KO,Yeesh,Team Break,3,2,2018-06-24,KQ25,466 591  563 , 82 1044 254 
-KQXXV,KO,🥑👞,Yeesh,0,3,2018-06-24,KQ25,1515 437 1198  1112,466 591  563 
+KQXXV,KO,🥑👞,Yeesh,0,3,2018-06-24,KQ25, 437 1198  1112,466 591  563 
 KQXXV,KO,Sam Is Coming,Yeesh,4,2,2018-06-24,KQ25,247   691 ,466 591  563 
 MCS_KC,KO,Weekend at Berries,Windlefornia,3,0,2018-07-15,Midwest Circuit Kansas City 2018,    72, 542   593
 MCS_KC,KO,Bonus Wrap,Plan Bee,3,0,2018-07-15,Midwest Circuit Kansas City 2018, 253 1075  ,  3033 693 
 MCS_KC,KO,Toxic Avengers,@therealfreddiemercury,3,0,2018-07-15,Midwest Circuit Kansas City 2018,93 248  160 ,    
 MCS_KC,KO,My Dad's a Cuck,Cardi Bee: Honey Moves,3,0,2018-07-15,Midwest Circuit Kansas City 2018,    1112,   707 
-MCS_KC,KO,PET STUFF MY GYM,That’s A Warning!,3,0,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 1515,  589  
+MCS_KC,KO,PET STUFF MY GYM,That’s A Warning!,3,0,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 ,  589  
 MCS_KC,KO,Beer Break,Jarlie's Angels,3,0,2018-07-15,Midwest Circuit Kansas City 2018,  261  ,  608  
 MCS_KC,KO,Jazz!,Weekend at Berries,3,0,2018-07-15,Midwest Circuit Kansas City 2018, 534  590 ,    72
 MCS_KC,KO,Bonus Wrap,Toxic Avengers,3,0,2018-07-15,Midwest Circuit Kansas City 2018, 253 1075  ,93 248  160 
 MCS_KC,KO,Plan Bee,@therealfreddiemercury,1,3,2018-07-15,Midwest Circuit Kansas City 2018,  3033 693 ,    
 MCS_KC,KO,Yitzbin,My Dad's a Cuck,3,1,2018-07-15,Midwest Circuit Kansas City 2018,466  243  482,    1112
-MCS_KC,KO,PET STUFF MY GYM,Beer Break,3,1,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 1515,  261  
+MCS_KC,KO,PET STUFF MY GYM,Beer Break,3,1,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 ,  261  
 MCS_KC,KO,That’s A Warning!,Jarlie's Angels,0,3,2018-07-15,Midwest Circuit Kansas City 2018,  589  ,  608  
 MCS_KC,KO,Weekend at Berries,Jarlie's Angels,3,0,2018-07-15,Midwest Circuit Kansas City 2018,    72,  608  
 MCS_KC,KO,Jazz!,Bonus Wrap,2,3,2018-07-15,Midwest Circuit Kansas City 2018, 534  590 , 253 1075  
 MCS_KC,KO,Toxic Avengers,Cardi Bee: Honey Moves,3,0,2018-07-15,Midwest Circuit Kansas City 2018,93 248  160 ,   707 
 MCS_KC,KO,My Dad's a Cuck,@therealfreddiemercury,3,0,2018-07-15,Midwest Circuit Kansas City 2018,    1112,    
-MCS_KC,KO,Yitzbin,PET STUFF MY GYM,1,3,2018-07-15,Midwest Circuit Kansas City 2018,466  243  482,  437 1050 1515
+MCS_KC,KO,Yitzbin,PET STUFF MY GYM,1,3,2018-07-15,Midwest Circuit Kansas City 2018,466  243  482,  437 1050 
 MCS_KC,KO,Beer Break,Windlefornia,3,0,2018-07-15,Midwest Circuit Kansas City 2018,  261  , 542   593
 MCS_KC,KO,Toxic Avengers,Weekend at Berries,1,3,2018-07-15,Midwest Circuit Kansas City 2018,93 248  160 ,    72
 MCS_KC,KO,Beer Break,My Dad's a Cuck,3,0,2018-07-15,Midwest Circuit Kansas City 2018,  261  ,    1112
 MCS_KC,KO,Jazz!,Beer Break,3,1,2018-07-15,Midwest Circuit Kansas City 2018, 534  590 ,  261  
-MCS_KC,KO,Bonus Wrap,PET STUFF MY GYM,1,3,2018-07-15,Midwest Circuit Kansas City 2018, 253 1075  ,  437 1050 1515
+MCS_KC,KO,Bonus Wrap,PET STUFF MY GYM,1,3,2018-07-15,Midwest Circuit Kansas City 2018, 253 1075  ,  437 1050 
 MCS_KC,KO,Yitzbin,Weekend at Berries,3,1,2018-07-15,Midwest Circuit Kansas City 2018,466  243  482,    72
 MCS_KC,KO,Jazz!,Yitzbin,1,3,2018-07-15,Midwest Circuit Kansas City 2018, 534  590 ,466  243  482
 MCS_KC,KO,Bonus Wrap,Yitzbin,1,3,2018-07-15,Midwest Circuit Kansas City 2018, 253 1075  ,466  243  482
-MCS_KC,KO,PET STUFF MY GYM,Yitzbin,4,3,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 1515,466  243  482
+MCS_KC,KO,PET STUFF MY GYM,Yitzbin,4,3,2018-07-15,Midwest Circuit Kansas City 2018,  437 1050 ,466  243  482
 MGF1,GroupUpdown2,Y U Dumb Tho?,Arms Akimbo,3,0,2018-08-25,MN Gate Fair 1,   ,484 153   
 MGF1,GroupUpdown2,the Bee-52’s,SHASH on your ASH,0,3,2018-08-25,MN Gate Fair 1,    , 534 1104 19 690
 MGF1,GroupUpdown2,SHASH on your ASH,Y U Dumb Tho?,1,2,2018-08-25,MN Gate Fair 1, 534 1104 19 690,   
@@ -1062,11 +1062,11 @@ HH1,Swiss,LBeeC,Bread Bowl,0,3,2018-09-15,Red Bull Hive Hustle,    , 189 553 725
 HH1,Swiss,Sad (I Promise),AL LALA ALLA,3,0,2018-09-15,Red Bull Hive Hustle,   1198 ,    
 HH1,Swiss,Sam Is Coming,"Look Ma, No Wings!",3,0,2018-09-15,Red Bull Hive Hustle,247   691 , 248 608  254
 HH1,Swiss,Womp Womp,The Bee's Knees,3,0,2018-09-15,Red Bull Hive Hustle, 73 61 69 446,    
-HH1,Swiss,Glitch,Red-y and A-bull,2,1,2018-09-15,Red Bull Hive Hustle,116    ,93 163  8 
+HH1,Swiss,Glitch,Red-y and A-bull,2,1,2018-09-15,Red Bull Hive Hustle,116    ,93 163 387 8 
 HH1,Swiss,Los Angeles Borkriders,SFXXX,0,3,2018-09-15,Red Bull Hive Hustle,    ,1104 67 131 72 
 HH1,Swiss,Gates Give You Wings,"Berry Pickers Union, Local 69420",3,0,2018-09-15,Red Bull Hive Hustle,3  23 19 ,    
 HH1,Swiss,Crashed Ice,Bigger Drink Energy,3,0,2018-09-15,Red Bull Hive Hustle,  484 138 ,    
-HH1,Swiss,No Money No Honey,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163  8 
+HH1,Swiss,No Money No Honey,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163 387 8 
 HH1,Swiss,TBD,The Bee's Knees,2,1,2018-09-15,Red Bull Hive Hustle,    ,    
 HH1,Swiss,Los Angeles Borkriders,"Look Ma, No Wings!",0,3,2018-09-15,Red Bull Hive Hustle,    , 248 608  254
 HH1,Swiss,LBeeC,AL LALA ALLA,0,3,2018-09-15,Red Bull Hive Hustle,    ,    
@@ -1078,7 +1078,7 @@ HH1,Swiss,Big Drink Energy,Gates Give You Wings,3,0,2018-09-15,Red Bull Hive Hus
 HH1,Swiss,Blue Bulls,Glitch,2,1,2018-09-15,Red Bull Hive Hustle,156 1050 542 261 ,116    
 HH1,Swiss,Day All Night,Womp Womp,0,3,2018-09-15,Red Bull Hive Hustle,75 107 81  243, 73 61 69 446
 HH1,Swiss,SEABEES,SFXXX,1,2,2018-09-15,Red Bull Hive Hustle,    ,1104 67 131 72 
-HH1,Swiss,Crashed Ice,Red-y and A-bull,2,1,2018-09-15,Red Bull Hive Hustle,  484 138 ,93 163  8 
+HH1,Swiss,Crashed Ice,Red-y and A-bull,2,1,2018-09-15,Red Bull Hive Hustle,  484 138 ,93 163 387 8 
 HH1,Swiss,TBD,"Look Ma, No Wings!",0,3,2018-09-15,Red Bull Hive Hustle,    , 248 608  254
 HH1,Swiss,Gates Give You Wings,AL LALA ALLA,3,0,2018-09-15,Red Bull Hive Hustle,3  23 19 ,    
 HH1,Swiss,Glitch,Bread Bowl,0,3,2018-09-15,Red Bull Hive Hustle,116    , 189 553 725 707
@@ -1099,13 +1099,13 @@ HH1,Swiss,SEABEES,AL LALA ALLA,3,0,2018-09-15,Red Bull Hive Hustle,    ,
 HH1,Swiss,Los Angeles Borkriders,"Berry Pickers Union, Local 69420",2,1,2018-09-15,Red Bull Hive Hustle,    ,    
 HH1,Swiss,Glitch,TBD,3,0,2018-09-15,Red Bull Hive Hustle,116    ,    
 HH1,Swiss,Day All Night,Las Abejas de Los Angeles,3,0,2018-09-15,Red Bull Hive Hustle,75 107 81  243,    
-HH1,Swiss,LBeeC,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163  8 
+HH1,Swiss,LBeeC,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163 387 8 
 HH1,Swiss,Bigger Drink Energy,The Bee's Knees,2,1,2018-09-15,Red Bull Hive Hustle,    ,    
 HH1,Swiss,"Look Ma, No Wings!",SFXXX,1,2,2018-09-15,Red Bull Hive Hustle, 248 608  254,1104 67 131 72 
 HH1,Swiss,Glitch,Day All Night,1,2,2018-09-15,Red Bull Hive Hustle,116    ,75 107 81  243
 HH1,Swiss,Bread Bowl,SEABEES,3,0,2018-09-15,Red Bull Hive Hustle, 189 553 725 707,    
 HH1,Swiss,Natural Snail Enhancement,Los Angeles Borkriders,3,0,2018-09-15,Red Bull Hive Hustle,  181  ,    
-HH1,Swiss,AL LALA ALLA,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163  8 
+HH1,Swiss,AL LALA ALLA,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,    ,93 163 387 8 
 HH1,Swiss,Gates Give You Wings,Sam Is Coming,1,2,2018-09-15,Red Bull Hive Hustle,3  23 19 ,247   691 
 HH1,Swiss,"Berry Pickers Union, Local 69420",Las Abejas de Los Angeles,2,1,2018-09-15,Red Bull Hive Hustle,    ,    
 HH1,Swiss,Bigger Drink Energy,TBD,2,1,2018-09-15,Red Bull Hive Hustle,    ,    
@@ -1117,7 +1117,7 @@ HH1,Swiss,No Money No Honey,AL LALA ALLA,0,3,2018-09-15,Red Bull Hive Hustle,   
 HH1,Swiss,The Bee's Knees,LBeeC,3,0,2018-09-15,Red Bull Hive Hustle,    ,    
 HH1,Swiss,Bonus Nap,Blue Bulls,3,0,2018-09-15,Red Bull Hive Hustle,253 692   551,156 1050 542 261 
 HH1,Swiss,Sad (I Promise),Womp Womp,2,1,2018-09-15,Red Bull Hive Hustle,   1198 , 73 61 69 446
-HH1,Swiss,Natural Snail Enhancement,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,  181  ,93 163  8 
+HH1,Swiss,Natural Snail Enhancement,Red-y and A-bull,0,3,2018-09-15,Red Bull Hive Hustle,  181  ,93 163 387 8 
 HH1,Swiss,Crashed Ice,Gates Give You Wings,1,2,2018-09-15,Red Bull Hive Hustle,  484 138 ,3  23 19 
 HH1,Swiss,Sam Is Coming,Day All Night,3,0,2018-09-15,Red Bull Hive Hustle,247   691 ,75 107 81  243
 HH1,Swiss,Big Drink Energy,Bread Bowl,3,0,2018-09-15,Red Bull Hive Hustle, 534 1112  , 189 553 725 707
@@ -1128,7 +1128,7 @@ HH1,Swiss,Las Abejas de Los Angeles,Bigger Drink Energy,2,0,2018-09-15,Red Bull 
 HH1,KO,Sad (I Promise),Blue Bulls,3,0,2018-09-16,Red Bull Hive Hustle,   1198 ,156 1050 542 261 
 HH1,KO,Womp Womp,Big Drink Energy,3,1,2018-09-16,Red Bull Hive Hustle, 73 61 69 446, 534 1112  
 HH1,KO,Bonus Nap,Gates Give You Wings,3,1,2018-09-16,Red Bull Hive Hustle,253 692   551,3  23 19 
-HH1,KO,Red-y and A-bull,Sam Is Coming,0,3,2018-09-16,Red Bull Hive Hustle,93 163  8 ,247   691 
+HH1,KO,Red-y and A-bull,Sam Is Coming,0,3,2018-09-16,Red Bull Hive Hustle,93 163 387 8 ,247   691 
 HH1,KO,Bonus Nap,Sam Is Coming,3,1,2018-09-16,Red Bull Hive Hustle,253 692   551,247   691 
 HH1,KO,Sad (I Promise),Womp Womp,3,1,2018-09-16,Red Bull Hive Hustle,   1198 , 73 61 69 446
 HH1,KO,Sad (I Promise),Bonus Nap,3,0,2018-09-16,Red Bull Hive Hustle,   1198 ,253 692   551
@@ -1145,13 +1145,13 @@ MCS-CBUS,Group1,Born to Lose,Toxic Avengers,0,3,2018-09-29,Midwest Circuit Colum
 MCS-CBUS,Group2,ChiffeRobe,"Anyways, Here’s Wonderwall",2,1,2018-09-30,Midwest Circuit Columbus 2018,348    ,1152 656  259 
 MCS-CBUS,Group2,Per My Last Email,Queen's Revenge,1,2,2018-09-30,Midwest Circuit Columbus 2018,714 894 875  878,    
 MCS-CBUS,Group2,"Anyways, Here’s Wonderwall",Per My Last Email,0,3,2018-09-30,Midwest Circuit Columbus 2018,1152 656  259 ,714 894 875  878
-MCS-CBUS,Group2,Ninny Bong,ChiffeRobe,2,1,2018-09-30,Midwest Circuit Columbus 2018,250 1515 437 590 ,348    
-MCS-CBUS,Group2,Per My Last Email,Ninny Bong,0,3,2018-09-30,Midwest Circuit Columbus 2018,714 894 875  878,250 1515 437 590 
+MCS-CBUS,Group2,Ninny Bong,ChiffeRobe,2,1,2018-09-30,Midwest Circuit Columbus 2018,250  437 590 ,348    
+MCS-CBUS,Group2,Per My Last Email,Ninny Bong,0,3,2018-09-30,Midwest Circuit Columbus 2018,714 894 875  878,250  437 590 
 MCS-CBUS,Group2,Queen's Revenge,"Anyways, Here’s Wonderwall",3,0,2018-09-30,Midwest Circuit Columbus 2018,    ,1152 656  259 
-MCS-CBUS,Group2,Ninny Bong,Queen's Revenge,2,1,2018-09-30,Midwest Circuit Columbus 2018,250 1515 437 590 ,    
+MCS-CBUS,Group2,Ninny Bong,Queen's Revenge,2,1,2018-09-30,Midwest Circuit Columbus 2018,250  437 590 ,    
 MCS-CBUS,Group2,ChiffeRobe,Per My Last Email,1,2,2018-09-30,Midwest Circuit Columbus 2018,348    ,714 894 875  878
 MCS-CBUS,Group2,Queen's Revenge,ChiffeRobe,1,2,2018-09-30,Midwest Circuit Columbus 2018,    ,348    
-MCS-CBUS,Group2,"Anyways, Here’s Wonderwall",Ninny Bong,0,3,2018-09-30,Midwest Circuit Columbus 2018,1152 656  259 ,250 1515 437 590 
+MCS-CBUS,Group2,"Anyways, Here’s Wonderwall",Ninny Bong,0,3,2018-09-30,Midwest Circuit Columbus 2018,1152 656  259 ,250  437 590 
 MCS-CBUS,Group1,Yitzbin Awhile,Olde Towne Killers,3,0,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,690 1979   
 MCS-CBUS,Group1,Olde Towne Killers,Team BuzzGals,3,0,2018-09-29,Midwest Circuit Columbus 2018,690 1979   ,1098    
 MCS-CBUS,Group1,W A R N I N G,Hogan's Who Evers,2,1,2018-09-29,Midwest Circuit Columbus 2018, 1047   ,201 879  221 
@@ -1181,13 +1181,13 @@ MCS-CBUS,WC,"Anyways, Here’s Wonderwall",BeeBee Metal,0,2,2018-09-30,Midwest C
 MCS-CBUS,WC,ChiffeRobe,BeeBee Metal,2,0,2018-09-30,Midwest Circuit Columbus 2018,348    ,  1709  
 MCS-CBUS,WC,Shadow Scene,"Anyways, Here’s Wonderwall",3,0,2018-09-30,Midwest Circuit Columbus 2018,261    260,1152 656  259 
 MCS-CBUS,KO,Not So Safe,Per My Last Email,3,1,2018-09-29,Midwest Circuit Columbus 2018,1395    ,714 894 875  878
-MCS-CBUS,KO,Ninny Bong,ChiffeRobe,3,0,2018-09-29,Midwest Circuit Columbus 2018,250 1515 437 590 ,348    
+MCS-CBUS,KO,Ninny Bong,ChiffeRobe,3,0,2018-09-29,Midwest Circuit Columbus 2018,250  437 590 ,348    
 MCS-CBUS,KO,Toxic Avengers,W A R N I N G,3,0,2018-09-29,Midwest Circuit Columbus 2018, 160 93  , 1047   
 MCS-CBUS,KO,🔥,Shadow Scene,3,0,2018-09-29,Midwest Circuit Columbus 2018, 1075  137 ,261    260
 MCS-CBUS,KO,Queen's Revenge,#Lisa4Admin,3,0,2018-09-29,Midwest Circuit Columbus 2018,    ,1026  244 593 
 MCS-CBUS,KO,DeBonus Map,BeeBee Metal,3,0,2018-09-29,Midwest Circuit Columbus 2018,253   692 ,  1709  
 MCS-CBUS,KO,Olde Towne Killers,Snackémon GO,3,0,2018-09-29,Midwest Circuit Columbus 2018,690 1979   ,   225 
-MCS-CBUS,KO,Ninny Bong,Toxic Avengers,3,2,2018-09-29,Midwest Circuit Columbus 2018,250 1515 437 590 , 160 93  
+MCS-CBUS,KO,Ninny Bong,Toxic Avengers,3,2,2018-09-29,Midwest Circuit Columbus 2018,250  437 590 , 160 93  
 MCS-CBUS,KO,ChiffeRobe,W A R N I N G,3,0,2018-09-29,Midwest Circuit Columbus 2018,348    , 1047   
 MCS-CBUS,KO,Yitzbin Awhile,Not So Safe,3,0,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,1395    
 MCS-CBUS,KO,🔥,Queen's Revenge,3,2,2018-09-29,Midwest Circuit Columbus 2018, 1075  137 ,    
@@ -1196,19 +1196,19 @@ MCS-CBUS,KO,DeBonus Map,Olde Towne Killers,3,1,2018-09-29,Midwest Circuit Columb
 MCS-CBUS,KO,BeeBee Metal,Snackémon GO,0,3,2018-09-29,Midwest Circuit Columbus 2018,  1709  ,   225 
 MCS-CBUS,KO,Not So Safe,Snackémon GO,3,0,2018-09-29,Midwest Circuit Columbus 2018,1395    ,   225 
 MCS-CBUS,KO,Queen's Revenge,ChiffeRobe,3,1,2018-09-29,Midwest Circuit Columbus 2018,    ,348    
-MCS-CBUS,KO,Yitzbin Awhile,Ninny Bong,3,1,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,250 1515 437 590 
+MCS-CBUS,KO,Yitzbin Awhile,Ninny Bong,3,1,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,250  437 590 
 MCS-CBUS,KO,Toxic Avengers,Shadow Scene,3,0,2018-09-29,Midwest Circuit Columbus 2018, 160 93  ,261    260
 MCS-CBUS,KO,🔥,DeBonus Map,1,3,2018-09-29,Midwest Circuit Columbus 2018, 1075  137 ,253   692 
 MCS-CBUS,KO,Olde Towne Killers,Per My Last Email,3,0,2018-09-29,Midwest Circuit Columbus 2018,690 1979   ,714 894 875  878
 MCS-CBUS,KO,Toxic Avengers,Not So Safe,3,0,2018-09-29,Midwest Circuit Columbus 2018, 160 93  ,1395    
 MCS-CBUS,KO,Olde Towne Killers,Queen's Revenge,3,1,2018-09-29,Midwest Circuit Columbus 2018,690 1979   ,    
-MCS-CBUS,KO,Ninny Bong,Olde Towne Killers,3,0,2018-09-29,Midwest Circuit Columbus 2018,250 1515 437 590 ,690 1979   
+MCS-CBUS,KO,Ninny Bong,Olde Towne Killers,3,0,2018-09-29,Midwest Circuit Columbus 2018,250  437 590 ,690 1979   
 MCS-CBUS,KO,Yitzbin Awhile,DeBonus Map,3,1,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,253   692 
 MCS-CBUS,KO,🔥,Toxic Avengers,3,2,2018-09-29,Midwest Circuit Columbus 2018, 1075  137 , 160 93  
-MCS-CBUS,KO,Ninny Bong,🔥,3,1,2018-09-29,Midwest Circuit Columbus 2018,250 1515 437 590 , 1075  137 
-MCS-CBUS,KO,DeBonus Map,Ninny Bong,2,3,2018-09-29,Midwest Circuit Columbus 2018,253   692 ,250 1515 437 590 
-MCS-CBUS,KO,Yitzbin Awhile,Ninny Bong,3,1,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,250 1515 437 590 
-MCS-CBUS,KO,Ninny Bong,Yitzbin Awhile,1,3,2018-09-29,Midwest Circuit Columbus 2018,250 1515 437 590 ,466 563 534  243
+MCS-CBUS,KO,Ninny Bong,🔥,3,1,2018-09-29,Midwest Circuit Columbus 2018,250  437 590 , 1075  137 
+MCS-CBUS,KO,DeBonus Map,Ninny Bong,2,3,2018-09-29,Midwest Circuit Columbus 2018,253   692 ,250  437 590 
+MCS-CBUS,KO,Yitzbin Awhile,Ninny Bong,3,1,2018-09-29,Midwest Circuit Columbus 2018,466 563 534  243,250  437 590 
+MCS-CBUS,KO,Ninny Bong,Yitzbin Awhile,1,3,2018-09-29,Midwest Circuit Columbus 2018,250  437 590 ,466 563 534  243
 BB3,Pool4,WooGoo,Happy New Year,0,3,2018-10-20,Bumblebash 3,    , 1040 482  
 BB3,Pool4,CLEAN,It's Pronounced GIF,3,0,2018-10-20,Bumblebash 3,   247 472,    
 BB3,Pool4,BERRIES ARE A CHOKING HAZARD,Seattle BooperSonics,0,3,2018-10-20,Bumblebash 3,725 277  1220 237,    506
@@ -1330,37 +1330,37 @@ BB3,Pool2,Bourgeois Bees,Berry Pickers Union,3,0,2018-10-20,Bumblebash 3,166  16
 BB3,Pool2,SEA-MIN,Queen's Revenge,0,3,2018-10-20,Bumblebash 3,    153,    
 BB3,Pool2,The Yung Knucks,4+1,1,2,2018-10-20,Bumblebash 3,1075 590   1112,690 1979   261
 BB3,Pool6,NODEX,Bae Caught Me Drippin',0,3,2018-10-21,Bumblebash 3,139    ,  95 1105 1026
-BB3,Pool6,Higgins Boson,Bumbledore's Army,3,0,2018-10-21,Bumblebash 3,1622  275  137,  259 1149 
+BB3,Pool6,Higgins Boson,Bumbledore's Army,3,0,2018-10-21,Bumblebash 3,1622 387 275  137,  259 1149 
 BB3,Pool6,[loud barking noises],The Flying Snails,3,0,2018-10-21,Bumblebash 3,1047   250 263,    532
 BB3,Pool6,Bumbledore's Army,[loud barking noises],0,3,2018-10-21,Bumblebash 3,  259 1149 ,1047   250 263
 BB3,Pool6,The Flying Snails,NODEX,2,1,2018-10-21,Bumblebash 3,    532,139    
-BB3,Pool6,Bae Caught Me Drippin',Higgins Boson,1,2,2018-10-21,Bumblebash 3,  95 1105 1026,1622  275  137
+BB3,Pool6,Bae Caught Me Drippin',Higgins Boson,1,2,2018-10-21,Bumblebash 3,  95 1105 1026,1622 387 275  137
 BB3,Pool6,The Flying Snails,Bumbledore's Army,1,2,2018-10-21,Bumblebash 3,    532,  259 1149 
 BB3,Pool6,[loud barking noises],Bae Caught Me Drippin',2,1,2018-10-21,Bumblebash 3,1047   250 263,  95 1105 1026
-BB3,Pool6,NODEX,Higgins Boson,0,3,2018-10-21,Bumblebash 3,139    ,1622  275  137
-BB3,Pool6,Higgins Boson,[loud barking noises],0,3,2018-10-21,Bumblebash 3,1622  275  137,1047   250 263
+BB3,Pool6,NODEX,Higgins Boson,0,3,2018-10-21,Bumblebash 3,139    ,1622 387 275  137
+BB3,Pool6,Higgins Boson,[loud barking noises],0,3,2018-10-21,Bumblebash 3,1622 387 275  137,1047   250 263
 BB3,Pool6,Bae Caught Me Drippin',The Flying Snails,3,0,2018-10-21,Bumblebash 3,  95 1105 1026,    532
 BB3,Pool6,Bumbledore's Army,NODEX,0,3,2018-10-21,Bumblebash 3,  259 1149 ,139    
-BB3,Pool6,The Flying Snails,Higgins Boson,0,3,2018-10-21,Bumblebash 3,    532,1622  275  137
+BB3,Pool6,The Flying Snails,Higgins Boson,0,3,2018-10-21,Bumblebash 3,    532,1622 387 275  137
 BB3,Pool6,NODEX,[loud barking noises],0,3,2018-10-21,Bumblebash 3,139    ,1047   250 263
 BB3,Pool6,Bumbledore's Army,Bae Caught Me Drippin',0,3,2018-10-21,Bumblebash 3,  259 1149 ,  95 1105 1026
 BB3,Pool3,DeathQueen,Ginyu Force,3,0,2018-10-20,Bumblebash 3, 1170  100 ,    
 BB3,Pool3,Flappers & The Dapper Tappers,Some Side Cab Scrubs,1,2,2018-10-20,Bumblebash 3,553 189  548 ,82 617 1109 691 
-BB3,Pool3,MINDFREAK,Hot Dish,3,0,2018-10-20,Bumblebash 3,  563 591 534,  1515  
+BB3,Pool3,MINDFREAK,Hot Dish,3,0,2018-10-20,Bumblebash 3,  563 591 534,    
 BB3,Pool3,Some Side Cab Scrubs,MINDFREAK,1,2,2018-10-20,Bumblebash 3,82 617 1109 691 ,  563 591 534
-BB3,Pool3,Hot Dish,DeathQueen,0,3,2018-10-20,Bumblebash 3,  1515  , 1170  100 
+BB3,Pool3,Hot Dish,DeathQueen,0,3,2018-10-20,Bumblebash 3,    , 1170  100 
 BB3,Pool3,Ginyu Force,Flappers & The Dapper Tappers,0,3,2018-10-20,Bumblebash 3,    ,553 189  548 
-BB3,Pool3,Hot Dish,Some Side Cab Scrubs,0,3,2018-10-20,Bumblebash 3,  1515  ,82 617 1109 691 
+BB3,Pool3,Hot Dish,Some Side Cab Scrubs,0,3,2018-10-20,Bumblebash 3,    ,82 617 1109 691 
 BB3,Pool3,MINDFREAK,Ginyu Force,3,0,2018-10-20,Bumblebash 3,  563 591 534,    
 BB3,Pool3,DeathQueen,Flappers & The Dapper Tappers,0,3,2018-10-20,Bumblebash 3, 1170  100 ,553 189  548 
 BB3,Pool3,Flappers & The Dapper Tappers,MINDFREAK,0,3,2018-10-20,Bumblebash 3,553 189  548 ,  563 591 534
-BB3,Pool3,Ginyu Force,Hot Dish,3,0,2018-10-20,Bumblebash 3,    ,  1515  
+BB3,Pool3,Ginyu Force,Hot Dish,3,0,2018-10-20,Bumblebash 3,    ,    
 BB3,Pool3,Some Side Cab Scrubs,DeathQueen,3,0,2018-10-20,Bumblebash 3,82 617 1109 691 , 1170  100 
-BB3,Pool3,Hot Dish,Flappers & The Dapper Tappers,0,3,2018-10-20,Bumblebash 3,  1515  ,553 189  548 
+BB3,Pool3,Hot Dish,Flappers & The Dapper Tappers,0,3,2018-10-20,Bumblebash 3,    ,553 189  548 
 BB3,Pool3,DeathQueen,MINDFREAK,0,3,2018-10-20,Bumblebash 3, 1170  100 ,  563 591 534
 BB3,Pool3,Some Side Cab Scrubs,Ginyu Force,3,0,2018-10-20,Bumblebash 3,82 617 1109 691 ,    
 BB3,WC,Bumbledore's Army,Show Me Your Boops,3,1,2018-10-21,Bumblebash 3,  259 1149 ,543  
-BB3,WC,Starship Enterhive,Hot Dish,3,1,2018-10-21,Bumblebash 3,432  903 459 836,  1515  
+BB3,WC,Starship Enterhive,Hot Dish,3,1,2018-10-21,Bumblebash 3,432  903 459 836,    
 BB3,WC,How I Met Your Hover,Berry Pickers Union,3,0,2018-10-21,Bumblebash 3,    ,    
 BB3,WC,Ginyu Force,Warp World,3,0,2018-10-21,Bumblebash 3,    ,   
 BB3,WC,WooGoo,BeeDeeOhNo,3,1,2018-10-21,Bumblebash 3,    ,   
@@ -1401,7 +1401,7 @@ BB3,KO,Purple Reign,DAD REACTS ONLY,3,1,2018-10-21,Bumblebash 3, 2685 158 2688 ,
 BB3,KO,CLEAN,lil chomp,3,0,2018-10-21,Bumblebash 3,   247 472,67 72 1104  131
 BB3,KO,Some Side Cab Scrubs,wow,3,2,2018-10-21,Bumblebash 3,82 617 1109 691 ,    390
 BB3,KO,Avatar Boi,Beenix Rising,3,2,2018-10-21,Bumblebash 3,  1395  225, 3  19 23
-BB3,KO,Pigeon Rats,Higgins Boson,3,1,2018-10-21,Bumblebash 3,1083 608 8  97,1622  275  137
+BB3,KO,Pigeon Rats,Higgins Boson,3,1,2018-10-21,Bumblebash 3,1083 608 8  97,1622 387 275  137
 BB3,KO,Minnesota Mean,Rice 'n Bees,3,2,2018-10-21,Bumblebash 3,  147  ,   248 
 BB3,KO,[loud barking noises],Purple Reign,3,1,2018-10-21,Bumblebash 3,1047   250 263, 2685 158 2688 
 BB3,KO,MINDFREAK,Pigeon Rats,3,1,2018-10-21,Bumblebash 3,  563 591 534,1083 608 8  97
@@ -1425,7 +1425,7 @@ BB3,KO,wow,Purple Reign,3,2,2018-10-21,Bumblebash 3,    390, 2685 158 2688
 BB3,KO,DAD REACTS ONLY,Nice~Heaven,0,3,2018-10-21,Bumblebash 3, 156  315 ,437 1198   
 BB3,KO,Some Side Cab Scrubs,MINDFREAK,1,3,2018-10-21,Bumblebash 3,82 617 1109 691 ,  563 591 534
 BB3,KO,Team Break,It Has Been,3,0,2018-10-21,Bumblebash 3,  254  1044, 466 243  
-BB3,KO,Chomp Chomp,Higgins Boson,3,1,2018-10-21,Bumblebash 3,61 446  73 69,1622  275  137
+BB3,KO,Chomp Chomp,Higgins Boson,3,1,2018-10-21,Bumblebash 3,61 446  73 69,1622 387 275  137
 BB3,KO,Bonus Nap,wow,2,3,2018-10-21,Bumblebash 3,692   551 253,    390
 BB3,KO,Chomp Chomp,Rice 'n Bees,3,1,2018-10-21,Bumblebash 3,61 446  73 69,   248 
 BB3,KO,Team Break,CLEAN,2,3,2018-10-21,Bumblebash 3,  254  1044,   247 472
@@ -1582,13 +1582,13 @@ QGW19,KO,Drinking Required,¡mucha lucha!,3,1,2019-02-09,Queens Gone Wild 2019,2
 QGW19,KO,🔥F🔥,Drinking Required,3,2,2019-02-09,Queens Gone Wild 2019,116    1044,225  158 3045 
 QGW19,KO,A Stinch In Time,🔥F🔥,4,2,2019-02-09,Queens Gone Wild 2019, 82 390 248 ,116    1044
 QGW19,KO,Bonus Salt,A Stinch In Time,4,1,2019-02-09,Queens Gone Wild 2019,253    , 82 390 248 
-KQC3,Group1,Post Meta Malone,The Notorious B.E.E.,2,0,2019-02-23,CLT Invitational 3,   1515 437,1152 1764   
+KQC3,Group1,Post Meta Malone,The Notorious B.E.E.,2,0,2019-02-23,CLT Invitational 3,    437,1152 1764   
 KQC3,Group1,Keep Yourself Alive,LaCroix Super Drinkers,2,0,2019-02-23,CLT Invitational 3,  472  ,   263 
 KQC3,Group1,Queen's Revenge,LaCroix Super Drinkers,2,1,2019-02-23,CLT Invitational 3,    ,   263 
-KQC3,Group1,Keep Yourself Alive,Post Meta Malone,2,0,2019-02-23,CLT Invitational 3,  472  ,   1515 437
+KQC3,Group1,Keep Yourself Alive,Post Meta Malone,2,0,2019-02-23,CLT Invitational 3,  472  ,    437
 KQC3,Group1,Keep Yourself Alive,The Notorious B.E.E.,2,0,2019-02-23,CLT Invitational 3,  472  ,1152 1764   
-KQC3,Group1,Queen's Revenge,Post Meta Malone,2,1,2019-02-23,CLT Invitational 3,    ,   1515 437
-KQC3,Group1,LaCroix Super Drinkers,Post Meta Malone,2,0,2019-02-23,CLT Invitational 3,   263 ,   1515 437
+KQC3,Group1,Queen's Revenge,Post Meta Malone,2,1,2019-02-23,CLT Invitational 3,    ,    437
+KQC3,Group1,LaCroix Super Drinkers,Post Meta Malone,2,0,2019-02-23,CLT Invitational 3,   263 ,    437
 KQC3,Group1,Queen's Revenge,The Notorious B.E.E.,2,1,2019-02-23,CLT Invitational 3,    ,1152 1764   
 KQC3,Group1,Keep Yourself Alive,Queen's Revenge,2,1,2019-02-23,CLT Invitational 3,  472  ,    
 KQC3,Group1,The Notorious B.E.E.,LaCroix Super Drinkers,2,1,2019-02-23,CLT Invitational 3,1152 1764   ,   263 
@@ -1656,7 +1656,7 @@ KQC3,WC,Vertical Scroll,Luibee's Mansion,3,1,2019-02-24,CLT Invitational 3,  115
 KQC3,WC,Fyre Fest 2,Bye,3,1,2019-02-24,CLT Invitational 3, 158   3045,   14 
 KQC3,WC,Anti Social Snail Club,BarBEE Dream Gate,3,0,2019-02-24,CLT Invitational 3,77 542 94 69 81, 894  244 
 KQC3,WC,LaCroix Super Drinkers,brunch skunks,3,1,2019-02-24,CLT Invitational 3,   263 ,  259  912
-KQC3,WC,Only Kinda Safe,Post Meta Malone,3,0,2019-02-24,CLT Invitational 3,1395    ,   1515 437
+KQC3,WC,Only Kinda Safe,Post Meta Malone,3,0,2019-02-24,CLT Invitational 3,1395    ,    437
 KQC3,WC,Ol’ Dirty Berries,Dingle Berries,3,0,2019-02-24,CLT Invitational 3,    656, 715   
 KQC3,WC,WE BEE SWARMIN’ FOR YA,TEAM NAME,3,1,2019-02-24,CLT Invitational 3,    ,121 1268 39  120
 KQC3,KO,Keep Yourself Alive,Mr. Tenders,4,2,2019-02-24,CLT Invitational 3,  472  , 590   1075
@@ -1707,31 +1707,31 @@ GDC4,Group 1,Bay Area Rapid Tappers,Bonus Soulless,3,0,2019-03-23,KQ at GDC 2019
 GDC4,Group 1,Be Bestest,Peach LLC,2,1,2019-03-23,KQ at GDC 2019,  1044  506,  72  138
 GDC4,Group 1,Pokemon NO,Latter Day Snails,3,0,2019-03-23,KQ at GDC 2019,23   903 , 297 287 310 305
 GDC4,Group 1,Tylbaes,Crossfaded and Scared in Troutdale,2,1,2019-03-23,KQ at GDC 2019,67  107 3 19, 162  725 
-GDC4,Group 2,Surprise!,Elon Dusk,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 1515,75 69 81 77 76
+GDC4,Group 2,Surprise!,Elon Dusk,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 ,75 69 81 77 76
 GDC4,Group 2,Dope Shit Only,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019,156 1050 542 248 1075, 100   1170
 GDC4,Group 2,The Bees With Two Backs,Nick@Nite Map,3,0,2019-03-23,KQ at GDC 2019,553 163   ,1104 243  348 164
 GDC4,Group 2,Good Luck,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019,275 1198   1112,    
-GDC4,Group 2,The Bees With Two Backs,Surprise!,2,1,2019-03-23,KQ at GDC 2019,553 163   , 590 254 437 1515
+GDC4,Group 2,The Bees With Two Backs,Surprise!,2,1,2019-03-23,KQ at GDC 2019,553 163   , 590 254 437 
 GDC4,Group 2,Nick@Nite Map,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019,1104 243  348 164, 100   1170
 GDC4,Group 2,Dope Shit Only,Good Luck,2,1,2019-03-23,KQ at GDC 2019,156 1050 542 248 1075,275 1198   1112
 GDC4,Group 2,Elon Dusk,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019,75 69 81 77 76,    
-GDC4,Group 2,Surprise!,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 1515, 100   1170
+GDC4,Group 2,Surprise!,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 , 100   1170
 GDC4,Group 2,Elon Dusk,Good Luck,2,1,2019-03-23,KQ at GDC 2019,75 69 81 77 76,275 1198   1112
 GDC4,Group 2,The Bees With Two Backs,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019,553 163   ,    
 GDC4,Group 2,Dope Shit Only,Nick@Nite Map,2,1,2019-03-23,KQ at GDC 2019,156 1050 542 248 1075,1104 243  348 164
-GDC4,Group 2,Surprise!,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 1515,    
+GDC4,Group 2,Surprise!,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019, 590 254 437 ,    
 GDC4,Group 2,Dope Shit Only,Elon Dusk,3,0,2019-03-23,KQ at GDC 2019,156 1050 542 248 1075,75 69 81 77 76
 GDC4,Group 2,Good Luck,Nick@Nite Map,3,0,2019-03-23,KQ at GDC 2019,275 1198   1112,1104 243  348 164
 GDC4,Group 2,The Bees With Two Backs,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019,553 163   , 100   1170
 GDC4,Group 2,Elon Dusk,Nick@Nite Map,3,0,2019-03-23,KQ at GDC 2019,75 69 81 77 76,1104 243  348 164
-GDC4,Group 2,Surprise!,Good Luck,2,1,2019-03-23,KQ at GDC 2019, 590 254 437 1515,275 1198   1112
+GDC4,Group 2,Surprise!,Good Luck,2,1,2019-03-23,KQ at GDC 2019, 590 254 437 ,275 1198   1112
 GDC4,Group 2,Tony's 2D Jelly,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019, 100   1170,    
 GDC4,Group 2,The Bees With Two Backs,Dope Shit Only,2,1,2019-03-23,KQ at GDC 2019,553 163   ,156 1050 542 248 1075
 GDC4,Group 2,Good Luck,The Bees With Two Backs,2,1,2019-03-23,KQ at GDC 2019,275 1198   1112,553 163   
-GDC4,Group 2,Surprise!,Dope Shit Only,2,1,2019-03-23,KQ at GDC 2019, 590 254 437 1515,156 1050 542 248 1075
+GDC4,Group 2,Surprise!,Dope Shit Only,2,1,2019-03-23,KQ at GDC 2019, 590 254 437 ,156 1050 542 248 1075
 GDC4,Group 2,Elon Dusk,Tony's 2D Jelly,3,0,2019-03-23,KQ at GDC 2019,75 69 81 77 76, 100   1170
 GDC4,Group 2,Nick@Nite Map,Honeyweight Champions,3,0,2019-03-23,KQ at GDC 2019,1104 243  348 164,    
-GDC4,KO,Surprise!,Bonus Soulless,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 1515,253 692   
+GDC4,KO,Surprise!,Bonus Soulless,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 ,253 692   
 GDC4,KO,Elon Dusk,Crossfaded and Scared in Troutdale,3,0,2019-03-24,KQ at GDC 2019,75 69 81 77 76, 162  725 
 GDC4,KO,Tylbaes,Latter Day Snails,3,0,2019-03-24,KQ at GDC 2019,67  107 3 19, 297 287 310 305
 GDC4,KO,Nick@Nite Map,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019,1104 243  348 164,  268 548 
@@ -1743,9 +1743,9 @@ GDC4,KO,Peach LLC,Tony's 2D Jelly,3,0,2019-03-24,KQ at GDC 2019,  72  138, 100  
 GDC4,KO,Bonus Soulless,Nick@Nite Map,3,0,2019-03-24,KQ at GDC 2019,253 692   ,1104 243  348 164
 GDC4,KO,The Bees With Two Backs,Latter Day Snails,3,0,2019-03-24,KQ at GDC 2019,553 163   , 297 287 310 305
 GDC4,KO,Bay Area Rapid Tappers,Elon Dusk,3,2,2019-03-24,KQ at GDC 2019,131 73 61 94 ,75 69 81 77 76
-GDC4,KO,Surprise!,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 1515,  268 548 
+GDC4,KO,Surprise!,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 ,  268 548 
 GDC4,KO,Crossfaded and Scared in Troutdale,Honeyweight Champions,3,0,2019-03-24,KQ at GDC 2019, 162  725 ,    
-GDC4,KO,Surprise!,Bonus Soulless,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 1515,253 692   
+GDC4,KO,Surprise!,Bonus Soulless,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 ,253 692   
 GDC4,KO,Elon Dusk,Crossfaded and Scared in Troutdale,3,0,2019-03-24,KQ at GDC 2019,75 69 81 77 76, 162  725 
 GDC4,KO,Tylbaes,Latter Day Snails,3,0,2019-03-24,KQ at GDC 2019,67  107 3 19, 297 287 310 305
 GDC4,KO,Nick@Nite Map,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019,1104 243  348 164,  268 548 
@@ -1757,7 +1757,7 @@ GDC4,KO,Peach LLC,Tony's 2D Jelly,3,0,2019-03-24,KQ at GDC 2019,  72  138, 100  
 GDC4,KO,Bonus Soulless,Nick@Nite Map,3,0,2019-03-24,KQ at GDC 2019,253 692   ,1104 243  348 164
 GDC4,KO,The Bees With Two Backs,Latter Day Snails,3,0,2019-03-24,KQ at GDC 2019,553 163   , 297 287 310 305
 GDC4,KO,Bay Area Rapid Tappers,Elon Dusk,3,2,2019-03-24,KQ at GDC 2019,131 73 61 94 ,75 69 81 77 76
-GDC4,KO,Surprise!,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 1515,  268 548 
+GDC4,KO,Surprise!,Inherent Vice,3,0,2019-03-24,KQ at GDC 2019, 590 254 437 ,  268 548 
 GDC4,KO,Crossfaded and Scared in Troutdale,Honeyweight Champions,3,0,2019-03-24,KQ at GDC 2019, 162  725 ,    
 BnB3,KO,Sticko Mode,Dank Booty Apparel,1,3,2019-03-30,The Birds & The Bees 3,200  589  ,    
 BnB3,KO,Monsanto (is a lie),Dregs of the Apiary,3,0,2019-03-30,The Birds & The Bees 3,260 225 250 261 1075,3033 1098  
@@ -1783,17 +1783,17 @@ BnB3,KO,Laber of Love,Monsanto (is a lie),3,2,2019-03-30,The Birds & The Bees 3,
 BnB3,KO,ofc,Laber of Love,4,2,2019-03-30,The Birds & The Bees 3,    534,   93 160
 MAD420,Group1,"Hi High, I'm Dad",U,3,0,2019-04-20,The Buds and the Bees, 534   ,    
 MAD420,Group1,Queens of the Stoned Age,Beesus Snackrificed for our Wins,3,0,2019-04-20,The Buds and the Bees,   153 593,    141
-MAD420,Group1,Smoking a J,"Beez Resin, Indeed",3,0,2019-04-20,The Buds and the Bees,158 138  244 , 1515 437  
+MAD420,Group1,Smoking a J,"Beez Resin, Indeed",3,0,2019-04-20,The Buds and the Bees,158 138  244 ,  437  
 MAD420,Group1,Beesus Snackrificed for our Wins,Smoking a J,0,3,2019-04-20,The Buds and the Bees,    141,158 138  244 
-MAD420,Group1,"Beez Resin, Indeed","Hi High, I'm Dad",1,2,2019-04-20,The Buds and the Bees, 1515 437  , 534   
+MAD420,Group1,"Beez Resin, Indeed","Hi High, I'm Dad",1,2,2019-04-20,The Buds and the Bees,  437  , 534   
 MAD420,Group1,U,Queens of the Stoned Age,0,3,2019-04-20,The Buds and the Bees,    ,   153 593
-MAD420,Group1,"Beez Resin, Indeed",Beesus Snackrificed for our Wins,3,0,2019-04-20,The Buds and the Bees, 1515 437  ,    141
+MAD420,Group1,"Beez Resin, Indeed",Beesus Snackrificed for our Wins,3,0,2019-04-20,The Buds and the Bees,  437  ,    141
 MAD420,Group1,Smoking a J,U,3,0,2019-04-20,The Buds and the Bees,158 138  244 ,    
 MAD420,Group1,"Hi High, I'm Dad",Queens of the Stoned Age,1,2,2019-04-20,The Buds and the Bees, 534   ,   153 593
 MAD420,Group1,Queens of the Stoned Age,Smoking a J,2,1,2019-04-20,The Buds and the Bees,   153 593,158 138  244 
-MAD420,Group1,U,"Beez Resin, Indeed",1,2,2019-04-20,The Buds and the Bees,    , 1515 437  
+MAD420,Group1,U,"Beez Resin, Indeed",1,2,2019-04-20,The Buds and the Bees,    ,  437  
 MAD420,Group1,Beesus Snackrificed for our Wins,"Hi High, I'm Dad",0,3,2019-04-20,The Buds and the Bees,    141, 534   
-MAD420,Group1,"Beez Resin, Indeed",Queens of the Stoned Age,2,1,2019-04-20,The Buds and the Bees, 1515 437  ,   153 593
+MAD420,Group1,"Beez Resin, Indeed",Queens of the Stoned Age,2,1,2019-04-20,The Buds and the Bees,  437  ,   153 593
 MAD420,Group1,"Hi High, I'm Dad",Smoking a J,0,3,2019-04-20,The Buds and the Bees, 534   ,158 138  244 
 MAD420,Group1,Beesus Snackrificed for our Wins,U,1,2,2019-04-20,The Buds and the Bees,    141,    
 MAD420,Group2,NASA's Cancelled Spacewalk (aka Space Babes),Grow up and do blow like adults,0,3,2019-04-20,The Buds and the Bees,    ,    
@@ -1817,23 +1817,23 @@ MAD420,Group2,CBeeD,Last Berry with Mary Jane,2,1,2019-04-20,The Buds and the Be
 MAD420,Group2,🔥,CBeeD,3,0,2019-04-20,The Buds and the Bees,  1075  137,147  258  
 MAD420,Group2,"4:35 blaze it...Sorry, traffic was crazy",NASA's Cancelled Spacewalk (aka Space Babes),1,2,2019-04-20,The Buds and the Bees,       ,    
 MAD420,Group2,Grow up and do blow like adults,Budz Bunny,2,1,2019-04-20,The Buds and the Bees,    ,    166
-MAD420,KO,"Beez Resin, Indeed",Grow up and do blow like adults,3,0,2019-04-21,The Buds and the Bees, 1515 437  ,    
+MAD420,KO,"Beez Resin, Indeed",Grow up and do blow like adults,3,0,2019-04-21,The Buds and the Bees,  437  ,    
 MAD420,KO,Queens of the Stoned Age,"4:35 blaze it...Sorry, traffic was crazy",3,0,2019-04-21,The Buds and the Bees,   153 593,       
 MAD420,KO,Last Berry with Mary Jane,Beesus Snackrificed for our Wins,3,0,2019-04-21,The Buds and the Bees, 850   ,    141
 MAD420,KO,Budz Bunny,U,3,0,2019-04-21,The Buds and the Bees,    166,    
 MAD420,KO,"Hi High, I'm Dad",NASA's Cancelled Spacewalk (aka Space Babes),3,0,2019-04-21,The Buds and the Bees, 534   ,    
 MAD420,KO,Queens of the Stoned Age,Last Berry with Mary Jane,2,3,2019-04-21,The Buds and the Bees,   153 593, 850   
 MAD420,KO,"4:35 blaze it...Sorry, traffic was crazy",Beesus Snackrificed for our Wins,0,3,2019-04-21,The Buds and the Bees,       ,    141
-MAD420,KO,🔥,"Beez Resin, Indeed",3,1,2019-04-21,The Buds and the Bees,  1075  137, 1515 437  
+MAD420,KO,🔥,"Beez Resin, Indeed",3,1,2019-04-21,The Buds and the Bees,  1075  137,  437  
 MAD420,KO,Smoking a J,Budz Bunny,3,0,2019-04-21,The Buds and the Bees,158 138  244 ,    166
 MAD420,KO,CBeeD,"Hi High, I'm Dad",2,3,2019-04-21,The Buds and the Bees,147  258  , 534   
-MAD420,KO,"Beez Resin, Indeed",NASA's Cancelled Spacewalk (aka Space Babes),3,0,2019-04-21,The Buds and the Bees, 1515 437  ,    
+MAD420,KO,"Beez Resin, Indeed",NASA's Cancelled Spacewalk (aka Space Babes),3,0,2019-04-21,The Buds and the Bees,  437  ,    
 MAD420,KO,🔥,Last Berry with Mary Jane,3,0,2019-04-21,The Buds and the Bees,  1075  137, 850   
 MAD420,KO,Queens of the Stoned Age,U,3,0,2019-04-21,The Buds and the Bees,   153 593,    
 MAD420,KO,Budz Bunny,Beesus Snackrificed for our Wins,3,0,2019-04-21,The Buds and the Bees,    166,    141
 MAD420,KO,Smoking a J,"Hi High, I'm Dad",3,2,2019-04-21,The Buds and the Bees,158 138  244 , 534   
 MAD420,KO,CBeeD,Grow up and do blow like adults,3,0,2019-04-21,The Buds and the Bees,147  258  ,    
-MAD420,KO,Queens of the Stoned Age,"Beez Resin, Indeed",3,1,2019-04-21,The Buds and the Bees,   153 593, 1515 437  
+MAD420,KO,Queens of the Stoned Age,"Beez Resin, Indeed",3,1,2019-04-21,The Buds and the Bees,   153 593,  437  
 MAD420,KO,CBeeD,Budz Bunny,3,0,2019-04-21,The Buds and the Bees,147  258  ,    166
 MAD420,KO,Last Berry with Mary Jane,CBeeD,2,3,2019-04-21,The Buds and the Bees, 850   ,147  258  
 MAD420,KO,🔥,Smoking a J,0,3,2019-04-21,The Buds and the Bees,  1075  137,158 138  244 
@@ -1972,20 +1972,20 @@ GFT,KO,Genuine Ostrich,Trash Knights,3,0,2019-05-26,Garbage Flyover Tournament, 
 GFT,KO,Arcade AF,MINIONS @ WALMART,3,0,2019-05-26,Garbage Flyover Tournament,  1709  ,    693
 GFT,KO,Gimme Some Bones🤜🤛,DASH OF SHASH,1,3,2019-05-26,Garbage Flyover Tournament, 3 261 1075 , 160 1104 19 690
 GFT,KO,America's Asses,Trash Me Outside,3,1,2019-05-26,Garbage Flyover Tournament,1050    ,348 432 431 903 506
-GFT,KO,Insanely Moist Posse,Genuine Ostrich,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534 1515 437, 8   1020
+GFT,KO,Insanely Moist Posse,Genuine Ostrich,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534  437, 8   1020
 GFT,KO,Carpe Natem,Arcade AF,3,2,2019-05-26,Garbage Flyover Tournament, 253  244 147,  1709  
 GFT,KO,Gimme Some Bones🤜🤛,MINIONS @ WALMART,3,0,2019-05-26,Garbage Flyover Tournament, 3 261 1075 ,    693
 GFT,KO,Trash Me Outside,Trash Knights,3,1,2019-05-26,Garbage Flyover Tournament,348 432 431 903 506,    
-GFT,KO,Insanely Moist Posse,DASH OF SHASH,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534 1515 437, 160 1104 19 690
+GFT,KO,Insanely Moist Posse,DASH OF SHASH,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534  437, 160 1104 19 690
 GFT,KO,Carpe Natem,America's Asses,1,3,2019-05-26,Garbage Flyover Tournament, 253  244 147,1050    
 GFT,KO,Genuine Ostrich,Gimme Some Bones🤜🤛,2,3,2019-05-26,Garbage Flyover Tournament, 8   1020, 3 261 1075 
 GFT,KO,Arcade AF,Trash Me Outside,1,3,2019-05-26,Garbage Flyover Tournament,  1709  ,348 432 431 903 506
 GFT,KO,DASH OF SHASH,Trash Me Outside,3,1,2019-05-26,Garbage Flyover Tournament, 160 1104 19 690,348 432 431 903 506
-GFT,KO,Insanely Moist Posse,America's Asses,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534 1515 437,1050    
+GFT,KO,Insanely Moist Posse,America's Asses,3,0,2019-05-26,Garbage Flyover Tournament, 1112 534  437,1050    
 GFT,KO,Carpe Natem,Gimme Some Bones🤜🤛,0,3,2019-05-26,Garbage Flyover Tournament, 253  244 147, 3 261 1075 
 GFT,KO,DASH OF SHASH,Gimme Some Bones🤜🤛,3,1,2019-05-26,Garbage Flyover Tournament, 160 1104 19 690, 3 261 1075 
 GFT,KO,America's Asses,DASH OF SHASH,3,2,2019-05-26,Garbage Flyover Tournament,1050    , 160 1104 19 690
-GFT,KO,Insanely Moist Posse,America's Asses,4,1,2019-05-26,Garbage Flyover Tournament, 1112 534 1515 437,1050    
+GFT,KO,Insanely Moist Posse,America's Asses,4,1,2019-05-26,Garbage Flyover Tournament, 1112 534  437,1050    
 KQ30,Group H,Melissophilia,Cora’s Explorers,3,0,2019-06-30,KQ30,97    89,    
 KQ30,Group H,FaZe Clan,The Leftovers,3,0,2019-06-30,KQ30,3  19  ,243    
 KQ30,Group H,"MATH, But Beta",Arcade AF,3,0,2019-06-30,KQ30,690 1979   1395,  693  
@@ -2036,16 +2036,16 @@ KQ30,Group E,Seattle BooperSonics,Spicy: La BoiXXX,2,1,2019-06-30,KQ30, 506  246
 KQ30,Group E,Bonus Salt Queen,Jen & Micah's 1-Year Anniversary,3,0,2019-06-30,KQ30,  692  , 259   
 KQ30,Group E,Bonus Salt Queen,Corn on the Cab,3,0,2019-06-30,KQ30,  692  ,  855  1154
 KQ30,Group E,Spicy: La BoiXXX,Jen & Micah's 1-Year Anniversary,3,0,2019-06-30,KQ30,  225  , 259   
-KQ30,Group D,Hunks,ToXXXic,3,0,2019-06-30,KQ30,  1112 437 1515,93 160 221 1754 
+KQ30,Group D,Hunks,ToXXXic,3,0,2019-06-30,KQ30,  1112 437 ,93 160 221 1754 
 KQ30,Group D,[loud daphane noises],Some Free Bees,3,0,2019-06-30,KQ30,156 95 1105 263 ,    
 KQ30,Group D,Some Free Bees,Eat My Jorts,2,1,2019-06-30,KQ30,    ,1040  482  
 KQ30,Group D,[loud daphane noises],ToXXXic,3,0,2019-06-30,KQ30,156 95 1105 263 ,93 160 221 1754 
-KQ30,Group D,[loud daphane noises],Hunks,2,1,2019-06-30,KQ30,156 95 1105 263 ,  1112 437 1515
+KQ30,Group D,[loud daphane noises],Hunks,2,1,2019-06-30,KQ30,156 95 1105 263 ,  1112 437 
 KQ30,Group D,Eat My Jorts,ToXXXic,3,0,2019-06-30,KQ30,1040  482  ,93 160 221 1754 
 KQ30,Group D,Some Free Bees,ToXXXic,2,1,2019-06-30,KQ30,    ,93 160 221 1754 
-KQ30,Group D,Hunks,Eat My Jorts,3,0,2019-06-30,KQ30,  1112 437 1515,1040  482  
+KQ30,Group D,Hunks,Eat My Jorts,3,0,2019-06-30,KQ30,  1112 437 ,1040  482  
 KQ30,Group D,[loud daphane noises],Eat My Jorts,2,1,2019-06-30,KQ30,156 95 1105 263 ,1040  482  
-KQ30,Group D,Hunks,Some Free Bees,3,0,2019-06-30,KQ30,  1112 437 1515,    
+KQ30,Group D,Hunks,Some Free Bees,3,0,2019-06-30,KQ30,  1112 437 ,    
 KQ30,Group C,The Yung Knuxxx,Scott Christopher Aldridge,2,1,2019-06-30,KQ30,590  1075  , 1050   
 KQ30,Group C,Thirty Shades of Day,Stinger Bell,3,0,2019-06-30,KQ30,75 100 1170 77 ,39 1268 12  
 KQ30,Group C,Shots Fired,Stinger Bell,3,0,2019-06-30,KQ30, 158 258 608 ,39 1268 12  
@@ -2058,13 +2058,13 @@ KQ30,Group C,Thirty Shades of Day,Shots Fired,2,1,2019-06-30,KQ30,75 100 1170 77
 KQ30,Group C,The Yung Knuxxx,Stinger Bell,3,0,2019-06-30,KQ30,590  1075  ,39 1268 12  
 KQ30,Group B,OK Cool,DON'T PANIC,3,0,2019-06-30,KQ30, 589   ,1045  551  
 KQ30,Group B,Chum Bucket,Bee Bang Banditos,2,1,2019-06-30,KQ30, 1044 82 1026 617,250  248  
-KQ30,Group B,Sunshine Squad,Bee Bang Banditos,3,0,2019-06-30,KQ30, 164  166 725,250  248  
+KQ30,Group B,Sunshine Squad,Bee Bang Banditos,3,0,2019-06-30,KQ30,387 164  166 725,250  248  
 KQ30,Group B,Chum Bucket,DON'T PANIC,3,0,2019-06-30,KQ30, 1044 82 1026 617,1045  551  
 KQ30,Group B,Chum Bucket,OK Cool,3,0,2019-06-30,KQ30, 1044 82 1026 617, 589   
-KQ30,Group B,Sunshine Squad,DON'T PANIC,3,0,2019-06-30,KQ30, 164  166 725,1045  551  
+KQ30,Group B,Sunshine Squad,DON'T PANIC,3,0,2019-06-30,KQ30,387 164  166 725,1045  551  
 KQ30,Group B,Bee Bang Banditos,DON'T PANIC,3,0,2019-06-30,KQ30,250  248  ,1045  551  
-KQ30,Group B,Sunshine Squad,OK Cool,3,0,2019-06-30,KQ30, 164  166 725, 589   
-KQ30,Group B,Sunshine Squad,Chum Bucket,2,1,2019-06-30,KQ30, 164  166 725, 1044 82 1026 617
+KQ30,Group B,Sunshine Squad,OK Cool,3,0,2019-06-30,KQ30,387 164  166 725, 589   
+KQ30,Group B,Sunshine Squad,Chum Bucket,2,1,2019-06-30,KQ30,387 164  166 725, 1044 82 1026 617
 KQ30,Group B,OK Cool,Bee Bang Banditos,2,1,2019-06-30,KQ30, 589   ,250  248  
 KQ30,Group A,Queen's Revenge,Chile Bee-Lleno,2,1,2019-06-30,KQ30,    ,  527 262 
 KQ30,Group A,bingu!,JoshB's SF Squad,2,1,2019-06-30,KQ30, 348 534  ,446  61 73 69
@@ -2112,7 +2112,7 @@ KQ30,WC,Corn on the Cab,ALL FOUR ONE,2,0,2019-07-01,KQ30,  855  1154,
 KQ30,WC,LaCroix Super Drank,Stinger Bell,2,0,2019-07-01,KQ30, 879   8,39 1268 12  
 KQ30,KO,CHiSP,FaZe Clan,3,2,2019-07-01,KQ30,67 107 131  390,3  19  
 KQ30,KO,Fam in Famine,Not Safe for Snail,3,1,2019-07-01,KQ30,147   139 ,1104 275 94  542
-KQ30,KO,Hunks,JoshB's SF Squad,3,1,2019-07-01,KQ30,  1112 437 1515,446  61 73 69
+KQ30,KO,Hunks,JoshB's SF Squad,3,1,2019-07-01,KQ30,  1112 437 ,446  61 73 69
 KQ30,KO,OK Cool,Queen's Revenge,3,0,2019-07-01,KQ30, 589   ,    
 KQ30,KO,"MATH, But Beta",Bee Bang Banditos,3,0,2019-07-01,KQ30,690 1979   1395,250  248  
 KQ30,KO,Melissophilia,Thirty Shades of Day,3,0,2019-07-01,KQ30,97    89,75 100 1170 77 
@@ -2129,8 +2129,8 @@ KQ30,KO,Eat My Jorts,[loud daphane noises],3,2,2019-07-01,KQ30,1040  482  ,156 9
 KQ30,KO,LL Sad J,Fam in Famine,3,0,2019-07-01,KQ30,247  254 691 ,147   139 
 KQ30,KO,Uh,CHiSP,3,0,2019-07-01,KQ30,466 563 591  ,67 107 131  390
 KQ30,KO,Melissophilia,"MATH, But Beta",3,0,2019-07-01,KQ30,97    89,690 1979   1395
-KQ30,KO,Hunks,OK Cool,3,0,2019-07-01,KQ30,  1112 437 1515, 589   
-KQ30,KO,Scott Christopher Aldridge,Sunshine Squad,3,1,2019-07-01,KQ30, 1050   , 164  166 725
+KQ30,KO,Hunks,OK Cool,3,0,2019-07-01,KQ30,  1112 437 , 589   
+KQ30,KO,Scott Christopher Aldridge,Sunshine Squad,3,1,2019-07-01,KQ30, 1050   ,387 164  166 725
 KQ30,KO,sapnu puas,The Yung Knuxxx,3,0,2019-07-01,KQ30,253  244 1709 163,590  1075  
 KQ30,KO,Seattle BooperSonics,bingu!,3,0,2019-07-01,KQ30, 506  246 , 348 534  
 KQ30,KO,CHiSP,Arcade AF,3,0,2019-07-01,KQ30,67 107 131  390,  693  
@@ -2138,7 +2138,7 @@ KQ30,KO,Fam in Famine,Eat My Jorts,3,0,2019-07-01,KQ30,147   139 ,1040  482
 KQ30,KO,Chum Bucket,Shots Fired,3,1,2019-07-01,KQ30, 1044 82 1026 617, 158 258 608 
 KQ30,KO,"MATH, But Beta",Bonus Salt Queen,3,2,2019-07-01,KQ30,690 1979   1395,  692  
 KQ30,KO,Chile Bee-Lleno,OK Cool,3,2,2019-07-01,KQ30,  527 262 , 589   
-KQ30,KO,JoshB's SF Squad,Sunshine Squad,3,2,2019-07-01,KQ30,446  61 73 69, 164  166 725
+KQ30,KO,JoshB's SF Squad,Sunshine Squad,3,2,2019-07-01,KQ30,446  61 73 69,387 164  166 725
 KQ30,KO,bingu!,FaZe Clan,3,1,2019-07-01,KQ30, 348 534  ,3  19  
 KQ30,KO,Bee Bang Banditos,The Yung Knuxxx,3,2,2019-07-01,KQ30,250  248  ,590  1075  
 KQ30,KO,Not Safe for Snail,Shots Fired,3,0,2019-07-01,KQ30,1104 275 94  542, 158 258 608 
@@ -2146,17 +2146,17 @@ KQ30,KO,"MATH, But Beta",Fam in Famine,3,2,2019-07-01,KQ30,690 1979   1395,147  
 KQ30,KO,CHiSP,Chile Bee-Lleno,3,1,2019-07-01,KQ30,67 107 131  390,  527 262 
 KQ30,KO,Bee Bang Banditos,Not Safe for Snail,3,1,2019-07-01,KQ30,250  248  ,1104 275 94  542
 KQ30,KO,bingu!,JoshB's SF Squad,3,1,2019-07-01,KQ30, 348 534  ,446  61 73 69
-KQ30,KO,Uh,Hunks,3,0,2019-07-01,KQ30,466 563 591  ,  1112 437 1515
+KQ30,KO,Uh,Hunks,3,0,2019-07-01,KQ30,466 563 591  ,  1112 437 
 KQ30,KO,sapnu puas,Chum Bucket,3,0,2019-07-01,KQ30,253  244 1709 163, 1044 82 1026 617
 KQ30,KO,Melissophilia,LL Sad J,3,2,2019-07-01,KQ30,97    89,247  254 691 
 KQ30,KO,LL Sad J,Melissophilia,3,2,2019-07-01,KQ30,247  254 691 ,97    89
 KQ30,KO,Scott Christopher Aldridge,Seattle BooperSonics,3,0,2019-07-01,KQ30, 1050   , 506  246 
 KQ30,KO,Melissophilia,CHiSP,3,0,2019-07-01,KQ30,97    89,67 107 131  390
-KQ30,KO,Hunks,"MATH, But Beta",3,2,2019-07-01,KQ30,  1112 437 1515,690 1979   1395
+KQ30,KO,Hunks,"MATH, But Beta",3,2,2019-07-01,KQ30,  1112 437 ,690 1979   1395
 KQ30,KO,Seattle BooperSonics,Bee Bang Banditos,3,1,2019-07-01,KQ30, 506  246 ,250  248  
 KQ30,KO,bingu!,Chum Bucket,3,2,2019-07-01,KQ30, 348 534  , 1044 82 1026 617
 KQ30,KO,Melissophilia,Seattle BooperSonics,3,2,2019-07-01,KQ30,97    89, 506  246 
-KQ30,KO,bingu!,Hunks,3,2,2019-07-01,KQ30, 348 534  ,  1112 437 1515
+KQ30,KO,bingu!,Hunks,3,2,2019-07-01,KQ30, 348 534  ,  1112 437 
 KQ30,KO,LL Sad J,Scott Christopher Aldridge,3,0,2019-07-01,KQ30,247  254 691 , 1050   
 KQ30,KO,Uh,sapnu puas,3,1,2019-07-01,KQ30,466 563 591  ,253  244 1709 163
 KQ30,KO,Scott Christopher Aldridge,bingu!,3,1,2019-07-01,KQ30, 1050   , 348 534  
@@ -2168,7 +2168,7 @@ KQ30,KO,Uh,LL Sad J,4,2,2019-07-01,KQ30,466 563 591  ,247  254 691
 Camp19,KO,Andi,Tyler,0,3,2019-07-28,Camp KQ 2019,1104  437 297 ,3    
 Camp19,KO,Dre,Chacko,3,0,2019-07-28,Camp KQ 2019, 1020 725  164,390    
 Camp19,KO,Garzon,Turbo,3,0,2019-07-28,Camp KQ 2019,1112 189  1885 248, 287 137  1094
-Camp19,KO,Jeremy,Alyssa,3,1,2019-07-28,Camp KQ 2019, 310 163  19,   608 
+Camp19,KO,Jeremy,Alyssa,3,1,2019-07-28,Camp KQ 2019, 310 163  19,387   608 
 Camp19,KO,Dylan Lee,Dangief,3,1,2019-07-28,Camp KQ 2019,156  1601  1320,67   534 
 Camp19,KO,Jeff,Metsu Mat ✌️,3,0,2019-07-28,Camp KQ 2019,23   315 ,    
 Camp19,KO,Walshy,Toshi,3,1,2019-07-28,Camp KQ 2019,   548 543,432   1198 
@@ -2188,7 +2188,7 @@ Camp19,KO,Cody,Damish,3,1,2019-07-28,Camp KQ 2019, 1220 262  244,553  162  181
 Camp19,KO,Garzon,John K,3,2,2019-07-28,Camp KQ 2019,1112 189  1885 248,250 61 72  246
 Camp19,KO,Woody,Dre,0,3,2019-07-28,Camp KQ 2019,466 77 348  903, 1020 725  164
 Camp19,KO,Tyler,Shipwash,3,2,2019-07-28,Camp KQ 2019,3    ,253 2843   
-Camp19,KO,Johnmark,Alyssa,1,3,2019-07-28,Camp KQ 2019,275  459  ,   608 
+Camp19,KO,Johnmark,Alyssa,1,3,2019-07-28,Camp KQ 2019,275  459  ,387   608 
 Camp19,KO,Cesar,Brandon,3,2,2019-07-28,Camp KQ 2019,1075 589  431 ,  225  
 Camp19,KO,Jeremy,Pierre,3,1,2019-07-28,Camp KQ 2019, 310 163  19,75   277 506
 Camp19,KO,Dylan Lee,Metsu Mat ✌️,3,0,2019-07-28,Camp KQ 2019,156  1601  1320,    
@@ -2201,7 +2201,7 @@ Camp19,KO,Damish,Andi,3,2,2019-07-28,Camp KQ 2019,553  162  181,1104  437 297
 Camp19,KO,Dylan Lee,Cesar,3,0,2019-07-28,Camp KQ 2019,156  1601  1320,1075 589  431 
 Camp19,KO,Damish,Mitch,3,2,2019-07-28,Camp KQ 2019,553  162  181,1395    
 Camp19,KO,Pierre,Damish,0,3,2019-07-28,Camp KQ 2019,75   277 506,553  162  181
-Camp19,KO,Alyssa,Jeff,1,3,2019-07-28,Camp KQ 2019,   608 ,23   315 
+Camp19,KO,Alyssa,Jeff,1,3,2019-07-28,Camp KQ 2019,387   608 ,23   315 
 Camp19,KO,Walshy,Cody,0,3,2019-07-28,Camp KQ 2019,   548 543, 1220 262  244
 Camp19,KO,BK,Dylan Lee,0,3,2019-07-28,Camp KQ 2019,1044 138 551  1170,156  1601  1320
 Camp19,KO,dr00,Garzon,1,3,2019-07-28,Camp KQ 2019,   166 ,1112 189  1885 248
@@ -2217,20 +2217,20 @@ Camp19,KO,Cody,Woody,2,3,2019-07-28,Camp KQ 2019, 1220 262  244,466 77 348  903
 Camp19,KO,Jeremy,Woody,3,4,2019-07-28,Camp KQ 2019, 310 163  19,466 77 348  903
 Camp19,KO,Woody,Jeremy,4,1,2019-07-28,Camp KQ 2019,466 77 348  903, 310 163  19
 MGF2,Updown1,S H A S H Strikes Back,Laser Wolf,3,0,2019-08-26,MN Gate Fair 2,19 534 1104  690,    
-MGF2,Updown1,Big Fair Don't Care,Tim Curry & The Mystery of Cheese Pizza,3,0,2019-08-26,MN Gate Fair 2,446  138 590 506, 1515  437 
+MGF2,Updown1,Big Fair Don't Care,Tim Curry & The Mystery of Cheese Pizza,3,0,2019-08-26,MN Gate Fair 2,446  138 590 506,   437 
 MGF2,Updown1,HAT GANG,Free Agents,3,0,2019-08-26,MN Gate Fair 2,  850  ,1136    
 MGF2,Updown1,Big Fair Don't Care,Boops Ahoy,2,1,2019-08-26,MN Gate Fair 2,446  138 590 506, 72   254
-MGF2,Updown1,Tim Curry & The Mystery of Cheese Pizza,Free Agents,3,0,2019-08-26,MN Gate Fair 2, 1515  437 ,1136    
+MGF2,Updown1,Tim Curry & The Mystery of Cheese Pizza,Free Agents,3,0,2019-08-26,MN Gate Fair 2,   437 ,1136    
 MGF2,Updown1,S H A S H Strikes Back,HAT GANG,3,0,2019-08-26,MN Gate Fair 2,19 534 1104  690,  850  
 MGF2,Updown1,S H A S H Strikes Back,Boops Ahoy,2,1,2019-08-26,MN Gate Fair 2,19 534 1104  690, 72   254
 MGF2,Updown1,HAT GANG,Laser Wolf,2,1,2019-08-26,MN Gate Fair 2,  850  ,    
 MGF2,Updown1,Big Fair Don't Care,Free Agents,3,0,2019-08-26,MN Gate Fair 2,446  138 590 506,1136    
 MGF2,Updown1,S H A S H Strikes Back,Big Fair Don't Care,2,1,2019-08-26,MN Gate Fair 2,19 534 1104  690,446  138 590 506
-MGF2,Updown1,Boops Ahoy,Tim Curry & The Mystery of Cheese Pizza,2,1,2019-08-26,MN Gate Fair 2, 72   254, 1515  437 
+MGF2,Updown1,Boops Ahoy,Tim Curry & The Mystery of Cheese Pizza,2,1,2019-08-26,MN Gate Fair 2, 72   254,   437 
 MGF2,Updown1,Laser Wolf,Free Agents,3,0,2019-08-26,MN Gate Fair 2,    ,1136    
 MGF2,Updown1,Boops Ahoy,HAT GANG,3,0,2019-08-26,MN Gate Fair 2, 72   254,  850  
 MGF2,Updown1,Big Fair Don't Care,Laser Wolf,3,0,2019-08-26,MN Gate Fair 2,446  138 590 506,    
-MGF2,Updown1,S H A S H Strikes Back,Tim Curry & The Mystery of Cheese Pizza,3,0,2019-08-26,MN Gate Fair 2,19 534 1104  690, 1515  437 
+MGF2,Updown1,S H A S H Strikes Back,Tim Curry & The Mystery of Cheese Pizza,3,0,2019-08-26,MN Gate Fair 2,19 534 1104  690,   437 
 MGF2,Updown2,A Team Has No Name,PIZZA,3,0,2019-08-26,MN Gate Fair 2,154    ,   1362 
 MGF2,Updown2,Daddy Long Tentacle,Mr. Buth's Wild Ride,3,0,2019-08-26,MN Gate Fair 2,253    94,  243  
 MGF2,Updown2,Oh Jeez,Refried Bees,3,0,2019-08-26,MN Gate Fair 2,    , 262   
@@ -2314,63 +2314,63 @@ MGF2,KO,Reeeeeeee,Fam in Famine,3,1,2019-08-27,MN Gate Fair 2, 158 61 348 3045,1
 MGF2,KO,Big Fair Don't Care,Reeeeeeee,4,2,2019-08-27,MN Gate Fair 2,446  138 590 506, 158 61 348 3045
 ECC1,Group1,Beastie Bots,Sorry I Touched Your 🍔,3,0,2019-08-31,The Emerald City Classic 1,23    246,836 459  533 
 ECC1,Group1,Yeet Kune Do,Wanabees,3,0,2019-08-31,The Emerald City Classic 1,131 162 77  ,    
-ECC1,Group1,möm,Chase's Betting Blues,2,1,2019-08-31,The Emerald City Classic 1,   243 ,1152 259   
-ECC1,Group1,Wanabees,möm,0,3,2019-08-31,The Emerald City Classic 1,    ,   243 
+ECC1,Group1,möm,Chase's Betting Blues,2,1,2019-08-31,The Emerald City Classic 1,  387 243 ,1152 259   
+ECC1,Group1,Wanabees,möm,0,3,2019-08-31,The Emerald City Classic 1,    ,  387 243 
 ECC1,Group1,Sorry I Touched Your 🍔,Yeet Kune Do,0,3,2019-08-31,The Emerald City Classic 1,836 459  533 ,131 162 77  
 ECC1,Group1,Nutssss,Beastie Bots,3,0,2019-08-31,The Emerald City Classic 1, 542 506 1198 ,23    246
 ECC1,Group1,Yeet Kune Do,Nutssss,1,2,2019-08-31,The Emerald City Classic 1,131 162 77  , 542 506 1198 
-ECC1,Group1,möm,Sorry I Touched Your 🍔,3,0,2019-08-31,The Emerald City Classic 1,   243 ,836 459  533 
+ECC1,Group1,möm,Sorry I Touched Your 🍔,3,0,2019-08-31,The Emerald City Classic 1,  387 243 ,836 459  533 
 ECC1,Group1,Chase's Betting Blues,Wanabees,3,0,2019-08-31,The Emerald City Classic 1,1152 259   ,    
 ECC1,Group1,Sorry I Touched Your 🍔,Chase's Betting Blues,0,3,2019-08-31,The Emerald City Classic 1,836 459  533 ,1152 259   
-ECC1,Group1,Nutssss,möm,2,1,2019-08-31,The Emerald City Classic 1, 542 506 1198 ,   243 
+ECC1,Group1,Nutssss,möm,2,1,2019-08-31,The Emerald City Classic 1, 542 506 1198 ,  387 243 
 ECC1,Group1,Beastie Bots,Yeet Kune Do,2,1,2019-08-31,The Emerald City Classic 1,23    246,131 162 77  
-ECC1,Group1,möm,Beastie Bots,1,2,2019-08-31,The Emerald City Classic 1,   243 ,23    246
+ECC1,Group1,möm,Beastie Bots,1,2,2019-08-31,The Emerald City Classic 1,  387 243 ,23    246
 ECC1,Group1,Chase's Betting Blues,Nutssss,1,2,2019-08-31,The Emerald City Classic 1,1152 259   , 542 506 1198 
 ECC1,Group1,Wanabees,Sorry I Touched Your 🍔,0,3,2019-08-31,The Emerald City Classic 1,    ,836 459  533 
 ECC1,Group1,Nutssss,Wanabees,3,0,2019-08-31,The Emerald City Classic 1, 542 506 1198 ,    
 ECC1,Group1,Beastie Bots,Chase's Betting Blues,1,2,2019-08-31,The Emerald City Classic 1,23    246,1152 259   
-ECC1,Group1,Yeet Kune Do,möm,2,1,2019-08-31,The Emerald City Classic 1,131 162 77  ,   243 
+ECC1,Group1,Yeet Kune Do,möm,2,1,2019-08-31,The Emerald City Classic 1,131 162 77  ,  387 243 
 ECC1,Group1,Chase's Betting Blues,Yeet Kune Do,0,3,2019-08-31,The Emerald City Classic 1,1152 259   ,131 162 77  
 ECC1,Group1,Wanabees,Beastie Bots,0,3,2019-08-31,The Emerald City Classic 1,    ,23    246
 ECC1,Group1,Sorry I Touched Your 🍔,Nutssss,0,3,2019-08-31,The Emerald City Classic 1,836 459  533 , 542 506 1198 
 ECC1,Group2,fast and loose,Big Stick Energy,0,3,2019-08-31,The Emerald City Classic 1, 316   532, 164 166 903 
-ECC1,Group2,big spooky cheesecake buddha bar,Pearl Stuff My Jam,1,2,2019-08-31,The Emerald City Classic 1,156 163   , 1515 437  1050
+ECC1,Group2,big spooky cheesecake buddha bar,Pearl Stuff My Jam,1,2,2019-08-31,The Emerald City Classic 1,156 163   ,  437  1050
 ECC1,Group2,Trash™,MilwaukSEA,1,2,2019-08-31,The Emerald City Classic 1,432 431  543 ,    504
-ECC1,Group2,Pearl Stuff My Jam,Trash™,3,0,2019-08-31,The Emerald City Classic 1, 1515 437  1050,432 431  543 
+ECC1,Group2,Pearl Stuff My Jam,Trash™,3,0,2019-08-31,The Emerald City Classic 1,  437  1050,432 431  543 
 ECC1,Group2,MilwaukSEA,fast and loose,3,0,2019-08-31,The Emerald City Classic 1,    504, 316   532
 ECC1,Group2,Big Stick Energy,big spooky cheesecake buddha bar,1,2,2019-08-31,The Emerald City Classic 1, 164 166 903 ,156 163   
-ECC1,Group2,MilwaukSEA,Pearl Stuff My Jam,0,3,2019-08-31,The Emerald City Classic 1,    504, 1515 437  1050
+ECC1,Group2,MilwaukSEA,Pearl Stuff My Jam,0,3,2019-08-31,The Emerald City Classic 1,    504,  437  1050
 ECC1,Group2,Trash™,Big Stick Energy,0,3,2019-08-31,The Emerald City Classic 1,432 431  543 , 164 166 903 
 ECC1,Group2,fast and loose,big spooky cheesecake buddha bar,0,3,2019-08-31,The Emerald City Classic 1, 316   532,156 163   
 ECC1,Group2,big spooky cheesecake buddha bar,Trash™,2,1,2019-08-31,The Emerald City Classic 1,156 163   ,432 431  543 
 ECC1,Group2,Big Stick Energy,MilwaukSEA,3,0,2019-08-31,The Emerald City Classic 1, 164 166 903 ,    504
-ECC1,Group2,Pearl Stuff My Jam,fast and loose,3,0,2019-08-31,The Emerald City Classic 1, 1515 437  1050, 316   532
+ECC1,Group2,Pearl Stuff My Jam,fast and loose,3,0,2019-08-31,The Emerald City Classic 1,  437  1050, 316   532
 ECC1,Group2,MilwaukSEA,big spooky cheesecake buddha bar,1,2,2019-08-31,The Emerald City Classic 1,    504,156 163   
 ECC1,Group2,fast and loose,Trash™,0,3,2019-08-31,The Emerald City Classic 1, 316   532,432 431  543 
-ECC1,Group2,Pearl Stuff My Jam,Big Stick Energy,3,0,2019-08-31,The Emerald City Classic 1, 1515 437  1050, 164 166 903 
+ECC1,Group2,Pearl Stuff My Jam,Big Stick Energy,3,0,2019-08-31,The Emerald City Classic 1,  437  1050, 164 166 903 
 ECC1,KO,Chase's Betting Blues,MilwaukSEA,3,0,2019-09-01,The Emerald City Classic 1,1152 259   ,    504
 ECC1,KO,Yeet Kune Do,fast and loose,3,0,2019-09-01,The Emerald City Classic 1,131 162 77  , 316   532
 ECC1,KO,Beastie Bots,Wanabees,3,0,2019-09-01,The Emerald City Classic 1,23    246,    
-ECC1,KO,möm,Trash™,1,3,2019-09-01,The Emerald City Classic 1,   243 ,432 431  543 
+ECC1,KO,möm,Trash™,1,3,2019-09-01,The Emerald City Classic 1,  387 243 ,432 431  543 
 ECC1,KO,Big Stick Energy,Sorry I Touched Your 🍔,3,0,2019-09-01,The Emerald City Classic 1, 164 166 903 ,836 459  533 
 ECC1,KO,Nutssss,Chase's Betting Blues,3,0,2019-09-01,The Emerald City Classic 1, 542 506 1198 ,1152 259   
-ECC1,KO,Pearl Stuff My Jam,Trash™,3,0,2019-09-01,The Emerald City Classic 1, 1515 437  1050,432 431  543 
+ECC1,KO,Pearl Stuff My Jam,Trash™,3,0,2019-09-01,The Emerald City Classic 1,  437  1050,432 431  543 
 ECC1,KO,Yeet Kune Do,Beastie Bots,3,1,2019-09-01,The Emerald City Classic 1,131 162 77  ,23    246
 ECC1,KO,fast and loose,Wanabees,0,3,2019-09-01,The Emerald City Classic 1, 316   532,    
 ECC1,KO,big spooky cheesecake buddha bar,Big Stick Energy,3,0,2019-09-01,The Emerald City Classic 1,156 163   , 164 166 903 
 ECC1,KO,Chase's Betting Blues,Sorry I Touched Your 🍔,3,0,2019-09-01,The Emerald City Classic 1,1152 259   ,836 459  533 
 ECC1,KO,Nutssss,Yeet Kune Do,3,0,2019-09-01,The Emerald City Classic 1, 542 506 1198 ,131 162 77  
-ECC1,KO,Beastie Bots,möm,2,3,2019-09-01,The Emerald City Classic 1,23    246,   243 
+ECC1,KO,Beastie Bots,möm,2,3,2019-09-01,The Emerald City Classic 1,23    246,  387 243 
 ECC1,KO,Trash™,Wanabees,3,1,2019-09-01,The Emerald City Classic 1,432 431  543 ,    
-ECC1,KO,Pearl Stuff My Jam,big spooky cheesecake buddha bar,2,3,2019-09-01,The Emerald City Classic 1, 1515 437  1050,156 163   
+ECC1,KO,Pearl Stuff My Jam,big spooky cheesecake buddha bar,2,3,2019-09-01,The Emerald City Classic 1,  437  1050,156 163   
 ECC1,KO,Big Stick Energy,MilwaukSEA,3,0,2019-09-01,The Emerald City Classic 1, 164 166 903 ,    504
-ECC1,KO,möm,Chase's Betting Blues,3,2,2019-09-01,The Emerald City Classic 1,   243 ,1152 259   
+ECC1,KO,möm,Chase's Betting Blues,3,2,2019-09-01,The Emerald City Classic 1,  387 243 ,1152 259   
 ECC1,KO,Big Stick Energy,Trash™,3,0,2019-09-01,The Emerald City Classic 1, 164 166 903 ,432 431  543 
 ECC1,KO,Yeet Kune Do,Big Stick Energy,1,3,2019-09-01,The Emerald City Classic 1,131 162 77  , 164 166 903 
 ECC1,KO,Nutssss,big spooky cheesecake buddha bar,3,1,2019-09-01,The Emerald City Classic 1, 542 506 1198 ,156 163   
-ECC1,KO,Pearl Stuff My Jam,möm,3,0,2019-09-01,The Emerald City Classic 1, 1515 437  1050,   243 
-ECC1,KO,Big Stick Energy,Pearl Stuff My Jam,0,3,2019-09-01,The Emerald City Classic 1, 164 166 903 , 1515 437  1050
-ECC1,KO,big spooky cheesecake buddha bar,Pearl Stuff My Jam,3,2,2019-09-01,The Emerald City Classic 1,156 163   , 1515 437  1050
+ECC1,KO,Pearl Stuff My Jam,möm,3,0,2019-09-01,The Emerald City Classic 1,  437  1050,  387 243 
+ECC1,KO,Big Stick Energy,Pearl Stuff My Jam,0,3,2019-09-01,The Emerald City Classic 1, 164 166 903 ,  437  1050
+ECC1,KO,big spooky cheesecake buddha bar,Pearl Stuff My Jam,3,2,2019-09-01,The Emerald City Classic 1,156 163   ,  437  1050
 ECC1,KO,Nutssss,big spooky cheesecake buddha bar,2,4,2019-09-01,The Emerald City Classic 1, 542 506 1198 ,156 163   
 ECC1,KO,big spooky cheesecake buddha bar,Nutssss,3,4,2019-09-01,The Emerald City Classic 1,156 163   , 542 506 1198 
 BBrawl4,Group1,Some Side Cab Scrubs,Maria & the Boys,3,0,2019-09-06,Baltimore Brawl 4,1109 691  617 82,  855  
@@ -2514,17 +2514,17 @@ BB4,A2,Pierre Escargot,Marina & the Diamonds,3,0,2019-10-11,Bumblebash 4,75 61 1
 BB4,A2,grandpa-billy.rake,Pilcerova's Hornets,3,0,2019-10-11,Bumblebash 4,1105 95 1083 608 97,    
 BB4,A2,Seattle BooperSonics,Dank Booty Apparel Company,3,0,2019-10-11,Bumblebash 4, 506  138 246,    
 BB4,A2,Keeper of the Shades™,Super Smash Bees,3,0,2019-10-11,Bumblebash 4,1045 243 1109  692, 879   
-BB4,B1,Sting Theory,What is Coin Op?,3,0,2019-10-11,Bumblebash 4, 275   ,  262  
+BB4,B1,Sting Theory,What is Coin Op?,3,0,2019-10-11,Bumblebash 4, 275   387,  262  
 BB4,B1,Boops!...I did it again.,Queen's Revenge,0,3,2019-10-11,Bumblebash 4,    ,    
 BB4,B1,Friendly Flyers,FSw/oU,0,3,2019-10-11,Bumblebash 4,1098  1126  , 248   
 BB4,B1,Escarletsgo,The Spectators,2,1,2019-10-11,Bumblebash 4,  297 310 287,    1804
 BB4,B1,Live Laugh Love,Bring Ingredient,3,0,2019-10-11,Bumblebash 4,158 390   ,  72 1666 589
-BB4,B1,Sting Theory,Boops!...I did it again.,3,0,2019-10-11,Bumblebash 4, 275   ,    
+BB4,B1,Sting Theory,Boops!...I did it again.,3,0,2019-10-11,Bumblebash 4, 275   387,    
 BB4,B1,Friendly Flyers,What is Coin Op?,1,2,2019-10-11,Bumblebash 4,1098  1126  ,  262  
 BB4,B1,Escarletsgo,Queen's Revenge,0,3,2019-10-11,Bumblebash 4,  297 310 287,    
 BB4,B1,Live Laugh Love,FSw/oU,0,3,2019-10-11,Bumblebash 4,158 390   , 248   
 BB4,B1,Bring Ingredient,The Spectators,2,1,2019-10-11,Bumblebash 4,  72 1666 589,    1804
-BB4,B1,Sting Theory,Friendly Flyers,3,0,2019-10-11,Bumblebash 4, 275   ,1098  1126  
+BB4,B1,Sting Theory,Friendly Flyers,3,0,2019-10-11,Bumblebash 4, 275   387,1098  1126  
 BB4,B1,Escarletsgo,Boops!...I did it again.,3,0,2019-10-11,Bumblebash 4,  297 310 287,    
 BB4,B1,Live Laugh Love,What is Coin Op?,2,1,2019-10-11,Bumblebash 4,158 390   ,  262  
 BB4,B1,Bring Ingredient,Queen's Revenge,2,1,2019-10-11,Bumblebash 4,  72 1666 589,    
@@ -2533,28 +2533,28 @@ BB4,B1,Live Laugh Love,Friendly Flyers,3,0,2019-10-11,Bumblebash 4,158 390   ,10
 BB4,B1,Bring Ingredient,Boops!...I did it again.,2,1,2019-10-11,Bumblebash 4,  72 1666 589,    
 BB4,B1,The Spectators,What is Coin Op?,0,3,2019-10-11,Bumblebash 4,    1804,  262  
 BB4,B1,FSw/oU,Queen's Revenge,2,1,2019-10-11,Bumblebash 4, 248   ,    
-BB4,B1,Sting Theory,Escarletsgo,3,0,2019-10-11,Bumblebash 4, 275   ,  297 310 287
-BB4,B1,Sting Theory,Live Laugh Love,3,0,2019-10-11,Bumblebash 4, 275   ,158 390   
+BB4,B1,Sting Theory,Escarletsgo,3,0,2019-10-11,Bumblebash 4, 275   387,  297 310 287
+BB4,B1,Sting Theory,Live Laugh Love,3,0,2019-10-11,Bumblebash 4, 275   387,158 390   
 BB4,B1,Bring Ingredient,Escarletsgo,2,1,2019-10-11,Bumblebash 4,  72 1666 589,  297 310 287
 BB4,B1,The Spectators,Friendly Flyers,1,2,2019-10-11,Bumblebash 4,    1804,1098  1126  
 BB4,B1,FSw/oU,Boops!...I did it again.,3,0,2019-10-11,Bumblebash 4, 248   ,    
 BB4,B1,Queen's Revenge,What is Coin Op?,3,0,2019-10-11,Bumblebash 4,    ,  262  
-BB4,B1,Sting Theory,Bring Ingredient,3,0,2019-10-11,Bumblebash 4, 275   ,  72 1666 589
+BB4,B1,Sting Theory,Bring Ingredient,3,0,2019-10-11,Bumblebash 4, 275   387,  72 1666 589
 BB4,B1,The Spectators,Live Laugh Love,0,3,2019-10-11,Bumblebash 4,    1804,158 390   
 BB4,B1,FSw/oU,Escarletsgo,3,0,2019-10-11,Bumblebash 4, 248   ,  297 310 287
 BB4,B1,Queen's Revenge,Friendly Flyers,3,0,2019-10-11,Bumblebash 4,    ,1098  1126  
 BB4,B1,What is Coin Op?,Boops!...I did it again.,3,0,2019-10-11,Bumblebash 4,  262  ,    
-BB4,B1,Sting Theory,The Spectators,3,0,2019-10-11,Bumblebash 4, 275   ,    1804
+BB4,B1,Sting Theory,The Spectators,3,0,2019-10-11,Bumblebash 4, 275   387,    1804
 BB4,B1,FSw/oU,Bring Ingredient,3,0,2019-10-11,Bumblebash 4, 248   ,  72 1666 589
 BB4,B1,Queen's Revenge,Live Laugh Love,2,1,2019-10-11,Bumblebash 4,    ,158 390   
 BB4,B1,What is Coin Op?,Escarletsgo,2,1,2019-10-11,Bumblebash 4,  262  ,  297 310 287
 BB4,B1,Boops!...I did it again.,Friendly Flyers,1,2,2019-10-11,Bumblebash 4,    ,1098  1126  
-BB4,B1,Sting Theory,FSw/oU,3,0,2019-10-11,Bumblebash 4, 275   , 248   
+BB4,B1,Sting Theory,FSw/oU,3,0,2019-10-11,Bumblebash 4, 275   387, 248   
 BB4,B1,Queen's Revenge,The Spectators,3,0,2019-10-11,Bumblebash 4,    ,    1804
 BB4,B1,What is Coin Op?,Bring Ingredient,2,1,2019-10-11,Bumblebash 4,  262  ,  72 1666 589
 BB4,B1,Boops!...I did it again.,Live Laugh Love,0,3,2019-10-11,Bumblebash 4,    ,158 390   
 BB4,B1,Friendly Flyers,Escarletsgo,0,3,2019-10-11,Bumblebash 4,1098  1126  ,  297 310 287
-BB4,B1,Sting Theory,Queen's Revenge,3,0,2019-10-11,Bumblebash 4, 275   ,    
+BB4,B1,Sting Theory,Queen's Revenge,3,0,2019-10-11,Bumblebash 4, 275   387,    
 BB4,B1,What is Coin Op?,FSw/oU,1,2,2019-10-11,Bumblebash 4,  262  , 248   
 BB4,B1,Boops!...I did it again.,The Spectators,0,3,2019-10-11,Bumblebash 4,    ,    1804
 BB4,B1,Friendly Flyers,Bring Ingredient,2,1,2019-10-11,Bumblebash 4,1098  1126  ,  72 1666 589
@@ -2632,59 +2632,59 @@ BB4,C1,Beemeditated Murder,Big Mac and The McNuggets,0,3,2019-10-11,Bumblebash 4
 BB4,C1,Sydney's Side Bees,Double it!,0,3,2019-10-11,Bumblebash 4,    693,  1764 259 1152
 BB4,C1,Pince Harming,Royal Jelly Jamboree,3,0,2019-10-11,Bumblebash 4,553 548 163 166 189, 440   
 BB4,C2,BumbleTrash,A Good Sussparilla,1,2,2019-10-11,Bumblebash 4,432 431 903  ,1040  1077 263 482
-BB4,C2,Some Like It Honk,PIZZA,3,0,2019-10-11,Bumblebash 4,1515 437   ,  1362  
+BB4,C2,Some Like It Honk,PIZZA,3,0,2019-10-11,Bumblebash 4, 437   ,  1362  
 BB4,C2,chicken nuggets,B. D. Ogre,3,0,2019-10-11,Bumblebash 4,250 1047   ,    
 BB4,C2,Bubblegunk Campers,Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4,1130    , 1044 691 254 855
 BB4,C2,M A S K S,"Honey, I Killed the Queen!",3,0,2019-10-11,Bumblebash 4,19 244 1104 160 ,39  267  
-BB4,C2,BumbleTrash,Some Like It Honk,0,3,2019-10-11,Bumblebash 4,432 431 903  ,1515 437   
+BB4,C2,BumbleTrash,Some Like It Honk,0,3,2019-10-11,Bumblebash 4,432 431 903  , 437   
 BB4,C2,chicken nuggets,A Good Sussparilla,3,0,2019-10-11,Bumblebash 4,250 1047   ,1040  1077 263 482
 BB4,C2,Bubblegunk Campers,PIZZA,1,2,2019-10-11,Bumblebash 4,1130    ,  1362  
 BB4,C2,M A S K S,B. D. Ogre,3,0,2019-10-11,Bumblebash 4,19 244 1104 160 ,    
 BB4,C2,"Honey, I Killed the Queen!",Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4,39  267  , 1044 691 254 855
 BB4,C2,BumbleTrash,chicken nuggets,0,3,2019-10-11,Bumblebash 4,432 431 903  ,250 1047   
-BB4,C2,Bubblegunk Campers,Some Like It Honk,0,3,2019-10-11,Bumblebash 4,1130    ,1515 437   
+BB4,C2,Bubblegunk Campers,Some Like It Honk,0,3,2019-10-11,Bumblebash 4,1130    , 437   
 BB4,C2,M A S K S,A Good Sussparilla,1,2,2019-10-11,Bumblebash 4,19 244 1104 160 ,1040  1077 263 482
 BB4,C2,"Honey, I Killed the Queen!",PIZZA,3,0,2019-10-11,Bumblebash 4,39  267  ,  1362  
 BB4,C2,Put Your Hands In The Air,B. D. Ogre,3,0,2019-10-11,Bumblebash 4, 1044 691 254 855,    
 BB4,C2,M A S K S,chicken nuggets,1,2,2019-10-11,Bumblebash 4,19 244 1104 160 ,250 1047   
-BB4,C2,"Honey, I Killed the Queen!",Some Like It Honk,1,2,2019-10-11,Bumblebash 4,39  267  ,1515 437   
+BB4,C2,"Honey, I Killed the Queen!",Some Like It Honk,1,2,2019-10-11,Bumblebash 4,39  267  , 437   
 BB4,C2,Put Your Hands In The Air,A Good Sussparilla,2,1,2019-10-11,Bumblebash 4, 1044 691 254 855,1040  1077 263 482
 BB4,C2,B. D. Ogre,PIZZA,2,1,2019-10-11,Bumblebash 4,    ,  1362  
 BB4,C2,BumbleTrash,Bubblegunk Campers,3,0,2019-10-11,Bumblebash 4,432 431 903  ,1130    
 BB4,C2,BumbleTrash,M A S K S,3,0,2019-10-11,Bumblebash 4,432 431 903  ,19 244 1104 160 
 BB4,C2,"Honey, I Killed the Queen!",Bubblegunk Campers,3,0,2019-10-11,Bumblebash 4,39  267  ,1130    
 BB4,C2,Put Your Hands In The Air,chicken nuggets,2,1,2019-10-11,Bumblebash 4, 1044 691 254 855,250 1047   
-BB4,C2,B. D. Ogre,Some Like It Honk,1,2,2019-10-11,Bumblebash 4,    ,1515 437   
+BB4,C2,B. D. Ogre,Some Like It Honk,1,2,2019-10-11,Bumblebash 4,    , 437   
 BB4,C2,PIZZA,A Good Sussparilla,0,3,2019-10-11,Bumblebash 4,  1362  ,1040  1077 263 482
 BB4,C2,BumbleTrash,"Honey, I Killed the Queen!",3,0,2019-10-11,Bumblebash 4,432 431 903  ,39  267  
 BB4,C2,Put Your Hands In The Air,M A S K S,3,0,2019-10-11,Bumblebash 4, 1044 691 254 855,19 244 1104 160 
 BB4,C2,B. D. Ogre,Bubblegunk Campers,3,0,2019-10-11,Bumblebash 4,    ,1130    
 BB4,C2,PIZZA,chicken nuggets,0,3,2019-10-11,Bumblebash 4,  1362  ,250 1047   
-BB4,C2,A Good Sussparilla,Some Like It Honk,3,0,2019-10-11,Bumblebash 4,1040  1077 263 482,1515 437   
+BB4,C2,A Good Sussparilla,Some Like It Honk,3,0,2019-10-11,Bumblebash 4,1040  1077 263 482, 437   
 BB4,C2,BumbleTrash,Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4,432 431 903  , 1044 691 254 855
 BB4,C2,B. D. Ogre,"Honey, I Killed the Queen!",0,3,2019-10-11,Bumblebash 4,    ,39  267  
 BB4,C2,PIZZA,M A S K S,0,3,2019-10-11,Bumblebash 4,  1362  ,19 244 1104 160 
 BB4,C2,A Good Sussparilla,Bubblegunk Campers,3,0,2019-10-11,Bumblebash 4,1040  1077 263 482,1130    
-BB4,C2,Some Like It Honk,chicken nuggets,0,3,2019-10-11,Bumblebash 4,1515 437   ,250 1047   
+BB4,C2,Some Like It Honk,chicken nuggets,0,3,2019-10-11,Bumblebash 4, 437   ,250 1047   
 BB4,C2,BumbleTrash,B. D. Ogre,2,1,2019-10-11,Bumblebash 4,432 431 903  ,    
 BB4,C2,PIZZA,Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4,  1362  , 1044 691 254 855
 BB4,C2,A Good Sussparilla,"Honey, I Killed the Queen!",3,0,2019-10-11,Bumblebash 4,1040  1077 263 482,39  267  
-BB4,C2,Some Like It Honk,M A S K S,1,2,2019-10-11,Bumblebash 4,1515 437   ,19 244 1104 160 
+BB4,C2,Some Like It Honk,M A S K S,1,2,2019-10-11,Bumblebash 4, 437   ,19 244 1104 160 
 BB4,C2,chicken nuggets,Bubblegunk Campers,3,0,2019-10-11,Bumblebash 4,250 1047   ,1130    
 BB4,C2,BumbleTrash,PIZZA,3,0,2019-10-11,Bumblebash 4,432 431 903  ,  1362  
 BB4,C2,A Good Sussparilla,B. D. Ogre,3,0,2019-10-11,Bumblebash 4,1040  1077 263 482,    
-BB4,C2,Some Like It Honk,Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4,1515 437   , 1044 691 254 855
+BB4,C2,Some Like It Honk,Put Your Hands In The Air,0,3,2019-10-11,Bumblebash 4, 437   , 1044 691 254 855
 BB4,C2,chicken nuggets,"Honey, I Killed the Queen!",3,0,2019-10-11,Bumblebash 4,250 1047   ,39  267  
 BB4,C2,Bubblegunk Campers,M A S K S,0,3,2019-10-11,Bumblebash 4,1130    ,19 244 1104 160 
-BB4,WC,Some Like It Honk,Mologna Sandwich,1,3,2019-10-12,Bumblebash 4,1515 437   ,3    
+BB4,WC,Some Like It Honk,Mologna Sandwich,1,3,2019-10-12,Bumblebash 4, 437   ,3    
 BB4,WC,Mologna Sandwich,#paulallenscard,2,1,2019-10-12,Bumblebash 4,3    ,1020  725 162 
-BB4,WC,Some Like It Honk,Dank Booty Apparel Company,2,0,2019-10-12,Bumblebash 4,1515 437   ,    
+BB4,WC,Some Like It Honk,Dank Booty Apparel Company,2,0,2019-10-12,Bumblebash 4, 437   ,    
 BB4,WC,Mr. Buth's Wildest Flex,Dumpster (J)Divers,2,0,2019-10-12,Bumblebash 4,    ,192    
 BB4,WC,Dumpster (J)Divers,Mologna Sandwich,1,2,2019-10-12,Bumblebash 4,192    ,3    
 BB4,WC,Dank Booty Apparel Company,#paulallenscard,0,2,2019-10-12,Bumblebash 4,    ,1020  725 162 
 BB4,WC,Oishīdesu ka?,Mologna Sandwich,0,2,2019-10-12,Bumblebash 4,   181 1170,3    
 BB4,WC,#paulallenscard,BOOM! Tetris,2,1,2019-10-12,Bumblebash 4,1020  725 162 ,  200 906 
-BB4,WC,Some Like It Honk,Mologna Sandwich,2,0,2019-10-12,Bumblebash 4,1515 437   ,3    
+BB4,WC,Some Like It Honk,Mologna Sandwich,2,0,2019-10-12,Bumblebash 4, 437   ,3    
 BB4,WC,Dank Booty Apparel Company,Dick Cheney Profited Off The Iraq War,2,0,2019-10-12,Bumblebash 4,    ,    351
 BB4,WC,Mr. Buth's Wildest Flex,Escarletsgo,2,1,2019-10-12,Bumblebash 4,    ,  297 310 287
 BB4,WC,#paulallenscard,Dumpster (J)Divers,1,2,2019-10-12,Bumblebash 4,1020  725 162 ,192    
@@ -2696,7 +2696,7 @@ BB4,WC,Royal Jelly Jamboree,Oishīdesu ka?,0,2,2019-10-12,Bumblebash 4, 440   , 
 BB4,WC,Super Smash Bees,Fresh,2,0,2019-10-12,Bumblebash 4, 879   , 190   389
 BB4,WC,Bring Ingredient,Marina & the Diamonds,2,0,2019-10-12,Bumblebash 4,  72 1666 589,  1154  
 BB4,WC,BOOM! Tetris,The Spectators,2,0,2019-10-12,Bumblebash 4,  200 906 ,    1804
-BB4,WC,Some Like It Honk,The Spectators,2,0,2019-10-12,Bumblebash 4,1515 437   ,    1804
+BB4,WC,Some Like It Honk,The Spectators,2,0,2019-10-12,Bumblebash 4, 437   ,    1804
 BB4,WC,BOOM! Tetris,Mologna Sandwich,1,2,2019-10-12,Bumblebash 4,  200 906 ,3    
 BB4,WC,Dank Booty Apparel Company,Marina & the Diamonds,2,0,2019-10-12,Bumblebash 4,    ,  1154  
 BB4,WC,Bring Ingredient,Dick Cheney Profited Off The Iraq War,0,2,2019-10-12,Bumblebash 4,  72 1666 589,    351
@@ -2724,10 +2724,10 @@ BB4,WC,Escarletsgo,Pilcerova's Hornets,2,0,2019-10-12,Bumblebash 4,  297 310 287
 BB4,WC,Super Smash Bees,Top Bottoms,2,1,2019-10-12,Bumblebash 4, 879   ,912    
 BB4,WC,#paulallenscard,PIZZA,2,0,2019-10-12,Bumblebash 4,1020  725 162 ,  1362  
 BB4,WC,Friendly Flyers,Dumpster (J)Divers,1,2,2019-10-12,Bumblebash 4,1098  1126  ,192    
-BB4,KO,Sting Theory,Ni Howdy,1,3,2019-10-12,Bumblebash 4, 275   ,466 563 534  348
-BB4,KO,Sting Theory,60%,0,3,2019-10-12,Bumblebash 4, 275   ,247   472 
+BB4,KO,Sting Theory,Ni Howdy,1,3,2019-10-12,Bumblebash 4, 275   387,466 563 534  348
+BB4,KO,Sting Theory,60%,0,3,2019-10-12,Bumblebash 4, 275   387,247   472 
 BB4,KO,Seattle BooperSonics,60%,0,3,2019-10-12,Bumblebash 4, 506  138 246,247   472 
-BB4,KO,Sting Theory,60%,3,0,2019-10-12,Bumblebash 4, 275   ,247   472 
+BB4,KO,Sting Theory,60%,3,0,2019-10-12,Bumblebash 4, 275   387,247   472 
 BB4,KO,Ni Howdy,Live Laugh Love,3,0,2019-10-12,Bumblebash 4,466 563 534  348,158 390   
 BB4,KO,Live Laugh Love,Seattle BooperSonics,1,3,2019-10-12,Bumblebash 4,158 390   , 506  138 246
 BB4,KO,60%,SF Sekrit,3,1,2019-10-12,Bumblebash 4,247   472 ,446 73 94 107 67
@@ -2735,7 +2735,7 @@ BB4,KO,Put Your Hands In The Air,Seattle BooperSonics,1,3,2019-10-12,Bumblebash 
 BB4,KO,SF Sekrit,Pince Harming,3,1,2019-10-12,Bumblebash 4,446 73 94 107 67,553 548 163 166 189
 BB4,KO,Ni Howdy,oh no,3,0,2019-10-12,Bumblebash 4,466 563 534  348,82   551 617
 BB4,KO,Live Laugh Love,SF Sekrit,3,2,2019-10-12,Bumblebash 4,158 390   ,446 73 94 107 67
-BB4,KO,Sting Theory,Seattle BooperSonics,3,0,2019-10-12,Bumblebash 4, 275   , 506  138 246
+BB4,KO,Sting Theory,Seattle BooperSonics,3,0,2019-10-12,Bumblebash 4, 275   387, 506  138 246
 BB4,KO,60%,YUH,3,1,2019-10-12,Bumblebash 4,247   472 ,1979 690 1395  
 BB4,KO,YUH,Put Your Hands In The Air,1,3,2019-10-12,Bumblebash 4,1979 690 1395  , 1044 691 254 855
 BB4,KO,Seattle BooperSonics,FSw/oU,3,2,2019-10-12,Bumblebash 4, 506  138 246, 248   
@@ -2745,7 +2745,7 @@ BB4,KO,What is Coin Op?,Put Your Hands In The Air,0,3,2019-10-12,Bumblebash 4,  
 BB4,KO,FSw/oU,A Good Sussparilla,3,0,2019-10-12,Bumblebash 4, 248   ,1040  1077 263 482
 BB4,KO,grandpa-billy.rake,"Dope Hair, Don't Care",1,3,2019-10-12,Bumblebash 4,1105 95 1083 608 97, 260   156
 BB4,KO,Pince Harming,Double it!,3,1,2019-10-12,Bumblebash 4,553 548 163 166 189,  1764 259 1152
-BB4,KO,Sting Theory,Double it!,3,0,2019-10-12,Bumblebash 4, 275   ,  1764 259 1152
+BB4,KO,Sting Theory,Double it!,3,0,2019-10-12,Bumblebash 4, 275   387,  1764 259 1152
 BB4,KO,Seattle BooperSonics,Pince Harming,3,2,2019-10-12,Bumblebash 4, 506  138 246,553 548 163 166 189
 BB4,KO,60%,"Dope Hair, Don't Care",3,0,2019-10-12,Bumblebash 4,247   472 , 260   156
 BB4,KO,HoBB4,YUH,1,3,2019-10-12,Bumblebash 4,131 69 76  ,1979 690 1395  
@@ -2769,7 +2769,7 @@ BB4,KO,Mr. Buth's Wildest Flex,grandpa-billy.rake,0,3,2019-10-12,Bumblebash 4,  
 BB4,KO,Big Mac and The McNuggets,M A S K S,3,1,2019-10-12,Bumblebash 4,1026   8 ,19 244 1104 160 
 BB4,KO,ClusterDuc,Pierre Escargot,1,3,2019-10-12,Bumblebash 4,201 894   ,75 61 100 81 77
 BB4,KO,chicken nuggets,Keeper of the Shades™,3,0,2019-10-12,Bumblebash 4,250 1047   ,1045 243 1109  692
-BB4,KO,Sting Theory,Mologna Sandwich,3,0,2019-10-12,Bumblebash 4, 275   ,3    
+BB4,KO,Sting Theory,Mologna Sandwich,3,0,2019-10-12,Bumblebash 4, 275   387,3    
 BB4,KO,Queen's Revenge,Double it!,1,3,2019-10-12,Bumblebash 4,    ,  1764 259 1152
 BB4,KO,Seattle BooperSonics,I Write Wins Not Strategies,3,0,2019-10-12,Bumblebash 4, 506  138 246,  225  910
 BB4,KO,Pince Harming,BumbleTrash,3,2,2019-10-12,Bumblebash 4,553 548 163 166 189,432 431 903  

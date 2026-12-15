@@ -1,53 +1,51 @@
 # Rating changes: working copy vs HEAD
 
-Games 61,411 -> 61,432; data through 2026-12-02 -> 2026-12-02. 2,125 ratings in both: biggest seat-win move 3.9 points, median 0.03; 26 moved 1+ point, 472 unchanged.
+Games 61,754 -> 61,729; data through 2026-12-14 -> 2026-12-14. 2,126 ratings in both: biggest seat-win move 5.8 points, median 0.03; 30 moved 1+ point, 411 unchanged.
 
 ## Biggest moves
 
 | Player | Role | Seat win | Change | Games | Old-sheet games |
 |---|---|---|---|---|---|
-| Christina Norton #482 | drone | 52.5 -> 48.5 | -3.9 | 336 -> 151 | +185 |
-| Bert #1040 | drone | 48.6 -> 52.3 | +3.6 | 16 -> 27 | +204 |
+| Bakonfat #1198 | queen | 72.4 -> 66.6 | -5.8 | 13 -> 13 | -5 |
+| Christina Norton #482 | drone | 52.0 -> 47.9 | -4.1 | 340 -> 155 | +185 |
+| Bert #1040 | drone | 48.3 -> 52.0 | +3.7 | 20 -> 31 | +204 |
 | Prashant #472 | drone | 59.0 -> 62.5 | +3.5 | 140 -> 336 | +22 |
-| Chaz #1391 | queen | 64.5 -> 61.8 | -2.7 | 75 -> 82 | +0 |
-| Michael Floyd #647 | drone | 55.8 -> 58.5 | +2.7 | 149 -> 175 | +0 |
-| Craig #1394 | queen | 52.8 -> 54.9 | +2.2 | 37 -> 37 | +0 |
-| oo - goh #1022 | queen | 32.3 -> 34.3 | +2.0 | 22 -> 22 | +0 |
-| BWong #1090 | drone | 58.8 -> 57.0 | -1.8 | 68 -> 68 | +0 |
-| Spencer #1077 | drone | 54.0 -> 52.3 | -1.7 | 243 -> 203 | +40 |
-| Eli #263 | drone | 50.8 -> 49.1 | -1.7 | 288 -> 248 | +40 |
-| LingLing #534 | queen | 61.2 -> 62.8 | +1.6 | 1 -> 1 | +0 |
-| McKilla #297 | queen | 41.4 -> 39.8 | -1.5 | 265 -> 265 | +65 |
-| Kasi #697 | drone | 49.8 -> 48.2 | -1.5 | 54 -> 54 | +0 |
-| Griner #225 | queen | 62.8 -> 61.5 | -1.4 | 6 -> 6 | +0 |
-| Aaron G #590 | queen | 54.9 -> 56.2 | +1.3 | 90 -> 90 | +39 |
-| Hawthar #72 | queen | 47.9 -> 46.6 | -1.3 | 3 -> 3 | +0 |
-| Sara #-466 | drone | 52.2 -> 50.9 | -1.2 | 18 -> 18 | +0 |
-| Charles #-468 | drone | 52.2 -> 50.9 | -1.2 | 18 -> 18 | +0 |
+| Chaz #1391 | queen | 65.0 -> 62.1 | -2.9 | 75 -> 82 | +0 |
+| Brian McFadden #1026 | queen | 50.3 -> 47.5 | -2.8 | 38 -> 56 | -18 |
+| Michael Floyd #647 | drone | 56.0 -> 58.6 | +2.6 | 149 -> 175 | +0 |
+| Craig #1394 | queen | 53.0 -> 55.2 | +2.2 | 37 -> 37 | +0 |
+| BWong #1090 | drone | 59.2 -> 57.0 | -2.2 | 78 -> 78 | +0 |
+| Jenn #1515 | drone | 44.6 -> 42.4 | -2.2 | 250 -> 41 | -185 |
+| Spencer #1077 | drone | 54.5 -> 52.6 | -1.9 | 243 -> 203 | +40 |
+| oo - goh #1022 | queen | 32.4 -> 34.3 | +1.9 | 22 -> 22 | +0 |
+| Matthew 🐶 #76 | queen | 73.7 -> 71.8 | -1.9 | 153 -> 196 | -32 |
+| Mitch #1395 | queen | 64.2 -> 62.4 | -1.8 | 329 -> 323 | +0 |
+| Eli #263 | drone | 51.6 -> 50.0 | -1.6 | 294 -> 254 | +40 |
+| Aaron G #590 | queen | 55.1 -> 56.5 | +1.4 | 90 -> 90 | +39 |
+| Kasi #697 | drone | 49.9 -> 48.4 | -1.4 | 54 -> 54 | +0 |
+| Coki #1326 | drone | 43.6 -> 42.3 | -1.4 | 207 -> 201 | +0 |
+| Chrisk #447 | queen | 57.7 -> 59.0 | +1.3 | 77 -> 65 | -32 |
+| Sara #-466 | drone | 52.2 -> 51.0 | -1.2 | 18 -> 18 | +0 |
+| Charles #-468 | drone | 52.2 -> 51.0 | -1.2 | 18 -> 18 | +0 |
+| Dylan #-2482 | queen | 48.0 -> 46.8 | -1.2 | 12 -> 12 | +0 |
+| Joelseph #589 | queen | 49.7 -> 48.5 | -1.2 | 5 -> 5 | +0 |
 | bk #1044 | queen | 64.6 -> 65.8 | +1.2 | 36 -> 36 | +0 |
-| Matthew 🐶 #76 | queen | 74.2 -> 73.0 | -1.2 | 153 -> 196 | -32 |
-| Mario Herrera #-122 | queen | 49.1 -> 50.2 | +1.1 | 14 -> 14 | +0 |
-| 👑Tyler #-9682 | queen | 46.5 -> 45.4 | -1.1 | 21 -> 21 | +0 |
-| Victor #239 | queen | 52.4 -> 53.5 | +1.1 | 21 -> 21 | +0 |
-| ShipWash #253 | drone | 53.9 -> 52.9 | -1.0 | 89 -> 89 | +0 |
-| Jason Maxwell #906 | queen | 39.1 -> 38.1 | -1.0 | 8 -> 8 | +0 |
+| Ryan Piaget #107 | queen | 67.8 -> 66.7 | -1.1 | 112 -> 117 | +0 |
 
-## Ratings gone (6)
+## Ratings gone (7)
 
 | Player | Role | Games | Note |
 |---|---|---|---|
-| Chrisk #78 | drone | 122 | merged into #447 |
+| Chrisk #78 | drone | 121 | merged into #447 |
 | Chrisk #78 | queen | 3 | merged into #447 |
 | Alyssa #303 | drone | 27 | merged into #387 |
 | Alyssa #303 | queen | 33 | merged into #387 |
 | Jasmine Deng #428 | drone | 87 | merged into #556 |
 | Alyssa #502 | queen | 3 | merged into #387 |
+| Jenn #1515 | queen | 30 |  |
 
-## New ratings (4)
+## New ratings (1)
 
 | Player | Role | Games |
 |---|---|---|
-| Josh #-8599 | drone | 10 |
-| Josh #-8235 | drone | 4 |
-| Josh #-3186 | drone | 4 |
 | pierre #75 | drone | 13 |
