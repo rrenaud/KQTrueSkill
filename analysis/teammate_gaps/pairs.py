@@ -11,26 +11,30 @@ ASSIGNED = re.compile(r'mixer|draft|taps|thunderdome|camp|league|season|fpkql|ho
 events = {}   # eid -> dict(name,date,scene,teams=[set])
 name_of, scene_of, role_ct = {}, {}, collections.defaultdict(lambda: [0, 0])
 excluded = collections.Counter()
+listed_scene = {}  # (eid, pid) -> scene written on that event's roster
+all_events = []  # every event seen, kept or not, for the coverage table
 for t in teams:
+    all_events.append((t['tournament_id'], t['event'], t['date'], t['scene'], t.get('n_teams'), not ASSIGNED.search(t['event'])))
     if ASSIGNED.search(t['event']):
         excluded[t['event']] += 1; continue
-    e = events.setdefault(('hm', t['tournament_id']), dict(name=t['event'], date=t['date'], scene=t['scene'], teams=[]))
+    e = events.setdefault(('hm', t['tournament_id']), dict(name=t['event'], date=t['date'], scene=t['scene'], teams=[], names=[], tids=[], n_teams=t.get('n_teams')))
     mem = []
     for m in t['members']:
         pid = m['id']; mem.append(pid)
         name_of.setdefault(pid, m['name'])
         role_ct[pid][0] += m['queen']; role_ct[pid][1] += m['drone']
-    e['teams'].append(frozenset(mem))
+    e['teams'].append(frozenset(mem)); e['names'].append(t['name']); e['tids'].append(t['team_id'])
 for tour in leg:
     if re.search(r'camp', tour['name'], re.I): excluded[tour['name']] += 1; continue
-    e = events.setdefault(('leg', tour['code']), dict(name=tour['name'], date=tour['start'], scene=tour['scene'], teams=[]))
+    e = events.setdefault(('leg', tour['code']), dict(name=tour['name'], date=tour['start'], scene=tour['scene'], teams=[], names=[], tids=[], n_teams=None))
     for tm in tour['teams']:
         mem = []
         for m in tm['members']:
             pid = m['id'] if m['id'] is not None else 'L:' + m['name'].strip()
             mem.append(pid); name_of.setdefault(pid, m['name'].strip())
             if pid not in scene_of and m.get('scene'): scene_of[pid] = m['scene'].upper()
-        e['teams'].append(frozenset(mem))
+            if m.get('scene'): listed_scene[(('leg', tour['code']), pid)] = m['scene'].upper()
+        e['teams'].append(frozenset(mem)); e['names'].append(tm['name']); e['tids'].append(None)
 for pid, p in rat.items():
     name_of[pid] = p['name']
     if p.get('scene'): scene_of[pid] = p['scene'].upper()
@@ -194,4 +198,4 @@ stats['glob'] = glob
 stats['avoiders'] = sorted([dict(name=name_of[x].strip(), scene=scene_of.get(x,'?'), obs=pl_obs[x], exp=round(pl_exp[x],1), events=nev[x]) for x in pl_exp if pl_obs[x] >= 3], key=lambda r: -(r['obs']-r['exp']))[:20]
 stats['hubs'] = [dict(name=name_of[p].strip(), scene=scene_of.get(p, '?'), partners=H.degree(p), events=nev[p]) for p in hubs]
 stats['comms'] = comm_info[:12]
-json.dump(dict(stats=stats, missing=missing[:150], breakups=breakups[:60]), open(sys.argv[1], 'w'), default=str)
+if __name__ == '__main__': json.dump(dict(stats=stats, missing=missing[:150], breakups=breakups[:60]), open(sys.argv[1], 'w'), default=str)

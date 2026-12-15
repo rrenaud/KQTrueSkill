@@ -1,9 +1,30 @@
 # Teammate gaps: who teams with whom, and which pairs are suspiciously missing
 
 Files:
+- `data_check.html` (built by `check.py` from `data_check.template.html`, with `rosters/` fetched by `fetch_rosters.py`): the browsable data check; see below.
 - `pairs.py`: the analysis. Run it as `python3 analysis/teammate_gaps/pairs.py out.json`; it needs numpy and networkx. It reads `results/teams.json`, `results/legacy.json` and `results/ratings.json`.
 - `out.json`: the full output, with the top 150 missing pairs. `data.json` is the trimmed copy the page loads (top 80 missing pairs, top 30 breakups).
 - `teammate-gaps.html`: the report page. It fetches `data.json` from the same folder.
+
+## Data check page
+
+`data_check.html` is a self-contained static page with the data inlined, so it opens straight from disk. It lists every never-teamed pair with expected teamings E ≥ 0.5 (3,155 pairs). You can search by player (two names, comma-separated, finds a pair), filter by scene, flag, minimum E, queen–queen and same-scene, and sort by any column. Each row opens to its shared events, both players' teams with members, HiveMind team links, roster disagreements and common teammates. Below the table are the calibration deciles, the global-excess table, the model coefficients, players whose listed scene differs from their home scene, the pairs who stopped teaming, and an event coverage table.
+
+Rebuild it with:
+
+    python3 analysis/teammate_gaps/fetch_rosters.py analysis/teammate_gaps/rosters   # HiveMind rosters, cached
+    python3 analysis/teammate_gaps/check.py analysis/teammate_gaps/rosters analysis/teammate_gaps/data_check.html
+
+`check.py` needs pyarrow, which it uses to read `data/hivemind_slim`.
+
+Data flags:
+- **teamed**: the HiveMind roster puts the pair on the same team at some event, so the "gap" is a data gap. Either that team has no rated games (and so is missing from `results/teams.json`), or the rated lineups disagree with the roster. This applies to 148 of 3,155 pairs, and to 9 of the top 50, including BerryInn / Sheep Man at GDC VII.
+- **alias**: names that read as one person (`kqtrueskill.tournament.same_person_name` over names and `results/aliases.json`), or an unlinked old-sheet name that matches a HiveMind account.
+- **scene**: a player is listed in another scene on at least 25% of their event rosters, or the pair is treated as same-scene while rosters list different scenes at a third or more of their shared events.
+- **roster**: team records at an event that look split (near-identical names), or short rosters at most shared events.
+- **coverage**: 2 or more shared events where under half the teams have rated games. There the model sees a smaller event than really took place and overstates p.
+
+**Coverage caveat for the whole analysis:** `results/teams.json` holds only teams with rated games, which is 64% of HiveMind tournament teams. Rebuilding the co-team graph from full HiveMind rosters, as `check.py` already loads them, would remove most "teamed" false gaps.
 
 ## Key stats and ML ideas (for a lesson, demo or notebook)
 
