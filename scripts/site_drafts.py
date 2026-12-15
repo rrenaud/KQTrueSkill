@@ -670,6 +670,16 @@ def pick_fixes(key: str) -> dict:
             for r in csv.DictReader(open(path)) if r["key"] == key}
 
 
+def pick_order_fixes(key: str) -> dict:
+    """data/draft_pick_order_fixes.csv: pick number -> who was really drafted there (the pick list shows final rosters)."""
+    path = Path("data/draft_pick_order_fixes.csv")
+    if not path.exists():
+        return {}
+    return {int(r["pick"]): {"player": r["player"], "captain": r["captain"],
+                             "user_id": int(r["user_id"]) if r["user_id"].strip().lstrip("-").isdigit() else None}
+            for r in csv.DictReader(open(path)) if r["key"] == key}
+
+
 def _surname_fits(player: str, pid: int, known: dict, strict: bool = True) -> bool:
     """A loose (first-name) match is kept only if a known name for `pid` agrees with the sheet's surname as far as both
     go: "Jason Galginaitis" fits "Jason G", "Jason Mann" doesn't fit "Jason G". Single-word sheet names always fit."""
@@ -806,6 +816,16 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                 if pid is not None:
                     pool[pid] = {"name": r["player"], "queen": r["is_captain"] == "1", "team": f"Team {r['captain']}",
                                  "team_key": None, "finish": "", "pick": None if r["is_captain"] == "1" else int(float(r["pick"] or 0)) or None}
+            # the pick list shows the final rosters; where a player was swapped in after the draft, the pick itself
+            # belongs to whoever was really drafted there (data/draft_pick_order_fixes.csv)
+            swaps = pick_order_fixes(dr["key"])
+            if swaps:
+                picks = [(pk, rd, swaps[pk]["captain"] or cap, swaps[pk]["player"], swaps[pk]["user_id"]) if pk in swaps
+                         else (pk, rd, cap, name, pid) for pk, rd, cap, name, pid in picks]
+                drafted_at = {pid: pk for pk, _, _, _, pid in picks if pid is not None}
+                for pid, p in pool.items():
+                    if not p["queen"]:
+                        p["pick"] = drafted_at.get(pid)  # None: joined after the draft
             for cap, rs in by_cap.items():
                 qid = next((pid for r, pid in rs if r["is_captain"] == "1"), None)
                 teams.append({"name": f"Team {cap}", "key": None, "finish": "", "rank": None, "record": "",
