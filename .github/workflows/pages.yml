@@ -4,7 +4,7 @@ name: Pages
 on:
   push:
     branches: [master]
-    paths: ["results/**", "site_src/**", "scripts/build_site.py", "data/legacy_queens.csv", ".github/workflows/pages.yml"]
+    paths: ["results/**", "site_src/**", "scripts/build_site.py", "data/legacy_queens.csv", "analysis/teammate_gaps/data_check.html", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
