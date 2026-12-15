@@ -9,6 +9,7 @@ Pages:
   scenes/<code>.html         a scene's major and minor tournaments, top players, best finishes
   drafts.html, drafts/<key>.html   major drafts: the pool rated as of the draft, and after (site_drafts.py)
   cabinets.html              each cabinet's unknown players: how strong whoever didn't log in plays there
+  changes.html               how far the last data update moved each rating (results/rating_diff.json)
   method.html                how the ratings are made and checked
   no-clutch-queens.html      write-up: queens don't throw or hero beyond their ratings
 
@@ -1315,6 +1316,36 @@ def clutch_body(doc: str, c: dict) -> str:
 CABINET_MIN_SEATS = 200  # a cabinet's unknown drone seats (or queen seats / 4) to be in the main table
 
 
+def changes_body(r: dict, has_page: set) -> str:
+    """Rating changes page: how far the last data update moved each rating (results/rating_diff.json)."""
+    def who(x):
+        name = e(x["name"])
+        return f'<a href="players/{x["id"]}.html">{name}</a>' if x["id"] in has_page else name
+
+    rows = [[who(x), x["role"].title(), f"{100 * x['seat_win_old']:.1f}%", f"{100 * x['seat_win']:.1f}%",
+             f'<span class="{"good" if x["d_seat_win"] > 0 else "bad"}">{100 * x["d_seat_win"]:+.1f}</span>',
+             f"{x['games_old']} → {x['games']}", f"{x['d_legacy_games']:+d}" if x["d_legacy_games"] else ""]
+            for x in r["top"]]
+    gone = [[e(x["name"]), x["role"].title(), str(x["games"]),
+             f'merged into {who({"id": x["merged_into"], "name": "#" + str(x["merged_into"])})}' if x["merged_into"] else ""]
+            for x in r["gone"]]
+    body = (f"<h1>Rating changes</h1><p>The last data update against the ratings before it: {r['games_old']:,} → "
+            f"{r['games']:,} games, data through {e(r['data_end'] or '')}. Of {r['compared']:,} ratings in both, the "
+            f"biggest seat-win move was <b>{100 * r['max_abs']:.1f} points</b> (median {100 * r['median_abs']:.2f}); "
+            f"{r['moved']:,} moved a point or more and {r['unchanged']:,} didn't move.</p>"
+            "<h2>Biggest moves</h2>"
+            + table(["Player", "Role", "Seat win before", "Now", "Change (points)", "Games", "Old-sheet games added"], rows, left={0, 1})
+            + '<p class="muted">New games move ratings, and so do fixes to old data: merged accounts, newly linked '
+              "2016–2020 names, corrected lineups. A player with no new games can still move when their opponents' "
+              "ratings change.</p>")
+    if gone:
+        body += f"<h2>Ratings gone ({len(gone)})</h2>" + table(["Player", "Role", "Games", "Why"], gone, left={0, 1, 3})
+    if r["new"]:
+        body += (f"<h2>New ratings ({len(r['new'])})</h2><p>"
+                 + ", ".join(f"{who(x)} <span class=\"muted\">{x['role']}</span>" for x in r["new"][:200]) + "</p>")
+    return body
+
+
 def cabinets_body(doc: dict) -> str:
     """Each cabinet's unknown players (results/cabinets.json, export_ratings.py): the rating that a game with
     empty seats gives whoever sat in them, per role, on the leaderboard's seat-win scale."""
@@ -2055,6 +2086,7 @@ def main() -> None:
 <p>The <b>range</b> is the rating plus or minus one standard deviation, so there is about a two-in-three chance the player's true seat win is inside it. It narrows as they play more and widens a little while they are away. The tables rank by the low end, so a few lucky games aren't enough to reach the top.</p></details>
 <p><b><a href="top10.html">Top 5 over time →</a></b> <span class="muted">Everyone who spent real time near the top, and when.</span></p>
 <p><b><a href="data-check.html">Data check →</a></b> <span class="muted">Tournament games missing from the ratings, and how to help add them.</span></p>
+{'<p><b><a href="changes.html">Rating changes →</a></b> <span class="muted">How much the last data update moved everyone&#39;s ratings.</span></p>' if Path("results/rating_diff.json").exists() else ''}
 <p><b><a href="drafts.html">Drafts →</a></b> <span class="muted">Each major draft's pool, rated as it stood going in, and how everyone did after.</span></p>
 <p><b><a href="matchup.html">Matchup Win% Calculator →</a></b> <span class="muted">Pit any two lineups against each other: chances to win a game, a Bo3 or a Bo5.</span></p>
 <div><div class="tabs" role="group" aria-label="Players shown"><button type="button" data-scope="active" aria-pressed="true">Active (past year)</button><button type="button" data-scope="all" aria-pressed="false">All time</button></div></div>
@@ -2138,6 +2170,9 @@ def main() -> None:
     (OUT / "matchup.html").write_text(page("Matchup Win% Calculator", matchup_body(ratings_doc, teams, has_page, mh), 0, updated)
                                       .replace('href="../', 'href="'))
 
+    if Path("results/rating_diff.json").exists():  # scripts/rating_diff.py: this update against the last committed ratings
+        (OUT / "changes.html").write_text(page("Rating changes", changes_body(json.load(open("results/rating_diff.json")), has_page),
+                                               0, updated).replace('href="../', 'href="'))
     if Path("results/cabinets.json").exists():
         (OUT / "cabinets.html").write_text(page("Cabinets", cabinets_body(json.load(open("results/cabinets.json"))), 0, updated)
                                            .replace('href="../', 'href="'))
