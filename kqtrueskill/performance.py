@@ -198,11 +198,14 @@ def unrated_seats(pre: pd.DataFrame, stats_dir: Path = STATS_DIR, seats: pd.Data
                   fill: dict[str, float] | None = None) -> pd.DataFrame:
     """Seats of games with stats but no rated lineup (HiveMind games with 8-9 logins): each logged-in
     player rated at that date (`rating_at`); a seat with no rating counts as `fill[role]` (the
-    population mean) in its teammates' and opponents' context. Training seats only."""
+    population mean) in its teammates' and opponents' context. Training seats only. Games the stream
+    leaves out (warmups, forfeits; data/excluded_games.csv) are left out here too."""
+    from .stream import excluded_games
+
     seats = _stats(stats_dir) if seats is None else seats
     if seats.empty:
         return seats
-    seats = seats[~seats.game_id.isin(pre.game_id)].copy()
+    seats = seats[~seats.game_id.isin(pre.game_id) & ~seats.game_id.isin(excluded_games())].copy()
     users = seats[["user_id", "role", "start_time"]].copy()
     r = rating_at(pre, users)
     seats["mu"], seats["sigma"], seats["n"] = r.mu.to_numpy(), r.sigma.to_numpy(), r.n.to_numpy()
