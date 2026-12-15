@@ -2,14 +2,13 @@
 
 Pairs of ids that never played in one game but have similar names and share teammates (`scripts/alias_suspects.py`). Name: 1 = same name, 0.9 = one name extends the other, else spelling similarity. Teammates and cabinets: cosine similarity of who each played with and where. A confirmed pair of HiveMind accounts goes in `data/account_merges.csv`; an old-sheet name goes in `data/legacy_link_overrides.csv`; two different people go in `data/alias_not_same.csv` (id_a,id_b,note).
 
-## Old-sheet names (2016-2020) that may be a HiveMind player (25)
+## Old-sheet names (2016-2020) that may be a HiveMind player (23)
 
 The old sheet's id is the unlinked name; its teammates are the old teammates who were linked.
 
 | Id | Games | Dates | Id | Games | Dates | Names matched | Name | Teammates | Cabinets | Shared teammates |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Jen Wallace (old sheets, CHA) | 56 | 2018-11-17..2019-07-01 | Jen C #1149 | 145 | 2018-10-21..2026-04-04 | jen wallace / jen | 0.90 | 0.39 | – | Micah, Christop Corley, Amanda Norris |
-| Showtime (Michael F) (old sheets, SFL) | 26 | 2020-02-08..2020-02-09 | Michael Floyd #647 | 149 | 2019-02-09..2025-09-29 | showtime / showtime | 1.00 | 0.30 | – | MasterJoe, Richard Van |
 | Scott Wilkewitz (old sheets, SF) | 262 | 2017-06-24..2020-02-02 | notthisone #427 | 107 | 2022-07-12..2023-06-12 | scott wilkewitz / scott | 0.90 | 0.32 | – | Sam, Brian Lee, steve h |
 | Anthony Paredes (old sheets, NYC) | 342 | 2016-08-13..2019-07-01 | Anthony #583 | 13 | 2018-08-26..2018-08-26 | anthony paredes / anthony | 0.90 | 0.29 | – | BerryInn, Drew Sandquist |
 | Scott Wilkewitz (old sheets, SF) | 262 | 2017-06-24..2020-02-02 | Scott #1072 | 285 | 2023-09-23..2025-08-10 | scott wilkewitz / scott | 0.90 | 0.25 | – | Felix Yuan, Sam, steve h |
@@ -17,18 +16,17 @@ The old sheet's id is the unlinked name; its teammates are the old teammates who
 | Anthony Sancer (old sheets, NYC) | 15 | 2017-05-13..2017-05-13 | Anthony #583 | 13 | 2018-08-26..2018-08-26 | anthony sancer / anthony | 0.90 | 0.25 | – | BerryInn |
 | Anthony Paredes (old sheets, NYC) | 342 | 2016-08-13..2019-07-01 | Anthony #588 | 40 | 2022-08-24..2026-01-03 | anthony paredes / anthony | 0.90 | 0.25 | – | BerryInn, Drew Sandquist, DAPH |
 | Alex Meester (old sheets, MPLS) | 235 | 2017-10-06..2019-04-21 | Alexander Lee #1333 | 34 | 2023-08-26..2023-08-27 | alex meester / alex | 0.90 | 0.24 | – | EgoDeath, Bombshell |
-| Imandra McKenzie (old sheets, PDX) | 388 | 2016-03-20..2019-10-12 | Imandra 💋🖕 #163 | 8525 | 2022-04-30..2026-11-16 | imandra mckenzie / imandra | 0.90 | 0.23 | – | Dylan Lee ⭐️, Javan, ռǟȶɦǟռ |
+| Mat Herring (old sheets, PDX) | 327 | 2016-03-20..2019-09-02 | Mat #1399 | 695 | 2023-09-18..2026-10-19 | mat herring / mat | 0.90 | 0.23 | – | Bakonfat, Johnmark, Javan |
 | Michael Ohr (old sheets, DC) | 25 | 2019-02-23..2019-09-07 | Michael #119 | 145 | 2019-04-27..2024-12-14 | michael ohr / michael | 0.90 | 0.22 | – | David, Brad Senft, Dominic Pham |
-| Matt Anderson (old sheets, CHA) | 59 | 2018-11-17..2019-10-12 | Matthew Anderson #912 | 71 | 2018-04-14..2023-05-28 | matt anderson / matthew anderson | 0.89 | 0.22 | – | Chase, Camille Cass, Micah |
 | Mike Stack (old sheets, KC) | 24 | 2016-11-05..2016-11-06 | Mike #555 | 50 | 2022-08-14..2026-08-03 | mike stack / mike | 0.90 | 0.21 | – | Billy |
 | Anthony Sancer (old sheets, NYC) | 15 | 2017-05-13..2017-05-13 | Anthony #588 | 40 | 2022-08-24..2026-01-03 | anthony sancer / anthony | 0.90 | 0.20 | – | BerryInn |
+| Alyssa DeMoss (old sheets, PDX) | 229 | 2016-11-04..2019-10-12 | ✨Alacrity 🎀 ✨ #387 | 3060 | 2022-06-20..2026-11-08 | alyssa demoss / alyssa | 0.90 | 0.20 | – | Jason G, Johnmark, Javan |
 | Kendra Kop (old sheets, SF) | 63 | 2019-10-11..2020-02-02 | Kendra (DamFoxy) #696 | 15 | 2022-09-24..2022-09-25 | kendra kop / kendra | 0.90 | 0.20 | – | Dotson  |
-| Mat Herring (old sheets, PDX) | 327 | 2016-03-20..2019-09-02 | Mat #1399 | 695 | 2023-09-18..2026-10-19 | mat herring / mat | 0.90 | 0.19 | – | Bakonfat, Johnmark, Javan |
+| Heather Gardner (old sheets, PDX) | 61 | 2018-09-16..2019-11-02 | 👁️👄👁️Heather T #167 | 4239 | 2022-06-07..2025-10-07 | heather gardner / heather | 0.90 | 0.19 | – | Jason G, Matt A, ռǟȶɦǟռ |
 | Shawn Matthew (old sheets, MPLS) | 39 | 2018-08-26..2019-08-27 | Shawn Masog #576 | 291 | 2017-10-06..2026-10-25 | shawn matthew / shawn m | 0.90 | 0.18 | – | EgoDeath, Bombshell, BerryInn |
-| Bert Wierenga (old sheets, CHI) | 215 | 2017-06-24..2019-10-12 | Bert #1040 | 16 | 2023-06-10..2023-06-11 | bert wierenga / bert | 0.90 | 0.18 | – | Christina Norton |
-| Imandra McKenzie (old sheets, PDX) | 388 | 2016-03-20..2019-10-12 | Mel B #265 | 5231 | 2022-06-20..2026-12-01 | imandra mckenzie / imandra | 0.90 | 0.17 | – | Johnmark, Javan, Dylan Lee ⭐️ |
+| Lex Wilkins (old sheets, PDX) | 171 | 2018-10-20..2020-02-02 | Lex 🤘💀 #552 | 7414 | 2022-08-13..2026-12-01 | lex wilkins / lex | 0.90 | 0.18 | – | Imandra 💋🖕, Dylan Lee ⭐️, Johnmark |
+| Andy Laber (old sheets, KC) | 362 | 2016-11-05..2019-10-12 | Andy KC #689 | 255 | 2022-09-24..2026-11-08 | andy laber / andy | 0.90 | 0.17 | – | ShipWash, JohnnyKooch, Bombshell |
 | Gabby - SFL (old sheets, SFL) | 11 | 2020-02-08..2020-02-08 | Gabby #340 | 9 | 2022-06-24..2023-08-20 | gabby sfl / gabby | 0.90 | 0.17 | – | Joe P |
-| Jason Galginaitis (old sheets, PDX) | 237 | 2018-03-24..2020-02-02 | Jason G #166 | 7516 | 2022-06-15..2026-12-01 | jason galginaitis / jason g | 0.90 | 0.17 | – | Nick, Matt A, Ara |
 | Chris Cads (old sheets, CHI) | 28 | 2017-10-06..2017-10-07 | Xtos #281 | 75 | 2023-05-27..2026-11-08 | chris cads / chris | 0.90 | 0.16 | – | josheklow |
 | Nick Valentine (old sheets, MPLS) | 133 | 2017-10-06..2019-10-12 | Nick #602 | 49 | 2022-08-27..2022-08-28 | nick valentine / nick | 0.90 | 0.15 | – | Arde, Ryan R |
 | Ben Oztaly (old sheets, SF) | 62 | 2019-10-11..2020-02-02 | Ben #71 | 98 | 2020-02-18..2022-09-27 | ben oztaly / ben | 0.90 | 0.15 | – | Dotson , Matthew 🐶 |
@@ -81,14 +79,14 @@ The old sheet's id is the unlinked name; its teammates are the old teammates who
 | Monopoli #506 | 1155 | 2018-06-23..2026-05-24 | Kevin O #2408 | 444 | 2025-02-04..2026-11-24 | kevin / kevin o | 0.90 | 0.22 | 0.30 | -3000000000026, Lex 🤘💀, Tressa✌️🙃🖤 |
 | Xtos #281 | 75 | 2023-05-27..2026-11-08 | ChrisJ #1628 | 3 | 2024-09-26..2024-09-26 | chris / chrisj | 0.90 | 0.22 | 0.00 | Sejo, ✨Abby 🌈🦄🧜‍♀️ |
 | Peter #89 | 149 | 2017-05-13..2025-10-04 | Pete The Heat #520 | 233 | 2022-08-07..2026-01-03 | peter williams / pete | 0.90 | 0.22 | 0.64 | -3000000000029, tyler13, Gino |
-| Naplebuzz #739 | 38 | 2022-10-23..2023-08-27 | Nate #850 | 166 | 2019-04-20..2025-04-06 | nate / nate | 1.00 | 0.19 | 0.00 | Snek, Ryan Vile, ✨Abby 🌈🦄🧜‍♀️ |
+| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David #1112 | 1088 | 2016-11-04..2026-11-09 | david boring / david | 0.90 | 0.22 | 0.15 | -3000000000026, Imandra 💋🖕, Ronnie |
 | Alex #389 | 97 | 2019-10-11..2024-12-14 | Wander #2897 | 39 | 2026-02-17..2026-11-21 | alex / alex ander | 0.90 | 0.21 | 0.48 | MasterJoe, -3000000000013, Jabin |
-| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David #1112 | 1088 | 2016-11-04..2026-11-09 | david boring / david | 0.90 | 0.21 | 0.15 | -3000000000026, Ronnie, Bueno |
+| Naplebuzz #739 | 38 | 2022-10-23..2023-08-27 | Nate #850 | 166 | 2019-04-20..2025-04-06 | nate / nate | 1.00 | 0.19 | 0.00 | Snek, Ryan Vile, ✨Abby 🌈🦄🧜‍♀️ |
 | Todd #12 | 1526 | 2019-04-27..2026-11-08 | Todd #236 | 11 | 2024-08-24..2024-08-25 | todd / todd | 1.00 | 0.19 | 0.04 | Dom Pham, 👁️👄👁️Heather T, Taylor Christ |
 | Caroline #968 | 443 | 2023-03-25..2026-10-18 | CAD90 #1941 | 170 | 2024-08-24..2026-10-31 | caroline / caroline | 1.00 | 0.19 | 0.43 | -3000000000102, Lev, Omaha Paulie E |
 | Nick Bee #149 | 13 | 2021-12-02..2023-08-27 | Nick #602 | 49 | 2022-08-27..2022-08-28 | nick bee / nick | 0.90 | 0.21 | 0.37 | Arde, -3000000000028 |
+| Jo§h #559 | 497 | 2023-01-16..2026-03-22 | Josh B. #3244 | 34 | 2017-03-04..2026-07-14 | josh / josh boykin | 0.90 | 0.20 | 0.40 | -3000000000026, Imandra 💋🖕, Tom |
 | Austin #691 | 1082 | 2017-05-13..2026-11-08 | Justin #1321 | 23 | 2023-08-08..2023-09-05 | justin / justin | 1.00 | 0.18 | 0.28 | -3000000000026, ռǟȶɦǟռ, Imandra 💋🖕 |
-| Jo§h #559 | 497 | 2023-01-16..2026-03-22 | Josh B. #3244 | 34 | 2017-03-04..2026-07-14 | josh / josh boykin | 0.90 | 0.19 | 0.40 | -3000000000026, Imandra 💋🖕, Tom |
 | Austin #691 | 1082 | 2017-05-13..2026-11-08 | Austin #821 | 43 | 2023-01-16..2023-02-07 | austin / austin | 1.00 | 0.17 | 0.28 | -3000000000026, Tressa✌️🙃🖤, Johnmark |
 | Andy KC #689 | 255 | 2022-09-24..2026-11-08 | Shino 🐝 #1433 | 236 | 2023-10-20..2026-06-22 | andy / andy | 1.00 | 0.17 | 0.44 | -3000000000026, Blue Chris, Imandra 💋🖕 |
 | Kendra K #79 | 38 | 2020-02-20..2022-07-16 | Kendra (DamFoxy) #696 | 15 | 2022-09-24..2022-09-25 | kendra k / kendra | 0.90 | 0.18 | 0.35 | Dotson  |
@@ -98,14 +96,14 @@ The old sheet's id is the unlinked name; its teammates are the old teammates who
 | David Henry #315 | 3553 | 2016-11-05..2026-12-01 | David #3029 | 20 | 2026-03-21..2026-03-22 | david / david | 1.00 | 0.16 | 0.00 | Johnmark, Mel B, Asher Toback |
 | Kelly V #1067 | 505 | 2022-05-01..2026-11-08 | Kelly #2539 | 32 | 2025-06-03..2025-07-08 | kelly / kelly | 1.00 | 0.16 | 0.57 | -3000000000026, Javan, Kevin J 🩺 |
 | Chayan #383 | 5 | 2022-06-27..2022-06-27 | Chayan #2082 | 82 | 2024-10-26..2026-04-19 | chayan / chayan | 1.00 | 0.16 | 0.00 | Stabby McBee |
-| SnackMike #532 | 122 | 2018-10-21..2023-10-22 | Mike #1687 | 158 | 2024-07-27..2025-09-14 | mike flanagin / mike | 0.90 | 0.17 | 0.63 | ᒋohnny, -3000000000057, Rachel |
-| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David Boring #2968 | 12 | 2026-10-06..2026-10-06 | david boring / david boring | 1.00 | 0.15 | 1.00 | Mel B, Luna, Belle 🦄 |
 | Jason Maxwell #906 | 596 | 2018-06-23..2026-04-05 | Jason #1452 | 27 | 2023-11-04..2023-11-05 | jason / jason | 1.00 | 0.15 | 0.46 | Nick Longer, ShipWash, Truett |
 | Sam #19 | 1398 | 2017-03-04..2026-11-08 | Sam🦑 #1358 | 104 | 2023-08-22..2023-11-21 | sam / sam | 1.00 | 0.15 | 0.00 | Blue Chris, Jess ⚽️🥰, ㊙️ DRay 😪 |
+| SnackMike #532 | 122 | 2018-10-21..2023-10-22 | Mike #1687 | 158 | 2024-07-27..2025-09-14 | mike flanagin / mike | 0.90 | 0.17 | 0.63 | ᒋohnny, -3000000000057, Rachel |
+| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David Boring #2968 | 12 | 2026-10-06..2026-10-06 | david boring / david boring | 1.00 | 0.15 | 1.00 | Mel B, Luna, Belle 🦄 |
 | Jacobee 🐝⚔️ #206 | 553 | 2020-02-08..2026-04-06 | Jacob #2435 | 37 | 2025-04-12..2025-04-13 | jacobie / jacob | 0.90 | 0.17 | 0.20 | -3000000000102, Jay, Alex Hogan |
 | John Dash Morgan #1842 | 3 | 2025-06-25..2025-06-25 | John #2732 | 63 | 2025-09-05..2025-09-12 | john dash morgan / john | 0.90 | 0.17 | 0.00 | Hondrakar the Emberhand LMT |
 | callison #1078 | 1495 | 2023-05-08..2026-10-29 | Allie #2738 | 177 | 2025-04-19..2026-11-08 | callie / allie | 0.91 | 0.16 | 0.03 | Kunal, Imandra 💋🖕, Jeff H |
-| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David #3029 | 20 | 2026-03-21..2026-03-22 | david boring / david | 0.90 | 0.16 | 0.00 | Johnmark, Mel B |
 | Johnmark #275 | 5265 | 2017-08-13..2026-12-01 | John Cook #660 | 104 | 2023-09-23..2025-05-25 | john / john cook | 0.90 | 0.16 | 0.37 | Bakonfat, Tressa✌️🙃🖤, Kevin J 🩺 |
+| David Boring #755 | 196 | 2024-08-06..2026-07-20 | David #3029 | 20 | 2026-03-21..2026-03-22 | david boring / david | 0.90 | 0.16 | 0.00 | Johnmark, Mel B |
 | Ryan H #289 | 1006 | 2020-02-01..2026-11-09 | Ryan Ford #2626 | 7 | 2025-07-25..2025-07-25 | ryan / ryan ford | 0.90 | 0.15 | 0.30 | Bearon Von Buzzhousen, Stehlular, Hondrakar the Emberhand LMT |
 | Taylor Christ #153 | 736 | 2018-04-22..2026-11-08 | Taylor Kope #1359 | 89 | 2017-10-06..2026-08-30 | taylor / taylor kope | 0.90 | 0.15 | 0.16 | sarahsmyle, Cobra, Connor |

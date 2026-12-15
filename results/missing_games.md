@@ -1,8 +1,8 @@
 # Missing rated games for top-3 teams at big tournaments
 
-Top-3 finishes at tournaments with 12+ teams, through 2026-11-16: 213 placements; 150 are missing games, 2769 games in all (4729 of 7498 HiveMind games are rated).
+Top-3 finishes at tournaments with 12+ teams, through 2026-11-16: 213 placements; 147 are missing games, 2752 games in all (4746 of 7498 HiveMind games are rated).
 
-Causes, in games: queen unknown 1114, opponent's lineup 1005, roster too small 367, roster has extra subs 219, not matched 34, queen also logged in as drone 30.
+Causes, in games: queen unknown 1114, opponent's lineup 999, roster too small 367, roster has extra subs 208, not matched 34, queen also logged in as drone 30.
 
 | Priority | Date | Tournament | Place | Team | Rated / HiveMind | Main cause | Fix | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Causes, in games: queen unknown 1114, opponent's lineup 1005, roster too small 3
 | 122.1 | 2022-09-24 | GDC Episode VI: Return of the J-Dive | 1 / 17 | Famine Fortune | 11 / 50 | opponent's lineup | fix the opponents listed | signed in, not on roster: Dylan Lee ⭐️ #156 (19 games); Lex 🤘💀 #552 (19 games); Jason G #166 (19 games); Nick #164 (19 games); blocked by Sarlacc Stinch Pit (16); Death Sticks (11); I'm will never give up on Austin (6) |
 | 119.9 | 2026-02-15 | Free Play Killer Queen League (Season XIII) #FPKQLXIII | 1 / 13 | Pollen Count | 23 / 70 | roster has extra subs | name the queen, or say who played, in data/known_queens.csv / roster_additions.csv | likely queen Captain Eric (2901 of 6909 sign-ins at queen); signed in, not on roster: Fritz #1331 (8 games); KT #456 (4 games); blocked by The Wanna Bees (9); From Dusk Map Til Dawn (5) |
 | 118.5 | 2023-07-29 | Camp KQ 2023 | 3 / 27 | DRay's Team | 0 / 43 | roster too small | add the missing players to data/roster_additions.csv | signed in, not on roster: ㊙️ DRay 😪 #94 (43 games); Coppola #501 (43 games); McKilla #297 (42 games) |
-| 109.4 | 2024-08-24 | MN Gate Fair 2024 | 1 / 12 | Pink Droney Club | 0 / 46 | queen unknown | name the queen in data/known_queens.csv | likely queen ✨Alacrity 🎀 ✨ (1574 of 3902 sign-ins at queen); signed in, not on roster: Wilkshake #824 (4 games); never signed in: Wilky |
+| 109.4 | 2024-08-24 | MN Gate Fair 2024 | 1 / 12 | Pink Droney Club | 0 / 46 | queen unknown | name the queen in data/known_queens.csv | likely queen ✨Alacrity 🎀 ✨ (1734 of 4198 sign-ins at queen); signed in, not on roster: Wilkshake #824 (4 games); never signed in: Wilky |
 | 104.4 | 2022-09-24 | GDC Episode VI: Return of the J-Dive | 3 / 17 | Death Sticks | 0 / 50 | queen unknown | name the queen in data/known_queens.csv | signed in, not on roster: Matthew 🐶 #76 (15 games); Dangief #67 (3 games) |
 | 104.2 | 2024-05-04 | Baltimore Brawl 6 | 2 / 18 | My Bee | 0 / 40 | queen unknown | name the queen in data/known_queens.csv | likely queen tyler13 (1805 of 5312 sign-ins at queen); signed in, not on roster: ✨Abby 🌈🦄🧜‍♀️ #1 (1 games); Connor #258 (1 games) |
 | 98.6 | 2024-10-26 | BumbleBash 5 | 1 / 35 | Famininomenon | 29 / 50 | opponent's lineup | fix the opponents listed | signed in, not on roster: Kunal #638 (3 games); blocked by Eggsistinchal Crisis (6); Witches Get Sti(n)ches (3); Inconceivably (3) |
