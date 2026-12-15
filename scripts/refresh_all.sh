@@ -80,6 +80,7 @@ fit() {
 }
 
 reports() {
+    step rating_diff $PY scripts/rating_diff.py   # this refresh's ratings against the last committed ones -> rating_diff.{json,md}, changes.html
     step export_player_stats $PY scripts/export_player_stats.py
     step export_role_profiles $PY scripts/export_role_profiles.py   # drone profile and its production effect, for player pages
     step export_teams $PY scripts/export_teams.py
