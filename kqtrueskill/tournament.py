@@ -39,6 +39,7 @@ import pandas as pd
 
 from .cache import disk_cached
 from .paths import SHEETS_DIR
+from .role_history import RoleHistory
 from .data import BLUE_DRONES, BLUE_QUEEN, DEFAULT_DATA_DIR, GOLD_DRONES, GOLD_QUEEN, Game, Team, fresh_logins, read_hivemind
 from .hivemind import login_counters, login_plays, most_common, user_tables
 from .scenes import HOST_SCENE, Play, scene_on, scene_timeline
@@ -532,6 +533,7 @@ class TournamentContext:
     max_anon: int = 1
     # gid -> position -> user: an empty seat's player from the same team's other games in the match (match_fill)
     fill: dict[int, dict[int, int]] = field(default_factory=dict)
+    history: RoleHistory | None = None  # dated roles for the queen- and pair-history rules (role_history.py)
 
 
 def match_tournaments(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> dict[int, int]:
@@ -585,6 +587,8 @@ def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEF
     seat = defaultdict(dict)
     for gid, pos, uid in logins[["game_id", "position_id", "user_id"]].itertuples(index=False):
         seat[int(gid)][int(pos)] = int(uid)
+
+    history = _role_history(g, logins)
 
     tagged = g[g.tournament_match_id.notna()].copy()
     for col in ("start_time", "end_time"):
@@ -655,19 +659,23 @@ def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEF
     queen_games, login_games = login_counters()
     ctx = TournamentContext(tagged, rosters, seat, matched, failures, stray, login_roster_teams, votes, map_votes,
                             appear, drone_seen, queen_games, login_games, hide_logins_for, max_anon,
-                            _match_fill(matched, seat) if match_fill else {})
+                            _match_fill(matched, seat) if match_fill else {}, history)
 
     # Pass 1 uses login history only. Sides whose queen came from solid evidence at the
     # event (team vote, elimination, sheet crown) then count as role history for pass 2,
     # so a queen who never logs in can still be recognized at other events.
     inferred_queen, inferred_games = Counter(), Counter()
-    for _r, sides in resolve_games(ctx, InferenceStats()):
+    for r, sides in resolve_games(ctx, InferenceStats()):
+        own = set(seat.get(int(r.id), {}).values())
         for _team, side, _why, qsrc, _trace in sides:
             if side is not None and qsrc in SOLID_QUEEN_SOURCES:
                 inferred_queen[side.queen] += 1
                 for u in (side.queen, *side.drones):
                     if not is_anonymous(u):
                         inferred_games[u] += 1
+                drones = [u for u in side.drones if not is_anonymous(u)]
+                history.add_side(_epoch_day(r.start_time), side.queen, drones,
+                                 count={u for u in (side.queen, *drones) if u not in own})
     ctx.queen_games, ctx.login_games = queen_games + inferred_queen, login_games + inferred_games
     return ctx
 
@@ -747,7 +755,8 @@ def resolve_games(ctx: TournamentContext, stats: InferenceStats, only: set[int] 
             own = {} if gid in ctx.hide_logins_for else ctx.seat.get(gid, {})
             filled = frozenset(p for p in s if p not in own)
             side, why, qsrc = _resolve_side(ctx.rosters, team, s, qpos, dpos, v, a, ds, ctx.queen_games,
-                                            ctx.login_games, anon, ctx.max_anon, stats, day, mv, tr, filled)
+                                            ctx.login_games, anon, ctx.max_anon, stats, day, mv, tr, filled,
+                                            ctx.history, _epoch_day(r.start_time))
             sides.append((team, side, why, qsrc, tr))
         out.append((r, sides))
     return out
@@ -864,18 +873,32 @@ def _eliminated(members: list[int], drone_seen: Counter, s: dict[int, int], dpos
     return q
 
 
+def queen_share(u: int, queen_games: Counter, login_games: Counter, history: RoleHistory | None = None,
+                day: float | None = None) -> float:
+    """How much `u` queens: their queen share weighted toward `day` (role_history.py) when they have dated
+    games away from it, else their career share."""
+    if history is not None and day is not None:
+        s = history.share(u, day)
+        if s is not None:
+            return s
+    return queen_games[u] / login_games[u] if login_games[u] else 0.0
+
+
 def _usual_queen(members: list[int], queen_games: Counter, login_games: Counter,
-                 min_logins: int = 10, ruled_out: set[int] = frozenset()) -> int | None:
+                 min_logins: int = 10, ruled_out: set[int] = frozenset(),
+                 history: RoleHistory | None = None, day: float | None = None) -> int | None:
     """The roster member who mostly plays queen, when every teammate is known not to.
 
-    The candidate needs 3+ queen games making up at least half their logins. Every
-    other member needs `min_logins` logins with under a quarter at queen: a teammate
+    The candidate needs 3+ queen games, and to queen at least half the time. Every
+    other member needs `min_logins` logins and to queen under a quarter of the time: a teammate
     who rarely logs in could be the real queen, so their team is left unresolved.
     Members in `ruled_out` (seen at a drone seat for this team at this event) are
-    neither candidates nor blockers, however often they queen elsewhere.
+    neither candidates nor blockers, however often they queen elsewhere. With a `history`,
+    "of the time" is the share weighted toward `day` (queen_share), so a player who used to
+    queen and now drones counts as a drone; game counts stay career totals.
     """
     def frac(u: int) -> float:
-        return queen_games[u] / login_games[u] if login_games[u] else 0.0
+        return queen_share(u, queen_games, login_games, history, day)
     open_members = [u for u in members if u not in ruled_out]
     cands = [u for u in open_members if queen_games[u] >= 3 and frac(u) >= 0.5]
     if len(cands) != 1:
@@ -884,6 +907,59 @@ def _usual_queen(members: list[int], queen_games: Counter, login_games: Counter,
     if all(login_games[u] >= min_logins and frac(u) < 0.25 for u in others):
         return cands[0]
     return None
+
+
+def _pair_queen(members: list[int], queen_games: Counter, login_games: Counter,
+                min_logins: int = 10, ruled_out: set[int] = frozenset(),
+                history: RoleHistory | None = None, day: float | None = None) -> int | None:
+    """The queen of a team with more than one player who queens, from who took queen when they shared a side.
+    A hint for people checking the data (scripts/export_data_check.py), not an inference rule: on teams whose
+    queen is clear from sign-ins it is right only about 3 times in 4 (teams with two queens do switch), against
+    95%+ for the rules in _resolve_side.
+
+    Candidates queen at least a quarter of the time (queen_share) with 3+ queen games. The one who took queen
+    over every other candidate in their shared games elsewhere (RoleHistory.dominates: 3+ games, 4 in 5) is
+    the queen, provided each other open member is a candidate it dominates, a known non-queen (as in
+    _usual_queen), or someone it queened over the same way.
+    """
+    if history is None or day is None:
+        return None
+    open_members = [u for u in members if u not in ruled_out]
+    share = {u: queen_share(u, queen_games, login_games, history, day) for u in open_members}
+    cands = [u for u in open_members if queen_games[u] >= 3 and share[u] >= 0.25]
+    winners = [c for c in cands if all(history.dominates(c, o, day) for o in cands if o != c)]
+    if len(cands) < 2 or len(winners) != 1:
+        return None
+    c = winners[0]
+    if all(u == c or u in cands or (login_games[u] >= min_logins and share[u] < 0.25)
+           or history.dominates(c, u, day) for u in open_members):
+        return c
+    return None
+
+
+def _role_history(game: pd.DataFrame, logins: pd.DataFrame) -> RoleHistory:
+    """Every sign-in in a game the slim snapshot keeps (a tournament match, or 5+ logged-in seats), so fast and
+    full mode read the same history."""
+    n = logins.groupby("game_id").size()
+    keep = set(game.id[game.tournament_match_id.notna()]) | set(n.index[n >= 5])
+    day = dict(zip(game.id, pd.to_datetime(game.start_time, utc=True, format="mixed").map(_epoch_day)))
+    h = RoleHistory()
+    lg = logins[logins.game_id.isin(keep)]
+    for gid, rows in lg.groupby("game_id"):
+        s = dict(zip(rows.position_id.astype(int), rows.user_id.astype(int)))
+        for qpos, dpos in ((BLUE_QUEEN, BLUE_DRONES), (GOLD_QUEEN, GOLD_DRONES)):
+            h.add_side(day[gid], s.get(qpos), [s[p] for p in dpos if p in s])
+    return h
+
+
+def team_day(ctx: TournamentContext, team: int) -> float | None:
+    """The epoch day (noon) of `team`'s tournament, for the role history."""
+    tour = next((t for (t, _), tm in ctx.rosters.team_ids.items() if tm == team), None)
+    return _epoch_day(ctx.rosters.tour_date[tour]) + 0.5 if tour in ctx.rosters.tour_date else None
+
+
+def _epoch_day(t) -> float:
+    return pd.Timestamp(t).timestamp() / 86400.0
 
 
 def _dominant(votes: Counter, share: float = 0.8) -> int | None:
@@ -905,7 +981,8 @@ def _resolve_side(rosters: Rosters, team: int, s: dict[int, int], qpos: int, dpo
                   login_games: Counter, anon: list[int], max_anon: int,
                   stats: InferenceStats, day: str | None = None,
                   map_votes: Counter | None = None, trace: list | None = None,
-                  filled: frozenset[int] = frozenset()) -> tuple[Team | None, str, str]:
+                  filled: frozenset[int] = frozenset(), history: RoleHistory | None = None,
+                  hday: float | None = None) -> tuple[Team | None, str, str]:
     """(Team, "", queen source) for a resolved side, else (None, drop reason, "").
 
     A `trace` list gets one (rule, proposed user or None, outcome) per queen rule tried.
@@ -930,7 +1007,7 @@ def _resolve_side(rosters: Rosters, team: int, s: dict[int, int], qpos: int, dpo
             ("sheet crown", lambda: rosters.sheet_queens.get(team)),
             ("queen history", lambda: _usual_queen(
                 members, queen_games, login_games,
-                ruled_out={u for u, c in drone_seen.items() if c > 0} | set(drones))),
+                ruled_out={u for u, c in drone_seen.items() if c > 0} | set(drones), history=history, day=hday)),
         )
         queen = qsrc = None
         contradicted = False

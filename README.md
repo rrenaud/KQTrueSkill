@@ -196,6 +196,17 @@ little real data, because sign-in is a habit of the person, not the game: over a
 into every game (41%) or never (56%), so only 3.5% of unsigned seat-games have a login elsewhere in their match.
 On the slim snapshot it keeps a net 51 more games (13,495 → 13,546) and changes 65 of ~27k kept sides.
 
+Roles change over the years, so the queen-history rule ("the roster member who usually queens") judges how
+much each player queens by their share weighted toward the event's date (one-year half-life, before and after,
+the event's own days left out; `kqtrueskill/role_history.py`), not career totals; game counts stay career
+totals. On 2,061 teams whose queen is clear from sign-ins (drone sign-ins at the event ruling players out, as in
+use), it names a queen for 999 teams, 989 right, against 924 and 916 with career shares; where the two differ,
+97 gained right, 2 wrong, 24 dropped. In use it now declines some players who used to queen and now drone, so it
+fills slightly fewer sides (1,248 → 1,220 on the slim snapshot). Who took queen when two teammates shared a side
+(pair history) is right only about 3 times in 4 on those teams, so it isn't a rule: the data check uses it for
+the likely queen of a team with two queens, and lists each roster player's queen share around the date, by
+year, and with whom they queened or droned, for whoever labels the queen.
+
 The site's **Data check** pages (`data-check.html`, `tournaments/<id>-check.html`, from
 `scripts/export_data_check.py`) explain each tournament's missing games in plain language for
 organizers and players: which queen rule failed for each team and why, the likely queen, and
