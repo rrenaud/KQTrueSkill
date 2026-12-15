@@ -3,7 +3,7 @@
 A real Killer Queen game has both teams fighting over the warrior gates from the first seconds:
 HiveMind's warrior-gate control (blue + gold seconds held, data/game_stats/) is about 2x the game
 length in 93% of rated games. A warmup ("everyone grab a gate and go kill the queen") leaves the
-gates neutral. Three signals:
+gates neutral. Four signals:
 
   no_gates       warrior gates held under 25% of the game length (both teams together; median 2.0).
                  About 0.5% of games with stats. Fires on 27% of the first games of matches that
@@ -13,6 +13,9 @@ gates neutral. Three signals:
                  blue_score + gold_score: the bracket's auto_warmup game attached to the match (game
                  1903444, KQ50 grand final, 3-4 with 8 games). Not part of the official result either way.
   warmup_match   a game of a match HiveMind marks is_warmup.
+  no_wing_tags   nobody tagged a warrior gate, from the event log (data/no_warrior_gate_games.csv, written
+                 by scripts/quality_vs_warmup.py from the HiveMind event logs). Reaches the games without
+                 HiveMind stats, mostly those with empty seats; only games the ratings could use are listed.
 
 A quick classifier on the score-mismatch labels (gradient boosting on length, gate and speed-gate
 control, berries, kills, queen kills, snail, warrior uptime, gap before the game; cross-validated by
@@ -52,7 +55,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GATE_FRAC = 0.25
 KQUITY_SCORES = KQUITY_DIR / "quality_cache/game_scores.parquet"
 KQUITY_CUT = 0.3643  # KQuity's quality_filtered threshold (99% of tournament games pass)
-FLAGS = ["no_gates", "over_score", "warmup_match"]
+FLAGS = ["no_gates", "over_score", "warmup_match", "no_wing_tags"]
+NO_WINGS = ROOT / "data/no_warrior_gate_games.csv"
 
 
 def match_games(cache: Path) -> pd.DataFrame:
@@ -95,6 +99,14 @@ def main() -> None:
     mg["over_score"] = mg.complete & ~mg.as_sets & (mg.n > mg.score) & (mg.k == 0)
     mg["warmup_match"] = mg.is_warmup
     df = df.merge(mg[["game_id", "match", "blue", "gold", "over_score", "warmup_match"]], on="game_id", how="outer")
+    if NO_WINGS.exists():  # only games the stream could rate: the slim snapshot's, the corpus's, those with stats
+        usable = set(pd.read_parquet(ROOT / "data/hivemind_slim/game.parquet", columns=["id"]).id)
+        usable |= set(pd.read_csv(ROOT / "data/corpus/games.csv.gz", usecols=["id"]).id) | set(gm.game_id)
+        nw = pd.read_csv(NO_WINGS).game_id
+        nw = pd.DataFrame({"game_id": nw[nw.isin(usable)], "no_wing_tags": True})
+        df = df.merge(nw, on="game_id", how="outer")
+    else:
+        df["no_wing_tags"] = False
     df[FLAGS] = df[FLAGS].eq(True)  # games outside matches, or matches without stats, have NaN
 
     out = df[df[FLAGS].any(axis=1)].copy()
@@ -137,6 +149,7 @@ def main() -> None:
              f"- `no_gates` (warrior gates held < {GATE_FRAC:.0%} of the game): {summary['by_flag']['no_gates']}",
              f"- `over_score` (first game of a match with more games than its score): {summary['by_flag']['over_score']}",
              f"- `warmup_match` (game of a HiveMind warmup match): {summary['by_flag']['warmup_match']}",
+             f"- `no_wing_tags` (nobody tagged a warrior gate, from the event log): {summary['by_flag']['no_wing_tags']}",
              f"- Excluded: {len(out)} ({', '.join(f'{k} {v}' for k, v in summary['by_source'].items())})"]
     if have_q:
         lines.append(f"- KQuity quality score: {len(scored)} have one; {summary['kquity_pass']} pass its filter "

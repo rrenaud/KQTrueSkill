@@ -8,21 +8,40 @@ game_id,reason
 363687,over_score
 398164,over_score
 419014,no_gates
-426584,no_gates
+426584,no_gates no_wing_tags
 426958,over_score
 430633,over_score
-433349,no_gates
-433702,no_gates
+433349,no_gates no_wing_tags
+433702,no_gates no_wing_tags
 433720,no_gates
+434470,no_wing_tags
 434621,over_score
-434625,over_score
+434625,over_score no_wing_tags
 434674,over_score
+441362,no_wing_tags
 444085,over_score
+446164,no_wing_tags
 448381,no_gates
-575040,no_gates
-581795,no_gates
+575040,no_gates no_wing_tags
+581795,no_gates no_wing_tags
+582858,no_wing_tags
+589445,no_wing_tags
+589450,no_wing_tags
+589457,no_wing_tags
+589477,no_wing_tags
+589480,no_wing_tags
+589521,no_wing_tags
+589531,no_wing_tags
+589539,no_wing_tags
+590628,no_wing_tags
 590749,no_gates
 590752,no_gates
+613160,no_wing_tags
+618759,no_wing_tags
+618763,no_wing_tags
+618764,no_wing_tags
+618766,no_wing_tags
+618767,no_wing_tags
 622457,no_gates over_score
 622460,no_gates
 622469,no_gates
@@ -34,81 +53,266 @@ game_id,reason
 622502,no_gates
 622834,no_gates
 622900,no_gates
+627712,no_wing_tags
+628700,no_wing_tags
 630295,over_score
 631839,over_score
+633197,no_wing_tags
+633303,no_wing_tags
 648048,over_score
+648105,no_wing_tags
+648724,no_wing_tags
 651541,over_score
 651592,over_score
-660286,no_gates over_score
-673827,no_gates over_score
-675920,no_gates
+660286,no_gates over_score no_wing_tags
+673827,no_gates over_score no_wing_tags
+675920,no_gates no_wing_tags
+675939,no_wing_tags
 682006,over_score
 691021,no_gates
 691282,over_score
+698951,no_wing_tags
+698955,no_wing_tags
 705788,over_score
 705807,over_score
 706428,over_score
-708358,over_score
+708358,over_score no_wing_tags
 708372,over_score
 715278,over_score
 715295,over_score
-715326,no_gates over_score
+715326,no_gates over_score no_wing_tags
 715361,over_score
 715391,over_score
 715433,over_score
 719012,no_gates over_score
 719037,over_score
-729653,no_gates
+723173,no_wing_tags
+723435,no_wing_tags
+729653,no_gates no_wing_tags
 731625,over_score
+738195,no_wing_tags
+738219,no_wing_tags
+738234,no_wing_tags
+738248,no_wing_tags
+738263,no_wing_tags
+738271,no_wing_tags
+738280,no_wing_tags
+738287,no_wing_tags
+738302,no_wing_tags
+738311,no_wing_tags
+738324,no_wing_tags
+738333,no_wing_tags
+738345,no_wing_tags
 740897,over_score
+740908,no_wing_tags
 743796,over_score
-746126,no_gates
+746126,no_gates no_wing_tags
 746188,warmup_match
 746197,warmup_match
 746202,warmup_match
 746206,warmup_match
 746303,warmup_match
 746308,warmup_match
-748736,no_gates
+748607,no_wing_tags
+748636,no_wing_tags
+748736,no_gates no_wing_tags
+760947,no_wing_tags
 760964,over_score
 761135,over_score
 765078,no_gates
-773851,over_score
-773897,over_score
-791337,no_gates
-791347,no_gates
-791355,no_gates
-791445,no_gates
-791451,no_gates
+773800,no_wing_tags
+773816,no_wing_tags
+773830,no_wing_tags
+773840,no_wing_tags
+773851,over_score no_wing_tags
+773858,no_wing_tags
+773870,no_wing_tags
+773872,no_wing_tags
+773877,no_wing_tags
+773897,over_score no_wing_tags
+773900,no_wing_tags
+773917,no_wing_tags
+773921,no_wing_tags
+773951,no_wing_tags
+773960,no_wing_tags
+773981,no_wing_tags
+774012,no_wing_tags
+774027,no_wing_tags
+774110,no_wing_tags
+774120,no_wing_tags
+787670,no_wing_tags
+787678,no_wing_tags
+787692,no_wing_tags
+787694,no_wing_tags
+787701,no_wing_tags
+787706,no_wing_tags
+787725,no_wing_tags
+787732,no_wing_tags
+787742,no_wing_tags
+787748,no_wing_tags
+787759,no_wing_tags
+787771,no_wing_tags
+791337,no_gates no_wing_tags
+791347,no_gates no_wing_tags
+791355,no_gates no_wing_tags
+791363,no_wing_tags
+791370,no_wing_tags
+791377,no_wing_tags
+791395,no_wing_tags
+791405,no_wing_tags
+791411,no_wing_tags
+791423,no_wing_tags
+791429,no_wing_tags
+791445,no_gates no_wing_tags
+791451,no_gates no_wing_tags
+791462,no_wing_tags
+791466,no_wing_tags
+791484,no_wing_tags
+791490,no_wing_tags
+798976,no_wing_tags
 801201,over_score
-806777,over_score
+806757,no_wing_tags
+806764,no_wing_tags
+806777,over_score no_wing_tags
+806790,no_wing_tags
+806802,no_wing_tags
+806809,no_wing_tags
+806826,no_wing_tags
+806834,no_wing_tags
+806858,no_wing_tags
+806867,no_wing_tags
+806888,no_wing_tags
+806901,no_wing_tags
+806908,no_wing_tags
+809973,no_wing_tags
+812128,no_wing_tags
 813488,over_score
 813525,no_gates over_score
 813587,over_score
+813732,no_wing_tags
+813822,no_wing_tags
+813827,no_wing_tags
+813846,no_wing_tags
+813853,no_wing_tags
+813859,no_wing_tags
+813870,no_wing_tags
 813875,over_score
+813886,no_wing_tags
+813898,no_wing_tags
+813905,no_wing_tags
+813918,no_wing_tags
+813949,no_wing_tags
+813960,no_wing_tags
+813970,no_wing_tags
+813978,no_wing_tags
+813989,no_wing_tags
+813997,no_wing_tags
 814003,over_score
+816450,no_wing_tags
+816455,no_wing_tags
+816469,no_wing_tags
+816475,no_wing_tags
+816484,no_wing_tags
+816503,no_wing_tags
+816508,no_wing_tags
+816514,no_wing_tags
 818535,over_score
+819667,no_wing_tags
+820308,no_wing_tags
+825890,no_wing_tags
 830684,no_gates
+833220,no_wing_tags
+833233,no_wing_tags
+833236,no_wing_tags
+833240,no_wing_tags
+833273,no_wing_tags
+833275,no_wing_tags
+833278,no_wing_tags
+833315,no_wing_tags
+833316,no_wing_tags
+833321,no_wing_tags
+833354,no_wing_tags
+833357,no_wing_tags
+833359,no_wing_tags
+833360,no_wing_tags
+833372,no_wing_tags
+833386,no_wing_tags
+833387,no_wing_tags
+833391,no_wing_tags
+833393,no_wing_tags
+833394,no_wing_tags
+833395,no_wing_tags
+833397,no_wing_tags
+833398,no_wing_tags
+833399,no_wing_tags
+833400,no_wing_tags
+833402,no_wing_tags
+833403,no_wing_tags
+833405,no_wing_tags
+833406,no_wing_tags
+837330,no_wing_tags
 841233,over_score
 841246,over_score
+842808,no_wing_tags
+848727,no_wing_tags
 849320,over_score
+850256,no_wing_tags
 866023,over_score
-866308,no_gates
+866226,no_wing_tags
+866308,no_gates no_wing_tags
 876713,over_score
-881571,no_gates
+877834,no_wing_tags
+881571,no_gates no_wing_tags
+886389,no_wing_tags
+888455,no_wing_tags
 894644,over_score
-894874,no_gates
+894874,no_gates no_wing_tags
 898123,no_gates
 898229,no_gates
+902060,no_wing_tags
 905357,no_gates
 908005,no_gates
-918526,no_gates
-918569,no_gates
-990565,no_gates over_score
+918046,no_wing_tags
+918526,no_gates no_wing_tags
+918569,no_gates no_wing_tags
+918847,no_wing_tags
+920610,no_wing_tags
+920618,no_wing_tags
+924027,no_wing_tags
+938360,no_wing_tags
+954687,no_wing_tags
+990565,no_gates over_score no_wing_tags
 1115926,no_gates
 1117797,no_gates
-1124455,over_score
-1148952,no_gates
+1120733,no_wing_tags
+1124455,over_score no_wing_tags
+1129731,no_wing_tags
+1148952,no_gates no_wing_tags
+1155468,no_wing_tags
+1160024,no_wing_tags
+1160028,no_wing_tags
+1160035,no_wing_tags
+1160053,no_wing_tags
+1160060,no_wing_tags
+1160075,no_wing_tags
+1160089,no_wing_tags
+1160105,no_wing_tags
+1160123,no_wing_tags
+1160130,no_wing_tags
+1160137,no_wing_tags
+1160170,no_wing_tags
+1160180,no_wing_tags
+1160194,no_wing_tags
+1166267,no_wing_tags
+1167347,no_wing_tags
+1167349,no_wing_tags
+1167353,no_wing_tags
+1167356,no_wing_tags
+1167358,no_wing_tags
+1167360,no_wing_tags
+1167362,no_wing_tags
+1167387,no_wing_tags
+1167392,no_wing_tags
 1173807,over_score
 1174576,no_gates
 1174598,warmup_match
@@ -116,62 +320,102 @@ game_id,reason
 1174602,warmup_match
 1174606,warmup_match
 1174608,warmup_match
+1175627,no_wing_tags
+1181628,no_wing_tags
 1182319,no_gates
 1183740,over_score
-1183826,no_gates
+1183761,no_wing_tags
+1183809,no_wing_tags
+1183826,no_gates no_wing_tags
+1184063,no_wing_tags
+1194731,no_wing_tags
+1198666,no_wing_tags
+1206989,no_wing_tags
+1206998,no_wing_tags
+1206999,no_wing_tags
+1207001,no_wing_tags
+1207002,no_wing_tags
 1209835,over_score
 1209987,over_score
-1210037,over_score
-1210213,over_score
+1210037,over_score no_wing_tags
+1210152,no_wing_tags
+1210213,over_score no_wing_tags
 1210518,over_score warmup_match
 1210532,warmup_match
 1210552,warmup_match
 1210557,warmup_match
 1210561,warmup_match
-1220589,no_gates
-1252270,no_gates
+1220589,no_gates no_wing_tags
+1252270,no_gates no_wing_tags
 1254060,over_score
+1254771,no_wing_tags
+1257830,no_wing_tags
+1259115,no_wing_tags
 1262753,over_score
+1286107,no_wing_tags
 1288223,over_score
-1288232,no_gates
+1288232,no_gates no_wing_tags
 1290449,over_score
 1290658,over_score
 1290739,over_score
-1290740,no_gates over_score
-1290760,no_gates
+1290740,no_gates over_score no_wing_tags
+1290760,no_gates no_wing_tags
 1299161,over_score
-1299679,over_score
+1299679,over_score no_wing_tags
 1303980,no_gates
 1303983,no_gates
 1303987,no_gates
 1303990,no_gates
-1303996,no_gates
+1303996,no_gates no_wing_tags
 1303997,no_gates
 1304025,no_gates
+1305438,no_wing_tags
 1306279,over_score
-1315610,no_gates
+1315610,no_gates no_wing_tags
 1328716,over_score
-1355233,no_gates
+1355233,no_gates no_wing_tags
 1355409,no_gates
 1355684,over_score
+1367039,no_wing_tags
+1367263,no_wing_tags
 1368800,over_score
+1389537,no_wing_tags
+1389540,no_wing_tags
 1403318,no_gates
 1425850,warmup_match
 1425853,warmup_match
 1425860,warmup_match
-1430015,no_gates over_score
+1430015,no_gates over_score no_wing_tags
+1430311,no_wing_tags
+1441583,no_wing_tags
+1441878,no_wing_tags
+1442438,no_wing_tags
+1443324,no_wing_tags
+1443925,no_wing_tags
+1443929,no_wing_tags
+1444349,no_wing_tags
+1444564,no_wing_tags
 1461315,over_score
 1461375,over_score
 1463403,over_score
-1463438,no_gates
+1463438,no_gates no_wing_tags
+1465323,no_wing_tags
+1465366,no_wing_tags
 1467908,over_score
 1468058,over_score
+1477028,no_wing_tags
 1485029,no_gates
 1492292,warmup_match
 1492297,warmup_match
 1492306,warmup_match
-1494138,no_gates
+1494138,no_gates no_wing_tags
 1497253,over_score
+1501803,no_wing_tags
+1501899,no_wing_tags
+1502125,no_wing_tags
+1502254,no_wing_tags
+1503388,no_wing_tags
+1506956,no_wing_tags
 1508020,no_gates
 1511833,no_gates
 1521332,warmup_match
@@ -180,19 +424,35 @@ game_id,reason
 1521358,warmup_match
 1521363,warmup_match
 1521370,warmup_match
-1530392,no_gates
+1530392,no_gates no_wing_tags
 1531932,warmup_match
 1531935,warmup_match
 1531942,warmup_match
+1533213,no_wing_tags
+1535330,no_wing_tags
+1535418,no_wing_tags
+1535424,no_wing_tags
+1535425,no_wing_tags
+1536737,no_wing_tags
 1539632,over_score
+1546469,no_wing_tags
+1546475,no_wing_tags
+1546481,no_wing_tags
+1546487,no_wing_tags
+1546499,no_wing_tags
+1546502,no_wing_tags
+1578319,no_wing_tags
 1579360,over_score
 1579423,over_score
-1579642,no_gates over_score
+1579642,no_gates over_score no_wing_tags
 1581449,over_score
 1581459,over_score
 1583560,warmup_match
 1583563,warmup_match
-1591237,no_gates
+1586457,no_wing_tags
+1586460,no_wing_tags
+1586461,no_wing_tags
+1591237,no_gates no_wing_tags
 1614987,over_score
 1620043,warmup_match
 1620050,warmup_match
@@ -201,60 +461,145 @@ game_id,reason
 1623883,no_gates
 1623901,over_score
 1639151,over_score
-1640724,no_gates over_score
+1640724,no_gates over_score no_wing_tags
 1640754,over_score
+1648648,no_wing_tags
 1665743,over_score
 1665744,over_score
-1717530,over_score
+1669315,no_wing_tags
+1676522,no_wing_tags
+1676540,no_wing_tags
+1676546,no_wing_tags
+1676549,no_wing_tags
+1676554,no_wing_tags
+1698169,no_wing_tags
+1715435,no_wing_tags
+1717530,over_score no_wing_tags
+1718072,no_wing_tags
+1718143,no_wing_tags
+1718201,no_wing_tags
+1722510,no_wing_tags
 1723114,over_score
 1723131,over_score
+1726203,no_wing_tags
 1730733,over_score
+1730763,no_wing_tags
 1733675,over_score
+1735788,no_wing_tags
+1739147,no_wing_tags
+1739324,no_wing_tags
 1741388,no_gates over_score
 1741396,over_score
+1741907,no_wing_tags
 1743805,over_score
-1760044,no_gates
-1760051,no_gates
+1744859,no_wing_tags
+1749925,no_wing_tags
+1754993,no_wing_tags
+1757809,no_wing_tags
+1760044,no_gates no_wing_tags
+1760051,no_gates no_wing_tags
 1760056,no_gates
 1760057,no_gates
 1760198,over_score
 1763067,over_score
 1764799,over_score
 1764924,over_score
+1767901,no_wing_tags
+1770754,no_wing_tags
 1775591,over_score
 1776968,over_score
+1777547,no_wing_tags
+1780747,no_wing_tags
 1782795,over_score
 1782796,over_score
 1782797,over_score
 1782863,no_gates over_score
+1789796,no_wing_tags
 1790186,over_score
 1791451,over_score
 1791716,over_score
+1791729,no_wing_tags
+1793800,no_wing_tags
+1793812,no_wing_tags
 1796341,over_score
+1796473,no_wing_tags
+1796485,no_wing_tags
+1796503,no_wing_tags
+1796515,no_wing_tags
+1796530,no_wing_tags
+1800097,no_wing_tags
 1800537,over_score
+1804239,no_wing_tags
+1804265,no_wing_tags
+1804386,no_wing_tags
+1804616,no_wing_tags
+1804656,no_wing_tags
+1804676,no_wing_tags
 1806961,over_score
+1808961,no_wing_tags
+1815709,no_wing_tags
+1815728,no_wing_tags
+1815753,no_wing_tags
+1815972,no_wing_tags
 1821861,over_score
 1822766,over_score
+1822967,no_wing_tags
+1822989,no_wing_tags
+1823002,no_wing_tags
+1823035,no_wing_tags
+1823434,no_wing_tags
 1825887,no_gates
 1825889,no_gates
 1825890,no_gates
 1825891,no_gates
+1834615,no_wing_tags
+1834659,no_wing_tags
+1838664,no_wing_tags
+1838677,no_wing_tags
+1838686,no_wing_tags
+1838716,no_wing_tags
+1838734,no_wing_tags
+1838758,no_wing_tags
+1838768,no_wing_tags
 1842000,warmup_match
 1842007,warmup_match
 1842017,warmup_match
 1842029,warmup_match
 1844041,over_score
+1844528,no_wing_tags
+1844561,no_wing_tags
+1844604,no_wing_tags
+1848756,no_wing_tags
 1848771,over_score
 1848975,over_score
 1849033,over_score
 1850833,no_gates over_score
+1852848,no_wing_tags
+1862634,no_wing_tags
 1867092,over_score
 1867096,over_score
 1867097,over_score
+1868073,no_wing_tags
+1868171,no_wing_tags
+1873789,no_wing_tags
+1873803,no_wing_tags
+1877279,no_wing_tags
+1879755,no_wing_tags
 1884851,over_score
+1888916,no_wing_tags
+1889307,no_wing_tags
 1889432,over_score
 1890606,over_score
 1890608,over_score
+1890703,no_wing_tags
+1893018,no_wing_tags
+1895889,no_wing_tags
+1895897,no_wing_tags
+1897212,no_wing_tags
+1897277,no_wing_tags
+1897748,no_wing_tags
+1900294,no_wing_tags
+1900341,no_wing_tags
 1901753,no_gates
 1902123,over_score
 1903294,warmup_match
@@ -262,4 +607,13 @@ game_id,reason
 1903300,warmup_match
 1903306,warmup_match
 1903311,warmup_match
-1903444,no_gates over_score
+1903444,no_gates over_score no_wing_tags
+1904409,no_wing_tags
+1909605,no_wing_tags
+1909624,no_wing_tags
+1909656,no_wing_tags
+1912480,no_wing_tags
+1912515,no_wing_tags
+1912539,no_wing_tags
+1912571,no_wing_tags
+1912914,no_wing_tags

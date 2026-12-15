@@ -8,7 +8,8 @@ whether KQuity's quality filter kept them (quality_filtered/encoded/all_games.kq
 with KQuity's packed_games), whether they are logged-in games (logged_in_games/) and whether the
 rating stream uses them (data/corpus/, plus data/excluded_games.csv).
 
-Writes results/quality_vs_warmup.md and results/quality_vs_warmup_games.csv (the no-warrior-gate games that are
+Writes data/no_warrior_gate_games.csv (every such game id; scripts/warmup_check.py excludes them from
+the ratings), results/quality_vs_warmup.md and results/quality_vs_warmup_games.csv (the no-warrior-gate games that are
 quality-filtered, logged in, rated or excluded).
 
     python scripts/quality_vs_warmup.py --kquity ../KQuity [--hivemind ../KQ_hivemind_data] [--jobs 4]
@@ -32,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kqtrueskill.paths import DATA_ROOT, HIVEMIND_DIR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+NO_WINGS = ROOT / "data/no_warrior_gate_games.csv"
 csv.field_size_limit(1 << 24)
 
 
@@ -110,6 +112,8 @@ def main() -> None:
     df["excluded"] = df.game_id.isin(excl.game_id)
     df["complete"] = df.victory.ne("") & df.start.notna()
     df["no_wings"] = df.complete & (df.wings_tags == 0)
+    # every finished game nobody tagged a warrior gate in: scripts/warmup_check.py excludes them (no_wing_tags)
+    df.loc[df.no_wings, ["game_id"]].sort_values("game_id").to_csv(NO_WINGS, index=False)
     keep = df.no_wings & (df.quality | df.logged_in | df.rated.notna() | df.excluded)
     df[keep].drop(columns=["start", "end"]).to_csv(ROOT / "results/quality_vs_warmup_games.csv", index=False,
                                                    float_format="%.3f")
