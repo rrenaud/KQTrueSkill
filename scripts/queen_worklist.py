@@ -3,7 +3,9 @@
 For every top-3 placement (kq_tournament_sheets/challonge/placements.csv), finds the
 HiveMind team, counts its games, how many made it into the ratings, and how many were
 dropped because its own queen is unknown. Lists its roster with each member's queen
-logins, so whoever knows the event can name the queen in data/known_queens.csv.
+logins and a one-line note on how they played around the event's date (queen share then, by year, and who
+took queen when they shared a side: kqtrueskill/role_history.py), so whoever knows the event can name the queen
+in data/known_queens.csv. The weak suggestion is the member who queens most around that date.
 
 Writes results/queen_worklist.csv (sorted by games missed) and prints the top of it,
 plus the players who appear on the most unresolved top-3 teams.
@@ -23,14 +25,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.data import load_games  # noqa: E402
 from kqtrueskill.hivemind import login_counters  # noqa: E402
+from kqtrueskill.role_history import player_note  # noqa: E402
 from kqtrueskill.tournament import (DEFAULT_SHEETS_DIR, _load_rosters, display_names,  # noqa: E402
-                                    load_tournament_games, norm_name)
+                                    load_tournament_games, norm_name, queen_share, team_day, tournament_context)
 
 
 def main() -> None:
     rosters = _load_rosters(DEFAULT_SHEETS_DIR)
     queen_logins, all_logins = login_counters()  # over all of HiveMind
     names = display_names()[0]
+    ctx = tournament_context()  # for the dated role history
 
     hm = {g.id: g for g in load_games()}
     tourn, stats = load_tournament_games()
@@ -66,9 +70,10 @@ def main() -> None:
             queens[side.queen] += 1
         members = list(dict.fromkeys(rosters.roster.get(team, [])))
         known = rosters.known_queens.get(team)
-        # weak hint only: the member with the highest share of queen logins (3+ queen games)
-        cands = sorted((u for u in members if queen_logins[u] >= 3),
-                       key=lambda u: -queen_logins[u] / all_logins[u])
+        # weak hint only: the member who queens most around this date (3+ queen games)
+        day = team_day(ctx, team)
+        share = {u: queen_share(u, queen_logins, all_logins, ctx.history, day) for u in members}
+        cands = sorted((u for u in members if queen_logins[u] >= 3), key=lambda u: -share[u])
         never = [names.get(u, u) for u in members if all_logins[u] == 0]
         rows.append({
             "missed": missed, "tournament_id": p.tournament_id, "tournament": p.tournament, "date": p.date,
@@ -77,13 +82,16 @@ def main() -> None:
             "status": ("known queen" if known else "queen unknown" if missed else
                        "no roster" if not members and len(kept) < len(gids) else
                        "ok" if len(kept) == len(gids) else "other drops"),
-            "suggested_queen (weak)": (f"{names.get(cands[0], cands[0])} ({queen_logins[cands[0]]}/{all_logins[cands[0]]})"
+            "suggested_queen (weak)": (f"{names.get(cands[0], cands[0])} (queens {share[cands[0]]:.0%} around this date)"
                                        if cands else ""),
             "never_logged_in": "; ".join(map(str, never)),
             "queens_in_rated_games": "; ".join(f"{names.get(q, q)} ({n})" for q, n in queens.most_common()),
             "roster (queen logins / logins)": "; ".join(
                 f"{names.get(u, u)} ({queen_logins[u]}/{all_logins[u]})" for u in members),
             "roster_ids": " ".join(str(u) for u in members),
+            "player_notes": " | ".join(
+                f"{names.get(u, u)}: " + player_note(ctx.history, u, members, day, lambda o: str(names.get(o, o)))
+                for u in members) if missed and day is not None else "",
             "queen_user_id": "", "queen": "",
         })
 

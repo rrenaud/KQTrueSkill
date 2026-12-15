@@ -23,7 +23,6 @@ so a fix made on HiveMind is picked up).
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import difflib
 import json
 import sys
@@ -34,6 +33,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from kqtrueskill.role_history import player_note  # noqa: E402
 from kqtrueskill.tournament import (CROWN, MATCH_WINDOW_DAYS, DEFAULT_SHEETS_DIR, InferenceStats,  # noqa: E402
                                     _pair_queen, display_names, is_anonymous, norm_name, queen_share,
                                     resolve_games, team_day, tournament_context)
@@ -129,36 +129,13 @@ def queen_rules(ctx, team: int, members: list[int], names: dict, has_sheet: bool
     return out
 
 
-def _year(day: float) -> int:
-    return datetime.fromtimestamp(day * 86400, timezone.utc).year
-
-
 def player_notes(ctx, team: int, members: list[int], names: dict) -> list[dict]:
-    """One line per roster player for whoever labels the queen: how much they queen around this date, how that
-    changed by year, and who took queen when they shared a side with a teammate. Read from the dated role
-    history (kqtrueskill/role_history.py), which leaves out this event's own days."""
-    day, h = team_day(ctx, team), ctx.history
-    out = []
-    for u in members:
-        if is_anonymous(u) or h is None or day is None:
-            continue
-        years = [(y, n, q) for y, (n, q) in h.by_year(u, _year).items() if n >= 5]
-        share = h.share(u, day)
-        if share is None and not years:
-            out.append(dict(id=u, name=nm(names, u), text="no signed-in games away from this event"))
-            continue
-        parts = []
-        if share is not None:
-            parts.append(f"queens {pct(share)} of the time around this date")
-        if years:
-            parts.append("by year " + ", ".join(f"{y}: {pct(q)} of {n}" for y, n, q in years[-5:]))
-        for o, a, b in sorted(h.partners(u, members, day), key=lambda x: -(x[1] + x[2])):
-            if a > b:
-                parts.append(f"queened with {nm(names, o)} on drone in {a} of their {a + b} shared games")
-            elif b > a:
-                parts.append(f"droned while {nm(names, o)} queened in {b} of their {a + b} shared games")
-        out.append(dict(id=u, name=nm(names, u), text="; ".join(parts)))
-    return out
+    """One line per roster player for whoever labels the queen (role_history.player_note)."""
+    day = team_day(ctx, team)
+    if ctx.history is None or day is None:
+        return []
+    return [dict(id=u, name=nm(names, u), text=player_note(ctx.history, u, members, day, lambda o: nm(names, o)))
+            for u in members if not is_anonymous(u)]
 
 
 def likely_queen(ctx, team: int, members: list[int], names: dict) -> tuple[int | None, str]:

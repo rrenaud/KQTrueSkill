@@ -19,6 +19,7 @@ about 3 times in 4, so it is a hint for people checking the data, not an inferen
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import datetime, timezone
 
 import numpy as np
 
@@ -100,4 +101,33 @@ class RoleHistory:
                 if a + b:
                     out.append((o, a, b))
         return out
+
+
+def _year(day: float) -> int:
+    return datetime.fromtimestamp(day * 86400, timezone.utc).year
+
+
+def _pct(x: float) -> str:
+    return f"{100 * x:.0f}%"
+
+
+def player_note(h: RoleHistory, user: int, teammates, day: float, name) -> str:
+    """One line on `user` for whoever labels a team's queen (data check, queen worklist): how much they queen
+    around `day`, by year (years with 5+ dated games, the last five), and who took queen when they shared a side
+    with each of `teammates`. `name(user)` gives display names."""
+    years = [(y, n, q) for y, (n, q) in h.by_year(user, _year).items() if n >= 5]
+    share = h.share(user, day)
+    if share is None and not years:
+        return "no signed-in games away from this event"
+    parts = []
+    if share is not None:
+        parts.append(f"queens {_pct(share)} of the time around this date")
+    if years:
+        parts.append("by year " + ", ".join(f"{y}: {_pct(q)} of {n}" for y, n, q in years[-5:]))
+    for o, a, b in sorted(h.partners(user, teammates, day), key=lambda x: -(x[1] + x[2])):
+        if a > b:
+            parts.append(f"queened with {name(o)} on drone in {a} of their {a + b} shared games")
+        elif b > a:
+            parts.append(f"droned while {name(o)} queened in {b} of their {a + b} shared games")
+    return "; ".join(parts)
 
