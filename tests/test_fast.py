@@ -18,7 +18,8 @@ pytestmark = pytest.mark.skipif(fast.kqfast is None, reason="kqfast extension no
 def synthetic_stream(n=400, n_users=40, seed=0) -> list[Game]:
     """Random games over a small pool: repeat players, uneven gaps, three maps, legacy games
     with uncertain queens, first speed warriors, team roles (missing on some games), the
-    occasional player on both sides, and partial games whose empty seats share one unknown-player id."""
+    occasional player on both sides, partial games whose empty seats share one unknown-player id, and
+    tournament tiers (on partial games too)."""
     rng = np.random.default_rng(seed)
     t0 = pd.Timestamp("2018-01-01", tz="UTC")
     day, games = 0.0, []
@@ -41,6 +42,7 @@ def synthetic_stream(n=400, n_users=40, seed=0) -> list[Game]:
             blue_queen_p=float(rng.random()) if legacy else 1.0,
             gold_queen_p=float(rng.random()) if legacy else 1.0,
             first_sw=frozenset() if legacy else fsw,
+            tier="" if legacy else str(rng.choice(["", "", "local", "regional", "major"])),
             roles=() if legacy or rng.random() < 0.1 else tuple(float(x) for x in rng.random(6) * [4, 1, 1, 4, 1, 1])))
     return games
 
@@ -50,6 +52,7 @@ WL_GRID = {
     "queen_weight": [1, 2.5, 0], "k_side": [0.0, 0.02], "split_roles": [True, False],
     "legacy_queen_p": [0.0, 0.6, 2.0], "sw_credit": [0.0, 0.7], "mu_halflife_days": [math.inf, 40],
     "b_dwork": [0, 0.2], "b_dtime": [0.0, 2], "b_wtime": [0, 3.0], "partial_weight": [1.0, 0.5, 0.3],
+    "local_weight": [1, 1.5], "regional_weight": [1.0, 2], "major_weight": [1, 0.7, 3.0],
 }
 ELO_GRID = {"k_drone": [0.03, 0.1], "k_queen": [0.05, 0.3], "k_side": [0.0, 0.02], "split_roles": [True, False]}
 

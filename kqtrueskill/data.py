@@ -125,6 +125,8 @@ class Game:
     # team roles from event-log profiles (kqtrueskill/roles.py): blue's then gold's designated drone's
     # work, its time not as a warrior, and the warriors' mean time not as a warrior; () when unknown
     roles: tuple[float, ...] = ()
+    # the tournament's tier (kqtrueskill/tiers.py): "local", "regional" or "major"; "" outside tournaments
+    tier: str = ""
 
     @property
     def duration_s(self) -> float:

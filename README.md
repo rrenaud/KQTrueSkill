@@ -219,6 +219,19 @@ the 12 months before it, separately for logged-in (HM) and inferred tournament g
 `scripts/export_ratings.py` and `scripts/export_dashboard.py` write the leaderboard and
 validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 
+## Tournament games weighted by tier: tried, no gain (2026-12-15)
+
+Asher's idea: tournament games move ratings more, scaled by tier. `kqtrueskill/tiers.py` labels each
+tournament local (one scene), regional (2+ scenes) or major (8+ teams, 5+ scenes; a scene counts when it
+sends 3+ rated players), and Weng-Lin's `local_weight`, `regional_weight`, `major_weight` (default 1, in
+`raters.WengLin` and the Rust kernel alike) scale a game's update the way `partial_weight` does.
+`scripts/tier_weights.py` picks the weights per half-year on the previous year's regional and major games
+and scores the next half-year's (2023+): 252 triples on top of production are worse than production,
++0.0017 [+0.0005, +0.0030] bits; re-choosing the other settings jointly ties (+0.0002 [-0.0021, +0.0026]).
+Fixed weights show the optimum sits at 1 for every tier (major 2 costs +0.004, 3 costs +0.012), and scaling
+only the mean step, not the variance, is no better. Production keeps every weight at 1. Report:
+`results/tier_weights.md`.
+
 ## Ideas not yet tried
 
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
