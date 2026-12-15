@@ -1762,7 +1762,7 @@ def main() -> None:
         if debug_html:
             debug_players.append((pid, names.get(pid, str(pid)), scene.get(pid, "")))
         body = f"""<h1>{e(names.get(pid))}</h1>
-<p>{slink(scene.get(pid, ''))}{scene_moves.get(pid, '')}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a></p>
+<p>{slink(scene.get(pid, ''))}{scene_moves.get(pid, '')}{' · ' if scene.get(pid) else ''}{len(rows)} tournament teams · {top3} top-3 finishes · <a href="https://kqhivemind.com/user/{pid}">HiveMind profile ↗</a> · <a href="../highlights/find.html?player={pid}">Find games</a></p>
 {al_txt}<div class="stats">{''.join(parts) or '<p class="muted">Too few games for a rating.</p>'}</div>
 <p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
 {scenes_html}
@@ -2140,6 +2140,8 @@ def main() -> None:
         shutil.copyfile(gaps, OUT / "teammate_gaps.html")
     # The highlights viewer is a prebuilt static snapshot with its chapter data.
     shutil.copytree("site_src/highlights", OUT / "highlights", dirs_exist_ok=True)
+    from build_highlights_index import main as build_highlights_index
+    build_highlights_index()
     n = sum(1 for _ in OUT.rglob("*.html"))
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
     print(f"wrote {OUT}/: {n} pages ({len(teams)} teams, {len(by_tour)} tournaments, {len(has_page)} players, "
