@@ -2135,6 +2135,8 @@ def main() -> None:
     gaps = Path("analysis/teammate_gaps/data_check.html")
     if gaps.exists():
         shutil.copyfile(gaps, OUT / "teammate_gaps.html")
+    # The highlights viewer is a prebuilt static snapshot with its chapter data.
+    shutil.copytree("site_src/highlights", OUT / "highlights", dirs_exist_ok=True)
     n = sum(1 for _ in OUT.rglob("*.html"))
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
     print(f"wrote {OUT}/: {n} pages ({len(teams)} teams, {len(by_tour)} tournaments, {len(has_page)} players, "
