@@ -31,7 +31,7 @@ nor its slim snapshot (below) is on disk, or without the tournament sheets,
 
 **No HiveMind download needed for data prep either (fast mode):** `data/hivemind_slim/` (~5 MB
 of parquet, `kqtrueskill/hivemind.py`) holds the export's games the ratings can use (those with
-a tournament match, and those with 8+ logged-in seats), their logins with stale ones removed,
+a tournament match, and those with 5+ logged-in seats), their logins with stale ones removed,
 per-player totals over every HiveMind login (queen and login games, login names, scenes), the
 event-log seat roles of the kept games, and the export's last game id. With `KQ_HM=slim`, or
 when the export isn't on disk, the loaders read it instead of the export; prep then writes the
@@ -43,8 +43,21 @@ differ a little in fast mode (speed-warrior shares in `missing_players.py` and
 
 `kqtrueskill/data.py` loads games from `~/projects/KQ_hivemind_data/unfiltered_partitioned`
 (`game.csv` + `usergame.csv`) where all 10 seats have a distinct logged-in user:
-2,586 games, Nov 2021 – Dec 2025, 547 players, ~75% tournament games.
+2,586 games, Nov 2021 – Dec 2025, 547 players, ~75% tournament games. `load_partial_games` adds
+the games with 5-9 seats logged in (source `partial`, ~44k): each empty seat is its cabinet's
+unknown player (see "Games with empty seats" below).
 Positions: 1 = gold queen, 2 = blue queen, odd = gold, even = blue.
+
+**Per-game stats from HiveMind:** `data/game_stats/` (committed, sharded parquet) holds each rated
+game's per-seat totals (kills, deaths, queen kills, bump assists, berries, snail, warrior uptime,
+signed-in user), game facts and labelled timelines (win probability after each event, kills,
+gates, snail), from HiveMind's `/api/game/game/{id}/stats/`, one request a game.
+`scripts/fetch_game_stats.py` fetches them (2/s, cached, resumable from the committed tables).
+They feed the "played like X" performance ratings: `scripts/performance.py` (reports stage) fits
+them, writes the checks to `results/performance_rating.md` and the site's numbers to
+`results/performance.json` (a *Played like* table on tournament pages and a section on player
+pages). Plan and status in `docs/performance_rating_plan.md`. An online refresh fetches the stats
+of newly rated games in the reports stage.
 
 ## Refresh: fetch, prep, fit, reports
 
@@ -211,11 +224,52 @@ validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
   probability from the KQuity LightGBM model, as a soft outcome.
 - Per-player event stats (queen kills/deaths, berries, snail distance) as extra
-  per-role observations.
+  per-role observations. The "played like X" performance ratings built on them (see
+  `docs/performance_rating_plan.md`) don't yet improve next-game prediction (CI just overlaps 0).
 - A shared per-user skill plus a role offset instead of fully independent role ratings.
-- 9-login games with the anonymous seat as a high-variance per-cabinet prior, as KQuity's
-  `compute_ratings.py` does.
 - TrueSkill Through Time, refit on a rolling basis.
+
+## Games with empty seats
+
+The rating stream includes the HiveMind games with 5-9 seats logged in (`data.load_partial_games`,
+source `partial`, ~44k games). Each empty seat is its cabinet's **unknown player**: user id
+`CABINET_ANON_BASE - cabinet_id` (`data.cabinet_anon`), one rating per role, learned like anyone
+(it starts at the usual prior). A partial game updates at half strength (`partial_weight` 0.5 in
+`grids.PRODUCTION`: Weng-Lin's mean and variance steps and the side bias, in `raters.WengLin` and the
+Rust kernel alike). These ids are below `tournament.ANON_BASE`, so `is_anonymous` keeps
+them off leaderboards; `games.json` leaves partial games out (it would triple), `ratings.json` counts each
+player's `partial_games`, and `results/cabinets.json` (`export_ratings.py`) holds every cabinet's
+unknown players for the site's Cabinets page. The Rust kernel and corpus need nothing new: these
+are ordinary games with placeholder ids. `progressive.py` also grades the stream without them
+(`hm+tourn, no partial`).
+
+Why: learning from these games improves tournament log loss over 2024+ by 0.012 [0.007, 0.018] bits
+(production Weng-Lin, same games scored with and without them), and at half strength by about 0.002
+more (logged-in games 0.005; `progressive.py` pooled over 2023+: tournament 0.8514 without them, 0.8421
+at full strength, 0.8394 at half). The half comes from `scripts/partial_quality.py` and
+`scripts/partial_buckets.py` (fitted on 2022-2023, tested on 2024+): a flat x0.5 does as well as any
+weighting by KQuity's game quality score (powers, soft thresholds, deciles, monotone quintiles with a
+threshold) or by login count, and needs no extra data. 5 logins is the best cutoff (3, 4, 6 and 7 are
+worse at x1). How the empty seats are estimated
+barely matters, so production uses the simplest version. The experiment
+(`kqtrueskill/partial.py`, `kqtrueskill/sets.py`, `scripts/partial_logins.py`, report
+`results/partial_logins.md`; full export) compared, on the stream's fully known games:
+
+- **Anonymous seats** (production): per-cabinet unknown players. -0.0110 bits vs not learning.
+- **Set fills** (`sets.py`): consecutive games on a cabinet with one lineup (gap under 2 minutes, logins
+  consistent, one tournament match; 84% precise, 96% recall on every year's tournaments). An empty
+  seat is probably the set's login for it (56-95% by where that login is, `FILL_P`).
+- **Set unknowns**: one unknown player per seat for the whole set. Worse (+0.002).
+- **Presence guess**: a mixture over who was at the cabinet that night and its regulars.
+- **Occupancy** (`scripts/seat_occupancy.py`): spawn events flag bots; newer cabinets fill unjoined
+  drone seats with them (11% of non-logged-in drone seats), and 2% had nobody. Bot and nobody get
+  their own global ratings. Helps the partial games with such seats (-0.012), not the stream.
+- **Batched per set** (`BatchSetWengLin`): fit a set's unknown seats jointly when it ends, then
+  update the logged-in players. No better.
+
+The best (presence + set fills + set unknowns + occupancy) beats anonymous seats by 0.0010
+[-0.0029, +0.0009]: inside the noise. Plan and status: `docs/partial_logins_plan.md`;
+`scripts/partial_sweeps.py` sweeps min logins, the unknown players' prior and scope, and the guesser.
 
 ## Publishing
 

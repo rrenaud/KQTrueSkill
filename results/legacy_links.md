@@ -9,11 +9,11 @@ Linked to a HiveMind account: **204 of 990 names** (21%), 37% of roster spots, 4
 | full name + scene + teammates | 76 |
 | first or last name + scene + teammates | 36 |
 | full name + scene | 28 |
-| first + initial + scene + teammates | 13 |
+| first + initial + scene + teammates | 14 |
 | full name | 13 |
-| first or last name + teammates | 9 |
 | full name + teammates | 9 |
 | first + initial + scene | 8 |
+| first or last name + teammates | 8 |
 | single name + scene | 7 |
 | single name + teammates | 2 |
 | first + scene tag + scene | 1 |
@@ -63,7 +63,7 @@ Best candidate's tier (4 full name, 3 first + initial / scene tag / nickname, 2 
 | Ryan Waisner | CHI KC | 373 | Ryan H #289 | 1 | 3 | first or last name + 3 teammates (lost to Ryan Hess) | Ryan 🔪 #1002 1/0 |
 | Andy Laber | KC | 362 | Andy #718 | 1 | 0 | first or last name | Andy #878 1/0 |
 | Charles Pratt | NYC | 350 | Charles #3380 | 1 | 0 | first or last name |   |
-| Steven Saenz | CLT | 345 |  | 0 | 0 |  |   |
+| Steven Saenz | CLT | 345 | Steve #130 | 1 | 0 | first or last name |   |
 | Anthony Paredes | NYC | 345 | Anthony #583 | 1 | 1 | first or last name + scene | Anthony #529 1/0 |
 | Mat Herring | PDX | 342 | Matt A #162 | 1 | 4 | first or last name + scene + 3 teammates | Mat #1399 1/4 |
 | Cheyenne Steel | CLT | 336 |  | 0 | 0 |  |   |
@@ -73,8 +73,8 @@ Best candidate's tier (4 full name, 3 first + initial / scene tag / nickname, 2 
 | Jordan Navarra | CLT | 325 | Jordan #1551 | 1 | 0 | first or last name |   |
 | Wyatt Roberts | KC | 324 |  | 0 | 0 |  |   |
 | Paul Fore | MPLS | 317 | Paul #2133 | 1 | 0 | first or last name | Paul #2612 1/0 |
-| Jeremy Watson | SF | 303 | Jerm #1943 | 1 | 0 | first or last name | jeremy #3431 1/0 |
 | Megan Stetz | CHI | 303 | Megan #376 | 1 | 0 | first or last name |   |
+| Jeremy Watson | SF | 303 | Jerm #1943 | 1 | 0 | first or last name | jeremy #3431 1/0 |
 | Logan David | PDX | 302 | David Henry #315 | 1 | 4 | first or last name + scene + 3 teammates | David #1112 1/3 |
 | Courtney LaSchultz | CLT | 297 | Courtney #3381 | 1 | 0 | first or last name | Courtney #406 1/0 |
 | Christop Corley | CHA | 290 | corley #1767 | 1 | 2 | first or last name + scene + 1 teammate |   |
@@ -82,15 +82,15 @@ Best candidate's tier (4 full name, 3 first + initial / scene tag / nickname, 2 
 | Hugo Meneses | KC | 284 | oo - goh #1022 | 1 | 1 | first or last name + scene |   |
 | Gabriel Sosa | SEA | 279 |  | 0 | 0 |  |   |
 | Nik Mikros | NYC | 275 | Nikita Mikros #1168 | 1 | 2 | first or last name + scene + 1 teammate | Nik #893 1/0 |
-| Deanna Lopez | NYC SFL | 269 |  | 0 | 0 |  |   |
 | Mike Dooley | NYC | 269 | Mike D #3274 | 3 | 0 | first + initial |   |
+| Deanna Lopez | NYC SFL | 269 |  | 0 | 0 |  |   |
 | Scott Wilkewitz | SF | 268 | notthisone #427 | 1 | 4 | first or last name + scene + 3 teammates | Scott #1072 1/4 |
 | Jacob LaSchultz | CLT | 264 | Jacob #2435 | 1 | 0 | first or last name |   |
 | Nate Sloat | SEA | 263 | N8 #391 | 1 | 0 | first or last name | Nate #1247 1/0 |
 | Jack Salaski | MPLS NYC | 259 | Jack #855 | 1 | 2 | first or last name + scene + 1 teammate | Jackal #2031 1/0 |
 | Toni Scarlett | PHX SEA | 257 | Tonio #1131 | 1 | 0 | first or last name |   |
-| JD Look | CHI CLT | 256 |  | 0 | 0 |  |   |
 | Alyssa DeMoss | PDX | 256 | Alyssa #502 | 1 | 1 | first or last name + scene | Alyssa #303 1/0 |
+| JD Look | CHI CLT | 256 |  | 0 | 0 |  |   |
 | Maria Barrell | CLT | 254 | BerryInn #608 | 1 | 2 | first or last name + 2 teammates (lost to Marian Wu) | Maria #1157 1/0 |
 | Katie Rhodes | CHI | 248 |  | 0 | 0 |  |   |
 | Jason Galginaitis | PDX | 239 | Jason #887 | 1 | 0 | first or last name | Jason #819 1/0 |
@@ -106,15 +106,15 @@ Best candidate's tier (4 full name, 3 first + initial / scene tag / nickname, 2 
 | Bert Wierenga | CHI | 215 | Bert #1040 | 1 | 1 | first or last name + scene |   |
 | Ryan Lescoe | CLMSP CLT MPLS | 214 | Ryan L #2424 | 3 | 0 | first + initial |   |
 | Alex Valdez | MAD MKE MPLS | 214 | alex #306 | 1 | 2 | first or last name + 2 teammates | Alex #389 1/1 |
-| Reinaldo McNally | NYC | 212 |  | 0 | 0 |  |   |
 | Jason Steckey | CLT | 212 | Jason #887 | 1 | 1 | first or last name + 1 teammate | Jason #819 1/0 |
+| Reinaldo McNally | NYC | 212 |  | 0 | 0 |  |   |
 | Dan Miller | MPLS | 211 | Dangief #67 | 1 | 0 | first or last name | Dani #1844 1/0 |
 | Melanie Szemis | PDX | 210 |  | 0 | 0 |  |   |
 | Chris Wallace | NYC | 210 | Blue Chris #2 | 1 | 1 | first or last name + 1 teammate | Red Chris #699 1/0 |
 | Paul Thomas | CHI SEA | 210 | Paul #2133 | 1 | 0 | first or last name | Paul #2612 1/0 |
 | Ammar Ahmed | CLT | 206 | Ammar #274 | 1 | 2 | first or last name + scene + 1 teammate |   |
 | Justin Krim | NYC | 206 | Austin #691 | 1 | 4 | first or last name + scene + 3 teammates (lost to Austin Waters) | Justin #1321 1/0 |
-| Erik Beardman | MPLS | 202 | Erik #1449 | 1 | 0 | first or last name |   |
+| Brian Susman | CHI | 202 | brianklee #42 | 1 | 0 | first or last name | Bri #1140 1/0 |
 
 ## Highest legacy ratings (40+ games)
 

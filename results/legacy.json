@@ -12278,7 +12278,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 },
 {
 "name": "Paul Hillman",
@@ -15653,7 +15653,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 },
 {
 "name": "Eli Azizy",
@@ -21363,7 +21363,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 },
 {
 "name": "Steven Do",
@@ -24695,7 +24695,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 }
 ]
 },
@@ -28515,7 +28515,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 }
 ]
 },
@@ -32273,7 +32273,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "PDX",
-"id": 306
+"id": null
 },
 {
 "name": "Matt Abdou",
@@ -40484,7 +40484,7 @@
 {
 "name": "Alex Simchuk",
 "scene": "",
-"id": 306
+"id": null
 },
 {
 "name": "Cresten St. Clair",
@@ -46503,7 +46503,7 @@
 {
 "name": "Alex - SFL",
 "scene": "SFL",
-"id": null
+"id": 389
 }
 ]
 },
@@ -52703,7 +52703,7 @@
 {
 "name": "Alex - SFL",
 "scene": "SFL",
-"id": null
+"id": 389
 }
 ]
 },
@@ -64830,77 +64830,6 @@
 }
 ]
 },
-"306": {
-"names": [
-"Alex Simchuk"
-],
-"rating": -0.1437260398924604,
-"history": [
-{
-"code": "CC1",
-"tournament": "Cactus Clash 1",
-"date": "2018-02-03",
-"team": "BYE FELIXIA",
-"as": "Alex Simchuk",
-"games_won": 7,
-"games_lost": 11
-},
-{
-"code": "Coro18s",
-"tournament": "The Brooklyn Coronation Spring 2018",
-"date": "2018-05-19",
-"team": "Berry Runner 2049",
-"as": "Alex Simchuk",
-"games_won": 3,
-"games_lost": 4
-},
-{
-"code": "HH1",
-"tournament": "Red Bull Hive Hustle",
-"date": "2018-09-15",
-"team": "Natural Snail Enhancement",
-"as": "Alex Simchuk",
-"games_won": 9,
-"games_lost": 9
-},
-{
-"code": "BB3",
-"tournament": "Bumblebash 3",
-"date": "2018-10-20",
-"team": "Berry'd Treasure",
-"as": "Alex Simchuk",
-"games_won": 12,
-"games_lost": 12
-},
-{
-"code": "CC2",
-"tournament": "Cactus Clash 2",
-"date": "2019-01-26",
-"team": "Cobra Khive",
-"as": "Alex Simchuk",
-"games_won": 2,
-"games_lost": 13
-},
-{
-"code": "GDC4",
-"tournament": "KQ at GDC 2019",
-"date": "2019-03-23",
-"team": "Crossfaded and Scared in Troutdale",
-"as": "Alex Simchuk",
-"games_won": 10,
-"games_lost": 28
-},
-{
-"code": "Camp19",
-"tournament": "Camp KQ 2019",
-"date": "2019-07-28",
-"team": "Pierre",
-"as": "Alex Simchuk",
-"games_won": 4,
-"games_lost": 7
-}
-]
-},
 "189": {
 "names": [
 "Ara Roselani"
@@ -68842,6 +68771,32 @@
 "as": "Katie Kasten",
 "games_won": 12,
 "games_lost": 21
+}
+]
+},
+"389": {
+"names": [
+"Alex - SFL"
+],
+"rating": -0.06312220689077574,
+"history": [
+{
+"code": "BB4",
+"tournament": "Bumblebash 4",
+"date": "2019-10-11",
+"team": "Fresh",
+"as": "Alex - SFL",
+"games_won": 11,
+"games_lost": 24
+},
+{
+"code": "QGW20",
+"tournament": "Queens Gone Wild 2020",
+"date": "2020-02-08",
+"team": "Yes Beer No Jerks",
+"as": "Alex - SFL",
+"games_won": 6,
+"games_lost": 10
 }
 ]
 },

@@ -17,8 +17,8 @@ pytestmark = pytest.mark.skipif(fast.kqfast is None, reason="kqfast extension no
 
 def synthetic_stream(n=400, n_users=40, seed=0) -> list[Game]:
     """Random games over a small pool: repeat players, uneven gaps, three maps, legacy games
-    with uncertain queens, first speed warriors, team roles (missing on some games), and the
-    occasional player on both sides."""
+    with uncertain queens, first speed warriors, team roles (missing on some games), the
+    occasional player on both sides, and partial games whose empty seats share one unknown-player id."""
     rng = np.random.default_rng(seed)
     t0 = pd.Timestamp("2018-01-01", tz="UTC")
     day, games = 0.0, []
@@ -28,12 +28,16 @@ def synthetic_stream(n=400, n_users=40, seed=0) -> list[Game]:
         if rng.random() < 0.02:
             ids[7] = ids[2]  # same user on both sides
         legacy = i < n // 3 and rng.random() < 0.8
+        partial = not legacy and rng.random() < 0.3
+        if partial:  # a cabinet's unknown player in 1-5 seats, maybe on both sides
+            for j in rng.choice(10, int(rng.integers(1, 6)), replace=False):
+                ids[j] = 10_000
         start = t0 + pd.Timedelta(days=day)
         fsw = frozenset(int(u) for u in rng.choice(ids[1:5] + ids[6:], int(rng.integers(0, 3)), replace=False))
         games.append(Game(
             i, start, start + pd.Timedelta(minutes=3), str(rng.choice(["day", "night", "dusk"])), "military",
             bool(rng.random() < 0.55), "cab", None, Team(ids[0], tuple(ids[1:5])), Team(ids[5], tuple(ids[6:])),
-            source="legacy" if legacy else "hm",
+            source="legacy" if legacy else "partial" if partial else "hm",
             blue_queen_p=float(rng.random()) if legacy else 1.0,
             gold_queen_p=float(rng.random()) if legacy else 1.0,
             first_sw=frozenset() if legacy else fsw,
@@ -45,7 +49,7 @@ WL_GRID = {
     "sigma0": [0.5, 1], "sigma0_queen": [None, 2], "tau": [0, 0.03], "tau_day": [0, 0.02],
     "queen_weight": [1, 2.5, 0], "k_side": [0.0, 0.02], "split_roles": [True, False],
     "legacy_queen_p": [0.0, 0.6, 2.0], "sw_credit": [0.0, 0.7], "mu_halflife_days": [math.inf, 40],
-    "b_dwork": [0, 0.2], "b_dtime": [0.0, 2], "b_wtime": [0, 3.0],
+    "b_dwork": [0, 0.2], "b_dtime": [0.0, 2], "b_wtime": [0, 3.0], "partial_weight": [1.0, 0.5, 0.3],
 }
 ELO_GRID = {"k_drone": [0.03, 0.1], "k_queen": [0.05, 0.3], "k_side": [0.0, 0.02], "split_roles": [True, False]}
 

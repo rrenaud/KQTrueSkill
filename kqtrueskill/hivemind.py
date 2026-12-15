@@ -4,7 +4,7 @@ and the per-user tables that every login in HiveMind feeds.
 scripts/scan_hivemind.py writes the snapshot in one pass over the export (no event logs needed):
   game.parquet, usergame.parquet   export columns, only the games the ratings can use: every game
                                    with a tournament_match_id (lineup inference reads the logins on
-                                   all of them) and every game with 8+ logged-in seats (load_games
+                                   all of them) and every game with 5+ logged-in seats (load_games
                                    needs 10); stale logins (stale.py) already removed
   user_counts.parquet              user_id, queen_games, login_games over every clean login
   user_names.parquet               user_id, name, count, first: each login name a user signed in
@@ -38,7 +38,7 @@ from .paths import HIVEMIND_SLIM_DIR
 from .stale import GAME_COLUMNS, drop_stale
 
 USER_TABLES = {"user_counts": ["user_id"], "user_names": ["user_id", "name"], "user_scenes": ["user_id", "scene"]}
-MIN_SEATS = 8  # logged-in seats for a game without a tournament match to be kept
+MIN_SEATS = 5  # logged-in seats for a game without a tournament match to be kept (data.MIN_PARTIAL_LOGINS)
 
 
 def login_counts(logins: pd.DataFrame) -> pd.DataFrame:

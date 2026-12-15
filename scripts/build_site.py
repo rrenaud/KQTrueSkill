@@ -8,7 +8,9 @@ Pages:
   scenes.html                every scene: players, tournaments hosted, top finishes
   scenes/<code>.html         a scene's major and minor tournaments, top players, best finishes
   drafts.html, drafts/<key>.html   major drafts: the pool rated as of the draft, and after (site_drafts.py)
+  cabinets.html              each cabinet's unknown players: how strong whoever didn't log in plays there
   method.html                how the ratings are made and checked
+  no-clutch-queens.html      write-up: queens don't throw or hero beyond their ratings
 
 Run after export_ratings.py, export_teams.py and export_aliases.py.
 
@@ -50,6 +52,10 @@ NEARBY_DAYS = 60  # rating chart hover: tournaments within this many days of the
 # rating charts mark the seat win that puts a player in the top this-many percent of their role
 # (among players with MIN_BOARD_GAMES+ games in the role); 50 is the median
 TOP_PCTS = (1, 5, 10, 25, 50)
+# familiar rivals on player pages: the same-role opponents a player met most in the last RIVAL_YEARS years,
+# counting only close games (pregame win chance within 50% +- RIVAL_CLOSE) for drones; a queen meets one
+# other queen per game, too few for that filter, so all queen games count
+RIVAL_YEARS, RIVAL_CLOSE, RIVAL_MIN_MEET, RIVAL_SHOW, RIVAL_MIN = 3, 0.15, 2, 15, 8
 SIM_NOTE = "Teams sharing two or more of this team's core players (in a quarter or more of its games), closest first."
 NO_SIM_NOTE = "No other team shares two of this team's core players."
 # a major draws a broad field: this many teams, with rated players from this many scenes
@@ -249,8 +255,11 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
   // cutoffs come from one shared file (marks.json, a few KB, cached across pages): month ends, then per
   // role and label a step list [month index, seat win per mille, ...] holding only the changes
   const LABELS = ['Top 1%', 'Top 5%', 'Top 10%', 'Top 25%', 'Median'];
+  // per series, two lines: the next band's cutoff above the player's current seat win ("Next: top 10% of
+  // queens") and the floor of the band they are in now ("Now in: top 25% of queens"; none below the median).
+  // In the top band there is no next line, just its floor.
   const markTraces = (M, key) => series.map((s) => {
-    const none = {x: [], y: [], name: '', perDay: s.d.map(() => ''), annotation: null};
+    const none = {lines: [], perDay: s.d.map(() => '')};
     const rec = M && (key === 'scene' ? (M.scene[blob.scene] || {}) : M.global)[s.role];
     if (!rec) return none;
     const steps = (lab) => { const st = rec[lab] || [], out = new Array(M.d.length).fill(null);
@@ -259,26 +268,31 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
     const lastDay = s.d[s.d.length - 1], at = Math.max(0, M.d.filter((d) => d <= lastDay).length - 1);
     const cuts = LABELS.map((lab) => [lab, steps(lab)]).filter(([, ys]) => ys[at] != null);
     if (!cuts.length) return none;
-    const now = s.sw[s.sw.length - 1], above = cuts.filter(([, ys]) => ys[at] > now);
-    const [label, ys] = above.length ? above[above.length - 1] : cuts[0];
+    const now = s.sw[s.sw.length - 1];
+    const above = cuts.filter(([, ys]) => ys[at] > now), below = cuts.filter(([, ys]) => ys[at] <= now);
+    // a rank, in words, so it doesn't read as another win percentage (the axis gives the seat win)
+    const band = (label) => (label === 'Median' ? 'top half' : label.toLowerCase())
+      + ' of ' + (key === 'scene' ? blob.scene + ' ' : '') + s.role + 's';
+    const picks = [];
+    if (above.length) picks.push({cut: above[above.length - 1], text: 'Next: ', up: true, color: v('--accent')});
+    if (below.length) picks.push({cut: below[0], text: 'Now in: ', up: false, color: v('--muted')});
     // the chart's span, a month either side
     const lo = new Date(+new Date(s.d[0]) - 31 * 864e5).toISOString().slice(0, 10);
     const hi = new Date(+new Date(lastDay) + 31 * 864e5).toISOString().slice(0, 10);
     const idx = M.d.map((d, i) => i).filter((i) => M.d[i] >= lo && M.d[i] <= hi);
-    // a rank, in words, so it doesn't read as another win percentage (the axis gives the seat win)
-    const text = (above.length ? 'Next: ' : '') + (label === 'Median' ? 'top half' : label.toLowerCase())
-      + ' of ' + (key === 'scene' ? blob.scene + ' ' : '') + s.role + 's';
-    // the cutoff as it stood on each day played (latest month end before it), for the player's hover row
-    const tag = text.replace(/^Next: /, '');
+    const lines = picks.map(({cut: [label, ys], text, up, color}) => ({
+      x: idx.map((i) => M.d[i]), y: idx.map((i) => ys[i]), name: text + band(label), color, label, ys,
+      // the next band's label sits above its line, the floor's below, so the two never print on each other
+      annotation: {xref: 'paper', x: 1, xanchor: 'right', yref: 'y', y: ys[at], yshift: up ? 8 : -8, showarrow: false,
+                   bgcolor: v('--panel'), borderpad: 2, text: text + band(label), font: {size: 10, color}}}));
+    // the cutoffs as they stood on each day played (latest month end before it), for the player's hover row
     const perDay = s.d.map((d) => { const j = M.d.filter((md) => md < d).length - 1;
-      return j >= 0 && ys[j] != null ? `<br>${tag} cutoff then: ${(100 * ys[j]).toFixed(1)}%` : ''; });
-    return {x: idx.map((i) => M.d[i]), y: idx.map((i) => ys[i]), name: text, perDay,
-            annotation: {xref: 'paper', x: 1, xanchor: 'right', yref: 'y', y: ys[at], yshift: 8, showarrow: false,
-                         bgcolor: v('--panel'), borderpad: 2, text, font: {size: 10, color: v('--accent')}}};
+      return lines.map((l) => j >= 0 && l.ys[j] != null ? `<br>${band(l.label)} cutoff then: ${(100 * l.ys[j]).toFixed(1)}%` : '').join(''); });
+    return {lines, perDay};
   });
-  const markIdx = series.map((_, k) => traces.length + k);
-  series.forEach(() => traces.push({x: [], y: [], mode: 'lines', showlegend: false, opacity: 0.75, hoverinfo: 'skip',
-    line: {color: v('--accent'), width: 1.5, dash: 'dash', shape: 'hv'}}));
+  const markIdx = series.flatMap((_, k) => [traces.length + 2 * k, traces.length + 2 * k + 1]);
+  series.forEach(() => traces.push(...[0, 1].map(() => ({x: [], y: [], mode: 'lines', showlegend: false, opacity: 0.75,
+    hoverinfo: 'skip', line: {color: v('--accent'), width: 1.5, dash: 'dash', shape: 'hv'}}))));
   Plotly.newPlot(el, traces, {
     // no drag-to-zoom: a drag or swipe over the chart should scroll the page, and taps just show the hover
     margin: {l: 60, r: 12, t: series.length > 1 ? 28 : 8, b: 28}, hovermode: 'x unified', hoverdistance: -1, dragmode: false,
@@ -292,9 +306,10 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
   const buttons = [...el.parentElement.querySelectorAll('.marks button')];
   const showMarks = (M, key) => {
     const ms = markTraces(M, key);
-    Plotly.restyle(el, {x: ms.map((m) => m.x), y: ms.map((m) => m.y), name: ms.map((m) => m.name)}, markIdx);
+    const ls = ms.flatMap((m) => [0, 1].map((k) => m.lines[k] || {x: [], y: [], name: '', color: v('--accent')}));
+    Plotly.restyle(el, {x: ls.map((l) => l.x), y: ls.map((l) => l.y), name: ls.map((l) => l.name), 'line.color': ls.map((l) => l.color)}, markIdx);
     Plotly.restyle(el, {customdata: series.map((s, k) => s.d.map((_, i) => [s.lo[i], s.hi[i], s.g[i], s.ev[i] ? ' · ' + s.ev[i] : '', ms[k].perDay[i]]))}, seriesIdx);
-    Plotly.relayout(el, {annotations: ms.map((m) => m.annotation).filter(Boolean)});
+    Plotly.relayout(el, {annotations: ms.flatMap((m) => m.lines.map((l) => l.annotation))});
   };
   (window.kqMarks ||= fetch(el.dataset.marks).then((r) => r.json()).catch(() => null)).then((M) => {
     if (!M) return;
@@ -526,7 +541,7 @@ def page(title: str, body: str, depth: int, updated: str) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · KQ Ratings</title><link rel="stylesheet" href="{up}style.css"></head>
 <body><main>
-<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 5 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
+<nav><a href="{up}index.html">KQ Ratings</a><a href="{up}index.html#tournaments">Tournaments</a><a href="{up}top10.html">Top 5 over time</a><a href="{up}scenes.html">Scenes</a><a href="{up}cabinets.html">Cabinets</a><a href="{up}drafts.html">Drafts</a><a href="{up}matchup.html">Matchup Win% Calculator</a><a href="{up}method.html">How it works</a></nav>
 {body}
 <p class="muted">Data from HiveMind (kqhivemind.com) through {e(updated)}. Tournament lineups are inferred from rosters unless all ten players signed in, so a seat can be wrong.</p>
 </main><script src="{up}site.js"></script></body></html>
@@ -1128,6 +1143,51 @@ def model_scale(ratings_doc: dict) -> tuple[float, dict]:
     return cs[len(cs) // 2], avg_sigma
 
 
+PERF_NOTE = ("<b>Played like</b> is the player&#39;s level over the event, judged from their HiveMind stats (kills, deaths, "
+             "queen kills, berries, snail, warrior time and win probability added) given the ratings of everyone else "
+             "in each game: two queen kills against a top queen count for more than two against a beginner. It starts "
+             "from the player&#39;s rating going in and moves as far as the stats support, so a few games barely move "
+             "it; the range is an 80% interval, green when all of it is above the rating going in, red when all of it "
+             "is below. It ignores who won (the stats carry that) and uses only games where the player logged in at "
+             "the cabinet (queens are placed by side), {min_games}+ of them. Stats from {first} to {last}; "
+             "<a href=\"https://github.com/rrenaud/KQTrueSkill/blob/master/results/performance_rating.md\">how it&#39;s checked</a>.")
+
+
+def _perf_cells(r: dict) -> list[str]:
+    d = r["sw"] - r["sw_in"]
+    cls = "good" if r["sw_lo"] > r["sw_in"] else "bad" if r["sw_hi"] < r["sw_in"] else ""
+    return [str(r["games"]), pct(r["sw_in"]), f'<b>{pct(r["sw"])}</b>', f'{pct(r["sw_lo"])}–{pct(r["sw_hi"])}',
+            f'<span class="{cls}">{100 * d:+.1f}</span>']
+
+
+def played_like_tournament(perf_doc: dict, tid: str, plink) -> str:
+    rows = perf_doc["tournaments"].get(tid)
+    if not rows:
+        return ""
+    m = perf_doc["model"]
+    rows = sorted(rows, key=lambda r: -(r["sw"] - r["sw_in"]))
+    body = [[plink(r["id"]), r["role"]] + _perf_cells(r) for r in rows]
+    return (f'<h2>Played like</h2><p class="muted">Each logged-in player&#39;s performance over the tournament against '
+            f'their rating going in, most above it first. {PERF_NOTE.format(**{k: m[k] for k in ("min_games", "first", "last")})}</p>'
+            + table(["Player", "Seat", "Games", "Rating going in", "Played like", "80% range", "Points above"], body, left={0, 1}))
+
+
+def played_like_player(perf_doc: dict, pid: int, tourlink, tour_pages: set) -> str:
+    rows = perf_doc["players"].get(str(pid))
+    if not rows:
+        return ""
+    m = perf_doc["model"]
+    body = []
+    for r in rows:
+        tid = r.get("tournament_id")
+        ev = (tourlink(tid, r["event"]) if tid in tour_pages else e(r["event"])) if tid else f'Night at {e(r["cabinet"])}'
+        body.append([e(r["date"]), ev, r["role"]] + _perf_cells(r))
+    return (f'<details class="card note explain"><summary><h2>Played like</h2> <span class="muted">{len(rows)} events with '
+            f'{m["min_games"]}+ logged-in games</span></summary><p class="muted">{PERF_NOTE.format(**{k: m[k] for k in ("min_games", "first", "last")})}</p>'
+            + table(["Date", "Event", "Seat", "Games", "Rating going in", "Played like", "80% range", "Points above"], body, left={0, 1, 2})
+            + "</details>")
+
+
 def matchup_body(ratings_doc: dict, teams: list[dict], has_page: set, history: dict) -> str:
     """The Matchup page: its markup plus the ratings and team lineups that site_src/matchup.js predicts from."""
     params = ratings_doc["params"]
@@ -1195,6 +1255,116 @@ def matchup_body(ratings_doc: dict, teams: list[dict], has_page: set, history: d
 <script src="matchup.js" defer></script>"""
 
 
+def funnel_svg(pts: list[list], title: str, xmax: int) -> str:
+    """One panel: each queen's z = (observed - expected) / sd against her opportunities, with the ±1.96 luck band."""
+    W, H, L, R, T, B = 400, 250, 30, 12, 28, 30
+    ymax = 4.0
+    xs = lambda n: L + (W - L - R) * math.log(n / 20) / math.log(xmax / 20)
+    ys = lambda z: T + (H - T - B) * (ymax - max(-ymax, min(ymax, z))) / (2 * ymax)
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(title)}" style="width:100%;height:auto">',
+           f'<text x="{L}" y="16" font-size="13" font-weight="600" fill="var(--fg)">{e(title)}</text>',
+           f'<rect x="{L}" y="{ys(1.96):.1f}" width="{W - L - R}" height="{ys(-1.96) - ys(1.96):.1f}" fill="var(--hl)"/>']
+    for z in (-3, -2, -1, 0, 1, 2, 3):
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{ys(z):.1f}" y2="{ys(z):.1f}" stroke="var(--line)" stroke-width="{1.5 if z == 0 else 0.5}"/>'
+                   f'<text x="{L - 6}" y="{ys(z) + 4:.1f}" font-size="10" text-anchor="end" fill="var(--muted)">{z:+d}</text>'.replace("+0", "0"))
+    for n in (20, 50, 100, 200, 500):
+        if n <= xmax:
+            out.append(f'<text x="{xs(n):.1f}" y="{H - 14}" font-size="10" text-anchor="middle" fill="var(--muted)">{n}</text>')
+    out.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 2}" font-size="10" text-anchor="middle" fill="var(--muted)">opportunities (log scale)</text>')
+    outside = 0
+    for _uid, name, n, O, E, V in pts:
+        z = (O - E) / math.sqrt(V) if V > 0 else 0.0
+        outside += abs(z) > 1.96
+        out.append(f'<circle cx="{xs(n):.1f}" cy="{ys(z):.1f}" r="4" fill="var(--accent)" fill-opacity="0.75" stroke="var(--panel)" stroke-width="1">'
+                   f'<title>{e(name)}: {O} vs {E:.1f} expected in {n} (z {z:+.1f})</title></circle>')
+    out.append("</svg>")
+    note = f'<p class="muted" style="padding:0 8px 6px">{outside} of {len(pts)} queens outside the band ({outside / max(1, len(pts)):.0%}; luck alone: 5%)</p>'
+    return f'<div>{"".join(out)}{note}</div>'
+
+
+def clutch_body(doc: str, c: dict) -> str:
+    """The No clutch queens write-up (site_src/no_clutch_queens.html) with its figure and tables from results/clutch.json."""
+    P = c["points"]
+    xmax = max(r[2] for v in P.values() for r in v)
+    T = round(c["T"] * 100)
+    panels = "".join(funnel_svg(P[k], t, xmax) for k, t in (
+        ("throw_raw", f"Throws, raw (lead of {T}%+)"), ("throw_adj", "Throws, skill-adjusted"),
+        ("hero_raw", f"Heroes, raw (down to {100 - T}%)"), ("hero_adj", "Heroes, skill-adjusted")))
+    funnel = (f'<div class="card chart"><div style="display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">{panels}</div></div>'
+              f'<p class="muted">One dot per queen with {c["min_n"]}+ opportunities. Height: observed minus expected, '
+              'in standard deviations (beyond ±4 drawn at the edge); the shaded band is where luck puts 95% of queens. Hover a dot for the counts.</p>')
+    rows = []
+    for r in c["sweep"]:
+        d = r["disp"]
+        cell = lambda k: f'{d[k][0]:.2f} <span class="muted">(p {d[k][1]:.2f})</span>'
+        rows.append([f'{r["T"]:.0%}', f'{r["opps"]:,}', f'{r["rate"]:.1%}', f'{r["share_games"]:.1%}',
+                     cell("throw_raw"), cell("throw_adj"), cell("hero_raw"), cell("hero_adj")])
+    sweep = ('<div class="card"><table><thead><tr><th>Nearly won at</th><th>Leads</th><th>Lost from there</th>'
+             '<th>Games with a comeback</th><th>Throws, raw</th><th>Throws, adjusted</th><th>Heroes, raw</th>'
+             '<th>Heroes, adjusted</th></tr></thead><tbody>'
+             + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in row) + "</tr>" for row in rows)
+             + '</tbody></table></div><p class="muted">Last four columns: spread between queens as a multiple of '
+               'what luck gives (1 = luck), with the share of simulated luck-only seasons at least as spread (p).</p>')
+    cal = ('<div class="card"><table><thead><tr><th>Year</th><th>Leads at 90%+</th><th>Lost from there</th>'
+           '<th>Model implies</th></tr></thead><tbody>'
+           + "".join(f"<tr><td>{y}</td><td>{n:,}</td><td>{a:.1%}</td><td>{m:.1%}</td></tr>" for y, n, a, m in c["calibration"])
+           + "</tbody></table></div>")
+    return doc.replace("<!--FUNNEL-->", funnel).replace("<!--SWEEP-->", sweep).replace("<!--CALIBRATION-->", cal)
+
+
+CABINET_MIN_SEATS = 200  # a cabinet's unknown drone seats (or queen seats / 4) to be in the main table
+
+
+def cabinets_body(doc: dict) -> str:
+    """Each cabinet's unknown players (results/cabinets.json, export_ratings.py): the rating that a game with
+    empty seats gives whoever sat in them, per role, on the leaderboard's seat-win scale."""
+    def cell(r):
+        if not r:
+            return "–", "–", "–"
+        rng = f'{pct(r["seat_win"])} <span class="muted">{pct(r["seat_win_lo"])}–{pct(r["seat_win_hi"])}</span>'
+        return rng, f'{round(100 * r["percentile"])}', f'{r["seats"]:,}'
+
+    def trend(r):
+        ys = sorted((r or {}).get("by_year", {}).items())
+        return " ".join(f'<span class="muted">{y[2:]}</span>&nbsp;{v:+.2f}' for y, v in ys[-5:]) if ys else ""
+
+    def rows(cabs):
+        out = []
+        for c in cabs:
+            d, q = c["roles"].get("drone"), c["roles"].get("queen")
+            dc, qc = cell(d), cell(q)
+            span = min(r["first"] for r in c["roles"].values())[:4] + "–" + max(r["last"] for r in c["roles"].values())[:4]
+            out.append([f'<b>{e(c["name"])}</b>', e(c["scene"]), f'{c["partial_games"]:,}', span,
+                        dc[0], dc[1], dc[2], qc[0], qc[1], qc[2], trend(d)])
+        return out
+    heads = ["Cabinet", "Scene", "Games", "Years", "Unknown drone: seat win", "pctile", "seats",
+             "Unknown queen: seat win", "pctile", "seats", "Drone μ by year"]
+    big = [c for c in doc["cabinets"] if c["roles"].get("drone", {}).get("seats", 0) >= CABINET_MIN_SEATS
+           or 4 * c["roles"].get("queen", {}).get("seats", 0) >= CABINET_MIN_SEATS]
+    small = [c for c in doc["cabinets"] if c not in big]
+    big.sort(key=lambda c: -c["roles"].get("drone", {}).get("seat_win", 0))
+    est = doc["established_players"]
+    return f"""<h1>Cabinets: who plays without logging in</h1>
+<p>Most HiveMind games have some seats nobody logged in to. Since this update the ratings learn from games with 5 to 9
+seats logged in too, and each cabinet gets one <b>unknown player</b> per role: whoever sits in an empty seat there is
+rated as that cabinet&#39;s unknown drone (or queen), learned from those games like any player. Those games
+count half as much as fully known ones, since their unknown seats make each result say less about who played. That lets the logged-in
+players&#39; results count fairly: beating a team of strong regulars who didn&#39;t sign in counts for more than beating
+newcomers. Learning from these games improved tournament predictions by about 0.01 bits of log loss
+(<a href="https://github.com/rrenaud/KQTrueSkill/blob/master/results/partial_logins.md">the experiment</a>).</p>
+<p>This page shows those ratings: how strong the people who don&#39;t log in play at each cabinet. <b>Seat win</b> is the
+leaderboard&#39;s scale: how often a team of established average players would win with the unknown player in that seat
+(range: ±1 σ). <b>Pctile</b> is where it falls among established rated players of the role (20+ games; {est["drone"]:,} drones,
+{est["queen"]:,} queens). It is an average over everyone who played there without logging in, weighted to the recent
+past only as much as the rating itself is, so a cabinet where strong regulars skip the login rates high.
+<b>Seats</b> counts the seat-games it was learned from; <b>Drone μ by year</b> is the unknown drone&#39;s rating at the
+end of each year. Ratings to {e(doc["data_end"])}.</p>
+<input type="search" placeholder="Filter cabinets or scenes" data-filter="#cab-table" aria-label="Filter cabinets">
+{table(heads, rows(big), "cab-table", left={0, 1, 10})}
+<details class="more"><summary>Cabinets with fewer than {CABINET_MIN_SEATS} unknown seats ({len(small)})</summary>
+{table(heads, rows(small), left={0, 1, 10})}</details>"""
+
+
 def main() -> None:
     ratings_doc = json.load(open("results/ratings.json"))
     ratings = ratings_doc["players"]
@@ -1227,10 +1397,33 @@ def main() -> None:
                         m[1] += won
                         m[2] += p
                         m[3] += p * (1 - p)
+    # familiar rivals: (player, role) -> same-role opponent -> [games, wins, expected wins, variance]
+    rival_stats = defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0.0]))
+    rival_since = (date.fromisoformat(max(g["start"] for g in games)[:10]) - timedelta(days=365 * RIVAL_YEARS)).isoformat()
+    for g in games:
+        if g["start"] < rival_since or g.get("p_blue") is None:
+            continue
+        close = abs(g["p_blue"] - 0.5) <= RIVAL_CLOSE
+        for side, opp in (("blue", "gold"), ("gold", "blue")):
+            p = g["p_blue"] if side == "blue" else 1 - g["p_blue"]
+            won = g["blue_won"] == (side == "blue")
+            pairs = [(g[side][0]["id"], g[opp][0]["id"], "queen")]  # queen first on each side
+            if close:
+                pairs += [(a["id"], b["id"], "drone") for a in g[side][1:] for b in g[opp][1:]]
+            for a, b, role in pairs:
+                if a is None or b is None or a == b:
+                    continue
+                m = rival_stats[(a, role)][b]
+                m[0] += 1
+                m[1] += won
+                m[2] += p
+                m[3] += p * (1 - p)
     legacy = json.load(open("results/legacy.json")) if Path("results/legacy.json").exists() \
         else {"tournaments": [], "players": {}}
     # bracket winners, for tournaments whose winning team has no rated games (no team page)
     # Google team sheets per HiveMind tournament (scripts/export_tournament_sheets.py)
+    perf_doc = json.load(open("results/performance.json")) if Path("results/performance.json").exists() \
+        else {"tournaments": {}, "players": {}}  # scripts/performance.py
     checks = {int(k): v for k, v in json.load(open("results/data_check.json")).items()} \
         if Path("results/data_check.json").exists() else {}  # scripts/export_data_check.py
     team_sheets = {int(k): v for k, v in json.load(open("results/tournament_sheets.json")).items()} \
@@ -1274,6 +1467,7 @@ def main() -> None:
     by_tour = defaultdict(list)
     for t in teams:
         by_tour[t["tournament_id"]].append(t)
+    tour_pages_set = {int(k) for k in by_tour}
     player_teams = defaultdict(list)
     for t in teams:
         for m in t["members"]:
@@ -1424,6 +1618,7 @@ def main() -> None:
 <div class="links">{''.join(links)}</div>
 <h2>Teams</h2>{table(['Place', 'Team', 'Queen', 'Games', 'Won', 'Wins vs expected'], rows, left={0, 1, 2})}
 <p class="muted">Finish is where the team went out of the knockout bracket (tied places share a range, "Groups" if it didn't reach it), out of every team in the tournament, where the bracket is known. Wins vs expected compares each team's game wins with the sum of its pregame win probabilities.</p>"""
+        body += played_like_tournament(perf_doc, str(tid), plink)
         (OUT / "tournaments" / f"{tid}.html").write_text(page(t0["event"], body, 1, updated))
         winner = next((x for x in ts if x["place"] == 1), None)
         tour_rows.append((t0["date"], [e(t0["date"]), tourlink(tid, t0["event"], 0), host_link(t0, 0), str(t0["n_teams"]),
@@ -1508,6 +1703,37 @@ def main() -> None:
                         "players' ratings, so wins vs expected is how the pair did beyond what their ratings predict. "
                         "Colored when it is outside ±2 standard deviations of chance; with 15 teammates shown, about one "
                         "such color is expected by luck alone.</p>") if mrows else ""
+        rivals_html = ""
+        for role in ("queen", "drone"):
+            me = rating.get((pid, role))
+            if not me or me["games"] < MIN_BOARD_GAMES:
+                continue
+            riv = [(b, st) for b, st in sorted(rival_stats[(pid, role)].items(), key=lambda kv: -kv[1][0])
+                   if st[0] >= RIVAL_MIN_MEET and (r := rating.get((b, role))) and r["games"] >= MIN_BOARD_GAMES][:RIVAL_SHOW]
+            if len(riv) < RIVAL_MIN:
+                continue
+            ahead = sum(1 for b, _ in riv if me["seat_win"] > rating[(b, role)]["seat_win"])
+            rrows = []
+            for b, (n, w, x, v) in sorted(riv, key=lambda kv: -rating[(kv[0], role)]["seat_win"]):
+                them = rating[(b, role)]
+                d, sd = w - x, math.sqrt(v)
+                cls = "good" if d >= 2 * sd else "bad" if d <= -2 * sd else ""
+                rrows.append([plink(b), slink(scene.get(b, "")) if scene.get(b) else "", pct(them["seat_win"]),
+                              str(n), f"{w}–{n - w}", f'<span class="{cls}">{d:+.1f}</span>'])
+            # where the player falls among them, as a marker row in seat-win order
+            at = sum(1 for b, _ in riv if rating[(b, role)]["seat_win"] > me["seat_win"])
+            rrows.insert(at, [f"<b>{e(names.get(pid))}</b> <span class=\"muted\">this player</span>", "", f"<b>{pct(me['seat_win'])}</b>", "", "", ""])
+            rivals_html += (f'<h3>{role.title()}: ahead of {ahead} of {len(riv)}</h3>'
+                            + table(["Rival", "Scene", "Seat win", "Games against", "Record", "Wins vs expected"], rrows, left={0, 1}))
+        if rivals_html:
+            rivals_html = ("<h2>Familiar rivals</h2>" + rivals_html
+                           + f'<p class="muted">The same-role opponents this player met most in the past {RIVAL_YEARS} years '
+                             f"(at least {RIVAL_MIN_MEET} games, {MIN_BOARD_GAMES}+ games in the role), ordered by current seat win, "
+                             f"with this player's row placed among them. Drones count only close games, where the pregame win "
+                             f"chance was within {100 * RIVAL_CLOSE:.0f} points of even; queens count every game, since a queen "
+                             "meets one other queen per game. Record is this player's team against theirs; wins vs expected "
+                             "compares it with the pregame win chances, colored when outside ±2 standard deviations of chance. "
+                             f"Shown when there are {RIVAL_MIN}+ such rivals.</p>")
         legacy_html = ""
         if lg:
             lrows = [[e(h["date"]), f'<a href="../tournaments/legacy/{e(h["code"])}.html">{e(h["tournament"])}</a>',
@@ -1537,9 +1763,11 @@ def main() -> None:
 {al_txt}<div class="stats">{''.join(parts) or '<p class="muted">Too few games for a rating.</p>'}</div>
 <p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
 {scenes_html}
-{f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed line is a rank, not a win chance: the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), or the top 1% band once they are in it. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
+{f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed lines are ranks, not win chances: the upper one (Next) is the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), and the lower one (Now in) is the floor of the band they are in now, the seat win they would drop out of it below. Below the median there is no floor; in the top 1% there is no next band. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
+{rivals_html}
 {mates_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
+{played_like_player(perf_doc, pid, tourlink, tour_pages_set)}
 {debug_html}
 {legacy_html}"""
         (OUT / "players" / f"{pid}.html").write_text(page(names.get(pid, str(pid)), body, 1, updated))
@@ -1889,9 +2117,16 @@ def main() -> None:
     (OUT / "matchup.html").write_text(page("Matchup Win% Calculator", matchup_body(ratings_doc, teams, has_page, mh), 0, updated)
                                       .replace('href="../', 'href="'))
 
+    if Path("results/cabinets.json").exists():
+        (OUT / "cabinets.html").write_text(page("Cabinets", cabinets_body(json.load(open("results/cabinets.json"))), 0, updated)
+                                           .replace('href="../', 'href="'))
     # How it works (site_src/how_it_works.html): the one explainer page, public as written
     doc = Path("site_src/how_it_works.html").read_text()
     (OUT / "method.html").write_text(page("How it works", doc, 0, updated).replace('href="../', 'href="'))
+    # write-ups linked from How it works' Null results
+    if Path("results/clutch.json").exists():
+        body = clutch_body(Path("site_src/no_clutch_queens.html").read_text(), json.load(open("results/clutch.json")))
+        (OUT / "no-clutch-queens.html").write_text(page("No clutch queens", body, 0, updated).replace('href="../', 'href="'))
     # the former separate Methodology page now lives in How it works
     (OUT / "methodology.html").write_text('<!doctype html><meta charset="utf-8"><title>How it works</title>'
                                           '<meta http-equiv="refresh" content="0; url=method.html">'
