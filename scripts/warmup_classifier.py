@@ -14,7 +14,8 @@ LightGBM, cross-validated by tournament (5 folds). Baselines: "nobody tagged a w
 quality features' own total_bless_maiden == 0. The model fit on every label then scores every rated
 game with an event log; the top unexcluded ones are listed for review (not excluded automatically).
 
-Writes results/warmup_classifier.md and results/warmup_classifier_scores.csv.
+Writes the final model (quality features + gate kinds) to data/warmup_model.lgb with its features and
+cuts in data/warmup_model.json, and results/warmup_classifier.md and results/warmup_classifier_scores.csv.
 
     python scripts/warmup_classifier.py --kquity ../KQuity --hivemind ../KQ_hivemind_data
 """
@@ -42,6 +43,8 @@ csv.field_size_limit(1 << 24)
 PARAMS = {"objective": "binary", "learning_rate": 0.03, "num_leaves": 15, "min_child_samples": 20,
           "feature_fraction": 0.8, "bagging_fraction": 0.8, "bagging_freq": 1, "lambda_l2": 1.0, "verbose": -1}
 ROUNDS = 300
+FINAL = "+ gate kinds"  # queen-kill places and glances don't help (see the report)
+MODEL = ROOT / "data/warmup_model.lgb"  # the final model (LightGBM text), features and cuts in data/warmup_model.json
 
 
 def labels(cache: Path) -> pd.DataFrame:
@@ -242,12 +245,16 @@ def main() -> None:
         return float((p[y == 1] > cut).mean()), cut
 
     # final model on every label, then every rated game with an event log
-    cols = variants["all"]
+    cols = variants[FINAL]
     spw = (y == 0).sum() / max(1, (y == 1).sum())
     model = lgb.train({**PARAMS, "scale_pos_weight": spw}, lgb.Dataset(d[cols], y), ROUNDS)
     r = rated.merge(f, on="game_id")
     r["p_warmup"] = model.predict(r[cols])
-    cut1 = at_fpr(preds["all"], 0.01)[1]
+    cut1 = at_fpr(preds[FINAL], 0.01)[1]
+    model.save_model(str(MODEL))
+    MODEL.with_suffix(".json").write_text(json.dumps(
+        {"features": cols, "cut_1pct_false_alarms": cut1, "cut_0.1pct_false_alarms": at_fpr(preds[FINAL], 0.001)[1],
+         "labels": {"warmup": int(y.sum()), "real": int((y == 0).sum())}}, indent=1) + "\n")
     r = r.merge(lab[["game_id", "why"]], on="game_id", how="left")
     out = r.sort_values("p_warmup", ascending=False)[
         ["game_id", "source", "p_warmup", "duration_seconds", "wings_tags", "speed_tags", "total_kills",
@@ -269,9 +276,9 @@ def main() -> None:
          "", "| Model | AUC | Avg precision | Warmups caught at 1% false alarms | at 0.1% |", "|---|---|---|---|---|"]
     for name, auc, ap_, p in res:
         L.append(f"| {name} | {auc:.3f} | {ap_:.3f} | {100 * at_fpr(p, 0.01)[0]:.0f}% | {100 * at_fpr(p, 0.001)[0]:.0f}% |")
-    p = preds["all"]
+    p = preds[FINAL]
     d["p"] = p
-    L += ["", "Cross-validated warmup probability by label source (all features):", "",
+    L += ["", f"Cross-validated warmup probability by label source ({FINAL}):", "",
           "| Label | Games | Median p | Above the 1%-false-alarm cut |", "|---|---|---|---|"]
     for w, g in d.groupby("why"):
         L.append(f"| {w} | {len(g):,} | {g.p.median():.3f} | {100 * (g.p > cut1).mean():.0f}% |")
