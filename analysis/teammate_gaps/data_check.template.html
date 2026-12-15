@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Teammate Gaps Data Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst's checking tool for the never-teamed pairs
+   IDEA an audit ledger: every number opens to the rows behind it, every doubt has a coloured tag
+   PICTURE the pair ledger itself, sortable, each row opening to its shared events and teams
+   COLOUR plum-black ground, white ink, rose for flags, dusk for model figures, amber for scene, teal for roster
+   TYPE Inter Tight 300 display + Inter text
+   LAYOUT title and flag tallies on top, filters, then the ledger; checks and coverage below */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2843;--ink:#f6eff8;--mute:#bba9c4;--rose:#ff8fa3;--dusk:#8f7aa8;--amber:#ffd27a;--teal:#7fd6c8;--blue:#9cb8ff}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(30px,4vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:500 clamp(20px,2.2vw,28px)/1.15 "Inter Tight",sans-serif;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.mute{color:var(--mute)}.sm{font-size:13px}
+a{color:var(--blue)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:16px 0 4px}
+.tally button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tally button:hover,.tally button.on{border-color:var(--ink)}
+.tally b{display:block;font:300 30px/1 "Inter Tight",sans-serif}
+.tally span{font-size:13px;color:var(--mute)}
+.tally span.tag{color:#1a0f1f;font-size:12px}.tally span.t-teamed{color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0;font-size:14px}
+.filters label{display:flex;gap:6px;align-items:center}
+input[type=search],select{font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+input[type=search]{width:min(22em,100%)}
+input[type=checkbox]{accent-color:var(--rose);width:18px;height:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}th.s[data-dir]::after{content:attr(data-dir);margin-left:4px}
+td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:#2c1c34}tr.open td{background:#33203c}
+tr.det>td{background:#201427;padding:12px 14px 16px}
+.tag{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:9px;margin:1px 3px 1px 0;white-space:nowrap;color:#1a0f1f}
+.t-teamed{background:#ff5d73;color:#fff}.t-alias{background:var(--rose)}.t-scene{background:var(--amber)}.t-roster{background:var(--teal)}.t-coverage{background:var(--dusk)}
+.q{color:var(--amber);font-size:12px;margin-left:3px}
+.sc{color:var(--mute);font-size:12px}
+ul.flags{margin:0 0 12px;padding-left:0;list-style:none}ul.flags li{margin:4px 0}
+.ev td{font-size:13px}.mem{color:var(--mute);font-size:12px}
+.miss{color:var(--rose)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.bar{height:10px;border-radius:2px;background:var(--dusk)}.bar.o{background:var(--rose);height:5px;margin-top:2px}
+.more{all:unset;cursor:pointer;margin-top:10px;display:inline-block;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+.more:hover{border-color:var(--ink)}
+code{font-size:13px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hs{display:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Teammate gaps data check</h1>
+  <p>This page lists every pair of core players who were at the same bring-your-own-team events, never teamed, and whom the model expected to team at least <span id="mine"></span> time(s). Open a row to see each shared event and both players' teams. Tags mark results that could come from a data problem rather than a real gap. Click a tally to filter by it.</p>
+  <div class="tally" id="tally"></div>
+  <p class="sm mute"><span class="tag t-teamed">teamed</span> HiveMind roster says they did team · <span class="tag t-alias">alias</span> possible duplicate or mislinked player · <span class="tag t-scene">scene</span> home scene moved or differs at events · <span class="tag t-roster">roster</span> short rosters or team records that look split · <span class="tag t-coverage">coverage</span> events where most teams have no rated games</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Pairs that never teamed</h2>
+  <div class="filters">
+    <label><input type="search" id="q" placeholder="Player name (or two, comma-separated)" aria-label="Player search"></label>
+    <label>Scene <select id="scene"></select></label>
+    <label>Flag <select id="flag"><option value="">Any</option><option value="none">No flags</option><option value="any">Any flag</option><option>teamed</option><option>alias</option><option>scene</option><option>roster</option><option>coverage</option></select></label>
+    <label>Min E <select id="mine2"><option>0.5</option><option selected>0.8</option><option>1</option><option>1.5</option><option>2</option><option>3</option></select></label>
+    <label><input type="checkbox" id="noqq"> Hide queen–queen</label>
+    <label><input type="checkbox" id="same"> Same scene only</label>
+  </div>
+  <div class="sm mute" id="count"></div>
+  <div class="scroll"><table id="pt"><thead><tr>
+    <th class="s" data-k="pair">Pair</th><th class="s n" data-k="E">E</th><th class="s n" data-k="P0">P(never)</th>
+    <th class="s n" data-k="n">Shared events</th><th class="s n hs" data-k="cn">Common mates</th><th class="s" data-k="flags">Flags</th>
+  </tr></thead><tbody></tbody></table></div>
+  <button class="more" id="more" hidden>Show 100 more</button>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="box">
+    <h2>Calibration</h2>
+    <p class="sm mute">Pair-event observations are split into deciles of predicted probability. Each row compares the mean prediction with the share that actually teamed. If the two match, E and P(never) can be trusted as a null model.</p>
+    <div class="scroll"><table id="cal"><thead><tr><th class="n">Predicted</th><th class="n">Observed</th><th class="n">Rows</th><th style="width:40%"></th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="box">
+    <h2>Global excess</h2>
+    <p class="sm mute">This counts never-teamed pairs with P(never) below each threshold. Under the model, the expected count is Σ P(never) over pairs below that threshold. It checks for more gaps than chance across all <span id="npairs"></span> pairs. Teams having only five seats inflates the observed count a little.</p>
+    <div class="scroll"><table id="glob"><thead><tr><th class="n">P(never) &lt;</th><th class="n">Observed</th><th class="n">Expected</th><th class="n">Ratio</th></tr></thead><tbody></tbody></table></div>
+    <h2 style="margin-top:16px">Model coefficients</h2>
+    <p class="sm mute">Logistic regression fitted by IRLS on <span id="nobs"></span> pair-event rows (base rate <span id="base"></span>).</p>
+    <div class="scroll"><table id="coef"><tbody></tbody></table></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Players whose listed scene differs from home scene</h2>
+    <p class="sm mute">Home scene is the player's current scene. These players were listed elsewhere on at least a quarter of their event rosters, so pairs that include them may be scored as same-scene (or not) wrongly.</p>
+    <div class="scroll" style="max-height:420px;overflow-y:auto"><table id="mv"><tbody></tbody></table></div>
+  </div>
+  <div>
+    <h2>Pairs that teamed often, then stopped</h2>
+    <p class="sm mute">These pairs teamed 3 or more times. After their last team together, both attended 3 or more events without teaming again.</p>
+    <div class="scroll" style="max-height:420px;overflow-y:auto"><table id="brk"><thead><tr><th>Pair</th><th class="n">Together</th><th>Last together</th><th class="n">Apart</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Event coverage</h2>
+  <p class="sm mute">Every tournament in <code>results/teams.json</code> and the old sheets. “Rated” counts teams with rated games, which are the only teams the model sees. “HiveMind teams” is the full tournament count. A pair can have teamed on a team with no rated games without this analysis knowing; the <span class="tag t-teamed">teamed</span> flag catches that wherever HiveMind lists players. Assigned-team events (drafts, mixers, leagues, Camp…) are excluded.</p>
+  <div class="filters"><label>Show <select id="evk"><option value="kept">Used (bring your own team)</option><option value="ex">Excluded (assigned teams)</option><option value="">All</option></select></label><label><input type="checkbox" id="lowc"> Under half rated</label></div>
+  <div class="scroll"><table id="evt"><thead><tr><th class="s" data-k="date">Date</th><th class="s" data-k="name">Event</th><th class="s hs" data-k="scene">Scene</th><th class="s n" data-k="rated">Rated</th><th class="s n" data-k="hm_teams">HiveMind teams</th><th class="s n" data-k="cov">Coverage</th><th class="hs">Roster</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <p class="sm mute">Built by <code>analysis/teammate_gaps/check.py</code> from <code>results/teams.json</code>, <code>results/legacy.json</code>, <code>results/ratings.json</code> and HiveMind tournament rosters. The model and its features are described in <code>analysis/teammate_gaps/README.md</code>.</p>
+</div></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const P=D.players,TM=D.teams,EV=D.events,S=D.stats;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pct=p=>p<0.001?'<0.1%':(p*100).toFixed(p<0.1?1:0)+'%';
+const pn=i=>{const p=P[i];return `${esc(p.name)} <span class="sc">${esc(p.scene)}</span>${p.queen?'<span class="q">Q</span>':''}`};
+$('mine').textContent=D.min_e;$('npairs').textContent=S.core_pairs.toLocaleString();$('nobs').textContent=S.obs.toLocaleString();$('base').textContent=pct(S.base_rate);
+// tallies
+const kinds=['teamed','alias','scene','roster','coverage'];
+let flagSel='';
+$('tally').innerHTML=`<button data-f=""><b>${D.pairs.length.toLocaleString()}</b><span>pairs with E ≥ ${D.min_e}</span></button>`+
+  `<button data-f="none"><b>${D.pairs.filter(p=>!p.flags.length).length}</b><span>with no data flag</span></button>`+
+  kinds.map(k=>`<button data-f="${k}"><b>${D.flag_counts[k]||0}</b><span><span class="tag t-${k}">${k}</span> flagged</span></button>`).join('');
+$('tally').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('flag').value=b.dataset.f;$('mine2').value='0.5';render(true)});
+// filters
+const scenes=[...new Set(P.map(p=>p.scene))].sort();
+$('scene').innerHTML='<option value="">All</option>'+scenes.map(s=>`<option>${esc(s)}</option>`).join('');
+let sortK='E',sortDir=-1,limit=100,openSet=new Set();
+const pairName=r=>(P[r.a].name+' '+P[r.b].name).toLowerCase();
+function filtered(){
+  const qs=$('q').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean),sc=$('scene').value,fl=$('flag').value,me=+$('mine2').value,nq=$('noqq').checked,sm=$('same').checked;
+  return D.pairs.filter(r=>{
+    if(r.E<me)return false;if(nq&&r.qq)return false;if(sm&&!r.same)return false;
+    if(sc&&P[r.a].scene!==sc&&P[r.b].scene!==sc)return false;
+    const ks=r.flags.map(f=>f[0]);
+    if(fl==='none'&&ks.length)return false;if(fl==='any'&&!ks.length)return false;if(kinds.includes(fl)&&!ks.includes(fl))return false;
+    if(qs.length){const an=P[r.a].name.toLowerCase(),bn=P[r.b].name.toLowerCase();if(!qs.every(q=>an.includes(q)||bn.includes(q)))return false}
+    return true});
+}
+const keyf={pair:pairName,E:r=>r.E,P0:r=>r.P0,n:r=>r.n,cn:r=>r.cn,flags:r=>r.flags.length};
+function teamCell(ti){
+  if(ti==null)return '<span class="mute">?</span>';const t=TM[ti];
+  const mem=t.members.map(i=>esc(P[i].name)).join(', ');
+  let extra='';
+  if(t.roster){const ms=new Set(t.members),rs=new Set(t.roster);
+    const notR=t.members.filter(i=>!rs.has(i)),notM=t.roster.filter(i=>!ms.has(i));
+    if(notR.length||notM.length)extra=`<br><span class="miss">${notM.length?'HiveMind roster also lists: '+notM.map(i=>esc(P[i].name)).join(', ')+'. ':''}${notR.length?'Not on HiveMind roster: '+notR.map(i=>esc(P[i].name)).join(', ')+'.':''}</span>`;}
+  const nm=t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>`:esc(t.name);
+  return `${nm}<br><span class="mem">${mem}${t.members.length<5?' <span class="miss">(only '+t.members.length+' listed)</span>':''}</span>${extra}`;
+}
+function detail(r){
+  const nt=r.notes&&r.notes.length?`<ul class="flags sm mute">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'';
+  const fl=r.flags.length?`<ul class="flags">${r.flags.map(f=>`<li><span class="tag t-${f[0]}">${f[0]}</span> ${esc(f[1])}</li>`).join('')}</ul>`:'<p class="sm mute">No data flags.</p>';
+  const ev=`<div class="scroll"><table class="ev"><thead><tr><th>Date</th><th>Event</th><th>${esc(P[r.a].name)}'s team</th><th>${esc(P[r.b].name)}'s team</th><th class="n">p</th></tr></thead><tbody>${r.ev.map(([e,ta,tb,p])=>{const x=EV[e];return `<tr><td class="n">${esc(x.date)}</td><td>${esc(x.name)} <span class="sc">${esc(x.scene)}${x.hm_teams?' · '+x.rated+'/'+x.hm_teams+' rated':''}</span></td><td>${teamCell(ta)}</td><td>${teamCell(tb)}</td><td class="n">${(p*100).toFixed(1)}%</td></tr>`}).join('')}</tbody></table></div>`;
+  const cm=r.common.length?`<p class="sm" style="margin-top:10px"><span class="mute">Common teammates (times with ${esc(P[r.a].name)} / ${esc(P[r.b].name)}):</span> ${r.common.map(([i,x,y])=>`${esc(P[i].name)} ${x}/${y}`).join(', ')}${r.cn>r.common.length?`, +${r.cn-r.common.length} more`:''}</p>`:'';
+  const pl=[r.a,r.b].map(i=>`${esc(P[i].name)}: ${esc(P[i].scene)}, ${P[i].n} events${P[i].id.startsWith('L:')?', unlinked legacy name':''}`).join(' · ');
+  return `<p class="sm mute">${pl}. Model inputs: ${r.same?'same':'different'} home scene, ${r.cn} common teammates${r.qq?', both queens':''}.</p>${fl}${nt}${ev}${cm}`;
+}
+function render(reset){
+  if(reset){limit=100;}
+  const rows=filtered(),k=keyf[sortK];
+  rows.sort((x,y)=>{const a=k(x),b=k(y);return (a<b?-1:a>b?1:0)*sortDir});
+  $('count').textContent=`${rows.length.toLocaleString()} pairs match`+(rows.length>limit?`; showing ${limit}`:'');
+  $('pt').querySelector('tbody').innerHTML=rows.slice(0,limit).map(r=>{const id=r.a+'-'+r.b,o=openSet.has(id);
+    return `<tr class="row${o?' open':''}" data-id="${id}"><td>${pn(r.a)}<br>${pn(r.b)}</td><td class="n">${r.E.toFixed(2)}</td><td class="n">${pct(r.P0)}</td><td class="n">${r.n}</td><td class="n hs">${r.cn}</td><td>${[...new Set(r.flags.map(f=>f[0]))].map(f=>`<span class="tag t-${f}">${f}</span>`).join('')}</td></tr>`+(o?`<tr class="det"><td colspan="6">${detail(r)}</td></tr>`:'')}).join('')||'<tr><td colspan="6" class="mute">No pairs match these filters.</td></tr>';
+  $('more').hidden=rows.length<=limit;
+  document.querySelectorAll('#tally button').forEach(b=>b.classList.toggle('on',b.dataset.f===$('flag').value));
+}
+const byId=new Map(D.pairs.map(r=>[r.a+'-'+r.b,r]));
+$('pt').addEventListener('click',e=>{
+  const th=e.target.closest('th.s');
+  if(th){const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k==='pair'?1:-1);sortK=k;document.querySelectorAll('#pt th').forEach(t=>t.removeAttribute('data-dir'));th.dataset.dir=sortDir>0?'▲':'▼';render();return}
+  if(e.target.closest('a'))return;
+  const tr=e.target.closest('tr.row');if(!tr)return;const id=tr.dataset.id;openSet.has(id)?openSet.delete(id):openSet.add(id);render();
+});
+['q','scene','flag','mine2','noqq','same'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>render(true)));
+$('more').addEventListener('click',()=>{limit+=100;render()});
+document.querySelector('#pt th[data-k=E]').dataset.dir='▼';
+render(true);
+// checks
+$('cal').querySelector('tbody').innerHTML=S.calib.map(([p,o,n])=>`<tr><td class="n">${(p*100).toFixed(1)}%</td><td class="n">${(o*100).toFixed(1)}%</td><td class="n">${n.toLocaleString()}</td><td><div class="bar" style="width:${Math.min(100,p/0.2*100)}%"></div><div class="bar o" style="width:${Math.min(100,o/0.2*100)}%"></div></td></tr>`).join('');
+$('glob').querySelector('tbody').innerHTML=S.glob.map(([t,o,e])=>`<tr><td class="n">${t*100}%</td><td class="n">${o}</td><td class="n">${(+e).toFixed(1)}</td><td class="n">${(o/Math.max(e,0.01)).toFixed(1)}×</td></tr>`).join('');
+$('coef').querySelector('tbody').innerHTML=Object.entries(S.coef).map(([k,v])=>`<tr><td>${esc(k.replace(/_/g,' '))}</td><td class="n">${v.toFixed(3)}</td><td class="n mute">odds ×${Math.exp(v).toFixed(2)}</td></tr>`).join('');
+$('mv').querySelector('tbody').innerHTML=D.moved.map(([i,t])=>`<tr><td>${esc(t)}</td></tr>`).join('')||'<tr><td class="mute">None.</td></tr>';
+$('brk').querySelector('tbody').innerHTML=D.breakups.map(b=>`<tr><td>${esc(b.a)}<br>${esc(b.b)}</td><td class="n">${b.together}</td><td>${esc(b.last.name)}<br><span class="sc">${esc(b.last.date)}</span></td><td class="n" title="${esc(b.apart_events.join(', '))}">${b.apart}</td></tr>`).join('');
+// events
+EV.forEach(e=>{e.cov=e.hm_teams?e.rated/e.hm_teams:null});
+let evK='date',evD=-1;
+function renderEv(){
+  const k=$('evk').value,lc=$('lowc').checked;
+  const rows=EV.filter(e=>(k==='kept'?e.kept:k==='ex'?!e.kept:true)&&(!lc||(e.cov!=null&&e.cov<0.5)));
+  rows.sort((x,y)=>{const a=x[evK]??-1,b=y[evK]??-1;return (a<b?-1:a>b?1:0)*evD});
+  $('evt').querySelector('tbody').innerHTML=rows.map(e=>`<tr><td class="n">${esc(e.date)}</td><td>${esc(e.name)}${e.legacy?' <span class="sc">old sheet</span>':''}</td><td class="hs">${esc(e.scene)}</td><td class="n">${e.rated??''}</td><td class="n">${e.hm_teams??''}</td><td class="n${e.cov!=null&&e.cov<0.5?' miss':''}">${e.cov!=null?Math.round(e.cov*100)+'%':''}</td><td class="hs sm">${esc(e.roster)}</td></tr>`).join('');
+}
+$('evt').querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th.s');if(!th)return;const k=th.dataset.k;evD=evK===k?-evD:(k==='name'||k==='scene'?1:-1);evK=k;renderEv()});
+['evk','lowc'].forEach(id=>$(id).addEventListener('change',renderEv));
+renderEv();
+}
+</script>
+</body>
+</html>

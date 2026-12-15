@@ -1,0 +1,20 @@
+--- a/src/components/App.tsx
++++ b/src/components/App.tsx
+@@ -126,6 +126,9 @@
+             selectedPosition.value = null;
+         }
+ 
++        // If YouTube became ready before chapter data, resolve deep links now.
++        if (ytPlayer.value && typeof ytPlayer.value.getCurrentTime === 'function') onPlayerReady({} as YT.PlayerEvent);
++
+         // Compute highlights
+         recomputeHighlights();
+ 
+@@ -497,6 +500,7 @@
+                 <div class="chapter-sidebar">
+                     <div class="sidebar-header">
+                         <h2>Chapters</h2>
++                        <a href="find.html">Find games across recordings</a>
+                         {_dlm && (
+                             <div style="font-size:0.75em;color:#888;margin-bottom:4px;">
+                                 Data: {formatDataAge(_dlm)}

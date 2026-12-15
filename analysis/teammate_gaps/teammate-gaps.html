@@ -1,0 +1,163 @@
+<title>Missing Teammate Pairs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst's report on who never teams with whom
+   IDEA a social-network chart: pairs that should be linked, drawn with a broken link
+   PICTURE the bridge diagram: two players, the teammates they share, and the missing edge between them
+   COLOUR plum-black ground, white ink, rose for the missing link, dusk for real ties
+   TYPE Inter Tight 300 display + Inter text
+   LAYOUT laptop: finding + figures left, bridge diagram right; phone: stacked title, diagram, figures */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2843;--ink:#f6eff8;--mute:#bba9c4;--rose:#ff8fa3;--dusk:#8f7aa8;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(32px,4.4vw,52px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:500 clamp(22px,2.4vw,30px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.top{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px 20px;margin:20px 0}
+.figs b{display:block;font:300 clamp(28px,3vw,40px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:400px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:14px;right:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.excess{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;font-size:14px;margin-top:8px}
+.bar{height:12px;border-radius:2px;background:var(--rose)}.bar.n{background:var(--dusk);height:6px;margin-top:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick{cursor:pointer}tr.pick:hover td{background:#2c1c34}tr.on td{background:#36223f}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;border:1px solid var(--line);color:var(--mute);margin-left:4px;white-space:nowrap}
+.tag.q{border-color:var(--gold);color:var(--gold)}
+.sc{color:var(--mute);font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;align-items:center;font-size:14px}
+.filters label{display:flex;gap:6px;align-items:center}
+select{font:15px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input[type=checkbox]{accent-color:var(--rose);width:18px;height:18px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mute)}
+ul.ev{margin:6px 0 0;padding-left:18px;font-size:14px;columns:2 18em}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
+</style>
+
+<div class="band"><div class="wrap top">
+  <div>
+    <h1>Some pairs keep showing up at the same tournaments and never team</h1>
+    <p>I built a co-teammate graph from bring-your-own-team tournaments (HiveMind 2022–26 plus the 2016–20 sheets). A model then estimated how often each pair would team, given their scene, the teammates they share, their skill gap and the size of each event. About 4× more pairs never teamed than the model predicts, and most of those pairs are in Portland and New York.</p>
+    <div class="figs" id="figs"></div>
+    <div class="mute" style="font-size:14px">Pairs that never teamed, with a chance of never teaming below each threshold. The rose bar is what we observe and the dusk bar is what the model expects.</div>
+    <div class="excess" id="excess"></div>
+  </div>
+  <div class="fig" id="bridge"><svg id="bsvg"></svg><div class="cap" id="bcap"></div></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>The most surprising pairs that never teamed</h2>
+  <p class="mute">“Expected” means how many times the model would expect this pair to have teamed, summed over every event both of them attended. “Chance of none” is the model's probability that they never teamed even with no avoidance. Click a row to draw it above.</p>
+  <div class="filters">
+    <label><input type="checkbox" id="noqq"> Hide queen–queen pairs</label>
+    <label>Scene <select id="scene"></select></label>
+  </div>
+  <div class="scroll"><table id="miss"><thead><tr><th>#</th><th>Pair</th><th class="n">Expected</th><th class="n">Chance of none</th><th class="n">Shared events</th><th class="n hide-s">Common teammates</th><th class="hide-s">Years</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Pairs that teamed often, then stopped</h2>
+    <p class="mute">These pairs teamed at least 3 times. After their last team together, both attended 3 or more events without teaming again.</p>
+    <div class="scroll"><table id="brk"><thead><tr><th>Pair</th><th class="n">Together</th><th>Last together</th><th class="n">Apart since</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+    <h2>Players with the most missing partners</h2>
+    <p class="mute">This counts each player's likely pairs (chance of none under 20%) that never teamed, against the model's expected count. A hub with many friends will miss some of them just because a team has only five seats.</p>
+    <div class="scroll"><table id="av"><thead><tr><th>Player</th><th class="n">Missing</th><th class="n">Expected</th><th class="n">Events</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>The graph splits into regional communities</h2>
+    <p class="mute" id="gstat"></p>
+    <div class="scroll"><table id="cm"><thead><tr><th class="n">Size</th><th>Scenes</th><th>Most connected</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="box">
+    <h2>Method and caveats</h2>
+    <p><b>Data.</b> Teams come from <code>results/teams.json</code> (rated HiveMind tournament teams) and <code>results/legacy.json</code>. Drafts, mixers, leagues, Camp, Tuesday Taps, Thunderdome and open hive nights are left out because those teams are assigned rather than chosen. Players unlinked in the legacy sheets are kept by name. “Core” players are those with 4 or more events.</p>
+    <p><b>Model.</b> Each observation is one pair of core players at one event both attended, and the outcome is whether they were on the same team. A logistic regression uses these features: same home scene, log of common teammates (counting only teams the pair did not share), both queens, event size, events attended, skill gap and skill sum from current Weng-Lin μ, and whether the event is legacy. The model is well calibrated by decile (top decile predicts 19%, observes 18%).</p>
+    <p><b>Caveats.</b> The model treats pairs as independent, but a team has only five seats, so popular players can't team with everyone. That makes some excess expected, which is why hubs like Dylan Lee and Kevin J top the per-player list. Home scene is the player's current scene, so people who moved look like they shared a scene the whole time. Queen–queen pairs are only weakly penalised (the coefficient is near 0, because many teams carry two queens). A missing pair can also be a schedule or role mismatch, not avoidance.</p>
+  </div>
+</div></div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=p=>p<0.001?'<0.1%':(p*100).toFixed(p<0.1?1:0)+'%';
+let D=null,sel=0,rows=[];
+const bsvg=document.getElementById('bsvg'),bfig=document.getElementById('bridge');
+function draw(){
+  if(!D)return;const m=rows[sel]||D.missing[0];if(!m)return;
+  const W=bfig.clientWidth,H=bfig.clientHeight,narrow=W<520;
+  const cm=m.common.slice(0,narrow?6:8),n=cm.length;
+  const ax=narrow?70:110,bx=W-ax,cy=H*0.18,top=H*0.34,bot=H-50;
+  const maxw=Math.max(1,...cm.flatMap(c=>[c.wa,c.wb]));
+  let s='';
+  const ys=cm.map((_,i)=>n<2?(top+bot)/2:top+(bot-top)*i/(n-1));
+  cm.forEach((c,i)=>{
+    const y=ys[i],x=W/2;
+    s+=`<path d="M${ax},${cy} Q${ax},${y} ${x-6},${y}" fill="none" stroke="var(--dusk)" stroke-opacity=".8" stroke-width="${1+4*c.wa/maxw}"/>`;
+    s+=`<path d="M${bx},${cy} Q${bx},${y} ${x+6},${y}" fill="none" stroke="var(--dusk)" stroke-opacity=".8" stroke-width="${1+4*c.wb/maxw}"/>`;
+  });
+  cm.forEach((c,i)=>{const y=ys[i],x=W/2;
+    s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--ink)"/><text x="${x}" y="${y-10}" text-anchor="middle">${esc(c.name.slice(0,narrow?12:22))}</text>`;
+    s+=`<text x="${x-14}" y="${y+18}" text-anchor="end" style="font-size:12px;fill:var(--mute)">${c.wa}×</text><text x="${x+14}" y="${y+18}" style="font-size:12px;fill:var(--mute)">${c.wb}×</text>`;});
+  s+=`<line x1="${ax+16}" y1="${cy}" x2="${bx-16}" y2="${cy}" stroke="var(--rose)" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  s+=`<text x="${W/2}" y="${cy-12}" text-anchor="middle" style="fill:var(--rose)">never teamed · expected ${m.expected}</text>`;
+  [[ax,m.a],[bx,m.b]].forEach(([x,p])=>{
+    s+=`<circle cx="${x}" cy="${cy}" r="14" fill="${p.queen?'var(--gold)':'var(--rose)'}"/>`;
+    s+=`<text x="${x}" y="${cy+34}" text-anchor="middle" style="font-weight:600">${esc(p.name.slice(0,narrow?11:20))}</text>`;
+    s+=`<text x="${x}" y="${cy+52}" text-anchor="middle" style="font-size:12px;fill:var(--mute)">${esc(p.scene)}${p.queen?' · queen':''}</text>`;});
+  bsvg.innerHTML=s;
+  document.getElementById('bcap').textContent=`${m.shared_events} shared events, ${m.cn} common teammates (top ${n} shown; edge width shows how often each played with them). Gold means a queen.`;
+}
+const ro=new ResizeObserver(draw);ro.observe(bfig);
+function pname(p){return `${esc(p.name)} <span class="sc">${esc(p.scene)}</span>${p.queen?'<span class="tag q">Q</span>':''}`}
+function renderMiss(){
+  const qq=document.getElementById('noqq').checked,sc=document.getElementById('scene').value;
+  rows=D.missing.filter(m=>(!qq||!m.qq)&&(!sc||m.a.scene===sc||m.b.scene===sc)).slice(0,50);
+  if(sel>=rows.length)sel=0;
+  document.querySelector('#miss tbody').innerHTML=rows.length?rows.map((m,i)=>`<tr class="pick${i===sel?' on':''}" data-i="${i}"><td class="n">${i+1}</td><td>${pname(m.a)}<br>${pname(m.b)}
+    <details><summary>Shared events</summary><ul class="ev">${m.events.map(e=>`<li>${esc(e.date)} ${esc(e.name)} <span class="sc">${(e.p*100).toFixed(0)}%</span></li>`).join('')}</ul></details></td>
+    <td class="n">${m.expected.toFixed(2)}</td><td class="n">${pct(m.p_none)}</td><td class="n">${m.shared_events}</td><td class="n hide-s">${m.cn}</td><td class="hide-s" style="white-space:nowrap">${esc(m.span[0])}–${esc(m.span[1])}</td></tr>`).join(''):'<tr><td colspan="7" class="mute">No pairs match.</td></tr>';
+  draw();
+}
+document.getElementById('miss').addEventListener('click',e=>{if(e.target.closest('summary,details'))return;const tr=e.target.closest('tr.pick');if(!tr)return;sel=+tr.dataset.i;document.querySelectorAll('#miss tr.on').forEach(r=>r.classList.remove('on'));tr.classList.add('on');draw();bfig.scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.getElementById('noqq').addEventListener('change',renderMiss);
+document.getElementById('scene').addEventListener('change',renderMiss);
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;const s=d.stats;
+  const g05=s.glob.find(g=>g[0]===0.05);
+  document.getElementById('figs').innerHTML=[
+    [s.events,'BYOT events'],[s.teams.toLocaleString(),'teams'],[s.core,'core players'],[s.core_pairs.toLocaleString(),'pairs met at events'],
+    [`${g05[1]} vs ${g05[2].toFixed(1)}`,'pairs under 5% chance, observed vs expected']].map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
+  const mx=Math.max(...s.glob.map(g=>Math.max(g[1],g[2])));
+  document.getElementById('excess').innerHTML=s.glob.map(([t,o,e])=>`<span class="mute">&lt; ${t*100}%</span><div><div class="bar" style="width:${Math.max(.5,100*Math.sqrt(o/mx))}%"></div><div class="bar n" style="width:${Math.max(.5,100*Math.sqrt(e/mx))}%"></div></div><span class="n" style="white-space:nowrap">${o} / ${e.toFixed(1)}</span>`).join('')+`<span></span><span class="mute" style="font-size:12px">bar length on a square-root scale</span><span></span>`;
+  const scenes=[...new Set(d.missing.flatMap(m=>[m.a.scene,m.b.scene]))].sort();
+  document.getElementById('scene').innerHTML='<option value="">All</option>'+scenes.map(x=>`<option>${esc(x)}</option>`).join('');
+  renderMiss();
+  document.querySelector('#brk tbody').innerHTML=d.breakups.slice(0,20).map(b=>`<tr><td>${pname(b.a)}<br>${pname(b.b)}</td><td class="n">${b.together}</td><td>${esc(b.last_together.name)}<br><span class="sc">${esc(b.last_together.date)}</span></td><td class="n">${b.apart}</td></tr>`).join('');
+  document.querySelector('#av tbody').innerHTML=s.avoiders.slice(0,15).map(a=>`<tr><td>${esc(a.name)} <span class="sc">${esc(a.scene)}</span></td><td class="n">${a.obs}</td><td class="n">${a.exp}</td><td class="n">${a.events}</td></tr>`).join('');
+  document.getElementById('gstat').textContent=`The core graph has ${s.core} players and ${s.core_edges.toLocaleString()} teammate edges. Its average clustering is ${s.clustering.toFixed(2)}, and Louvain communities reach a modularity of ${s.modularity.toFixed(2)}. Teams are strongly regional, so the model gives same-scene pairs about 20× the odds of teaming before common teammates are counted.`;
+  document.querySelector('#cm tbody').innerHTML=s.comms.slice(0,8).map(c=>`<tr><td class="n">${c.size}</td><td>${c.scenes.map(x=>esc(x[0])+' '+x[1]).join(', ')}</td><td>${c.top.slice(0,4).map(esc).join(', ')}</td></tr>`).join('');
+}).catch(()=>{document.getElementById('bcap').textContent='Could not load data.json.'});
+}
+</script>

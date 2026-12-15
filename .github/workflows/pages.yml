@@ -4,7 +4,7 @@ name: Pages
 on:
   push:
     branches: [master]
-    paths: ["results/**", "site_src/**", "scripts/build_site.py", "scripts/site_drafts.py", "data/legacy_queens.csv", "data/draft_tournaments.csv", "data/draft_picks/**", "data/draft_pick_matches.csv", "data/draft_pick_order_fixes.csv", ".github/workflows/pages.yml"]
+    paths: ["results/**", "site_src/**", "scripts/build_site.py", "scripts/site_drafts.py", "data/legacy_queens.csv", "analysis/teammate_gaps/data_check.html", "data/draft_tournaments.csv", "data/draft_picks/**", "data/draft_pick_matches.csv", "data/draft_pick_order_fixes.csv", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
