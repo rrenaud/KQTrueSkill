@@ -1,6 +1,6 @@
 # Inferred queens for the 2016–2020 teams
 
-827 teams; 2 set by hand in data/legacy_queens.csv.
+827 teams; 28 set by hand in data/legacy_queens.csv.
 
 Slot weights (queen rate per listing slot, relative to first-listed, slots 5+ pooled): 1.00, 0.20, 0.28, 0.17, 0.19.
 
@@ -18,11 +18,11 @@ Slot weights (queen rate per listing slot, relative to first-listed, slots 5+ po
 
 | P(queen) | Teams |
 |---|---|
-| 0.9–1.0 | 289 |
-| 0.8–0.9 | 174 |
-| 0.6–0.8 | 207 |
-| 0.4–0.6 | 122 |
-| 0.0–0.4 | 35 |
+| 0.9–1.0 | 303 |
+| 0.8–0.9 | 171 |
+| 0.6–0.8 | 193 |
+| 0.4–0.6 | 127 |
+| 0.0–0.4 | 33 |
 
-First-listed member chosen for 79% of teams.
+First-listed member chosen for 78% of teams.
 

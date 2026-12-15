@@ -6,13 +6,13 @@ Linked to a HiveMind account: **204 of 990 names** (21%), 37% of roster spots, 4
 
 | Method | Names |
 |---|---|
-| full name + scene + teammates | 76 |
+| full name + scene + teammates | 75 |
 | first or last name + scene + teammates | 36 |
-| full name + scene | 28 |
-| first + initial + scene + teammates | 14 |
+| full name + scene | 29 |
+| first + initial + scene + teammates | 13 |
 | full name | 13 |
+| first + initial + scene | 9 |
 | full name + teammates | 9 |
-| first + initial + scene | 8 |
 | first or last name + teammates | 8 |
 | single name + scene | 7 |
 | single name + teammates | 2 |
