@@ -134,15 +134,24 @@ def main() -> None:
     a.work.mkdir(parents=True, exist_ok=True)
     ev_path, feat_path = a.work / "events.csv.gz", a.work / "features.parquet"
     if not feat_path.exists():
-        shards = sorted((a.hivemind / "unfiltered_partitioned").glob("gameevents_*.csv.gz"))
-        rows = []
-        with ProcessPoolExecutor(a.jobs) as ex:
-            for part in ex.map(extract, [(str(p), want) for p in shards], chunksize=8):
-                rows += part
-        ev = pd.DataFrame(rows, columns=["id", "timestamp", "event_type", "values", "game_id"])
-        ev["id"], ev["game_id"] = ev.id.astype(np.int64), ev.game_id.astype(np.int64)
-        ev = ev.sort_values(["game_id", "id"]).drop_duplicates("id")
-        ev.to_csv(ev_path, index=False, compression={"method": "gzip", "compresslevel": 1})
+        if ev_path.exists():
+            ev = pd.read_csv(ev_path, dtype={"values": str})
+        else:
+            shards = sorted((a.hivemind / "unfiltered_partitioned").glob("gameevents_*.csv.gz"))
+            rows = []
+            with ProcessPoolExecutor(a.jobs) as ex:
+                for part in ex.map(extract, [(str(p), want) for p in shards], chunksize=8):
+                    rows += part
+            ev = pd.DataFrame(rows, columns=["id", "timestamp", "event_type", "values", "game_id"])
+            ev["id"], ev["game_id"] = ev.id.astype(np.int64), ev.game_id.astype(np.int64)
+            ev = ev.sort_values(["game_id", "id"]).drop_duplicates("id")
+            # KQuity's parser takes the four standard maps, with a game start and an end
+            maps = ev[ev.event_type == "mapstart"].groupby("game_id")["values"].first().str.strip("{}").str.split(",").str[0]
+            std = set(maps[maps.isin(["map_day", "map_night", "map_dusk", "map_twilight"])].index)
+            has = ev.groupby("game_id").event_type.agg(lambda t: {"gamestart", "victory"} <= set(t))
+            keep = std & set(has[has].index)
+            ev = ev[ev.game_id.isin(keep) & (ev.event_type != "disconnectHivemind")]
+            ev.to_csv(ev_path, index=False, compression={"method": "gzip", "compresslevel": 1})
         print(f"{len(ev):,} events of {ev.game_id.nunique():,} games", file=sys.stderr)
         f = compute_quality_features(str(ev_path))
         f = f.merge(gate_kinds(ev, a.kquity), left_on="game_id", right_index=True, how="left")
