@@ -52,6 +52,10 @@ NEARBY_DAYS = 60  # rating chart hover: tournaments within this many days of the
 # rating charts mark the seat win that puts a player in the top this-many percent of their role
 # (among players with MIN_BOARD_GAMES+ games in the role); 50 is the median
 TOP_PCTS = (1, 5, 10, 25, 50)
+# familiar rivals on player pages: the same-role opponents a player met most in the last RIVAL_YEARS years,
+# counting only close games (pregame win chance within 50% +- RIVAL_CLOSE) for drones; a queen meets one
+# other queen per game, too few for that filter, so all queen games count
+RIVAL_YEARS, RIVAL_CLOSE, RIVAL_MIN_MEET, RIVAL_SHOW, RIVAL_MIN = 3, 0.15, 2, 15, 8
 SIM_NOTE = "Teams sharing two or more of this team's core players (in a quarter or more of its games), closest first."
 NO_SIM_NOTE = "No other team shares two of this team's core players."
 # a major draws a broad field: this many teams, with rated players from this many scenes
@@ -1393,6 +1397,27 @@ def main() -> None:
                         m[1] += won
                         m[2] += p
                         m[3] += p * (1 - p)
+    # familiar rivals: (player, role) -> same-role opponent -> [games, wins, expected wins, variance]
+    rival_stats = defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0.0]))
+    rival_since = (date.fromisoformat(max(g["start"] for g in games)[:10]) - timedelta(days=365 * RIVAL_YEARS)).isoformat()
+    for g in games:
+        if g["start"] < rival_since or g.get("p_blue") is None:
+            continue
+        close = abs(g["p_blue"] - 0.5) <= RIVAL_CLOSE
+        for side, opp in (("blue", "gold"), ("gold", "blue")):
+            p = g["p_blue"] if side == "blue" else 1 - g["p_blue"]
+            won = g["blue_won"] == (side == "blue")
+            pairs = [(g[side][0]["id"], g[opp][0]["id"], "queen")]  # queen first on each side
+            if close:
+                pairs += [(a["id"], b["id"], "drone") for a in g[side][1:] for b in g[opp][1:]]
+            for a, b, role in pairs:
+                if a is None or b is None or a == b:
+                    continue
+                m = rival_stats[(a, role)][b]
+                m[0] += 1
+                m[1] += won
+                m[2] += p
+                m[3] += p * (1 - p)
     legacy = json.load(open("results/legacy.json")) if Path("results/legacy.json").exists() \
         else {"tournaments": [], "players": {}}
     # bracket winners, for tournaments whose winning team has no rated games (no team page)
@@ -1678,6 +1703,37 @@ def main() -> None:
                         "players' ratings, so wins vs expected is how the pair did beyond what their ratings predict. "
                         "Colored when it is outside ±2 standard deviations of chance; with 15 teammates shown, about one "
                         "such color is expected by luck alone.</p>") if mrows else ""
+        rivals_html = ""
+        for role in ("queen", "drone"):
+            me = rating.get((pid, role))
+            if not me or me["games"] < MIN_BOARD_GAMES:
+                continue
+            riv = [(b, st) for b, st in sorted(rival_stats[(pid, role)].items(), key=lambda kv: -kv[1][0])
+                   if st[0] >= RIVAL_MIN_MEET and (r := rating.get((b, role))) and r["games"] >= MIN_BOARD_GAMES][:RIVAL_SHOW]
+            if len(riv) < RIVAL_MIN:
+                continue
+            ahead = sum(1 for b, _ in riv if me["seat_win"] > rating[(b, role)]["seat_win"])
+            rrows = []
+            for b, (n, w, x, v) in sorted(riv, key=lambda kv: -rating[(kv[0], role)]["seat_win"]):
+                them = rating[(b, role)]
+                d, sd = w - x, math.sqrt(v)
+                cls = "good" if d >= 2 * sd else "bad" if d <= -2 * sd else ""
+                rrows.append([plink(b), slink(scene.get(b, "")) if scene.get(b) else "", pct(them["seat_win"]),
+                              str(n), f"{w}–{n - w}", f'<span class="{cls}">{d:+.1f}</span>'])
+            # where the player falls among them, as a marker row in seat-win order
+            at = sum(1 for b, _ in riv if rating[(b, role)]["seat_win"] > me["seat_win"])
+            rrows.insert(at, [f"<b>{e(names.get(pid))}</b> <span class=\"muted\">this player</span>", "", f"<b>{pct(me['seat_win'])}</b>", "", "", ""])
+            rivals_html += (f'<h3>{role.title()}: ahead of {ahead} of {len(riv)}</h3>'
+                            + table(["Rival", "Scene", "Seat win", "Games against", "Record", "Wins vs expected"], rrows, left={0, 1}))
+        if rivals_html:
+            rivals_html = ("<h2>Familiar rivals</h2>" + rivals_html
+                           + f'<p class="muted">The same-role opponents this player met most in the past {RIVAL_YEARS} years '
+                             f"(at least {RIVAL_MIN_MEET} games, {MIN_BOARD_GAMES}+ games in the role), ordered by current seat win, "
+                             f"with this player's row placed among them. Drones count only close games, where the pregame win "
+                             f"chance was within {100 * RIVAL_CLOSE:.0f} points of even; queens count every game, since a queen "
+                             "meets one other queen per game. Record is this player's team against theirs; wins vs expected "
+                             "compares it with the pregame win chances, colored when outside ±2 standard deviations of chance. "
+                             f"Shown when there are {RIVAL_MIN}+ such rivals.</p>")
         legacy_html = ""
         if lg:
             lrows = [[e(h["date"]), f'<a href="../tournaments/legacy/{e(h["code"])}.html">{e(h["tournament"])}</a>',
@@ -1708,6 +1764,7 @@ def main() -> None:
 <p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
 {scenes_html}
 {f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed lines are ranks, not win chances: the upper one (Next) is the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), and the lower one (Now in) is the floor of the band they are in now, the seat win they would drop out of it below. Below the median there is no floor; in the top 1% there is no next band. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
+{rivals_html}
 {mates_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
 {played_like_player(perf_doc, pid, tourlink, tour_pages_set)}
