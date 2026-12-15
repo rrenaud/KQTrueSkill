@@ -52,7 +52,7 @@ version,pick,round,slot,player,scene,user_id,match
 1,51,3,22,Tressa,PDX,246,"name + scene, entered"
 1,52,3,21,Dan,PHL,7,"name + scene, entered"
 1,53,3,20,Nick Longer,CIN,261,name
-1,54,3,19,Johnny Winters,SEA,,unmatched
+1,54,3,19,Johnny Winters,SEA,531,override
 1,55,3,18,Scott,PDX,1072,"name, 4 candidates"
 1,56,3,17,Keoni,SF,70,"name + scene, entered"
 1,57,3,16,Mo,SF,429,"name + scene, entered"
@@ -147,7 +147,7 @@ version,pick,round,slot,player,scene,user_id,match
 2,51,3,22,Tressa,PDX,246,"name + scene, entered"
 2,52,3,21,Dan,PHL,7,"name + scene, entered"
 2,53,3,20,Nick Longer,CIN,261,name
-2,54,3,19,Johnny Winters,SEA,,unmatched
+2,54,3,19,Johnny Winters,SEA,531,override
 2,55,3,18,Scott,PDX,1072,"name, 4 candidates"
 2,56,3,17,Keoni,SF,70,"name + scene, entered"
 2,57,3,16,Mo,SF,429,"name + scene, entered"
@@ -220,7 +220,7 @@ version,pick,round,slot,player,scene,user_id,match
 3,42,2,18,Michelle Lutz / Bombshell,MPLS,160,"name + scene, entered"
 3,43,2,19,Richard S,DFW,337,"name + scene, entered"
 3,44,2,20,Scott,PDX,1072,"name, 4 candidates"
-3,45,2,21,Johnny Winters,SEA,,unmatched
+3,45,2,21,Johnny Winters,SEA,531,override
 3,46,2,22,Matthew,SEA,457,"name + scene, entered"
 3,47,2,23,KT,DFW,456,name + scene
 3,48,2,24,Josh,SEA,559,name + scene
