@@ -1,0 +1,293 @@
+{
+ "summary": {
+  "warriors' time | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.859540193020392,
+   "d": -0.0058654834615709285,
+   "lo": -0.011086210535795402,
+   "hi": -0.0004391618265931397
+  },
+  "warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8479116271718535,
+   "d": -0.003812527578566582,
+   "lo": -0.005795319029845206,
+   "hi": -0.0017857051266208278
+  },
+  "drone work | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.8660848782888145,
+   "d": 0.0006792018068515966,
+   "lo": -0.0006462002229827623,
+   "hi": 0.0022450521214074115
+  },
+  "drone work | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8522899526179912,
+   "d": 0.0005657978675712446,
+   "lo": 2.933544940224962e-05,
+   "hi": 0.0011381676958471109
+  },
+  "drone work + warriors' time | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.859606247089091,
+   "d": -0.005799429392871869,
+   "lo": -0.010917268207016134,
+   "hi": -0.00017831104516247706
+  },
+  "drone work + warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8483546534119432,
+   "d": -0.0033695013384768984,
+   "lo": -0.005462751565389446,
+   "hi": -0.0013228904236920476
+  },
+  "drone work + drone time + warriors' time | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.8591164306934661,
+   "d": -0.006289245788496705,
+   "lo": -0.011978007165582134,
+   "hi": -0.0002261678770756438
+  },
+  "drone work + drone time + warriors' time | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.8483942071239605,
+   "d": -0.003329947626459523,
+   "lo": -0.005650392521441104,
+   "hi": -0.0010578511345660682
+  },
+  "no productive drone (penalty) | logged-in": {
+   "n": 2592,
+   "base": 0.865405676481963,
+   "with": 0.8656890484628937,
+   "d": 0.00028337198093080325,
+   "lo": -2.1915142496288555e-06,
+   "hi": 0.0006960752278088031
+  },
+  "no productive drone (penalty) | tournament": {
+   "n": 12860,
+   "base": 0.85172415475042,
+   "with": 0.851794926268228,
+   "d": 7.077151780795612e-05,
+   "lo": -0.00012077153797022952,
+   "hi": 0.00035324941545690795
+  }
+ },
+ "chosen": {
+  "warriors' time": [
+   {
+    "period": "2023H1",
+    "b_wtime": 3
+   },
+   {
+    "period": "2023H2",
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H1",
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H2",
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H1",
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H2",
+    "b_wtime": 2
+   },
+   {
+    "period": "2026H1",
+    "b_wtime": 3
+   },
+   {
+    "period": "2026H2",
+    "b_wtime": 3
+   }
+  ],
+  "drone work": [
+   {
+    "period": "2023H1",
+    "b_dwork": 0.1
+   },
+   {
+    "period": "2023H2",
+    "b_dwork": 0
+   },
+   {
+    "period": "2024H1",
+    "b_dwork": 0
+   },
+   {
+    "period": "2024H2",
+    "b_dwork": 0
+   },
+   {
+    "period": "2025H1",
+    "b_dwork": 0
+   },
+   {
+    "period": "2025H2",
+    "b_dwork": 0
+   },
+   {
+    "period": "2026H1",
+    "b_dwork": 0
+   },
+   {
+    "period": "2026H2",
+    "b_dwork": 0
+   }
+  ],
+  "drone work + warriors' time": [
+   {
+    "period": "2023H1",
+    "b_dwork": 0.1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2023H2",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H1",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H2",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H1",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H2",
+    "b_dwork": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2026H1",
+    "b_dwork": 0,
+    "b_wtime": 3
+   },
+   {
+    "period": "2026H2",
+    "b_dwork": 0,
+    "b_wtime": 3
+   }
+  ],
+  "drone work + drone time + warriors' time": [
+   {
+    "period": "2023H1",
+    "b_dwork": 0.1,
+    "b_dtime": 0,
+    "b_wtime": 4
+   },
+   {
+    "period": "2023H2",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 4
+   },
+   {
+    "period": "2024H1",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2024H2",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H1",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2025H2",
+    "b_dwork": 0,
+    "b_dtime": 0,
+    "b_wtime": 2
+   },
+   {
+    "period": "2026H1",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   },
+   {
+    "period": "2026H2",
+    "b_dwork": 0.1,
+    "b_dtime": 1,
+    "b_wtime": 3
+   }
+  ],
+  "no productive drone (penalty)": [
+   {
+    "period": "2023H1",
+    "b_duty": 0.5,
+    "threshold": 1.5
+   },
+   {
+    "period": "2023H2",
+    "b_duty": 0.25,
+    "threshold": 0.5
+   },
+   {
+    "period": "2024H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2024H2",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2025H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2025H2",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2026H1",
+    "b_duty": 0,
+    "threshold": 0.5
+   },
+   {
+    "period": "2026H2",
+    "b_duty": 0,
+    "threshold": 0.5
+   }
+  ]
+ },
+ "means": {
+  "time": 0.592996114633729,
+  "berries_all": 1.0663476983602052,
+  "snail_px": 107.34967974322193
+ }
+}

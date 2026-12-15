@@ -4,6 +4,7 @@ In order, each step picking up where the cache ends:
   1. games: every HiveMind game past the newest cached game page (cache/hivemind/games_page/)
   2. tournaments: the whole tournament list (hivemind/raw/raw_tournaments_*.json)
   3. rosters: players and teams of active, upcoming, recent (--recent-days) and new tournaments,
+     plus older ones the site's data check flags (results/roster_recheck.json, --recheck-max per run),
      merged into hivemind/raw/{player,team}.json
   4. tables: hivemind/tournaments.csv and rosters.csv
   5. matches: tournaments up to today whose match list isn't final (cache/hivemind/matches_by_tournament/)
@@ -20,6 +21,7 @@ Standard library only; at most 2 requests/s to HiveMind and 1 per 3 s to Challon
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from datetime import date
@@ -30,6 +32,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kqtrueskill.fetch import challonge, hivemind  # noqa: E402
 from kqtrueskill.fetch.kqcache import Cache  # noqa: E402
 from kqtrueskill.paths import SHEETS_DIR  # noqa: E402
+
+
+RECHECK = Path(__file__).resolve().parents[1] / "results/roster_recheck.json"  # scripts/export_data_check.py
 
 
 def main() -> None:
@@ -43,6 +48,8 @@ def main() -> None:
     ap.add_argument("--full-rosters", action="store_true", help="refetch every tournament's roster (~2,000 requests; repairs the old whole-list files)")
     ap.add_argument("--match-games", action="store_true", help="also cache games per tournament match")
     ap.add_argument("--skip-games", action="store_true")
+    ap.add_argument("--recheck-max", type=int, default=hivemind.RECHECK_MAX,
+                    help="recheck at most this many older rosters listed by the data check")
     ap.add_argument("--skip-challonge", action="store_true", help="no Challonge requests (still rebuilds CSVs)")
     args = ap.parse_args()
 
@@ -53,7 +60,9 @@ def main() -> None:
     if not args.skip_games:
         hivemind.fetch_games(c, after_id=args.after_id, max_pages=args.max_pages)
     tours, new = hivemind.fetch_tournaments(c)
-    hivemind.fetch_rosters(c, tours, new, today, args.recent_days, args.limit, args.full_rosters)
+    recheck = RECHECK.exists() and json.loads(RECHECK.read_text()) or []
+    hivemind.fetch_rosters(c, tours, new, today, args.recent_days, args.limit, args.full_rosters,
+                           recheck=recheck, recheck_max=args.recheck_max)
     hivemind.write_tables(c, today)
     tids = hivemind.fetch_matches(c, tours, today, args.limit)
     if not args.skip_challonge:

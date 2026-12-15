@@ -7,10 +7,14 @@ for each game and drone position (3-10), tracks each life from spawn to death:
   sw_s  warrior with speed      vw_s  warrior without speed
 and kills made in each state (kills_sw, kills_vw, queen_kills_sw). first_sw_s, first_w_s and
 first_speed_s are the seconds into the game the seat first became a speed warrior / any
-warrior / took a speed gate at all (null if never).
+warrior / took a speed gate at all (null if never). Drone work: berries deposited
+(`berryDeposit`), berries kicked in for the seat's own team (`berryKickIn` flagged True), and
+snail distance ridden in screen pixels (`getOnSnail` to `getOffSnail`, or to where the rider
+was killed).
 
 Writes results/seat_roles.parquet: game_id, position_id, sw_s, vw_s, kills_sw,
-kills_vw, queen_kills_sw, first_sw_s, first_w_s, first_speed_s, game_s.
+kills_vw, queen_kills_sw, first_sw_s, first_w_s, first_speed_s, berries, berries_kicked,
+snail_px, game_s.
 
     python scripts/seat_roles.py --limit 1      # smoke test on one shard
     python scripts/seat_roles.py                # all shards, one process per core
@@ -35,7 +39,7 @@ from kqtrueskill.paths import HIVEMIND_DIR  # noqa: E402
 
 SHARDS = HIVEMIND_DIR / "logged_in_games"
 DRONES = range(3, 11)
-KEEP = {"gamestart", "victory", "useMaiden", "playerKill"}
+KEEP = {"gamestart", "victory", "useMaiden", "playerKill", "berryDeposit", "berryKickIn", "getOnSnail", "getOffSnail"}
 
 
 def ts(s: str) -> float:
@@ -50,7 +54,9 @@ def game_seats(gid: int, events: list[tuple[float, int, str, list[str]]]) -> lis
     end = next((t for t, _, k, _ in reversed(events) if k == "victory"), events[-1][0])
     state = {p: [False, False, start] for p in DRONES}  # speed, wings, since
     acc = {p: {"sw_s": 0.0, "vw_s": 0.0, "kills_sw": 0, "kills_vw": 0, "queen_kills_sw": 0,
-               "first_sw_s": None, "first_w_s": None, "first_speed_s": None} for p in DRONES}
+               "first_sw_s": None, "first_w_s": None, "first_speed_s": None,
+               "berries": 0, "berries_kicked": 0, "snail_px": 0} for p in DRONES}
+    on_snail: dict[int, int] = {}  # position -> x where it got on
 
     def close(p: int, t: float) -> None:
         speed, wings, since = state[p]
@@ -76,8 +82,24 @@ def game_seats(gid: int, events: list[tuple[float, int, str, list[str]]]) -> lis
                         acc[p]["first_w_s"] = round(t - start, 1)
                     if state[p][0] and state[p][1] and acc[p]["first_sw_s"] is None:
                         acc[p]["first_sw_s"] = round(t - start, 1)
+            elif kind == "berryDeposit":
+                p = int(v[2])
+                if p in acc:
+                    acc[p]["berries"] += 1
+            elif kind == "berryKickIn":
+                p = int(v[2])
+                if p in acc and v[3] == "True":
+                    acc[p]["berries_kicked"] += 1
+            elif kind == "getOnSnail":
+                on_snail[int(v[2])] = int(v[0])
+            elif kind == "getOffSnail":
+                p = int(v[3])
+                if p in on_snail and p in acc:
+                    acc[p]["snail_px"] += abs(int(v[0]) - on_snail.pop(p))
             elif kind == "playerKill":
                 killer, victim, vtype = int(v[2]), int(v[3]), v[4]
+                if victim in on_snail and victim in acc:  # killed while riding
+                    acc[victim]["snail_px"] += abs(int(v[0]) - on_snail.pop(victim))
                 if killer in state and state[killer][1]:
                     sw = state[killer][0]
                     acc[killer]["kills_sw" if sw else "kills_vw"] += 1

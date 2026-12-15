@@ -1,0 +1,274 @@
+version,pick,round,slot,player,scene,user_id,match
+1,1,1,1,Marshall,,393,"name, entered"
+1,2,1,2,LingLing,,534,"name, entered"
+1,3,1,3,DRay,,94,"name, entered"
+1,4,1,4,Cesar,CHI,1075,"name + scene, entered"
+1,5,1,5,Turbo,PDX,1128,first name
+1,6,1,6,Nathan Kasten,,284,"name, entered"
+1,7,1,7,Matt A,,162,"name, entered"
+1,8,1,8,Nick Higgins,,164,"name, entered"
+1,9,1,9,Aaron Goldberg,CHI,590,"first name + scene, entered"
+1,10,1,10,Lev,PDX,437,"name, entered"
+1,11,1,11,Neal,PDX,1198,"name + scene, entered"
+1,12,1,12,Mat Herring,PDX,-12352,first name + scene
+1,13,1,13,Curtis,SLC,310,"name + scene, entered"
+1,14,1,14,Austin,ATX,691,"name + scene, entered"
+1,15,1,15,Chris K,SEA,78,"name, 2 candidates, entered"
+1,16,1,16,Jason Maxwell,CHA,906,"name + scene, entered"
+1,17,1,17,Brian M,SF,77,"name + scene, entered"
+1,18,1,18,Griner,CLT,225,name + scene
+1,19,1,19,Waizy,CHI,661,"name + scene, entered"
+1,20,1,20,Andi,PDX,1104,"name, entered"
+1,21,1,21,Jason G,PDX,166,"name + scene, entered"
+1,22,1,22,Xtos,MKE,282,"name, 2 candidates, entered"
+1,23,1,23,Toshi,SEA,432,"name + scene, entered"
+1,24,1,24,Dan Shupp,SF,,unmatched
+1,25,2,1,Santiago,CHI,21,override
+1,26,2,2,David H,PDX,-3613,name
+1,27,2,3,Julie D,SEA,459,name + scene
+1,28,2,4,Javan,PDX,137,"name + scene, entered"
+1,29,2,5,Mellie,PDX,578,"name + scene, entered"
+1,30,2,6,Dom Pham,BMOR,36,"name + scene, entered"
+1,31,2,7,Steven Bartel,MAD,440,"first name + scene, entered"
+1,32,2,8,Mat Knecht,SLC,1123,"first name + scene, entered"
+1,33,2,9,Josh,SEA,559,name + scene
+1,34,2,10,Matthew,SEA,457,"name + scene, entered"
+1,35,2,11,Kevin J,PDX,237,"name + scene, entered"
+1,36,2,12,David Garzon,CHI,1112,"name + scene, entered"
+1,37,2,13,Richard S,DFW,337,"name + scene, entered"
+1,38,2,14,Taylor,PDX,543,"name, 2 candidates, entered"
+1,39,2,15,Mark Howell,SLC,,unmatched
+1,40,2,16,Katie Kasten,DFW,267,"name + scene, entered"
+1,41,2,17,Jonathan Lim,SEA,1581,"name + scene, entered"
+1,42,2,18,Jojo,PHL,787,"name + scene, entered"
+1,43,2,19,Hannah,CHI,538,name + scene
+1,44,2,20,Ryann,LAX,1460,"name + scene, entered"
+1,45,2,21,Jenn,PDX,1515,"name + scene, entered"
+1,46,2,22,Caroline,CLT,968,"name + scene, entered"
+1,47,2,23,Eli,CLT,263,name + scene
+1,48,2,24,Sean Bucy,SEA,504,"name + scene, entered"
+1,49,3,24,Michelle Lutz / Bombshell,MPLS,160,"name + scene, entered"
+1,50,3,23,Michelle,SLC,1624,"name + scene, entered"
+1,51,3,22,Tressa,PDX,246,"name + scene, entered"
+1,52,3,21,Dan,PHL,7,"name + scene, entered"
+1,53,3,20,Nick Longer,CIN,261,name
+1,54,3,19,Johnny Winters,SEA,,unmatched
+1,55,3,18,Scott,PDX,1072,"name, 4 candidates"
+1,56,3,17,Keoni,SF,70,"name + scene, entered"
+1,57,3,16,Mo,SF,429,"name + scene, entered"
+1,58,3,15,Brad Schumitsch,SF,610,"name + scene, entered"
+1,59,3,14,Jeff,SLC,288,"name + scene, entered"
+1,60,3,13,Richard,SEA,526,name + scene
+1,61,3,12,Joyce,SEA,505,"name + scene, entered"
+1,62,3,11,Ara,PDX,189,"name + scene, entered"
+1,63,3,10,Mikio,PDX,433,"name + scene, entered"
+1,64,3,9,KT,DFW,456,name + scene
+1,65,3,8,Katie,CHI,255,"name + scene, entered"
+1,66,3,7,Chloe,MPLS,574,"name + scene, entered"
+1,67,3,6,Eva,SF,1392,"name + scene, entered"
+1,68,3,5,Quinn,SEA,903,"name + scene, entered"
+1,69,3,4,Alee,,286,"name, entered"
+1,70,3,3,Nathan V,PDX,181,"name + scene, entered"
+1,71,3,2,Callie,NYC,1078,"name + scene, entered"
+1,72,3,1,Belia,CHI,243,"name + scene, entered"
+1,73,4,1,McKenna,SLC,297,"name + scene, entered"
+1,74,4,2,Mickey,NYC,1091,name + scene
+1,75,4,3,Rachel,SEA,431,"name + scene, entered"
+1,76,4,4,Red Chris,PDX,699,name + scene
+1,77,4,5,Andrew I,PDX,1601,name + scene
+1,78,4,6,Bianca,PDX,278,"name + scene, entered"
+1,79,4,7,Marnie,NYC,1533,"name + scene, entered"
+1,80,4,8,Claire,MPLS,1292,"name, 3 candidates, entered"
+1,81,4,9,Rebecca,SF,430,"name + scene, entered"
+1,82,4,10,Julie K,PDX,725,"name + scene, entered"
+1,83,4,11,Cat,SEA,264,"name + scene, entered"
+1,84,4,12,Stephen,DFW,293,"name + scene, entered"
+1,85,4,13,Yayson,PDX,1885,"name, 6 candidates, entered"
+1,86,4,14,Brandon,PDX,1220,"name + scene, entered"
+1,87,4,15,Lizz,CHI,234,"name + scene, entered"
+1,88,4,16,Marina Case,SLC,,unmatched
+1,89,4,17,Robyn,BMOR,781,"name + scene, entered"
+1,90,4,18,Bretton,PDX,1117,"name + scene, entered"
+1,91,4,19,Mike,SEA,1687,"name + scene, entered"
+1,92,4,20,beets,NYC,1911,"name, entered"
+1,93,4,21,Ququ,PDX,-4037,"name, entered"
+1,94,4,22,Heather T,PDX,167,"name + scene, entered"
+1,95,4,23,Abby,BMOR,1,"name + scene, entered"
+2,1,1,1,Marshall,,393,"name, entered"
+2,2,1,2,LingLing,,534,"name, entered"
+2,3,1,3,DRay,,94,"name, entered"
+2,4,1,4,Cesar,CHI,1075,"name + scene, entered"
+2,5,1,5,Turbo,PDX,1128,first name
+2,6,1,6,Nathan Kasten,,284,"name, entered"
+2,7,1,7,Matt A,,162,"name, entered"
+2,8,1,8,Nick Higgins,,164,"name, entered"
+2,9,1,9,Aaron Goldberg,CHI,590,"first name + scene, entered"
+2,10,1,10,Lev,PDX,437,"name, entered"
+2,11,1,11,Neal,PDX,1198,"name + scene, entered"
+2,12,1,12,Mat Herring,PDX,-12352,first name + scene
+2,13,1,13,Curtis,SLC,310,"name + scene, entered"
+2,14,1,14,Austin,ATX,691,"name + scene, entered"
+2,15,1,15,Chris K,SEA,78,"name, 2 candidates, entered"
+2,16,1,16,Jason Maxwell,CHA,906,"name + scene, entered"
+2,17,1,17,Brian M,SF,77,"name + scene, entered"
+2,18,1,18,Griner,CLT,225,name + scene
+2,19,1,19,Waizy,CHI,661,"name + scene, entered"
+2,20,1,20,Andi,PDX,1104,"name, entered"
+2,21,1,21,Jason G,PDX,166,"name + scene, entered"
+2,22,1,22,Xtos,MKE,282,"name, 2 candidates, entered"
+2,23,1,23,Toshi,SEA,432,"name + scene, entered"
+2,24,1,24,Dan Shupp,SF,,unmatched
+2,25,2,1,Santiago,CHI,21,override
+2,26,2,2,David H,PDX,-3613,name
+2,27,2,3,Julie D,SEA,459,name + scene
+2,28,2,4,Javan,PDX,137,"name + scene, entered"
+2,29,2,5,Mellie,PDX,578,"name + scene, entered"
+2,30,2,6,Dom Pham,BMOR,36,"name + scene, entered"
+2,31,2,7,Steven Bartel,MAD,440,"first name + scene, entered"
+2,32,2,8,Mat Knecht,SLC,1123,"first name + scene, entered"
+2,33,2,9,Josh,SEA,559,name + scene
+2,34,2,10,Matthew,SEA,457,"name + scene, entered"
+2,35,2,11,Kevin J,PDX,237,"name + scene, entered"
+2,36,2,12,David Garzon,CHI,1112,"name + scene, entered"
+2,37,2,13,Richard S,DFW,337,"name + scene, entered"
+2,38,2,14,Taylor,PDX,543,"name, 2 candidates, entered"
+2,39,2,15,Mark Howell,SLC,,unmatched
+2,40,2,16,Katie Kasten,DFW,267,"name + scene, entered"
+2,41,2,17,Jonathan Lim,SEA,1581,"name + scene, entered"
+2,42,2,18,Jojo,PHL,787,"name + scene, entered"
+2,43,2,19,Hannah,CHI,538,name + scene
+2,44,2,20,Ryann,LAX,1460,"name + scene, entered"
+2,45,2,21,Jenn,PDX,1515,"name + scene, entered"
+2,46,2,22,Caroline,CLT,968,"name + scene, entered"
+2,47,2,23,Eli,CLT,263,name + scene
+2,48,2,24,Sean Bucy,SEA,504,"name + scene, entered"
+2,49,3,24,Michelle Lutz / Bombshell,MPLS,160,"name + scene, entered"
+2,50,3,23,Michelle,SLC,1624,"name + scene, entered"
+2,51,3,22,Tressa,PDX,246,"name + scene, entered"
+2,52,3,21,Dan,PHL,7,"name + scene, entered"
+2,53,3,20,Nick Longer,CIN,261,name
+2,54,3,19,Johnny Winters,SEA,,unmatched
+2,55,3,18,Scott,PDX,1072,"name, 4 candidates"
+2,56,3,17,Keoni,SF,70,"name + scene, entered"
+2,57,3,16,Mo,SF,429,"name + scene, entered"
+2,58,3,15,Brad Schumitsch,SF,610,"name + scene, entered"
+2,59,3,14,Jeff,SLC,288,"name + scene, entered"
+2,60,3,13,Richard,SEA,526,name + scene
+2,61,3,12,Joyce,SEA,505,"name + scene, entered"
+2,62,3,11,Ara,PDX,189,"name + scene, entered"
+2,63,3,10,Mikio,PDX,433,"name + scene, entered"
+2,64,3,9,KT,DFW,456,name + scene
+2,65,3,8,Katie,CHI,255,"name + scene, entered"
+2,66,3,7,Chloe,MPLS,574,"name + scene, entered"
+2,67,3,6,Eva,SF,1392,"name + scene, entered"
+2,68,3,5,Quinn,SEA,903,"name + scene, entered"
+2,69,3,4,Nathan V,PDX,181,"name + scene, entered"
+2,70,3,3,Callie,NYC,1078,"name + scene, entered"
+2,71,3,2,Belia,CHI,243,"name + scene, entered"
+2,72,3,1,McKenna,SLC,297,"name + scene, entered"
+2,73,4,1,Mickey,NYC,1091,name + scene
+2,74,4,2,Rachel,SEA,431,"name + scene, entered"
+2,75,4,3,Red Chris,PDX,699,name + scene
+2,76,4,4,Andrew I,PDX,1601,name + scene
+2,77,4,5,Bianca,PDX,278,"name + scene, entered"
+2,78,4,6,Marnie,NYC,1533,"name + scene, entered"
+2,79,4,7,Claire,MPLS,1292,"name, 3 candidates, entered"
+2,80,4,8,Rebecca,SF,430,"name + scene, entered"
+2,81,4,9,Julie K,PDX,725,"name + scene, entered"
+2,82,4,10,Cat,SEA,264,"name + scene, entered"
+3,1,1,1,Marshall,,393,"name, entered"
+3,2,1,2,LingLing,,534,"name, entered"
+3,3,1,3,DRay,,94,"name, entered"
+3,4,1,4,Cesar,CHI,1075,"name + scene, entered"
+3,5,1,5,Nathan Kasten,,284,"name, entered"
+3,6,1,6,Turbo,PDX,1128,first name
+3,7,1,7,Matt A,,162,"name, entered"
+3,8,1,8,Nick Higgins,,164,"name, entered"
+3,9,1,9,Lev,PDX,437,"name, entered"
+3,10,1,10,Aaron Goldberg,CHI,590,"first name + scene, entered"
+3,11,1,11,Neal,PDX,1198,"name + scene, entered"
+3,12,1,12,Mat Herring,PDX,-12352,first name + scene
+3,13,1,13,Chris K,SEA,78,"name, 2 candidates, entered"
+3,14,1,14,Austin,ATX,691,"name + scene, entered"
+3,15,1,15,Jason Maxwell,CHA,906,"name + scene, entered"
+3,16,1,16,Curtis,SLC,310,"name + scene, entered"
+3,17,1,17,Brian M,SF,77,"name + scene, entered"
+3,18,1,18,Griner,CLT,225,name + scene
+3,19,1,19,Waizy,CHI,661,"name + scene, entered"
+3,20,1,20,Andi,PDX,1104,"name, entered"
+3,21,1,21,Jason G,PDX,166,"name + scene, entered"
+3,22,1,22,Xtos,MKE,282,"name, 2 candidates, entered"
+3,23,1,23,Toshi,SEA,432,"name + scene, entered"
+3,24,1,24,Dan Shupp,SF,,unmatched
+3,25,2,1,Santiago,CHI,21,override
+3,26,2,2,David H,PDX,-3613,name
+3,27,2,3,Javan,PDX,137,"name + scene, entered"
+3,28,2,4,Julie D,SEA,459,name + scene
+3,29,2,5,Mellie,PDX,578,"name + scene, entered"
+3,30,2,6,Katie Kasten,DFW,267,"name + scene, entered"
+3,31,2,7,Jonathan Lim,SEA,1581,"name + scene, entered"
+3,32,2,8,Kevin J,PDX,237,"name + scene, entered"
+3,33,2,9,Dom Pham,BMOR,36,"name + scene, entered"
+3,34,2,10,Steven Bartel,MAD,440,"first name + scene, entered"
+3,35,2,11,David Garzon,CHI,1112,"name + scene, entered"
+3,36,2,12,Dan,PHL,7,"name + scene, entered"
+3,37,2,13,Taylor,PDX,543,"name, 2 candidates, entered"
+3,38,2,14,Eli,CLT,263,name + scene
+3,39,2,15,Sean Bucy,SEA,504,"name + scene, entered"
+3,40,2,16,Mat Knecht,SLC,1123,"first name + scene, entered"
+3,41,2,17,Richard,SEA,526,name + scene
+3,42,2,18,Michelle Lutz / Bombshell,MPLS,160,"name + scene, entered"
+3,43,2,19,Richard S,DFW,337,"name + scene, entered"
+3,44,2,20,Scott,PDX,1072,"name, 4 candidates"
+3,45,2,21,Johnny Winters,SEA,,unmatched
+3,46,2,22,Matthew,SEA,457,"name + scene, entered"
+3,47,2,23,KT,DFW,456,name + scene
+3,48,2,24,Josh,SEA,559,name + scene
+3,49,3,24,Katie,CHI,255,"name + scene, entered"
+3,50,3,23,Mark Howell,SLC,,unmatched
+3,51,3,22,Tressa,PDX,246,"name + scene, entered"
+3,52,3,21,Jeff,SLC,288,"name + scene, entered"
+3,53,3,20,Alee,,286,"name, entered"
+3,54,3,19,Julie K,PDX,725,"name + scene, entered"
+3,55,3,18,Jenn,PDX,1515,"name + scene, entered"
+3,56,3,17,Caroline,CLT,968,"name + scene, entered"
+3,57,3,16,Eva,SF,1392,"name + scene, entered"
+3,58,3,15,Michelle,SLC,1624,"name + scene, entered"
+3,59,3,14,Jojo,PHL,787,"name + scene, entered"
+3,60,3,13,Ryann,LAX,1460,"name + scene, entered"
+3,61,3,12,Hannah,CHI,538,name + scene
+3,62,3,11,Nick Longer,CIN,261,name
+3,63,3,10,Keoni,SF,70,"name + scene, entered"
+3,64,3,9,Mikio,PDX,433,"name + scene, entered"
+3,65,3,8,Ara,PDX,189,"name + scene, entered"
+3,66,3,7,McKenna,SLC,297,"name + scene, entered"
+3,67,3,6,Mo,SF,429,"name + scene, entered"
+3,68,3,5,Quinn,SEA,903,"name + scene, entered"
+3,69,3,4,Stephen,DFW,293,"name + scene, entered"
+3,70,3,3,Brad Schumitsch,SF,610,"name + scene, entered"
+3,71,3,2,Mickey,NYC,1091,name + scene
+3,72,3,1,Belia,CHI,243,"name + scene, entered"
+3,73,4,1,Nathan V,PDX,181,"name + scene, entered"
+3,74,4,2,Rachel,SEA,431,"name + scene, entered"
+3,75,4,3,Callie,NYC,1078,"name + scene, entered"
+3,76,4,4,Chloe,MPLS,574,"name + scene, entered"
+3,77,4,5,Joyce,SEA,505,"name + scene, entered"
+3,78,4,6,Red Chris,PDX,699,name + scene
+3,79,4,7,Andrew I,PDX,1601,name + scene
+3,80,4,8,Bianca,PDX,278,"name + scene, entered"
+3,81,4,9,Marnie,NYC,1533,"name + scene, entered"
+3,82,4,10,Claire,MPLS,1292,"name, 3 candidates, entered"
+3,83,4,11,Cat,SEA,264,"name + scene, entered"
+3,84,4,12,Marina Case,SLC,,unmatched
+3,85,4,13,Rebecca,SF,430,"name + scene, entered"
+3,86,4,14,Lizz,CHI,234,"name + scene, entered"
+3,87,4,15,Heather T,PDX,167,"name + scene, entered"
+3,88,4,16,Brandon,PDX,1220,"name + scene, entered"
+3,89,4,17,Yayson,PDX,1885,"name, 6 candidates, entered"
+3,90,4,18,Mike,SEA,1687,"name + scene, entered"
+3,91,4,19,Robyn,BMOR,781,"name + scene, entered"
+3,92,4,20,Abby,BMOR,1,"name + scene, entered"
+3,93,4,21,Ququ,PDX,-4037,"name, entered"
+3,94,4,22,beets,NYC,1911,"name, entered"
+3,95,4,23,Bretton,PDX,1117,"name + scene, entered"
+3,96,4,24,bennett,,171,"name, entered"

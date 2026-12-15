@@ -1,0 +1,12 @@
+key,name,date,source,ref,host
+camp2017,Camp KQ 2017,2017-08-14,legacy,Camp17,PDX
+camp2019,Camp KQ 2019,2019-07-28,legacy,Camp19,PDX
+bbremix2021,BB Remix 2021,2021-11-05,picks,results/bb_remix_picks_matched.csv,CLT
+camp2023,Camp KQ 2023,2023-07-29,hivemind,226,PDX
+camp2024,Camp KQ 2024,2024-07-27,hivemind,431,PDX
+fallharvest2024,Fall Harvest 2024 Draft,2024-12-08,hivemind,527,JAX
+springqueening2025,Spring Queening 2025 Sunday Draft,2025-04-13,hivemind,654,CHA
+spar2025,Spar Lake City 2025 Draft,2025-05-26,hivemind,683,SLC
+springqueening2026,Spring Queening 2026 Sunday Draft,2026-04-05,hivemind,889,CHA
+camp2026,Camp KQ 2026,2026-08-01,hivemind,863,PDX
+sf2027,SF Draft 2027 (signups),,signups,results/2027-sf-draft_matched.csv,SF

@@ -281,3 +281,24 @@ def _csv(rows):
     w.writeheader()
     w.writerows(rows)
     return buf.getvalue()
+
+
+def test_data_check_rechecks_old_rosters_once_a_week(tmp_path):
+    fake = FakeHiveMind()
+    fake.tournaments = [tournament(1, TODAY - timedelta(days=400)), tournament(5, TODAY - timedelta(days=500)),
+                        tournament(6, TODAY - timedelta(days=600))]
+    seed(tmp_path, fake)
+    fake.players = [player(1, 1, 10, "👑 crowned since"), player(5, 5, 50, "e")]
+    fake.teams = [{"id": 10, "name": "A", "tournament": 1}, {"id": 50, "name": "E", "tournament": 5}]
+    c = cache(tmp_path, fake)
+    log, say = logs()
+    tours, new = hivemind.fetch_tournaments(c, say)
+    now = datetime.now(timezone.utc)
+    # most missing games first, capped; a tournament not on HiveMind's list is skipped
+    assert hivemind.recheck_targets(c, [5, 99, 1, 6], tours, now, limit=2) == [5, 1]
+    hivemind.fetch_rosters(c, tours, set(), TODAY, log=say, recheck=[1, 99])
+    players = {p["id"]: p["name"] for p in json.loads((tmp_path / "hivemind/raw/player.json").read_text())}
+    assert players[1] == "👑 crowned since"
+    # fetched just now: not again until RECHECK_DAYS have passed
+    assert hivemind.recheck_targets(c, [1, 5], tours, now) == [5]
+    assert hivemind.recheck_targets(c, [1, 5], tours, now + timedelta(days=hivemind.RECHECK_DAYS)) == [1, 5]
