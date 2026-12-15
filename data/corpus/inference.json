@@ -2,23 +2,23 @@
  "ambiguous_match": 171,
  "drone_source": {
   "anonymous filler": 5400,
-  "exact roster": 35132,
+  "exact roster": 35192,
   "subs by appearances": 5380
  },
  "dropped": {
   "queen also logged in as drone": 541,
   "queen unknown": 29250,
-  "roster has extra subs": 4658,
+  "roster has extra subs": 4598,
   "roster too small": 10911
  },
- "kept": 16932,
+ "kept": 16986,
  "login_rosters": 3048,
  "matched": 45636,
  "queen_source": {
   "elimination": 1224,
   "known queen": 1318,
-  "login": 33547,
-  "map vote": 6616,
+  "login": 33563,
+  "map vote": 6660,
   "queen history": 1269,
   "sheet crown": 1497,
   "team vote": 441

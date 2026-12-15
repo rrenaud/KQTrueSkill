@@ -283,3 +283,17 @@ def test_logins_relink_unlinked_names_and_undo_wrong_name_links():
     assert r.roster[1] == [10, 82, 11] and r.relinked == [(1, 2576, 82)]
     assert r.roster[2] == [20, -901] and r.unlinked == [(2, 156)]
     assert r.entry_user == {900: 82, 901: -901}
+
+
+def test_hivemind_players_apply_account_merges(tmp_path, monkeypatch):
+    import json
+    from kqtrueskill import data
+    from kqtrueskill.tournament import hivemind_players
+    (tmp_path / "hivemind/raw").mkdir(parents=True)
+    (tmp_path / "hivemind/raw/player.json").write_text(json.dumps(
+        [{"id": 1, "user": 78, "name": "Chrisk", "team": 5, "tournament": 9},
+         {"id": 2, "user": 447, "name": "Chris k", "team": 6, "tournament": 9},
+         {"id": 3, "user": None, "name": "Pat", "team": 5, "tournament": 9}]))
+    (tmp_path / "merges.csv").write_text("alias_user_id,user_id,name,source\n78,447,Chrisk,test\n")
+    monkeypatch.setattr(data, "ACCOUNT_MERGES", tmp_path / "merges.csv")
+    assert [p["user"] for p in hivemind_players(tmp_path)] == [447, 447, None]

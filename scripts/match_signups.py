@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kqtrueskill.data import BLUE_DRONES, DEFAULT_DATA_DIR, GOLD_DRONES, fresh_logins, read_hivemind  # noqa: E402
 from kqtrueskill.hivemind import login_counters, user_tables  # noqa: E402
 from kqtrueskill.roles import seat_roles_file  # noqa: E402
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, norm_name  # noqa: E402
+from kqtrueskill.tournament import hivemind_players, norm_name  # noqa: E402
 
 
 DEBUG = set(sys.argv[2:])  # signup names to print candidate scores for
@@ -60,7 +60,7 @@ def main() -> None:
         aliases[uid][name.strip()] += n
     for uid, scene, n in t["user_scenes"].sort_values("first")[["user_id", "scene", "count"]].itertuples(index=False):
         scenes[uid][scene_code(scene)] += n
-    for p in json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json")):
+    for p in hivemind_players():
         if p["user"] and p["name"]:
             aliases[int(p["user"])][p["name"].strip()] += 1
             if p.get("scene"):

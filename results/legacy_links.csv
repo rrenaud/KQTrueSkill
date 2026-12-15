@@ -3,7 +3,7 @@ Tyler Moloney,PHX,3.0,tyler13,full name + 2 teammates,4,2,,6,tyler13 #3,,16
 Drew Sandquist,NYC,8.0,Drew Sandquist,full name + scene,4,1,,2,Drew Sandquist #8,,15
 Jason Mann,NYC,10.0,Jason Mann,full name,4,0,,3,Jason Mann #10,,5
 Todd Blatt,BMOR,12.0,Todd,full name + scene + 3 teammates,4,4,,3,Todd #12,,3
-Chris Preisinger,BMOR,14.0,Chris Preisinger,full name + scene + 3 teammates,4,4,,12,Chris Preisinger #14,,3
+Chris Preisinger,BMOR,14.0,Chris Preisinger,full name + scene + 3 teammates,4,4,,11,Chris Preisinger #14,,3
 Sam Weddle,PHX SF,19.0,Sam,first or last name + scene + 3 teammates,1,4,1/1,6,Sam #19,sammi #1245,21
 Jeff Hochgesang,PHX SEA,23.0,NaOHman,first or last name + 2 teammates,1,2,1/0,2,NaOHman #23,Jeff #363,12
 Elissa Sutlief,BMOR,35.0,Elissa Sutlief,full name,4,0,,1,Elissa Sutlief #35,,1
@@ -33,7 +33,7 @@ Sean Creel,DC,121.0,Sean Creel,full name + scene + 2 teammates,4,3,,5,Sean Creel
 Brian Lee,SF,131.0,Brian Lee,full name + scene + 3 teammates,4,4,,4,Brian Lee #131,,19
 Ori Perl,DC,134.0,Ori,full name + scene + 1 teammate,4,2,,1,Ori #134,,1
 Javan Ivey,PDX,137.0,Javan,first or last name + scene + 3 teammates,1,4,,1,Javan #137,,11
-Chris Baldwin,MPLS,138.0,Chris Baldwin,full name,4,0,,13,Chris Baldwin #138,,15
+Chris Baldwin,MPLS,138.0,Chris Baldwin,full name,4,0,,12,Chris Baldwin #138,,15
 Ryan Rismon,MPLS,139.0,Ryan R,full name + scene + 2 teammates,4,3,,6,Ryan R #139,,8
 Sam Tregillus,MPLS,141.0,Sam Tregillus,full name + scene,4,1,,7,Sam Tregillus #141,,4
 "Matthew ""Arde"" Zwilling",MPLS,147.0,Arde,nickname + scene + 3 teammates,3,4,,2,Arde #147,,11
@@ -52,11 +52,11 @@ Sebastian Alzate,SFL,186.0,Sebastian Alzate,full name + scene,4,1,,1,Sebastian A
 Ara Roselani,PDX,189.0,Ara,first or last name + scene + 3 teammates,1,4,1/0,2,Ara #189,Ara #1672,7
 Joe P,SFL,190.0,Joe P,full name + scene + 2 teammates,4,3,,4,Joe P #190,,3
 Brian Aston,JAX,192.0,Brian Aston,full name + scene + 1 teammate,4,2,,5,Brian Aston #192,,3
-Matt Smith,JAX,199.0,Matt S,first + initial + scene + 1 teammate,3,2,,5,Matt S #199,,1
+Matt Smith,JAX,199.0,Matt S,first + initial + scene,3,1,,5,Matt S #199,,1
 Ryan Vile,CBUS,200.0,Ryan Vile,full name + scene,4,1,,6,Ryan Vile #200,,6
 Alex Hogan,CBUS,201.0,Alex Hogan,full name + scene + 3 teammates,4,4,,9,Alex Hogan #201,,9
 Jacob Lawall,JAX,206.0,Jacobee 🐝⚔️,full name + scene + 1 teammate,4,2,,2,Jacobee 🐝⚔️ #206,,1
-Chris Waterman,JAX,208.0,Chris90day,full name + scene + 1 teammate,4,2,,12,Chris90day #208,,1
+Chris Waterman,JAX,208.0,Chris90day,full name + scene,4,1,,11,Chris90day #208,,1
 Josh DeBonis,NYC,221.0,Josh DeBonis,full name + scene + 1 teammate,4,2,,7,Josh DeBonis #221,,8
 Andrew Griner,CLT,225.0,Griner,full name + scene + 3 teammates,4,4,,5,Griner #225,,19
 Kevin John,PDX,237.0,Kevin J 🩺,full name + scene + 2 teammates,4,3,,7,Kevin J 🩺 #237,,1
@@ -97,7 +97,7 @@ Toshi Satow,SEA,432.0,Toshi,first or last name + scene + 3 teammates,1,4,,1,Tosh
 Lev Bakin,MAD PDX,437.0,Lev,first + initial + scene + 3 teammates,3,4,,3,Lev #437,,22
 Steven Bartel,MAD,440.0,Stvn,full name + scene,4,1,,2,Stvn #440,,1
 Josh Biedenweg,SF,446.0,JoshB,first + initial + scene + 3 teammates,3,4,3/0,7,JoshB #446,Josh B. #3244,13
-Chris K,SF,447.0,Chris k,full name + scene + 2 teammates,4,3,4/0,11,Chris k #447,Chrisk #78,1
+Chris K,SF,447.0,Chris k,full name + scene + 2 teammates,4,3,,10,Chris k #447,,1
 Julie Denberger,SEA,459.0,Julebee,full name + scene + 3 teammates,4,4,,4,Julebee #459,,4
 Woody Stanfield,CHI N/A,466.0,woodie,first or last name + scene + 3 teammates,1,4,,1,woodie #466,,17
 Christina Norton,CHI,482.0,Christina Norton,full name + scene + 1 teammate,4,2,4/2,3,Christina Norton #482,Christina Norton #1788,13
@@ -210,8 +210,8 @@ Alex Harris,MPLS,,,first + initial,3,0,,8,Alex #389,,1
 Alex P - SLC,SLC,,,first + initial,3,0,,8,Alex #389,,1
 Alex Savadian,RED BULL,,,first + initial,3,0,,8,Alex #389,,1
 Alex Simchuk,PDX,,,first + initial,3,0,,8,Alex #389,,7
-Chris Bentley,LAX,,,first + initial,3,0,3/0,12,Red Chris #699,Chris k #447,3
-Chris Larson,PHX,,,first + initial,3,0,,12,Chris L #1409,,3
+Chris Bentley,LAX,,,first + initial,3,0,3/0,11,Red Chris #699,Chris k #447,3
+Chris Larson,PHX,,,first + initial,3,0,,11,Chris L #1409,,3
 Cody Frederickson,BVTN PDX,,,first + initial,3,0,,2,Cody F #2147,,19
 "Elizabeth ""Eli"" Bramm",MKE,,,nickname,3,0,3/0,2,Eli #263,Eli #738,2
 Hayley Huge,CIN,,,first + scene tag,3,0,,1,Hayley [CIN] #445,,2
@@ -238,7 +238,7 @@ Aaron,KC,,,single name,2,0,2/0,3,Aaron G #590,Aaron #1233,1
 Alex ?,MAD,,,single name,2,0,2/0,10,Alex 🐌 #834,Alex Hogan #201,1
 Antonio,CHI,,,single name,2,0,,1,CrabRaygun #905,,2
 Becky,CIN,,,single name,2,0,,1,LucyDIEMOND #2494,,1
-Chris,CIN,,,single name,2,0,2/0,15,Chris Delp #213,Blue Chris #2,1
+Chris,CIN,,,single name,2,0,2/0,14,Chris Delp #213,Blue Chris #2,1
 Devin,CHI,,,single name,2,0,,1,DiMaggio #1744,,1
 Dustin,PHX,,,single name,2,0,,1,Austin #691,,1
 Eric,DFW,,,single name,2,0,2/0,2,Eric #1080,Eric (KBS) #2510,1
@@ -274,7 +274,6 @@ Alex Meester,MPLS,,,first or last name + 2 teammates,1,2,1/1,8,Alexander Lee #13
 Alex Pilmack,BMOR,,,first or last name + scene,1,1,1/1,8,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,Alex #3281,1
 Alex Valdez,MAD MKE MPLS,,,first or last name + 2 teammates,1,2,1/1,8,alex #306,Alex #389,12
 Alex Zick,JAX,,,first or last name,1,0,1/0,8,Alex 🐌 #834,Alexander 🏳️‍⚧️🦝🏳️‍🌈🐼 #781,2
-Alyssa DeMoss,PDX,,,first or last name + scene,1,1,1/0,2,Alyssa #502,Alyssa #303,12
 Amanda Dawley,CBUS,,,first or last name,1,0,,1,Amanda #1127,,1
 Amanda Norris,CHA,,,first or last name + scene,1,1,,1,Amanda #1127,,5
 Amanda Pertwee,CBUS,,,first or last name,1,0,,1,Amanda #1127,,1
@@ -348,17 +347,17 @@ Charles Bentley,DFW,,,first or last name,1,0,,1,Charles #3380,,2
 Charles Pratt,NYC,,,first or last name,1,0,,1,Charles #3380,,14
 Chayan Warde,JAX,,,first or last name,1,0,,1,Chayan #383,,1
 Chelsea - MAD,MAD,,,first or last name,1,0,1/0,5,maddawg #617,Maddie 🍰✨🌸 #680,1
-Chris - MPLS,MPLS,,,first or last name,1,0,1/0,11,Blue Chris #2,Red Chris #699,1
-Chris Cadayona,CHI,,,first or last name + 2 teammates,1,2,1/2,11,Blue Chris #2,Red Chris #699,16
-Chris Cads,CHI,,,first or last name + scene + 1 teammate,1,2,1/1,12,Cadsy baby #674,Christos #281,1
-Chris Dessonville,SF,,,first or last name + 2 teammates,1,2,1/2,11,Red Chris #699,Chris k #447,3
-Chris Hailey,DFW,,,first or last name,1,0,1/0,11,Blue Chris #2,Red Chris #699,1
-Chris McFatter,JAX,,,first or last name,1,0,1/0,11,Blue Chris #2,Red Chris #699,1
-Chris McGrath,SEA,,,first or last name + 3 teammates,1,3,1/3,11,Blue Chris #2,Red Chris #699,6
-Chris Steinberg,ATX,,,first or last name + 1 teammate,1,1,1/1,11,Blue Chris #2,Christos #281,4
-Chris T,CHI,,,first or last name + scene,1,1,1/1,11,Christina Norton #482,Chris #3406,1
-Chris Thompson,MPLS,,,first or last name,1,0,1/0,11,Blue Chris #2,Red Chris #699,2
-Chris Wallace,NYC,,,first or last name + 1 teammate,1,1,1/0,12,Blue Chris #2,Red Chris #699,8
+Chris - MPLS,MPLS,,,first or last name,1,0,1/0,10,Blue Chris #2,Red Chris #699,1
+Chris Cadayona,CHI,,,first or last name + 2 teammates,1,2,1/2,10,Blue Chris #2,Red Chris #699,16
+Chris Cads,CHI,,,first or last name + scene + 1 teammate,1,2,1/1,11,Cadsy baby #674,Christos #281,1
+Chris Dessonville,SF,,,first or last name + 2 teammates,1,2,1/2,10,Red Chris #699,Chris k #447,3
+Chris Hailey,DFW,,,first or last name,1,0,1/0,10,Blue Chris #2,Red Chris #699,1
+Chris McFatter,JAX,,,first or last name,1,0,1/0,10,Blue Chris #2,Red Chris #699,1
+Chris McGrath,SEA,,,first or last name + 3 teammates,1,3,1/3,10,Blue Chris #2,Red Chris #699,6
+Chris Steinberg,ATX,,,first or last name + 1 teammate,1,1,1/1,10,Blue Chris #2,Christos #281,4
+Chris T,CHI,,,first or last name + scene,1,1,1/1,10,Christina Norton #482,Chris #3406,1
+Chris Thompson,MPLS,,,first or last name,1,0,1/0,10,Blue Chris #2,Red Chris #699,2
+Chris Wallace,NYC,,,first or last name + 1 teammate,1,1,1/0,11,Blue Chris #2,Red Chris #699,8
 Christop Corley,CHA,,,first or last name + scene + 1 teammate,1,2,,1,corley #1767,,14
 Chuck Bressan,CHI,,,first or last name + scene + 1 teammate,1,2,1/0,2,Chuck #1169,Mikey (Chuck) #1113,6
 Cody - SFL,SFL,,,first or last name,1,0,,1,Cody #1202,,1
@@ -727,6 +726,7 @@ Alekai McAdam,NYC,,,,0,0,,0,,,1
 Alexandra Lu,NYC,,,,0,0,,0,,,1
 Alexis Murphy,NYC,,,,0,0,,0,,,3
 Alper Okcan,NYC,,,,0,0,,0,,,1
+Alyssa DeMoss,PDX,,,,0,0,,0,,,12
 Amy Bucy,SEA,,,,0,0,,0,,,2
 Amy Louangrath,DFW,,,,0,0,,0,,,1
 Andres Uribe,NYC,,,,0,0,,0,,,3

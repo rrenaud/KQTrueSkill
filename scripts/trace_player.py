@@ -15,7 +15,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.data import DEFAULT_DATA_DIR, load_games, read_hivemind  # noqa: E402
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, load_tournament_games  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, hivemind_players, load_tournament_games  # noqa: E402
 
 
 def main() -> None:
@@ -38,7 +38,7 @@ def main() -> None:
     print(f"logins: {len(mine)} ({mine.position_id.isin([1, 2]).sum()} at queen)")
 
     # tournament games of every team this user is rostered on
-    players = json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json"))
+    players = hivemind_players()
     teams = {int(p["team"]) for p in players if p["user"] == uid and p["team"] is not None}
     teamnames = {int(t["id"]): t["name"] for t in json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/team.json"))}
     print(f"rostered on {len(teams)} teams: {sorted(teamnames.get(t, t) for t in teams)}")

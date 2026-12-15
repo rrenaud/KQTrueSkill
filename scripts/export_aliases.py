@@ -31,6 +31,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.hivemind import user_tables  # noqa: E402
+from kqtrueskill.tournament import hivemind_players  # noqa: E402
 from kqtrueskill.stream import load_stream  # noqa: E402
 from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, display_names, is_anonymous, norm_name  # noqa: E402
 
@@ -74,7 +75,7 @@ def match(cell: str, roster: dict[str, set[int]]) -> int | None:
 
 
 def main() -> None:
-    players = json.load(open(SHEETS / "hivemind/raw/player.json"))
+    players = hivemind_players(SHEETS)
     counts: dict[int, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))  # user -> name -> source counts
     by_tour: dict[int, dict[str, set[int]]] = defaultdict(lambda: defaultdict(set))
     for p in players:

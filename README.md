@@ -20,6 +20,16 @@ the player's other old teams, later HiveMind seats) into `data/legacy_queens.csv
 rows marked `manual` are hand-set. Weng-Lin uses the inferred queen when its probability
 clears the tuned `legacy_queen_p`, and otherwise one equal-weight rating per player.
 
+## One player, two ids
+
+`data/account_merges.csv` folds a person's second HiveMind account into their main one
+(alias id -> id); the login tables and the tournament rosters (`hivemind_players()` in
+`kqtrueskill/tournament.py`) both apply it. `scripts/alias_suspects.py` (reports stage) looks for
+more: ids that never shared a game but have similar names (0.85+) and the same teammates
+(log-damped cosine 0.15+), including old-sheet names that never got linked. It writes the review
+list `results/alias_suspects.md` and `results/alias_suspects.json`, which player pages show as
+"Possibly the same player". Two different people go in `data/alias_not_same.csv` to drop them.
+
 ## Data
 
 **No HiveMind download needed to fit or evaluate:** `data/corpus/` holds the whole rating

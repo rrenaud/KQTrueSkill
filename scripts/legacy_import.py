@@ -44,11 +44,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from kqtrueskill.data import account_merges  # noqa: E402
 from kqtrueskill.hivemind import user_tables  # noqa: E402
 from kqtrueskill.legacy import LINKS, load_old, scene_key  # noqa: E402
 from kqtrueskill.raters import sigmoid  # noqa: E402
-from kqtrueskill.tournament import (DEFAULT_SHEETS_DIR, PLAYER_ALIASES, _load_rosters,  # noqa: E402
+from kqtrueskill.tournament import (DEFAULT_SHEETS_DIR, PLAYER_ALIASES, _load_rosters, hivemind_players,  # noqa: E402
                                     norm_name)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,11 +58,7 @@ class Accounts:
     """HiveMind accounts: the names each is known by, scenes, and co-rostered accounts."""
 
     def __init__(self):
-        players = json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json"))
-        merges = account_merges()
-        for p in players:
-            if p["user"]:
-                p["user"] = merges.get(int(p["user"]), int(p["user"]))
+        players = hivemind_players()
         names: dict[int, Counter] = defaultdict(Counter)
         for uid, name, n in user_tables()["user_names"][["user_id", "name", "count"]].itertuples(index=False):
             names[int(uid)][name] += int(n)

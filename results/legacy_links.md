@@ -6,13 +6,13 @@ Linked to a HiveMind account: **204 of 990 names** (21%), 37% of roster spots, 4
 
 | Method | Names |
 |---|---|
-| full name + scene + teammates | 76 |
+| full name + scene + teammates | 75 |
 | first or last name + scene + teammates | 36 |
-| full name + scene | 28 |
-| first + initial + scene + teammates | 14 |
+| full name + scene | 29 |
+| first + initial + scene + teammates | 13 |
 | full name | 13 |
+| first + initial + scene | 9 |
 | full name + teammates | 9 |
-| first + initial + scene | 8 |
 | first or last name + teammates | 8 |
 | single name + scene | 7 |
 | single name + teammates | 2 |
@@ -89,7 +89,7 @@ Best candidate's tier (4 full name, 3 first + initial / scene tag / nickname, 2 
 | Nate Sloat | SEA | 263 | N8 #391 | 1 | 0 | first or last name | Nate #1247 1/0 |
 | Jack Salaski | MPLS NYC | 259 | Jack #855 | 1 | 2 | first or last name + scene + 1 teammate | Jackal #2031 1/0 |
 | Toni Scarlett | PHX SEA | 257 | Tonio #1131 | 1 | 0 | first or last name |   |
-| Alyssa DeMoss | PDX | 256 | Alyssa #502 | 1 | 1 | first or last name + scene | Alyssa #303 1/0 |
+| Alyssa DeMoss | PDX | 256 |  | 0 | 0 |  |   |
 | JD Look | CHI CLT | 256 |  | 0 | 0 |  |   |
 | Maria Barrell | CLT | 254 | BerryInn #608 | 1 | 2 | first or last name + 2 teammates (lost to Marian Wu) | Maria #1157 1/0 |
 | Katie Rhodes | CHI | 248 |  | 0 | 0 |  |   |

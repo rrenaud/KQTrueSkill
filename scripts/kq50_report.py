@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 from kqtrueskill.data import load_games  # noqa: E402
 from kqtrueskill.raters import WengLin, sigmoid  # noqa: E402
 from kqtrueskill.tournament import load_tournament_games  # noqa: E402
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, norm_name  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, hivemind_players, norm_name  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import infer_camp_draft as icd  # noqa: E402  (name resolution with data/player_aliases.csv)
 
@@ -75,7 +75,7 @@ def main() -> None:
     teams = {t["id"]: t["name"] for t in json.loads((DEFAULT_SHEETS_DIR / "hivemind/raw/team.json").read_text())
              if t["tournament"] == TOUR}
     pname = {}
-    for p in json.loads((DEFAULT_SHEETS_DIR / "hivemind/raw/player.json").read_text()):
+    for p in hivemind_players():
         if p["tournament"] == TOUR:
             pname.setdefault(int(p["user"]) if p["user"] else -int(p["id"]), p["name"])
     names = {p["id"]: p["name"] for p in R["players"]}

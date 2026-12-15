@@ -26,7 +26,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, norm_name
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, _load_rosters, hivemind_players, norm_name
 
 ROOT = Path(__file__).resolve().parents[1]
 BB = ROOT / "references/bb_remix_2021"
@@ -176,7 +176,7 @@ def bb_validation(rating, by_name, roles):
 # ---------------- Camp KQ ----------------
 def camp_teams(rosters, tid_tour, sheet_csv=None):
     """[(team name, captain name, [(player name, scene, roster id or None)])]."""
-    players = json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json"))
+    players = hivemind_players()
     teams = {t["id"]: t["name"] for t in json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/team.json")) if t["tournament"] == tid_tour}
     hm = defaultdict(list)
     for p in players:

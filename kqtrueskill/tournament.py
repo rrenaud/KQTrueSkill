@@ -39,7 +39,8 @@ import pandas as pd
 
 from .cache import disk_cached
 from .paths import SHEETS_DIR
-from .data import BLUE_DRONES, BLUE_QUEEN, DEFAULT_DATA_DIR, GOLD_DRONES, GOLD_QUEEN, Game, Team, fresh_logins, read_hivemind
+from .data import (BLUE_DRONES, BLUE_QUEEN, DEFAULT_DATA_DIR, GOLD_DRONES, GOLD_QUEEN, Game, Team, account_merges,
+                   fresh_logins, read_hivemind)
 from .hivemind import login_counters, login_plays, most_common, user_tables
 from .scenes import HOST_SCENE, Play, scene_on, scene_timeline
 
@@ -48,6 +49,17 @@ KNOWN_QUEENS = Path(__file__).resolve().parents[1] / "data" / "known_queens.csv"
 ROSTER_ADDITIONS = Path(__file__).resolve().parents[1] / "data" / "roster_additions.csv"
 KNOWN_LINEUPS = Path(__file__).resolve().parents[1] / "data" / "known_lineups.csv"
 PLAYER_ALIASES = Path(__file__).resolve().parents[1] / "data" / "player_aliases.csv"
+
+
+def hivemind_players(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> list[dict]:
+    """HiveMind roster entries (hivemind/raw/player.json), each linked account (`user`) after the
+    account merges (data/account_merges.csv), as the login tables have them."""
+    players = json.load(open(sheets_dir / "hivemind/raw/player.json"))
+    merges = account_merges()
+    for p in players:
+        if p["user"] and int(p["user"]) in merges:
+            p["user"] = merges[int(p["user"])]
+    return players
 MATCH_WINDOW_DAYS = (-3, 4)  # game day minus tournament start date, for games whose match isn't in a cached list
 CROWN = "\U0001F451"
 
@@ -180,7 +192,7 @@ def _relink_by_logins(rosters: Rosters, matched, seat: dict[int, dict[int, int]]
 
 
 def _load_rosters(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> Rosters:
-    players = json.load(open(sheets_dir / "hivemind/raw/player.json"))
+    players = hivemind_players(sheets_dir)
     teams = json.load(open(sheets_dir / "hivemind/raw/team.json"))
     tours = pd.read_csv(sheets_dir / "hivemind/tournaments.csv")
     tour_date = {int(r.tournament_id): pd.Timestamp(r.date) for r in tours.itertuples()
@@ -500,7 +512,7 @@ def display_names(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> tuple[dict[int, str]
     HiveMind roster name (scene). Unlinked roster entries get the id -player_id."""
     t = user_tables()
     name, scene = most_common(t["user_names"], "name"), most_common(t["user_scenes"], "scene")
-    for p in json.load(open(sheets_dir / "hivemind/raw/player.json")):
+    for p in hivemind_players(sheets_dir):
         ident = int(p["user"]) if p["user"] else -int(p["id"])
         name.setdefault(ident, p["name"])
         if p.get("scene"):

@@ -1420,6 +1420,10 @@ def main() -> None:
                 m[3] += p * (1 - p)
     legacy = json.load(open("results/legacy.json")) if Path("results/legacy.json").exists() \
         else {"tournaments": [], "players": {}}
+    suspects = defaultdict(list)  # player id -> possible other ids of theirs (scripts/alias_suspects.py)
+    for r in json.load(open("results/alias_suspects.json")) if Path("results/alias_suspects.json").exists() else []:
+        suspects[r["a"]].append((r["b"], r["name_b"], r["games_b"], r["span_b"], r))
+        suspects[r["b"]].append((r["a"], r["name_a"], r["games_a"], r["span_a"], r))
     # bracket winners, for tournaments whose winning team has no rated games (no team page)
     # Google team sheets per HiveMind tournament (scripts/export_tournament_sheets.py)
     perf_doc = json.load(open("results/performance.json")) if Path("results/performance.json").exists() \
@@ -1734,6 +1738,22 @@ def main() -> None:
                              "meets one other queen per game. Record is this player's team against theirs; wins vs expected "
                              "compares it with the pregame win chances, colored when outside ±2 standard deviations of chance. "
                              f"Shown when there are {RIVAL_MIN}+ such rivals.</p>")
+        alias_html = ""
+        if suspects.get(pid):
+            arows = []
+            for other, oname, ogames, ospan, r in sorted(suspects[pid], key=lambda x: -x[4]["score"]):
+                who = (f'{e(oname)} <span class="muted">old sheets (2016–2020), not linked</span>' if other < 0
+                       else plink(other, oname))
+                arows.append([who, str(ogames), e(ospan.replace("..", " to ")), e(r["matched"]),
+                              f"{r['teammates']:.2f}", e(", ".join(r["shared_mates"][:3]))])
+            alias_html = ("<h2>Possibly the same player</h2>"
+                          + table(["Other id", "Games", "Dates", "Names", "Shared teammates", "Teammates in common"],
+                                  arows, left={0, 2, 3, 5})
+                          + '<p class="muted">Flagged by a scan, not confirmed: a similar name, the same teammates, and never '
+                            "in one game together, which one person can't be. It may be a second HiveMind account or an old "
+                            "spreadsheet name that never got linked; it may also be two people. Shared teammates is the "
+                            "cosine similarity of who each played with (1 = the same people, as often). Confirmed pairs are "
+                            "merged and their games rated as one player.</p>")
         legacy_html = ""
         if lg:
             lrows = [[e(h["date"]), f'<a href="../tournaments/legacy/{e(h["code"])}.html">{e(h["tournament"])}</a>',
@@ -1766,6 +1786,7 @@ def main() -> None:
 {f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed lines are ranks, not win chances: the upper one (Next) is the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), and the lower one (Now in) is the floor of the band they are in now, the seat win they would drop out of it below. Below the median there is no floor; in the top 1% there is no next band. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
 {rivals_html}
 {mates_html}
+{alias_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
 {played_like_player(perf_doc, pid, tourlink, tour_pages_set)}
 {debug_html}

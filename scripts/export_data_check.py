@@ -34,7 +34,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from kqtrueskill.tournament import (CROWN, MATCH_WINDOW_DAYS, DEFAULT_SHEETS_DIR, InferenceStats,  # noqa: E402
-                                    display_names, is_anonymous, norm_name, resolve_games, tournament_context)
+                                    display_names, hivemind_players, is_anonymous, norm_name, resolve_games, tournament_context)
 
 OUT = ROOT / "results/data_check.json"
 RECHECK = ROOT / "results/roster_recheck.json"
@@ -207,7 +207,7 @@ def main() -> None:
     # the name each player has on the team's HiveMind roster, which is what a volunteer will look for there
     # (an unlinked entry tied to an account by name, alias or logins is listed under that account, with its roster name)
     roster_name = {}
-    for p in sorted(json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json")), key=lambda p: not p["user"]):
+    for p in sorted(hivemind_players(), key=lambda p: not p["user"]):
         if p["team"] is not None and p["name"]:
             uid = int(p["user"]) if p["user"] else ctx.rosters.entry_user.get(int(p["id"]), -int(p["id"]))
             roster_name.setdefault((int(p["team"]), uid), p["name"].strip())

@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kqtrueskill.data import SUPPLEMENT_DIR  # noqa: E402
 from kqtrueskill.hivemind import export_names  # noqa: E402
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, hivemind_players  # noqa: E402
 
 CACHE = DEFAULT_SHEETS_DIR / "cache" / "hivemind"
 
@@ -48,7 +48,7 @@ def main() -> None:
             b, g = m.get("blue_team_info") or {}, m.get("gold_team_info") or {}
             teams[int(m["id"])] = (b.get("name"), g.get("name"))
 
-    for p in json.load(open(DEFAULT_SHEETS_DIR / "hivemind/raw/player.json")):
+    for p in hivemind_players():
         if p["user"]:
             names.setdefault(int(p["user"]), p["name"])
 

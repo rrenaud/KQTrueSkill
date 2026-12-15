@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from kqtrueskill.tournament import DEFAULT_SHEETS_DIR  # noqa: E402
+from kqtrueskill.tournament import DEFAULT_SHEETS_DIR, hivemind_players  # noqa: E402
 
 SHEETS = DEFAULT_SHEETS_DIR
 CORE_SHARE = 0.25
@@ -131,7 +131,7 @@ def main() -> None:
     hm_team = {(int(t["tournament"]), norm(t["name"])): int(t["id"])
                for t in json.load(open(SHEETS / "hivemind/raw/team.json"))}
     roster = defaultdict(dict)  # HM team id -> {user id: name}
-    for p in json.load(open(SHEETS / "hivemind/raw/player.json")):
+    for p in hivemind_players(SHEETS):
         if p.get("user") and p.get("team"):
             roster[int(p["team"])].setdefault(int(p["user"]), p["name"])
     placements = [r for r in csv.DictReader(open(SHEETS / "challonge/placements.csv")) if r["tournament_id"].isdigit()]

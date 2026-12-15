@@ -86,13 +86,21 @@ def interleave(w1: int, w2: int) -> list[bool]:
     return out
 
 
-def load_legacy_games() -> list[Game]:
-    _, rosters, sets = load_old()
+def legacy_ids(rosters: pd.DataFrame | None = None) -> dict[str, int]:
+    """Old full name -> rating id: its linked HiveMind account (results/legacy_links.csv), else LEGACY_BASE - i."""
+    if rosters is None:
+        rosters = load_old()[1]
     links = pd.read_csv(LINKS) if LINKS.exists() else pd.DataFrame(columns=["old_name", "user_id"])
     link = {r.old_name: int(r.user_id) for r in links.itertuples() if pd.notna(r.user_id)}
     own: dict[str, int] = {}
     for p in sorted(set(rosters.player)):
         own[p] = link.get(p) or LEGACY_BASE - len(own)
+    return own
+
+
+def load_legacy_games() -> list[Game]:
+    _, rosters, sets = load_old()
+    own = legacy_ids(rosters)
     queens = {}
     if QUEENS.exists():
         queens = {(r.code, r.team): (r.queen, float(r.p_queen)) for r in pd.read_csv(QUEENS).itertuples()}
