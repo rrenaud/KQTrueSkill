@@ -98,6 +98,59 @@ def gate_kinds(events: pd.DataFrame, kquity: Path) -> pd.DataFrame:
     return t.reindex(maps.index, fill_value=0)
 
 
+QUEEN_COLS = ["qk_own_x_median", "qk_y_median", "qk_own_half_share", "qk_hive_dist_median", "qk_hive_dist_min",
+              "qk_near_hive_share", "time_to_first_qk", "time_to_3rd_qk"]
+GLANCE_COLS = ["glances", "glance_rate", "time_to_first_glance", "glances_first_30s"]
+NEVER = 9999.0  # KQuity's "didn't happen" time
+
+
+def queen_glance_features(ev: pd.DataFrame, kquity: Path) -> pd.DataFrame:
+    """Where queens die (mirrored so the victim's side is on the left; distance to the victim's own hive,
+    the centroid of its berry slots) and how often players glance off each other."""
+    info = json.loads((kquity / "map_structure_info.json").read_text())
+    hive = {m: (np.mean(v["left_berries"], axis=0), np.mean(v["right_berries"], axis=0)) for m, v in info.items()}
+    ev = ev[ev.event_type.isin(["mapstart", "gamestart", "victory", "playerKill", "glance"])]
+    ms = ev[ev.event_type == "mapstart"].drop_duplicates("game_id")
+    mv = ms["values"].str.strip("{}").str.split(",")
+    g = pd.DataFrame({"map": mv.str[0].to_numpy(), "gold_left": (mv.str[1] == "True").to_numpy()},
+                     index=ms.game_id.to_numpy())
+    t = pd.to_datetime(ev.timestamp, utc=True, format="mixed")
+    start = t[ev.event_type == "gamestart"].groupby(ev.game_id[ev.event_type == "gamestart"]).min()
+    end = t[ev.event_type == "victory"].groupby(ev.game_id[ev.event_type == "victory"]).max()
+    g["length"] = (end - start).dt.total_seconds().reindex(g.index).clip(lower=1)
+    secs = (t - ev.game_id.map(start)).dt.total_seconds()
+
+    k = ev.event_type == "playerKill"
+    kv = ev["values"][k].str.strip("{}").str.split(",")
+    q = pd.DataFrame({"game_id": ev.game_id[k], "t": secs[k], "x": kv.str[0].astype(float), "y": kv.str[1].astype(float),
+                      "victim": kv.str[3].astype(int), "cat": kv.str[4]})
+    q = q[q.cat == "Queen"].join(g[["map", "gold_left"]], on="game_id")
+    victim_left = (q.victim % 2 == 1) == q.gold_left  # odd positions are gold
+    q["own_x"] = np.where(victim_left, q.x, 1920 - q.x)
+    hx = np.array([hive.get(m, (np.full(2, np.nan),) * 2)[0 if l else 1][0] for m, l in zip(q["map"], victim_left)])
+    hy = np.array([hive.get(m, (np.full(2, np.nan),) * 2)[0 if l else 1][1] for m, l in zip(q["map"], victim_left)])
+    q["dist"] = np.hypot(q.x - hx, q.y - hy)
+    q = q.sort_values(["game_id", "t"])
+    qg = q.groupby("game_id")
+    out = pd.DataFrame({
+        "qk_own_x_median": qg.own_x.median(), "qk_y_median": qg.y.median(),
+        "qk_own_half_share": qg.own_x.apply(lambda s: (s < 960).mean()),
+        "qk_hive_dist_median": qg.dist.median(), "qk_hive_dist_min": qg.dist.min(),
+        "qk_near_hive_share": qg.dist.apply(lambda s: (s < 300).mean()),
+        "time_to_first_qk": qg.t.min(),
+        "time_to_3rd_qk": qg.t.apply(lambda s: s.iloc[2] if len(s) > 2 else NEVER)}).reindex(g.index)
+
+    gl = ev.event_type == "glance"
+    gs = pd.DataFrame({"game_id": ev.game_id[gl], "t": secs[gl]}).groupby("game_id").t
+    out["glances"] = gs.size().reindex(g.index).fillna(0)
+    out["glance_rate"] = out.glances / g.length
+    out["time_to_first_glance"] = gs.min().reindex(g.index)
+    out["glances_first_30s"] = gs.apply(lambda s: (s <= 30).sum()).reindex(g.index).fillna(0)
+    for c in ["time_to_first_qk", "time_to_3rd_qk", "time_to_first_glance"]:
+        out[c] = out[c].fillna(NEVER)
+    return out
+
+
 def cv_scores(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray, folds: int = 5) -> np.ndarray:
     import lightgbm as lgb
     from sklearn.model_selection import GroupKFold
@@ -157,11 +210,20 @@ def main() -> None:
         f = f.merge(gate_kinds(ev, a.kquity), left_on="game_id", right_index=True, how="left")
         f.to_parquet(feat_path, index=False)
     f = pd.read_parquet(feat_path)
+    extra_path = a.work / "queen_glance.parquet"
+    if not extra_path.exists():
+        keep = {"mapstart", "gamestart", "victory", "playerKill", "glance"}
+        ev = pd.concat(c[c.event_type.isin(keep)] for c in pd.read_csv(
+            a.work / "events.csv.gz", dtype={"values": str}, chunksize=2_000_000))
+        queen_glance_features(ev, a.kquity).rename_axis("game_id").reset_index().to_parquet(extra_path, index=False)
+    f = f.merge(pd.read_parquet(extra_path), on="game_id", how="left")
     f[["wings_tags", "speed_tags"]] = f[["wings_tags", "speed_tags"]].fillna(0)
 
     d = lab.merge(f, on="game_id")
     y, groups = d.label.to_numpy(), d.tournament.to_numpy()
-    variants = {"quality features": FEATURE_COLUMNS, "+ gate kinds": FEATURE_COLUMNS + ["wings_tags", "speed_tags"]}
+    gk = FEATURE_COLUMNS + ["wings_tags", "speed_tags"]
+    variants = {"quality features": FEATURE_COLUMNS, "+ gate kinds": gk, "+ gate kinds + queen kill places": gk + QUEEN_COLS,
+                "+ gate kinds + glances": gk + GLANCE_COLS, "all": gk + QUEEN_COLS + GLANCE_COLS}
     res, preds = [], {}
     for name, cols in variants.items():
         p = cv_scores(d[cols], y, groups)
@@ -176,12 +238,12 @@ def main() -> None:
         return float((p[y == 1] > cut).mean()), cut
 
     # final model on every label, then every rated game with an event log
-    cols = variants["+ gate kinds"]
+    cols = variants["all"]
     spw = (y == 0).sum() / max(1, (y == 1).sum())
     model = lgb.train({**PARAMS, "scale_pos_weight": spw}, lgb.Dataset(d[cols], y), ROUNDS)
     r = rated.merge(f, on="game_id")
     r["p_warmup"] = model.predict(r[cols])
-    cut1 = at_fpr(preds["+ gate kinds"], 0.01)[1]
+    cut1 = at_fpr(preds["all"], 0.01)[1]
     r = r.merge(lab[["game_id", "why"]], on="game_id", how="left")
     out = r.sort_values("p_warmup", ascending=False)[
         ["game_id", "source", "p_warmup", "duration_seconds", "wings_tags", "speed_tags", "total_kills",
@@ -200,9 +262,9 @@ def main() -> None:
          "", "| Model | AUC | Avg precision | Warmups caught at 1% false alarms | at 0.1% |", "|---|---|---|---|---|"]
     for name, auc, ap_, p in res:
         L.append(f"| {name} | {auc:.3f} | {ap_:.3f} | {100 * at_fpr(p, 0.01)[0]:.0f}% | {100 * at_fpr(p, 0.001)[0]:.0f}% |")
-    p = preds["+ gate kinds"]
+    p = preds["all"]
     d["p"] = p
-    L += ["", "Cross-validated warmup probability by label source (+ gate kinds):", "",
+    L += ["", "Cross-validated warmup probability by label source (all features):", "",
           "| Label | Games | Median p | Above the 1%-false-alarm cut |", "|---|---|---|---|"]
     for w, g in d.groupby("why"):
         L.append(f"| {w} | {len(g):,} | {g.p.median():.3f} | {100 * (g.p > cut1).mean():.0f}% |")
