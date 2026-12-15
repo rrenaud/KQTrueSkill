@@ -29,24 +29,24 @@ KQC3,LaCroix Super Drinkers,Ken Mosley,0.889,Stuart Lightfoot,0.057,"listed 1, p
 KQC3,TEAM NAME,Sebastian Joseph,0.954,Sean Creel,0.016,"listed 3, HiveMind queen 91%, propensity 0.86",inferred
 KQC3,Ol’ Dirty Berries,Deanna Lopez,0.405,Levi - SFL,0.296,"listed 1, propensity 0.09",inferred
 KQC3,Law & Order,Kevin Constantino,0.804,Reinaldo McNally,0.179,"listed 1, HiveMind queen 61%, propensity 0.48",inferred
-GDC4,Tony's 2D Jelly,Ash Ramirez,0.97,Jessica Loginov,0.011,"listed 1, propensity 0.65",inferred
-GDC4,Surprise!,Jeremy Watson,0.987,Aaron Goldberg,0.008,"listed 1, propensity 0.81",inferred
-GDC4,Latter Day Snails,Jared Nyman,0.735,Elyse Freeman,0.179,"listed 1, propensity 0.33",inferred
-GDC4,Bay Area Rapid Tappers,Brian Lee,0.945,DRay Williams,0.03,"listed 1, HiveMind queen 30%, propensity 0.45",inferred
-GDC4,Tylbaes,Dan Shupp,0.689,Tyler Moloney,0.168,"listed 1, HiveMind queen 11%, propensity 0.19",inferred
-GDC4,Elon Dusk,Pierre LaFortune,0.935,Andrew Dotson,0.029,"listed 1, propensity 0.65",inferred
+GDC4,Tony's 2D Jelly,Ash Ramirez,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Surprise!,Jenn Gilbert,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Latter Day Snails,Jared Nyman,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Bay Area Rapid Tappers,Brian Lee,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Tylbaes,Dan Shupp,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Elon Dusk,Pierre LaFortune,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 GDC4,Bonus Soulless,Kyle Shipwash,0.996,Brian Lancaster,0.002,"listed 1, HiveMind queen 93%, propensity 0.91",inferred
-GDC4,The Bees With Two Backs,Damish Shah,0.995,Dylan Higgins,0.003,"listed 1, HiveMind queen 99%, propensity 0.94",inferred
-GDC4,Pokemon NO,Jeff Hochgesang,0.99,Jared Gamble,0.006,"listed 1, HiveMind queen 98%, propensity 0.90",inferred
+GDC4,The Bees With Two Backs,Damish Shah,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Pokemon NO,Jeff Hochgesang,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 GDC4,Peach LLC,Cody Frederickson,0.968,Kayla Grothaus,0.014,"listed 1, propensity 0.70",inferred
 GDC4,Crossfaded and Scared in Troutdale,Alex Simchuk,0.872,Adrian Resquer,0.085,"listed 1, propensity 0.29",inferred
-GDC4,Honeyweight Champions,Zane Cacace,0.848,Rusteen Honardoost,0.092,"listed 1, propensity 0.58",inferred
-GDC4,Nick@Nite Map,Andi Slobodien,0.971,Nick Davis,0.015,"listed 1, HiveMind queen 60%, propensity 0.63",inferred
+GDC4,Honeyweight Champions,Zane Cacace,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Nick@Nite Map,Andi Slobodien,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 GDC4,Dope Shit Only,Dylan Lee,0.932,Billy Faldo,0.059,"listed 1, HiveMind queen 88%, propensity 0.86",inferred
-GDC4,Be Bestest,Ken Selby,0.948,Brian Kang,0.022,"listed 1, propensity 0.58",inferred
-GDC4,Good Luck,Johnmark Faris,0.948,Mat Herring,0.028,"listed 1, HiveMind queen 73%, propensity 0.59",inferred
-GDC4,Inherent Vice,Jacob Whiteoak,0.623,Ben Engel,0.238,"listed 1, propensity 0.23",inferred
-MGF2,ain't no laws,Austin Kemmer,0.792,Jacob Whiteoak,0.113,"listed 1, propensity 0.37",inferred
+GDC4,Be Bestest,Ken Selby,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Good Luck,Johnmark Faris,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+GDC4,Inherent Vice,Jacob Whiteoak,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+MGF2,ain't no laws,Austin Kemmer,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 MGF2,Tim Curry & The Mystery of Cheese Pizza,Hilton Jones,0.922,Stefen Showers,0.04,"listed 1, propensity 0.46",inferred
 MGF2,East Coast Beast Coast,Jacob LaSchultz,0.961,Eric Clarkson,0.026,"listed 1, propensity 0.77",inferred
 MGF2,Two Spoons,Dexter Chacko,0.628,Paul Fore,0.123,"listed 3, HiveMind queen 63%, propensity 0.58",inferred
@@ -74,10 +74,10 @@ MGF2,Sleeper Scene,Sean White,0.793,Tiffany Nelson,0.073,"listed 1, propensity 0
 MGF2,A Team Has No Name,Paul Hillman,0.477,Ian Cummings,0.18,"listed 1, propensity 0.11",inferred
 MGF2,Bazinga,Robert Miller,0.744,Lindsay Miller,0.095,"listed 1, propensity 0.36",inferred
 MGF2,Free Agents,Emily Montgomery,0.368,Rosalinda Olivares,0.219,"listed 3, propensity 0.25",inferred
-KQ30,Bonus Salt Queen,Michael Esparza,0.842,Blake Compton,0.109,"listed 2, propensity 0.59",inferred
+KQ30,Bonus Salt Queen,Aaron Tran,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 KQ30,Hunks,Dylan Conrad,0.975,David Garzon,0.013,"listed 1, propensity 0.69",inferred
 KQ30,ToXXXic,Nathan Palmer,0.799,Amanda DeBonis,0.126,"listed 1, HiveMind queen 2%, propensity 0.19",inferred
-KQ30,Uh,Woody Stanfield,0.947,Andrew Wilkening,0.024,"listed 1, HiveMind queen 66%, propensity 0.68",inferred
+KQ30,Uh,Ian Lukidis,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 KQ30,Queen's Revenge,Jacob LaSchultz,0.854,Courtney LaSchultz,0.106,"listed 3, propensity 0.77",inferred
 KQ30,Bee Bang Banditos,John Koutroulakis,0.988,Dylan Higgins,0.007,"listed 1, HiveMind queen 75%, propensity 0.80",inferred
 KQ30,sapnu puas,Kyle Shipwash,0.997,Imandra McKenzie,0.001,"listed 1, HiveMind queen 93%, propensity 0.91",inferred
@@ -140,7 +140,7 @@ BB4,Escarletsgo,James Bishop,0.842,Elyse Freeman,0.075,"listed 1, propensity 0.4
 BB4,Dick Cheney Profited Off The Iraq War,Spencer Kern,0.83,Austin Husky,0.079,"listed 1, propensity 0.36",inferred
 BB4,Double it!,Christop Corley,0.818,Chase Reeve,0.153,"listed 1, propensity 0.54",inferred
 BB4,Bubblegunk Campers,Given Arnold,0.945,Zach Weaver,0.018,"listed 1, HiveMind queen 76%, propensity 0.71",inferred
-BB4,Mr. Buth's Wildest Flex,Justin Buth,0.421,Eric Clarkson,0.278,"listed 1, propensity 0.19",inferred
+BB4,Mr. Buth's Wildest Flex,Justin Buth,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 BB4,Pierre Escargot,Pierre LaFortune,0.977,Derek Nomaddic,0.01,"listed 1, propensity 0.65",inferred
 BB4,FSw/oU,Andrew Daugherty,0.977,Mike Dooley,0.009,"listed 1, propensity 0.65",inferred
 BB4,HoBB4,Brian Lee,0.841,Andrew Dotson,0.06,"listed 1, HiveMind queen 30%, propensity 0.45",inferred
@@ -157,7 +157,7 @@ BB4,Seattle BooperSonics,David Walsh,0.978,Gabriel Sosa,0.013,"listed 1, propens
 BB4,Queen's Revenge,Jacob LaSchultz,0.796,Courtney LaSchultz,0.139,"listed 2, propensity 0.77",inferred
 BB4,Ni Howdy,Woody Stanfield,0.831,Andrew Quang,0.155,"listed 1, HiveMind queen 66%, propensity 0.68",inferred
 BB4,Royal Jelly Jamboree,Adam Blonski,0.771,Rusteen Honardoost,0.145,"listed 1, propensity 0.43",inferred
-BB4,M A S K S,Andi Slobodien,0.892,Kayla Grothaus,0.07,"listed 3, HiveMind queen 60%, propensity 0.63",inferred
+BB4,M A S K S,Andi Slobodien,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 BB4,60%,Sam Beckman,0.991,Charles Pratt,0.003,"listed 1, HiveMind queen 85%, propensity 0.84",inferred
 BB4,Super Smash Bees,Sam Powers,0.692,Ammar Ahmed,0.114,"listed 1, propensity 0.25",inferred
 BB4,Sting Theory,Cody Frederickson,0.535,Johnmark Faris,0.233,"listed 3, propensity 0.70",inferred
@@ -662,7 +662,7 @@ MCS-MPLS,Don't Worry,Scott Muggli,0.743,Shelby Renee Nuncio,0.111,"listed 1, pro
 MCS-MPLS,I'm Hungry,Marina Catherine,0.346,AyLy Burling,0.338,"listed 3, propensity 0.19",inferred
 MCS-MPLS,Dapper Casuals,Josh Porte,0.761,Jesse Spalding,0.094,"listed 1, propensity 0.32",inferred
 MCS-MPLS,QBaxChrisAlmonThen,Chewy,0.735,Alex Meester,0.089,"listed 1, propensity 0.35",inferred
-MGF1,BAREFOOT and INTOXICATED,Andrea Newell,0.76,Cesar Bustos,0.103,"listed 1, propensity 0.27",inferred
+MGF1,BAREFOOT and INTOXICATED,Andrea Newell,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 MGF1,SHASH on your ASH,Andi Slobodien,0.915,Sarah Greenwood,0.07,"listed 3, HiveMind queen 60%, propensity 0.63",inferred
 MGF1,Arms Akimbo,Taylor Christianson,0.602,Kelvin Collado,0.149,"listed 2, HiveMind queen 58%, propensity 0.50",inferred
 MGF1,MN Mean,"Matthew ""Arde"" Zwilling",0.663,Dan Miller,0.259,"listed 3, HiveMind queen 64%, propensity 0.59",inferred
@@ -773,18 +773,18 @@ Camp19,Dylan Lee,Dylan Lee,0.992,Taryn Costello,0.003,"listed 1, HiveMind queen 
 Camp19,John K,John Koutroulakis,0.993,Steven Pulliam,0.004,"listed 1, HiveMind queen 75%, propensity 0.80",inferred
 Camp19,Pierre,Pierre LaFortune,0.829,Daniel Bueno,0.107,"listed 1, propensity 0.65",inferred
 Camp19,Tyler,Tyler Moloney,0.68,David Hunt (grandpoobear),0.114,"listed 1, HiveMind queen 16%, propensity 0.26",inferred
-ECC1,Trash™,Toshi Satow,0.963,Haley Schaefer,0.021,"listed 1, HiveMind queen 67%, propensity 0.69",inferred
-ECC1,Yeet Kune Do,Brian Lee,0.941,Kyle VanWieringen,0.029,"listed 1, HiveMind queen 30%, propensity 0.45",inferred
-ECC1,Beastie Bots,Jeff Hochgesang,0.994,Gabriel Sosa,0.004,"listed 1, HiveMind queen 98%, propensity 0.90",inferred
+ECC1,Trash™,Toshi Satow,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+ECC1,Yeet Kune Do,Brian Lee,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+ECC1,Beastie Bots,Jeff Hochgesang,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 ECC1,möm,Paul Thomas,0.674,Alyssa DeMoss,0.261,"listed 1, propensity 0.42",inferred
-ECC1,MilwaukSEA,Kyle Gustafson,0.451,Dee Gedlen,0.285,"listed 1, propensity 0.11",inferred
-ECC1,big spooky cheesecake buddha bar,Dylan Lee,0.991,Melanie Szemis,0.003,"listed 1, HiveMind queen 88%, propensity 0.86",inferred
-ECC1,Big Stick Energy,Kaylee Perkizas,0.851,Justin Buth,0.061,"listed 1, propensity 0.37",inferred
+ECC1,MilwaukSEA,Kyle Gustafson,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+ECC1,big spooky cheesecake buddha bar,Dylan Lee,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
+ECC1,Big Stick Energy,Kaylee Perkizas,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 ECC1,Chase's Betting Blues,Chase Reeve,0.888,DJ Knerr,0.068,"listed 1, HiveMind queen 55%, propensity 0.54",inferred
 ECC1,Pearl Stuff My Jam,Cody Frederickson,0.853,Billy Faldo,0.135,"listed 1, propensity 0.70",inferred
 ECC1,Nutssss,David Walsh,0.981,Mat Herring,0.011,"listed 1, propensity 0.81",inferred
 ECC1,Wanabees,Katrina,0.743,Meagan Schneider,0.1,"listed 1, propensity 0.30",inferred
-ECC1,fast and loose,Ben D,0.711,Josh McLaughlin,0.111,"listed 1, propensity 0.33",inferred
+ECC1,fast and loose,Michael Flanagin,1.0,,0.0,signup sheet; rrenaud 2026-12-15,manual
 ECC1,Sorry I Touched Your 🍔,Tim Pearson,0.805,Amy Bucy,0.111,"listed 1, propensity 0.30",inferred
 GDC2,Cloud 9 Gaming,Josh Biedenweg,0.931,Thor,0.033,"listed 1, HiveMind queen 28%, propensity 0.36",inferred
 GDC2,Olive Juice Guys,Jeremy Watson,0.978,Brett Stilwell,0.009,"listed 1, propensity 0.81",inferred
