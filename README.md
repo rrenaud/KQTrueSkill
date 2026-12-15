@@ -280,6 +280,11 @@ KQuity's quality filter lets some warmups through (`results/quality_vs_warmup.md
 it drops), game 1903444 among them. They look like 1903444: about 53 s, mostly military wins, the speed gate
 tagged and no berries deposited.
 
+A warmup-aware quality filter (warmup classifier flags as negatives, KQuity branch
+`claude/dazzling-einstein-aoba7h`, `game_quality_classifier/warmup_aware_report.md`) halves that leak out of
+sample (72% to 36% of known warmups pass at 99% tournament recall) at no cost elsewhere. It was not shipped:
+warmups are under 1% of the quality set, and the ratings already drop them by rule.
+
 ## Ideas not yet tried
 
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win
