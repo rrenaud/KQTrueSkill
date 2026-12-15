@@ -189,7 +189,7 @@ On logged-in tournament games with their logins hidden, 98.4% of inferred queens
 92.5% of inferred drones are right (`scripts/validate_inference.py`).
 
 Seats hold through a match: in 96% of matches with 2+ fully logged games, a team's four drones sit in the same
-seats every game (sides swap, seats don't). `load_tournament_games(match_fill=True)` (off by default) fills a
+seats every game (sides swap, seats don't). `load_tournament_games` (`match_fill`, on since 2026-12-15) fills a
 seat nobody signed into with the one user the team's other games in that match had there. It is nearly always
 right (hidden-login check on the same 1,354 games: queens 98.2% → 99.5%, drones 93.3% → 99.8%), but it reaches
 little real data, because sign-in is a habit of the person, not the game: over a match a team seat is signed

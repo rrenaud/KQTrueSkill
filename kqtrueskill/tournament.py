@@ -576,7 +576,7 @@ def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands:
 
 def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEFAULT_SHEETS_DIR,
                        hide_logins_for: set[int] = frozenset(), max_anon: int = 1,
-                       login_rosters: bool = True, match_fill: bool = False) -> TournamentContext:
+                       login_rosters: bool = True, match_fill: bool = True) -> TournamentContext:
     """Match tournament games to HiveMind teams and gather the login evidence inference uses."""
     ug = read_hivemind("usergame.csv", data_dir, usecols=["game_id", "position_id", "user_id"])
     rosters = _load_rosters(sheets_dir)
@@ -756,7 +756,7 @@ def resolve_games(ctx: TournamentContext, stats: InferenceStats, only: set[int] 
 @disk_cached
 def load_tournament_games(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEFAULT_SHEETS_DIR,
                           hide_logins_for: set[int] = frozenset(), max_anon: int = 1,
-                          login_rosters: bool = True, match_fill: bool = False,
+                          login_rosters: bool = True, match_fill: bool = True,
                           ) -> tuple[list[Game], InferenceStats]:
     """Tournament games with fully inferred lineups, sorted by start time.
 

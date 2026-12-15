@@ -42,6 +42,7 @@ NEARBY_DAYS = 10  # an unmatched game counts toward a tournament when a team nam
 
 RULE_LABEL = {
     "login": "Someone logged in at the queen seat",
+    "match seat": "Queen seat logins in this match's other games",
     "known queen": "Hand-checked queen list",
     "map vote": "Queen logins on this map",
     "team vote": "Queen logins at this event",
