@@ -670,17 +670,28 @@ def pick_fixes(key: str) -> dict:
             for r in csv.DictReader(open(path)) if r["key"] == key}
 
 
-def _surname_fits(player: str, pid: int, known: dict) -> bool:
+def pick_order_fixes(key: str) -> dict:
+    """data/draft_pick_order_fixes.csv: pick number -> who was really drafted there (the pick list shows final rosters)."""
+    path = Path("data/draft_pick_order_fixes.csv")
+    if not path.exists():
+        return {}
+    return {int(r["pick"]): {"player": r["player"], "captain": r["captain"],
+                             "user_id": int(r["user_id"]) if r["user_id"].strip().lstrip("-").isdigit() else None}
+            for r in csv.DictReader(open(path)) if r["key"] == key}
+
+
+def _surname_fits(player: str, pid: int, known: dict, strict: bool = True) -> bool:
     """A loose (first-name) match is kept only if a known name for `pid` agrees with the sheet's surname as far as both
     go: "Jason Galginaitis" fits "Jason G", "Jason Mann" doesn't fit "Jason G". Single-word sheet names always fit."""
     ws = re.sub(r"[^a-z0-9 ]", " ", player.lower()).split()
     if len(ws) < 2:
         return True
-    for n in known.get(pid, ()):
-        nw = re.sub(r"[^a-z0-9 ]", " ", n.lower()).split()
-        if len(nw) > 1 and (nw[1].startswith(ws[1]) or ws[1].startswith(nw[1])):
-            return True
-    return False
+    seconds = [re.sub(r"[^a-z0-9 ]", " ", n.lower()).split()[1:2] for n in known.get(pid, ())]
+    seconds = [w[0] for w in seconds if w]
+    if any(w.startswith(ws[1]) or ws[1].startswith(w) for w in seconds):
+        return True
+    # not strict (the sheet's matcher had a single candidate): only a known, different surname rules it out
+    return not strict and not seconds
 
 
 _KNOWN: dict[int, set] = {}
@@ -795,7 +806,9 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                 else:
                     pid = int(float(r["id"])) if r["id"] else None
                     # the sheet's matcher guessed some first names among several players: keep a guess only if the surname fits
-                    if pid is not None and "ambiguous" in r.get("match", "") and not _surname_fits(r["player"], pid, known_names()):
+                    how = r.get("match", "")
+                    if pid is not None and how.startswith(("first-name", "exact-ambiguous")) and not _surname_fits(
+                            r["player"], pid, known_names(), strict="ambiguous" in how):
                         pid = None
                 by_cap[r["captain"]].append((r, pid))
                 if r["is_captain"] != "1" and r["pick"]:
@@ -803,6 +816,16 @@ def build_drafts(out: Path, ctx: dict) -> list[list[str]]:
                 if pid is not None:
                     pool[pid] = {"name": r["player"], "queen": r["is_captain"] == "1", "team": f"Team {r['captain']}",
                                  "team_key": None, "finish": "", "pick": None if r["is_captain"] == "1" else int(float(r["pick"] or 0)) or None}
+            # the pick list shows the final rosters; where a player was swapped in after the draft, the pick itself
+            # belongs to whoever was really drafted there (data/draft_pick_order_fixes.csv)
+            swaps = pick_order_fixes(dr["key"])
+            if swaps:
+                picks = [(pk, rd, swaps[pk]["captain"] or cap, swaps[pk]["player"], swaps[pk]["user_id"]) if pk in swaps
+                         else (pk, rd, cap, name, pid) for pk, rd, cap, name, pid in picks]
+                drafted_at = {pid: pk for pk, _, _, _, pid in picks if pid is not None}
+                for pid, p in pool.items():
+                    if not p["queen"]:
+                        p["pick"] = drafted_at.get(pid)  # None: joined after the draft
             for cap, rs in by_cap.items():
                 qid = next((pid for r, pid in rs if r["is_captain"] == "1"), None)
                 teams.append({"name": f"Team {cap}", "key": None, "finish": "", "rank": None, "record": "",

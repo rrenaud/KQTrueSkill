@@ -52,6 +52,10 @@ NEARBY_DAYS = 60  # rating chart hover: tournaments within this many days of the
 # rating charts mark the seat win that puts a player in the top this-many percent of their role
 # (among players with MIN_BOARD_GAMES+ games in the role); 50 is the median
 TOP_PCTS = (1, 5, 10, 25, 50)
+# familiar rivals on player pages: the same-role opponents a player met most in the last RIVAL_YEARS years,
+# counting only close games (pregame win chance within 50% +- RIVAL_CLOSE) for drones; a queen meets one
+# other queen per game, too few for that filter, so all queen games count
+RIVAL_YEARS, RIVAL_CLOSE, RIVAL_MIN_MEET, RIVAL_SHOW, RIVAL_MIN = 3, 0.15, 2, 15, 8
 SIM_NOTE = "Teams sharing two or more of this team's core players (in a quarter or more of its games), closest first."
 NO_SIM_NOTE = "No other team shares two of this team's core players."
 # a major draws a broad field: this many teams, with rated players from this many scenes
@@ -251,8 +255,11 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
   // cutoffs come from one shared file (marks.json, a few KB, cached across pages): month ends, then per
   // role and label a step list [month index, seat win per mille, ...] holding only the changes
   const LABELS = ['Top 1%', 'Top 5%', 'Top 10%', 'Top 25%', 'Median'];
+  // per series, two lines: the next band's cutoff above the player's current seat win ("Next: top 10% of
+  // queens") and the floor of the band they are in now ("Now in: top 25% of queens"; none below the median).
+  // In the top band there is no next line, just its floor.
   const markTraces = (M, key) => series.map((s) => {
-    const none = {x: [], y: [], name: '', perDay: s.d.map(() => ''), annotation: null};
+    const none = {lines: [], perDay: s.d.map(() => '')};
     const rec = M && (key === 'scene' ? (M.scene[blob.scene] || {}) : M.global)[s.role];
     if (!rec) return none;
     const steps = (lab) => { const st = rec[lab] || [], out = new Array(M.d.length).fill(null);
@@ -261,26 +268,31 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
     const lastDay = s.d[s.d.length - 1], at = Math.max(0, M.d.filter((d) => d <= lastDay).length - 1);
     const cuts = LABELS.map((lab) => [lab, steps(lab)]).filter(([, ys]) => ys[at] != null);
     if (!cuts.length) return none;
-    const now = s.sw[s.sw.length - 1], above = cuts.filter(([, ys]) => ys[at] > now);
-    const [label, ys] = above.length ? above[above.length - 1] : cuts[0];
+    const now = s.sw[s.sw.length - 1];
+    const above = cuts.filter(([, ys]) => ys[at] > now), below = cuts.filter(([, ys]) => ys[at] <= now);
+    // a rank, in words, so it doesn't read as another win percentage (the axis gives the seat win)
+    const band = (label) => (label === 'Median' ? 'top half' : label.toLowerCase())
+      + ' of ' + (key === 'scene' ? blob.scene + ' ' : '') + s.role + 's';
+    const picks = [];
+    if (above.length) picks.push({cut: above[above.length - 1], text: 'Next: ', up: true, color: v('--accent')});
+    if (below.length) picks.push({cut: below[0], text: 'Now in: ', up: false, color: v('--muted')});
     // the chart's span, a month either side
     const lo = new Date(+new Date(s.d[0]) - 31 * 864e5).toISOString().slice(0, 10);
     const hi = new Date(+new Date(lastDay) + 31 * 864e5).toISOString().slice(0, 10);
     const idx = M.d.map((d, i) => i).filter((i) => M.d[i] >= lo && M.d[i] <= hi);
-    // a rank, in words, so it doesn't read as another win percentage (the axis gives the seat win)
-    const text = (above.length ? 'Next: ' : '') + (label === 'Median' ? 'top half' : label.toLowerCase())
-      + ' of ' + (key === 'scene' ? blob.scene + ' ' : '') + s.role + 's';
-    // the cutoff as it stood on each day played (latest month end before it), for the player's hover row
-    const tag = text.replace(/^Next: /, '');
+    const lines = picks.map(({cut: [label, ys], text, up, color}) => ({
+      x: idx.map((i) => M.d[i]), y: idx.map((i) => ys[i]), name: text + band(label), color, label, ys,
+      // the next band's label sits above its line, the floor's below, so the two never print on each other
+      annotation: {xref: 'paper', x: 1, xanchor: 'right', yref: 'y', y: ys[at], yshift: up ? 8 : -8, showarrow: false,
+                   bgcolor: v('--panel'), borderpad: 2, text: text + band(label), font: {size: 10, color}}}));
+    // the cutoffs as they stood on each day played (latest month end before it), for the player's hover row
     const perDay = s.d.map((d) => { const j = M.d.filter((md) => md < d).length - 1;
-      return j >= 0 && ys[j] != null ? `<br>${tag} cutoff then: ${(100 * ys[j]).toFixed(1)}%` : ''; });
-    return {x: idx.map((i) => M.d[i]), y: idx.map((i) => ys[i]), name: text, perDay,
-            annotation: {xref: 'paper', x: 1, xanchor: 'right', yref: 'y', y: ys[at], yshift: 8, showarrow: false,
-                         bgcolor: v('--panel'), borderpad: 2, text, font: {size: 10, color: v('--accent')}}};
+      return lines.map((l) => j >= 0 && l.ys[j] != null ? `<br>${band(l.label)} cutoff then: ${(100 * l.ys[j]).toFixed(1)}%` : '').join(''); });
+    return {lines, perDay};
   });
-  const markIdx = series.map((_, k) => traces.length + k);
-  series.forEach(() => traces.push({x: [], y: [], mode: 'lines', showlegend: false, opacity: 0.75, hoverinfo: 'skip',
-    line: {color: v('--accent'), width: 1.5, dash: 'dash', shape: 'hv'}}));
+  const markIdx = series.flatMap((_, k) => [traces.length + 2 * k, traces.length + 2 * k + 1]);
+  series.forEach(() => traces.push(...[0, 1].map(() => ({x: [], y: [], mode: 'lines', showlegend: false, opacity: 0.75,
+    hoverinfo: 'skip', line: {color: v('--accent'), width: 1.5, dash: 'dash', shape: 'hv'}}))));
   Plotly.newPlot(el, traces, {
     // no drag-to-zoom: a drag or swipe over the chart should scroll the page, and taps just show the hover
     margin: {l: 60, r: 12, t: series.length > 1 ? 28 : 8, b: 28}, hovermode: 'x unified', hoverdistance: -1, dragmode: false,
@@ -294,9 +306,10 @@ document.querySelectorAll('.chart .plot').forEach((el) => {
   const buttons = [...el.parentElement.querySelectorAll('.marks button')];
   const showMarks = (M, key) => {
     const ms = markTraces(M, key);
-    Plotly.restyle(el, {x: ms.map((m) => m.x), y: ms.map((m) => m.y), name: ms.map((m) => m.name)}, markIdx);
+    const ls = ms.flatMap((m) => [0, 1].map((k) => m.lines[k] || {x: [], y: [], name: '', color: v('--accent')}));
+    Plotly.restyle(el, {x: ls.map((l) => l.x), y: ls.map((l) => l.y), name: ls.map((l) => l.name), 'line.color': ls.map((l) => l.color)}, markIdx);
     Plotly.restyle(el, {customdata: series.map((s, k) => s.d.map((_, i) => [s.lo[i], s.hi[i], s.g[i], s.ev[i] ? ' · ' + s.ev[i] : '', ms[k].perDay[i]]))}, seriesIdx);
-    Plotly.relayout(el, {annotations: ms.map((m) => m.annotation).filter(Boolean)});
+    Plotly.relayout(el, {annotations: ms.flatMap((m) => m.lines.map((l) => l.annotation))});
   };
   (window.kqMarks ||= fetch(el.dataset.marks).then((r) => r.json()).catch(() => null)).then((M) => {
     if (!M) return;
@@ -1387,6 +1400,27 @@ def main() -> None:
                         m[1] += won
                         m[2] += p
                         m[3] += p * (1 - p)
+    # familiar rivals: (player, role) -> same-role opponent -> [games, wins, expected wins, variance]
+    rival_stats = defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0.0]))
+    rival_since = (date.fromisoformat(max(g["start"] for g in games)[:10]) - timedelta(days=365 * RIVAL_YEARS)).isoformat()
+    for g in games:
+        if g["start"] < rival_since or g.get("p_blue") is None:
+            continue
+        close = abs(g["p_blue"] - 0.5) <= RIVAL_CLOSE
+        for side, opp in (("blue", "gold"), ("gold", "blue")):
+            p = g["p_blue"] if side == "blue" else 1 - g["p_blue"]
+            won = g["blue_won"] == (side == "blue")
+            pairs = [(g[side][0]["id"], g[opp][0]["id"], "queen")]  # queen first on each side
+            if close:
+                pairs += [(a["id"], b["id"], "drone") for a in g[side][1:] for b in g[opp][1:]]
+            for a, b, role in pairs:
+                if a is None or b is None or a == b:
+                    continue
+                m = rival_stats[(a, role)][b]
+                m[0] += 1
+                m[1] += won
+                m[2] += p
+                m[3] += p * (1 - p)
     legacy = json.load(open("results/legacy.json")) if Path("results/legacy.json").exists() \
         else {"tournaments": [], "players": {}}
     # bracket winners, for tournaments whose winning team has no rated games (no team page)
@@ -1672,6 +1706,37 @@ def main() -> None:
                         "players' ratings, so wins vs expected is how the pair did beyond what their ratings predict. "
                         "Colored when it is outside ±2 standard deviations of chance; with 15 teammates shown, about one "
                         "such color is expected by luck alone.</p>") if mrows else ""
+        rivals_html = ""
+        for role in ("queen", "drone"):
+            me = rating.get((pid, role))
+            if not me or me["games"] < MIN_BOARD_GAMES:
+                continue
+            riv = [(b, st) for b, st in sorted(rival_stats[(pid, role)].items(), key=lambda kv: -kv[1][0])
+                   if st[0] >= RIVAL_MIN_MEET and (r := rating.get((b, role))) and r["games"] >= MIN_BOARD_GAMES][:RIVAL_SHOW]
+            if len(riv) < RIVAL_MIN:
+                continue
+            ahead = sum(1 for b, _ in riv if me["seat_win"] > rating[(b, role)]["seat_win"])
+            rrows = []
+            for b, (n, w, x, v) in sorted(riv, key=lambda kv: -rating[(kv[0], role)]["seat_win"]):
+                them = rating[(b, role)]
+                d, sd = w - x, math.sqrt(v)
+                cls = "good" if d >= 2 * sd else "bad" if d <= -2 * sd else ""
+                rrows.append([plink(b), slink(scene.get(b, "")) if scene.get(b) else "", pct(them["seat_win"]),
+                              str(n), f"{w}–{n - w}", f'<span class="{cls}">{d:+.1f}</span>'])
+            # where the player falls among them, as a marker row in seat-win order
+            at = sum(1 for b, _ in riv if rating[(b, role)]["seat_win"] > me["seat_win"])
+            rrows.insert(at, [f"<b>{e(names.get(pid))}</b> <span class=\"muted\">this player</span>", "", f"<b>{pct(me['seat_win'])}</b>", "", "", ""])
+            rivals_html += (f'<h3>{role.title()}: ahead of {ahead} of {len(riv)}</h3>'
+                            + table(["Rival", "Scene", "Seat win", "Games against", "Record", "Wins vs expected"], rrows, left={0, 1}))
+        if rivals_html:
+            rivals_html = ("<h2>Familiar rivals</h2>" + rivals_html
+                           + f'<p class="muted">The same-role opponents this player met most in the past {RIVAL_YEARS} years '
+                             f"(at least {RIVAL_MIN_MEET} games, {MIN_BOARD_GAMES}+ games in the role), ordered by current seat win, "
+                             f"with this player's row placed among them. Drones count only close games, where the pregame win "
+                             f"chance was within {100 * RIVAL_CLOSE:.0f} points of even; queens count every game, since a queen "
+                             "meets one other queen per game. Record is this player's team against theirs; wins vs expected "
+                             "compares it with the pregame win chances, colored when outside ±2 standard deviations of chance. "
+                             f"Shown when there are {RIVAL_MIN}+ such rivals.</p>")
         legacy_html = ""
         if lg:
             lrows = [[e(h["date"]), f'<a href="../tournaments/legacy/{e(h["code"])}.html">{e(h["tournament"])}</a>',
@@ -1701,7 +1766,8 @@ def main() -> None:
 {al_txt}<div class="stats">{''.join(parts) or '<p class="muted">Too few games for a rating.</p>'}</div>
 <p class="muted">Seat win is the chance this player's team beats an average established team, with everyone else average.{f' Objective pusher is the share of drone time spent off warrior. On each team the drone with the most berries and snail is the designated drone, and the other three are its warriors. Warriors who push objectives more lose more than their ratings predict, so the ratings shift each game&#39;s odds by {roles_doc["b_wtime"]:g} &times; the gap in the two teams&#39; warriors&#39; average objective-pusher share (re-tuned each half-year; <a href="../method.html#model">How it works</a>).' if rp else ''}</p>
 {scenes_html}
-{f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed line is a rank, not a win chance: the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), or the top 1% band once they are in it. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
+{f'<h2>Rating over time</h2>{chart}<p class="muted">Seat win after each day played; the shaded band is the rating ± one standard deviation. The dashed lines are ranks, not win chances: the upper one (Next) is the seat win the player needs to reach the next rank band (top half, top 25%, 10%, 5% or 1% of players with {MIN_BOARD_GAMES}+ games in the role), and the lower one (Now in) is the floor of the band they are in now, the seat win they would drop out of it below. Below the median there is no floor; in the top 1% there is no next band. It is drawn as the cutoff stood at the end of each month, ranking everyone who had {MIN_BOARD_GAMES}+ games by then at their rating at the time, so it rises and falls with the strength of the field. The buttons switch between ranking among all players and among the player&#39;s scene (a scene needs 10+ such players in the role, and a band only counts when at least one player is in it). Gaps of six months or more without games are cut out of the time axis. Hover or tap for dates, games and events, plus the player&#39;s tournament finishes (place, record) within {NEARBY_DAYS} days of that day.</p>' if chart else ''}
+{rivals_html}
 {mates_html}
 <h2>Tournament teams</h2>{table(['Date', 'Tournament', 'Team', 'Seat', 'Place', 'Record', 'Teammates'], rows, left={0, 1, 2, 3}) if rows else '<p class="muted">No tournament teams with rated games.</p>'}
 {played_like_player(perf_doc, pid, tourlink, tour_pages_set)}
