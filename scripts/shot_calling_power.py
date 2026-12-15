@@ -32,7 +32,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kqtrueskill.grids import latest_params  # noqa: E402
+from kqtrueskill.grids import production_params  # noqa: E402
 from kqtrueskill.data import load_games  # noqa: E402
 from kqtrueskill.harness import block_bootstrap_diff  # noqa: E402
 from kqtrueskill.raters import WengLin  # noqa: E402
@@ -50,7 +50,7 @@ def main() -> None:
     ap.add_argument("--test-start", default="2024-01-01")
     args = ap.parse_args()
 
-    params = latest_params()
+    params = production_params()
     hm = load_games()
     tourn, _ = load_tournament_games()
     ids = {g.id for g in hm}

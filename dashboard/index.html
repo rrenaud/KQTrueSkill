@@ -36,6 +36,8 @@
   .kq details summary { cursor: pointer; color: var(--color-fg-muted); }
   .kq h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
   .kq .pick { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+  .kq tr.inrange td { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+  .kq tr.focus td { box-shadow: inset 0 1px var(--color-fg), inset 0 -1px var(--color-fg); }
   .kq .pick.team { max-width: 37ch; } /* 98th percentile of tournament team name lengths */
   .kq td.team { max-width: 37ch; }
   .kq .pick:hover { text-decoration-color: currentColor; }
@@ -89,6 +91,7 @@
       <input type="search" id="search" placeholder="Find a player" aria-label="Find a player">
     </div>
     <p class="muted" data-draw="board-count" data-source="ratings">—</p>
+    <p class="muted" id="board-hint" data-idle="Hover a player to shade the ranks they plausibly hold: the middle 80% of their ranks when every listed player's skill is redrawn 400 times from their rating and its uncertainty." style="min-height: 3em">Hover a player to shade the ranks they plausibly hold: the middle 80% of their ranks when every listed player's skill is redrawn 400 times from their rating and its uncertainty.</p>
     <div class="scroll card">
       <table data-source="ratings" data-row-key="key" id="board-table">
         <thead><tr>
@@ -443,6 +446,7 @@
     'Elo, queen/drone split': 'Elo, queen/drone',
     'Weng-Lin, one rating per player': 'Weng–Lin, one rating',
     'Weng-Lin, queen/drone split': 'Weng–Lin, queen/drone',
+    'Weng-Lin, production (fixed)': 'Weng–Lin, production (fixed)',
     'Rolling logistic, queen/drone split': 'Logistic, queen/drone',
   };
   window.kqPretty = (r) => PRETTY[r] || r;
@@ -610,6 +614,20 @@
       .sort((a, b) => b.seat_win_lo - a.seat_win_lo);
   }
   window.boardRows = boardRows;
+  // plausible rank of each row among `rows`: redraw every skill from N(mu, sigma) many times, rank
+  // each draw, keep the middle 80% of each player's ranks. Seeded (mulberry32 + Box–Muller) so it is stable.
+  window.kqRankRanges = (rows, N = 400) => {
+    let seed = 42;
+    const unif = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const rand = () => Math.sqrt(-2 * Math.log(1 - unif())) * Math.cos(2 * Math.PI * unif());
+    const ranks = rows.map(() => new Int32Array(N)), idx = rows.map((_, i) => i), z = new Float64Array(rows.length);
+    for (let k = 0; k < N; k++) {
+      rows.forEach((r, i) => { z[i] = +r.mu + +r.sigma * rand(); });
+      idx.sort((a, b) => z[b] - z[a]).forEach((i, j) => { ranks[i][k] = j + 1; });
+    }
+    return ranks.map((v) => { v.sort(); return [d3.quantileSorted(v, 0.1), d3.quantileSorted(v, 0.9)].map(Math.round); });
+  };
   dash.draw('scenes', (sel) => {
     const d = dash.data('ratings');
     const counts = d3.rollup(d.status === 'ok' ? d.data.filter((r) => r.scene) : [], (v) => v.length, (r) => r.scene);
@@ -627,6 +645,7 @@
     const rows = boardRows();
     if (!rows) { tb.replaceChildren(); return; }
     const shown = rows.slice(0, 200);
+    const rr = kqRankRanges(rows);  // over every matching player, not just the 200 shown
     const sx = d3.scaleLinear([0.2, 0.8], [0, 110]).clamp(true);
     const tr = d3.select(tb).selectAll('tr').data(shown, (r) => r.key).join('tr').attr('data-key', (r) => r.key).html('');
     tr.append('td').attr('class', 'left muted').text((_, i) => i + 1);
@@ -647,6 +666,17 @@
     tr.append('td').text((r) => pct1(r.win_rate));
     tr.append('td').attr('class', 'muted').text((r) => d3.format(',')(r.tournament_games));
     tr.append('td').attr('class', 'muted').text((r) => r.last_played);
+    // hover a row: shade the ranks that player plausibly holds
+    const hint = document.getElementById('board-hint'), idle = hint ? hint.dataset.idle : '';
+    tr.attr('title', (_, i) => (rr[i] ? `Plausibly #${rr[i][0]}–#${rr[i][1]}` : null))
+      .on('mouseenter', (ev, r) => {
+        const i = shown.indexOf(r), range = rr[i];
+        if (!range) return;
+        tr.classed('inrange', (_, j) => j + 1 >= range[0] && j + 1 <= range[1]).classed('focus', (x) => x === r);
+        if (hint) hint.textContent = `${r.name} is #${i + 1}; plausibly ${range[0] === range[1] ? `#${range[0]}` : `#${range[0]} to #${range[1]}`}`
+          + (range[1] > shown.length ? ` (the table shows the top ${shown.length})` : '') + '.';
+      });
+    d3.select(tb).on('mouseleave', () => { tr.classed('inrange', false).classed('focus', false); if (hint) hint.textContent = idle; });
   });
 </script>
 
@@ -889,21 +919,9 @@
     const ptOf = new Map(pts.map((p) => [`${p.key}|${p.month}`, p]));
     // plausible rank range among these players each month: draw every shown player's skill from
     // N(mu, sigma) many times, rank each draw, and keep the middle 80% of each player's ranks
-    let seed = 42;  // seeded (mulberry32 + Box–Muller) so the bars don't jitter between redraws
-    const unif = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const rand = () => Math.sqrt(-2 * Math.log(1 - unif())) * Math.cos(2 * Math.PI * unif());
     for (const [m, rs] of byMonth) {
       [...rs].sort((a, b) => +b.seat_win_lo - +a.seat_win_lo).forEach((r, i) => { ptOf.get(`${r.key}|${m}`).rank = i + 1; });
-      const ranks = rs.map(() => []), N = 400;
-      for (let k = 0; k < N; k++) {
-        const draw = rs.map((r, i) => [+r.mu + +r.sigma * rand(), i]).sort((a, b) => b[0] - a[0]);
-        draw.forEach(([, i], j) => ranks[i].push(j + 1));
-      }
-      rs.forEach((r, i) => {
-        const v = ranks[i].sort((a, b) => a - b), p = ptOf.get(`${r.key}|${m}`);
-        p.rank_lo = d3.quantileSorted(v, 0.1); p.rank_hi = d3.quantileSorted(v, 0.9);
-      });
+      kqRankRanges(rs).forEach(([lo, hi], i) => { const p = ptOf.get(`${rs[i].key}|${m}`); p.rank_lo = lo; p.rank_hi = hi; });
     }
     const W = el.clientWidth || 700, H = 340, m = { t: 12, r: Math.min(150, W * 0.28), b: 28, l: 44 };
     const x = d3.scaleUtc(d3.extent(pts, (p) => p.t), [m.l, W - m.r]);

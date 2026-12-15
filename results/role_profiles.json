@@ -1,0 +1,9641 @@
+{
+"b_wtime": 2.0,
+"means": {
+"time": 0.5928,
+"berries": 1.0657,
+"snail": 107.2092
+},
+"through": "2026-01-15",
+"players": [
+{
+"id": 1,
+"n": 2284,
+"time": 0.7139,
+"berries": 1.058,
+"snail": 225.6,
+"work": 3.098,
+"warrior_points": -2.02
+},
+{
+"id": 2,
+"n": 920,
+"time": 0.5863,
+"berries": 0.962,
+"snail": 154.6,
+"work": 2.345,
+"warrior_points": 0.11
+},
+{
+"id": 3,
+"n": 2026,
+"time": 0.5383,
+"berries": 0.524,
+"snail": 56.5,
+"work": 1.019,
+"warrior_points": 0.91
+},
+{
+"id": 5,
+"n": 7,
+"time": 0.5487,
+"berries": 0.862,
+"snail": 65.8,
+"work": 1.423,
+"warrior_points": 0.74
+},
+{
+"id": 7,
+"n": 789,
+"time": 0.5224,
+"berries": 0.809,
+"snail": 161.7,
+"work": 2.268,
+"warrior_points": 1.17
+},
+{
+"id": 8,
+"n": 238,
+"time": 0.4042,
+"berries": 0.293,
+"snail": 13.2,
+"work": 0.398,
+"warrior_points": 3.14
+},
+{
+"id": 9,
+"n": 168,
+"time": 0.6748,
+"berries": 0.83,
+"snail": 205.2,
+"work": 2.692,
+"warrior_points": -1.37
+},
+{
+"id": 11,
+"n": 25,
+"time": 0.8837,
+"berries": 1.876,
+"snail": 333.5,
+"work": 4.871,
+"warrior_points": -4.83
+},
+{
+"id": 12,
+"n": 1978,
+"time": 0.6122,
+"berries": 0.955,
+"snail": 71.7,
+"work": 1.565,
+"warrior_points": -0.32
+},
+{
+"id": 13,
+"n": 21,
+"time": 0.5485,
+"berries": 0.924,
+"snail": 72.7,
+"work": 1.546,
+"warrior_points": 0.74
+},
+{
+"id": 14,
+"n": 98,
+"time": 0.5891,
+"berries": 1.571,
+"snail": 68.8,
+"work": 2.116,
+"warrior_points": 0.06
+},
+{
+"id": 19,
+"n": 125,
+"time": 0.5925,
+"berries": 0.879,
+"snail": 171.3,
+"work": 2.423,
+"warrior_points": 0.0
+},
+{
+"id": 21,
+"n": 949,
+"time": 0.5857,
+"berries": 0.573,
+"snail": 82.9,
+"work": 1.311,
+"warrior_points": 0.12
+},
+{
+"id": 23,
+"n": 67,
+"time": 0.4675,
+"berries": 0.307,
+"snail": 57.7,
+"work": 0.827,
+"warrior_points": 2.09
+},
+{
+"id": 36,
+"n": 1198,
+"time": 0.5134,
+"berries": 0.724,
+"snail": 80.8,
+"work": 1.433,
+"warrior_points": 1.32
+},
+{
+"id": 38,
+"n": 120,
+"time": 0.8056,
+"berries": 2.244,
+"snail": 134.9,
+"work": 3.363,
+"warrior_points": -3.54
+},
+{
+"id": 39,
+"n": 379,
+"time": 0.5812,
+"berries": 0.781,
+"snail": 88.7,
+"work": 1.56,
+"warrior_points": 0.19
+},
+{
+"id": 41,
+"n": 144,
+"time": 0.8816,
+"berries": 3.4,
+"snail": 144.3,
+"work": 4.536,
+"warrior_points": -4.8
+},
+{
+"id": 46,
+"n": 64,
+"time": 0.7527,
+"berries": 1.86,
+"snail": 105.6,
+"work": 2.73,
+"warrior_points": -2.66
+},
+{
+"id": 58,
+"n": 6,
+"time": 0.6546,
+"berries": 1.229,
+"snail": 68.4,
+"work": 1.791,
+"warrior_points": -1.03
+},
+{
+"id": 59,
+"n": 27,
+"time": 0.8707,
+"berries": 2.342,
+"snail": 187.8,
+"work": 3.95,
+"warrior_points": -4.62
+},
+{
+"id": 61,
+"n": 62,
+"time": 0.4231,
+"berries": 0.412,
+"snail": 60.8,
+"work": 0.953,
+"warrior_points": 2.82
+},
+{
+"id": 67,
+"n": 302,
+"time": 0.4929,
+"berries": 0.502,
+"snail": 84.4,
+"work": 1.259,
+"warrior_points": 1.66
+},
+{
+"id": 69,
+"n": 99,
+"time": 0.4629,
+"berries": 0.483,
+"snail": 24.1,
+"work": 0.678,
+"warrior_points": 2.16
+},
+{
+"id": 70,
+"n": 74,
+"time": 0.5066,
+"berries": 0.27,
+"snail": 19.0,
+"work": 0.43,
+"warrior_points": 1.44
+},
+{
+"id": 71,
+"n": 5,
+"time": 0.5282,
+"berries": 0.844,
+"snail": 75.5,
+"work": 1.496,
+"warrior_points": 1.08
+},
+{
+"id": 72,
+"n": 58,
+"time": 0.4932,
+"berries": 0.48,
+"snail": 73.8,
+"work": 1.139,
+"warrior_points": 1.66
+},
+{
+"id": 76,
+"n": 233,
+"time": 0.4811,
+"berries": 0.818,
+"snail": 92.0,
+"work": 1.625,
+"warrior_points": 1.86
+},
+{
+"id": 77,
+"n": 125,
+"time": 0.5305,
+"berries": 0.664,
+"snail": 39.8,
+"work": 0.995,
+"warrior_points": 1.04
+},
+{
+"id": 81,
+"n": 4069,
+"time": 0.4974,
+"berries": 0.386,
+"snail": 33.0,
+"work": 0.67,
+"warrior_points": 1.59
+},
+{
+"id": 82,
+"n": 262,
+"time": 0.742,
+"berries": 1.385,
+"snail": 462.9,
+"work": 5.617,
+"warrior_points": -2.49
+},
+{
+"id": 89,
+"n": 52,
+"time": 0.736,
+"berries": 0.398,
+"snail": 290.6,
+"work": 3.083,
+"warrior_points": -2.38
+},
+{
+"id": 93,
+"n": 169,
+"time": 0.4969,
+"berries": 0.467,
+"snail": 80.2,
+"work": 1.186,
+"warrior_points": 1.6
+},
+{
+"id": 94,
+"n": 900,
+"time": 0.4437,
+"berries": 0.484,
+"snail": 54.6,
+"work": 0.964,
+"warrior_points": 2.48
+},
+{
+"id": 95,
+"n": 659,
+"time": 0.4625,
+"berries": 0.219,
+"snail": 20.7,
+"work": 0.399,
+"warrior_points": 2.17
+},
+{
+"id": 105,
+"n": 385,
+"time": 0.6252,
+"berries": 1.111,
+"snail": 185.1,
+"work": 2.769,
+"warrior_points": -0.54
+},
+{
+"id": 107,
+"n": 416,
+"time": 0.3776,
+"berries": 0.281,
+"snail": 38.0,
+"work": 0.618,
+"warrior_points": 3.58
+},
+{
+"id": 110,
+"n": 6,
+"time": 0.7215,
+"berries": 2.479,
+"snail": 69.9,
+"work": 2.978,
+"warrior_points": -2.14
+},
+{
+"id": 116,
+"n": 1117,
+"time": 0.5901,
+"berries": 1.229,
+"snail": 86.7,
+"work": 1.962,
+"warrior_points": 0.05
+},
+{
+"id": 119,
+"n": 19,
+"time": 0.6448,
+"berries": 1.609,
+"snail": 188.3,
+"work": 3.266,
+"warrior_points": -0.87
+},
+{
+"id": 121,
+"n": 72,
+"time": 0.725,
+"berries": 1.13,
+"snail": 186.1,
+"work": 2.797,
+"warrior_points": -2.2
+},
+{
+"id": 131,
+"n": 27,
+"time": 0.6355,
+"berries": 1.423,
+"snail": 164.9,
+"work": 2.874,
+"warrior_points": -0.71
+},
+{
+"id": 134,
+"n": 112,
+"time": 0.7864,
+"berries": 1.628,
+"snail": 408.6,
+"work": 5.339,
+"warrior_points": -3.22
+},
+{
+"id": 137,
+"n": 5478,
+"time": 0.5644,
+"berries": 0.906,
+"snail": 55.6,
+"work": 1.368,
+"warrior_points": 0.47
+},
+{
+"id": 138,
+"n": 3,
+"time": 0.635,
+"berries": 0.82,
+"snail": 285.4,
+"work": 3.431,
+"warrior_points": -0.7
+},
+{
+"id": 139,
+"n": 855,
+"time": 0.5555,
+"berries": 0.555,
+"snail": 91.6,
+"work": 1.375,
+"warrior_points": 0.62
+},
+{
+"id": 141,
+"n": 602,
+"time": 0.5888,
+"berries": 0.981,
+"snail": 110.3,
+"work": 1.95,
+"warrior_points": 0.07
+},
+{
+"id": 143,
+"n": 163,
+"time": 0.4982,
+"berries": 0.657,
+"snail": 45.8,
+"work": 1.044,
+"warrior_points": 1.58
+},
+{
+"id": 144,
+"n": 1,
+"time": 0.5648,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": 0.47
+},
+{
+"id": 145,
+"n": 2715,
+"time": 0.5219,
+"berries": 0.876,
+"snail": 48.9,
+"work": 1.278,
+"warrior_points": 1.18
+},
+{
+"id": 146,
+"n": 424,
+"time": 0.5456,
+"berries": 0.803,
+"snail": 71.7,
+"work": 1.422,
+"warrior_points": 0.79
+},
+{
+"id": 147,
+"n": 161,
+"time": 0.4414,
+"berries": 0.384,
+"snail": 22.7,
+"work": 0.572,
+"warrior_points": 2.52
+},
+{
+"id": 151,
+"n": 18,
+"time": 0.7976,
+"berries": 1.309,
+"snail": 284.7,
+"work": 3.884,
+"warrior_points": -3.41
+},
+{
+"id": 153,
+"n": 257,
+"time": 0.4479,
+"berries": 0.366,
+"snail": 26.8,
+"work": 0.593,
+"warrior_points": 2.41
+},
+{
+"id": 154,
+"n": 7,
+"time": 0.6557,
+"berries": 1.274,
+"snail": 211.4,
+"work": 3.167,
+"warrior_points": -1.05
+},
+{
+"id": 156,
+"n": 710,
+"time": 0.6089,
+"berries": 1.304,
+"snail": 60.5,
+"work": 1.787,
+"warrior_points": -0.27
+},
+{
+"id": 160,
+"n": 278,
+"time": 0.4843,
+"berries": 0.711,
+"snail": 60.8,
+"work": 1.234,
+"warrior_points": 1.81
+},
+{
+"id": 162,
+"n": 1616,
+"time": 0.4592,
+"berries": 0.552,
+"snail": 23.2,
+"work": 0.734,
+"warrior_points": 2.23
+},
+{
+"id": 163,
+"n": 6810,
+"time": 0.5668,
+"berries": 1.184,
+"snail": 79.1,
+"work": 1.849,
+"warrior_points": 0.43
+},
+{
+"id": 164,
+"n": 2255,
+"time": 0.458,
+"berries": 0.771,
+"snail": 38.0,
+"work": 1.078,
+"warrior_points": 2.25
+},
+{
+"id": 166,
+"n": 7678,
+"time": 0.5456,
+"berries": 1.296,
+"snail": 64.3,
+"work": 1.815,
+"warrior_points": 0.79
+},
+{
+"id": 167,
+"n": 5085,
+"time": 0.5334,
+"berries": 0.932,
+"snail": 61.1,
+"work": 1.444,
+"warrior_points": 0.99
+},
+{
+"id": 171,
+"n": 989,
+"time": 0.5735,
+"berries": 0.629,
+"snail": 80.5,
+"work": 1.341,
+"warrior_points": 0.32
+},
+{
+"id": 172,
+"n": 55,
+"time": 0.7166,
+"berries": 0.841,
+"snail": 159.8,
+"work": 2.279,
+"warrior_points": -2.06
+},
+{
+"id": 176,
+"n": 43,
+"time": 0.4541,
+"berries": 0.465,
+"snail": 97.3,
+"work": 1.344,
+"warrior_points": 2.31
+},
+{
+"id": 180,
+"n": 2022,
+"time": 0.8593,
+"berries": 1.877,
+"snail": 266.5,
+"work": 4.248,
+"warrior_points": -4.43
+},
+{
+"id": 181,
+"n": 5061,
+"time": 0.6672,
+"berries": 1.315,
+"snail": 133.4,
+"work": 2.478,
+"warrior_points": -1.24
+},
+{
+"id": 182,
+"n": 39,
+"time": 0.4399,
+"berries": 0.299,
+"snail": 29.1,
+"work": 0.552,
+"warrior_points": 2.55
+},
+{
+"id": 184,
+"n": 32,
+"time": 0.4475,
+"berries": 0.468,
+"snail": 31.9,
+"work": 0.737,
+"warrior_points": 2.42
+},
+{
+"id": 186,
+"n": 46,
+"time": 0.5171,
+"berries": 0.726,
+"snail": 43.6,
+"work": 1.088,
+"warrior_points": 1.26
+},
+{
+"id": 188,
+"n": 1430,
+"time": 0.446,
+"berries": 0.485,
+"snail": 22.4,
+"work": 0.664,
+"warrior_points": 2.44
+},
+{
+"id": 189,
+"n": 2228,
+"time": 0.5221,
+"berries": 0.91,
+"snail": 85.9,
+"work": 1.655,
+"warrior_points": 1.18
+},
+{
+"id": 190,
+"n": 82,
+"time": 0.506,
+"berries": 0.975,
+"snail": 70.9,
+"work": 1.576,
+"warrior_points": 1.45
+},
+{
+"id": 191,
+"n": 7,
+"time": 0.5229,
+"berries": 0.803,
+"snail": 63.1,
+"work": 1.342,
+"warrior_points": 1.16
+},
+{
+"id": 192,
+"n": 866,
+"time": 0.3931,
+"berries": 0.303,
+"snail": 23.5,
+"work": 0.504,
+"warrior_points": 3.32
+},
+{
+"id": 193,
+"n": 61,
+"time": 0.5344,
+"berries": 0.826,
+"snail": 63.0,
+"work": 1.363,
+"warrior_points": 0.97
+},
+{
+"id": 199,
+"n": 224,
+"time": 0.5899,
+"berries": 0.4,
+"snail": 28.5,
+"work": 0.641,
+"warrior_points": 0.05
+},
+{
+"id": 200,
+"n": 392,
+"time": 0.4844,
+"berries": 0.522,
+"snail": 44.8,
+"work": 0.907,
+"warrior_points": 1.81
+},
+{
+"id": 201,
+"n": 231,
+"time": 0.4676,
+"berries": 0.592,
+"snail": 78.9,
+"work": 1.291,
+"warrior_points": 2.08
+},
+{
+"id": 205,
+"n": 607,
+"time": 0.5161,
+"berries": 0.792,
+"snail": 61.2,
+"work": 1.314,
+"warrior_points": 1.28
+},
+{
+"id": 206,
+"n": 492,
+"time": 0.5736,
+"berries": 0.706,
+"snail": 39.1,
+"work": 1.028,
+"warrior_points": 0.32
+},
+{
+"id": 208,
+"n": 101,
+"time": 0.4581,
+"berries": 0.727,
+"snail": 27.2,
+"work": 0.936,
+"warrior_points": 2.24
+},
+{
+"id": 210,
+"n": 336,
+"time": 0.5343,
+"berries": 0.82,
+"snail": 56.3,
+"work": 1.294,
+"warrior_points": 0.97
+},
+{
+"id": 211,
+"n": 119,
+"time": 0.6651,
+"berries": 1.284,
+"snail": 114.0,
+"work": 2.268,
+"warrior_points": -1.2
+},
+{
+"id": 213,
+"n": 6332,
+"time": 0.4586,
+"berries": 0.6,
+"snail": 57.3,
+"work": 1.097,
+"warrior_points": 2.23
+},
+{
+"id": 215,
+"n": 86,
+"time": 0.4739,
+"berries": 0.528,
+"snail": 12.4,
+"work": 0.611,
+"warrior_points": 1.98
+},
+{
+"id": 216,
+"n": 13,
+"time": 0.823,
+"berries": 2.681,
+"snail": 105.5,
+"work": 3.5,
+"warrior_points": -3.83
+},
+{
+"id": 218,
+"n": 506,
+"time": 0.4777,
+"berries": 0.294,
+"snail": 14.1,
+"work": 0.408,
+"warrior_points": 1.92
+},
+{
+"id": 219,
+"n": 277,
+"time": 0.5199,
+"berries": 0.361,
+"snail": 21.0,
+"work": 0.535,
+"warrior_points": 1.21
+},
+{
+"id": 220,
+"n": 6,
+"time": 0.5791,
+"berries": 0.979,
+"snail": 67.3,
+"work": 1.546,
+"warrior_points": 0.23
+},
+{
+"id": 221,
+"n": 13,
+"time": 0.6503,
+"berries": 0.724,
+"snail": 166.7,
+"work": 2.235,
+"warrior_points": -0.96
+},
+{
+"id": 225,
+"n": 728,
+"time": 0.4931,
+"berries": 0.44,
+"snail": 36.8,
+"work": 0.756,
+"warrior_points": 1.66
+},
+{
+"id": 229,
+"n": 53,
+"time": 0.568,
+"berries": 1.042,
+"snail": 120.9,
+"work": 2.106,
+"warrior_points": 0.41
+},
+{
+"id": 230,
+"n": 89,
+"time": 0.5169,
+"berries": 0.401,
+"snail": 93.2,
+"work": 1.245,
+"warrior_points": 1.27
+},
+{
+"id": 232,
+"n": 210,
+"time": 0.9112,
+"berries": 2.335,
+"snail": 236.5,
+"work": 4.397,
+"warrior_points": -5.29
+},
+{
+"id": 233,
+"n": 340,
+"time": 0.5309,
+"berries": 0.688,
+"snail": 82.9,
+"work": 1.418,
+"warrior_points": 1.03
+},
+{
+"id": 234,
+"n": 429,
+"time": 0.741,
+"berries": 1.277,
+"snail": 222.8,
+"work": 3.277,
+"warrior_points": -2.47
+},
+{
+"id": 237,
+"n": 5557,
+"time": 0.5131,
+"berries": 0.759,
+"snail": 64.7,
+"work": 1.316,
+"warrior_points": 1.33
+},
+{
+"id": 239,
+"n": 8,
+"time": 0.6792,
+"berries": 2.036,
+"snail": 85.8,
+"work": 2.712,
+"warrior_points": -1.44
+},
+{
+"id": 243,
+"n": 120,
+"time": 0.6541,
+"berries": 1.113,
+"snail": 327.7,
+"work": 4.1,
+"warrior_points": -1.02
+},
+{
+"id": 244,
+"n": 97,
+"time": 0.4473,
+"berries": 0.333,
+"snail": 20.6,
+"work": 0.505,
+"warrior_points": 2.42
+},
+{
+"id": 246,
+"n": 3364,
+"time": 0.8021,
+"berries": 1.716,
+"snail": 342.4,
+"work": 4.804,
+"warrior_points": -3.48
+},
+{
+"id": 247,
+"n": 185,
+"time": 0.4872,
+"berries": 0.265,
+"snail": 23.2,
+"work": 0.465,
+"warrior_points": 1.76
+},
+{
+"id": 248,
+"n": 45,
+"time": 0.776,
+"berries": 0.812,
+"snail": 594.7,
+"work": 6.309,
+"warrior_points": -3.05
+},
+{
+"id": 250,
+"n": 65,
+"time": 0.4685,
+"berries": 0.729,
+"snail": 72.5,
+"work": 1.36,
+"warrior_points": 2.07
+},
+{
+"id": 253,
+"n": 209,
+"time": 0.5705,
+"berries": 1.345,
+"snail": 58.2,
+"work": 1.805,
+"warrior_points": 0.37
+},
+{
+"id": 254,
+"n": 38,
+"time": 0.4715,
+"berries": 0.66,
+"snail": 46.9,
+"work": 1.056,
+"warrior_points": 2.02
+},
+{
+"id": 255,
+"n": 733,
+"time": 0.7108,
+"berries": 1.138,
+"snail": 204.7,
+"work": 2.977,
+"warrior_points": -1.97
+},
+{
+"id": 256,
+"n": 113,
+"time": 0.6664,
+"berries": 1.095,
+"snail": 111.3,
+"work": 2.066,
+"warrior_points": -1.23
+},
+{
+"id": 258,
+"n": 909,
+"time": 0.5235,
+"berries": 0.483,
+"snail": 29.1,
+"work": 0.725,
+"warrior_points": 1.15
+},
+{
+"id": 259,
+"n": 342,
+"time": 0.4106,
+"berries": 0.198,
+"snail": 7.8,
+"work": 0.258,
+"warrior_points": 3.03
+},
+{
+"id": 261,
+"n": 463,
+"time": 0.3868,
+"berries": 0.746,
+"snail": 64.9,
+"work": 1.305,
+"warrior_points": 3.43
+},
+{
+"id": 262,
+"n": 1219,
+"time": 0.6666,
+"berries": 0.666,
+"snail": 236.2,
+"work": 2.828,
+"warrior_points": -1.23
+},
+{
+"id": 263,
+"n": 23,
+"time": 0.5417,
+"berries": 0.99,
+"snail": 59.2,
+"work": 1.481,
+"warrior_points": 0.85
+},
+{
+"id": 264,
+"n": 475,
+"time": 0.7511,
+"berries": 1.566,
+"snail": 316.3,
+"work": 4.42,
+"warrior_points": -2.64
+},
+{
+"id": 265,
+"n": 3862,
+"time": 0.5719,
+"berries": 0.994,
+"snail": 74.4,
+"work": 1.627,
+"warrior_points": 0.35
+},
+{
+"id": 266,
+"n": 1841,
+"time": 0.9344,
+"berries": 2.149,
+"snail": 377.6,
+"work": 5.539,
+"warrior_points": -5.67
+},
+{
+"id": 267,
+"n": 2872,
+"time": 0.8663,
+"berries": 1.772,
+"snail": 434.5,
+"work": 5.716,
+"warrior_points": -4.55
+},
+{
+"id": 268,
+"n": 424,
+"time": 0.518,
+"berries": 0.557,
+"snail": 39.8,
+"work": 0.894,
+"warrior_points": 1.25
+},
+{
+"id": 269,
+"n": 1696,
+"time": 0.5185,
+"berries": 0.738,
+"snail": 38.0,
+"work": 1.048,
+"warrior_points": 1.24
+},
+{
+"id": 272,
+"n": 833,
+"time": 0.56,
+"berries": 0.756,
+"snail": 134.3,
+"work": 1.962,
+"warrior_points": 0.55
+},
+{
+"id": 273,
+"n": 1146,
+"time": 0.5021,
+"berries": 0.578,
+"snail": 84.6,
+"work": 1.331,
+"warrior_points": 1.51
+},
+{
+"id": 275,
+"n": 1693,
+"time": 0.5013,
+"berries": 0.35,
+"snail": 43.9,
+"work": 0.738,
+"warrior_points": 1.52
+},
+{
+"id": 277,
+"n": 1949,
+"time": 0.5074,
+"berries": 0.531,
+"snail": 19.4,
+"work": 0.679,
+"warrior_points": 1.42
+},
+{
+"id": 278,
+"n": 126,
+"time": 0.5495,
+"berries": 0.983,
+"snail": 81.1,
+"work": 1.679,
+"warrior_points": 0.72
+},
+{
+"id": 280,
+"n": 1207,
+"time": 0.4063,
+"berries": 0.485,
+"snail": 29.2,
+"work": 0.727,
+"warrior_points": 3.1
+},
+{
+"id": 281,
+"n": 7,
+"time": 0.5311,
+"berries": 1.274,
+"snail": 70.3,
+"work": 1.851,
+"warrior_points": 1.03
+},
+{
+"id": 282,
+"n": 236,
+"time": 0.5059,
+"berries": 0.734,
+"snail": 69.4,
+"work": 1.337,
+"warrior_points": 1.45
+},
+{
+"id": 284,
+"n": 1732,
+"time": 0.425,
+"berries": 0.296,
+"snail": 26.2,
+"work": 0.522,
+"warrior_points": 2.79
+},
+{
+"id": 286,
+"n": 359,
+"time": 0.6586,
+"berries": 0.934,
+"snail": 210.0,
+"work": 2.836,
+"warrior_points": -1.1
+},
+{
+"id": 287,
+"n": 673,
+"time": 0.4187,
+"berries": 0.625,
+"snail": 54.8,
+"work": 1.098,
+"warrior_points": 2.9
+},
+{
+"id": 288,
+"n": 1574,
+"time": 0.5054,
+"berries": 0.564,
+"snail": 108.2,
+"work": 1.538,
+"warrior_points": 1.46
+},
+{
+"id": 289,
+"n": 1079,
+"time": 0.5192,
+"berries": 0.851,
+"snail": 100.4,
+"work": 1.735,
+"warrior_points": 1.23
+},
+{
+"id": 290,
+"n": 241,
+"time": 0.4322,
+"berries": 0.289,
+"snail": 16.4,
+"work": 0.424,
+"warrior_points": 2.67
+},
+{
+"id": 291,
+"n": 2079,
+"time": 0.5078,
+"berries": 0.719,
+"snail": 34.8,
+"work": 1.0,
+"warrior_points": 1.42
+},
+{
+"id": 292,
+"n": 133,
+"time": 0.6119,
+"berries": 0.984,
+"snail": 21.0,
+"work": 1.119,
+"warrior_points": -0.32
+},
+{
+"id": 293,
+"n": 2810,
+"time": 0.6432,
+"berries": 2.03,
+"snail": 110.1,
+"work": 2.931,
+"warrior_points": -0.84
+},
+{
+"id": 294,
+"n": 1101,
+"time": 0.5643,
+"berries": 0.947,
+"snail": 88.3,
+"work": 1.712,
+"warrior_points": 0.48
+},
+{
+"id": 297,
+"n": 513,
+"time": 0.5206,
+"berries": 0.649,
+"snail": 58.6,
+"work": 1.156,
+"warrior_points": 1.2
+},
+{
+"id": 299,
+"n": 2324,
+"time": 0.5352,
+"berries": 0.855,
+"snail": 68.3,
+"work": 1.44,
+"warrior_points": 0.96
+},
+{
+"id": 300,
+"n": 597,
+"time": 0.7851,
+"berries": 2.831,
+"snail": 185.5,
+"work": 4.387,
+"warrior_points": -3.2
+},
+{
+"id": 301,
+"n": 158,
+"time": 0.5431,
+"berries": 0.772,
+"snail": 82.4,
+"work": 1.493,
+"warrior_points": 0.83
+},
+{
+"id": 304,
+"n": 2717,
+"time": 0.4072,
+"berries": 0.214,
+"snail": 11.9,
+"work": 0.312,
+"warrior_points": 3.09
+},
+{
+"id": 305,
+"n": 1010,
+"time": 0.8368,
+"berries": 1.574,
+"snail": 472.2,
+"work": 5.882,
+"warrior_points": -4.06
+},
+{
+"id": 306,
+"n": 192,
+"time": 0.7137,
+"berries": 0.677,
+"snail": 294.7,
+"work": 3.383,
+"warrior_points": -2.01
+},
+{
+"id": 308,
+"n": 334,
+"time": 0.7548,
+"berries": 0.859,
+"snail": 236.4,
+"work": 3.012,
+"warrior_points": -2.7
+},
+{
+"id": 309,
+"n": 866,
+"time": 0.62,
+"berries": 0.924,
+"snail": 61.5,
+"work": 1.441,
+"warrior_points": -0.45
+},
+{
+"id": 310,
+"n": 792,
+"time": 0.4956,
+"berries": 0.316,
+"snail": 11.2,
+"work": 0.401,
+"warrior_points": 1.62
+},
+{
+"id": 315,
+"n": 3123,
+"time": 0.5937,
+"berries": 1.567,
+"snail": 27.7,
+"work": 1.729,
+"warrior_points": -0.02
+},
+{
+"id": 316,
+"n": 264,
+"time": 0.5295,
+"berries": 0.543,
+"snail": 29.7,
+"work": 0.786,
+"warrior_points": 1.05
+},
+{
+"id": 317,
+"n": 1419,
+"time": 0.4851,
+"berries": 0.461,
+"snail": 18.2,
+"work": 0.603,
+"warrior_points": 1.79
+},
+{
+"id": 318,
+"n": 2281,
+"time": 0.5023,
+"berries": 0.624,
+"snail": 33.9,
+"work": 0.901,
+"warrior_points": 1.51
+},
+{
+"id": 321,
+"n": 24,
+"time": 0.4932,
+"berries": 0.666,
+"snail": 55.0,
+"work": 1.138,
+"warrior_points": 1.66
+},
+{
+"id": 323,
+"n": 60,
+"time": 0.6044,
+"berries": 1.209,
+"snail": 62.6,
+"work": 1.718,
+"warrior_points": -0.19
+},
+{
+"id": 324,
+"n": 434,
+"time": 0.6526,
+"berries": 1.01,
+"snail": 97.6,
+"work": 1.859,
+"warrior_points": -1.0
+},
+{
+"id": 327,
+"n": 4443,
+"time": 0.6164,
+"berries": 1.121,
+"snail": 67.4,
+"work": 1.68,
+"warrior_points": -0.39
+},
+{
+"id": 333,
+"n": 459,
+"time": 0.3863,
+"berries": 0.432,
+"snail": 23.1,
+"work": 0.621,
+"warrior_points": 3.44
+},
+{
+"id": 334,
+"n": 1139,
+"time": 0.4941,
+"berries": 0.513,
+"snail": 46.4,
+"work": 0.914,
+"warrior_points": 1.64
+},
+{
+"id": 335,
+"n": 1022,
+"time": 0.5017,
+"berries": 0.554,
+"snail": 22.3,
+"work": 0.728,
+"warrior_points": 1.52
+},
+{
+"id": 336,
+"n": 703,
+"time": 0.5833,
+"berries": 1.077,
+"snail": 102.9,
+"work": 1.97,
+"warrior_points": 0.16
+},
+{
+"id": 337,
+"n": 1165,
+"time": 0.4061,
+"berries": 0.251,
+"snail": 14.3,
+"work": 0.369,
+"warrior_points": 3.11
+},
+{
+"id": 339,
+"n": 72,
+"time": 0.57,
+"berries": 0.971,
+"snail": 69.2,
+"work": 1.557,
+"warrior_points": 0.38
+},
+{
+"id": 340,
+"n": 16,
+"time": 0.5518,
+"berries": 1.025,
+"snail": 181.4,
+"work": 2.654,
+"warrior_points": 0.68
+},
+{
+"id": 341,
+"n": 43,
+"time": 0.869,
+"berries": 2.239,
+"snail": 731.3,
+"work": 8.922,
+"warrior_points": -4.59
+},
+{
+"id": 342,
+"n": 200,
+"time": 0.8347,
+"berries": 1.551,
+"snail": 276.3,
+"work": 4.032,
+"warrior_points": -4.02
+},
+{
+"id": 343,
+"n": 560,
+"time": 0.6441,
+"berries": 1.333,
+"snail": 241.6,
+"work": 3.504,
+"warrior_points": -0.86
+},
+{
+"id": 346,
+"n": 164,
+"time": 0.7103,
+"berries": 1.004,
+"snail": 308.3,
+"work": 3.817,
+"warrior_points": -1.96
+},
+{
+"id": 347,
+"n": 13,
+"time": 0.5466,
+"berries": 0.55,
+"snail": 147.8,
+"work": 1.895,
+"warrior_points": 0.77
+},
+{
+"id": 348,
+"n": 3143,
+"time": 0.5879,
+"berries": 0.831,
+"snail": 74.9,
+"work": 1.479,
+"warrior_points": 0.08
+},
+{
+"id": 349,
+"n": 1909,
+"time": 0.5069,
+"berries": 0.805,
+"snail": 33.3,
+"work": 1.066,
+"warrior_points": 1.43
+},
+{
+"id": 350,
+"n": 14,
+"time": 0.5734,
+"berries": 0.986,
+"snail": 218.5,
+"work": 2.963,
+"warrior_points": 0.32
+},
+{
+"id": 351,
+"n": 746,
+"time": 0.5083,
+"berries": 0.894,
+"snail": 116.1,
+"work": 1.922,
+"warrior_points": 1.41
+},
+{
+"id": 352,
+"n": 866,
+"time": 0.5669,
+"berries": 0.707,
+"snail": 48.5,
+"work": 1.116,
+"warrior_points": 0.43
+},
+{
+"id": 354,
+"n": 144,
+"time": 0.5798,
+"berries": 1.647,
+"snail": 41.3,
+"work": 1.93,
+"warrior_points": 0.22
+},
+{
+"id": 355,
+"n": 310,
+"time": 0.4423,
+"berries": 0.352,
+"snail": 19.2,
+"work": 0.51,
+"warrior_points": 2.51
+},
+{
+"id": 356,
+"n": 144,
+"time": 0.6619,
+"berries": 1.121,
+"snail": 96.6,
+"work": 1.953,
+"warrior_points": -1.15
+},
+{
+"id": 361,
+"n": 8,
+"time": 0.7574,
+"berries": 1.314,
+"snail": 142.1,
+"work": 2.559,
+"warrior_points": -2.74
+},
+{
+"id": 363,
+"n": 15,
+"time": 0.7715,
+"berries": 2.746,
+"snail": 62.3,
+"work": 3.158,
+"warrior_points": -2.98
+},
+{
+"id": 364,
+"n": 1,
+"time": 0.596,
+"berries": 1.06,
+"snail": 98.4,
+"work": 1.912,
+"warrior_points": -0.05
+},
+{
+"id": 365,
+"n": 40,
+"time": 0.5814,
+"berries": 0.573,
+"snail": 71.1,
+"work": 1.201,
+"warrior_points": 0.19
+},
+{
+"id": 366,
+"n": 131,
+"time": 0.848,
+"berries": 2.274,
+"snail": 266.4,
+"work": 4.618,
+"warrior_points": -4.24
+},
+{
+"id": 367,
+"n": 382,
+"time": 0.4243,
+"berries": 0.484,
+"snail": 26.8,
+"work": 0.704,
+"warrior_points": 2.81
+},
+{
+"id": 368,
+"n": 2125,
+"time": 0.4546,
+"berries": 0.408,
+"snail": 44.4,
+"work": 0.797,
+"warrior_points": 2.3
+},
+{
+"id": 370,
+"n": 728,
+"time": 0.7131,
+"berries": 1.613,
+"snail": 242.6,
+"work": 3.777,
+"warrior_points": -2.0
+},
+{
+"id": 371,
+"n": 1155,
+"time": 0.4725,
+"berries": 0.407,
+"snail": 30.1,
+"work": 0.663,
+"warrior_points": 2.0
+},
+{
+"id": 373,
+"n": 124,
+"time": 0.9244,
+"berries": 2.841,
+"snail": 239.1,
+"work": 4.896,
+"warrior_points": -5.5
+},
+{
+"id": 375,
+"n": 253,
+"time": 0.586,
+"berries": 1.288,
+"snail": 19.6,
+"work": 1.391,
+"warrior_points": 0.11
+},
+{
+"id": 376,
+"n": 640,
+"time": 0.4891,
+"berries": 0.818,
+"snail": 55.6,
+"work": 1.286,
+"warrior_points": 1.73
+},
+{
+"id": 377,
+"n": 332,
+"time": 0.8959,
+"berries": 2.692,
+"snail": 217.0,
+"work": 4.55,
+"warrior_points": -5.03
+},
+{
+"id": 378,
+"n": 85,
+"time": 0.4782,
+"berries": 0.354,
+"snail": 13.0,
+"work": 0.453,
+"warrior_points": 1.91
+},
+{
+"id": 379,
+"n": 160,
+"time": 0.6289,
+"berries": 1.38,
+"snail": 106.8,
+"work": 2.292,
+"warrior_points": -0.6
+},
+{
+"id": 380,
+"n": 612,
+"time": 0.7109,
+"berries": 1.541,
+"snail": 147.4,
+"work": 2.821,
+"warrior_points": -1.97
+},
+{
+"id": 382,
+"n": 582,
+"time": 0.8211,
+"berries": 1.231,
+"snail": 376.1,
+"work": 4.663,
+"warrior_points": -3.8
+},
+{
+"id": 386,
+"n": 2236,
+"time": 0.5427,
+"berries": 0.77,
+"snail": 86.0,
+"work": 1.524,
+"warrior_points": 0.83
+},
+{
+"id": 387,
+"n": 1700,
+"time": 0.5695,
+"berries": 0.916,
+"snail": 89.2,
+"work": 1.691,
+"warrior_points": 0.39
+},
+{
+"id": 388,
+"n": 51,
+"time": 0.7804,
+"berries": 0.814,
+"snail": 370.7,
+"work": 4.222,
+"warrior_points": -3.12
+},
+{
+"id": 389,
+"n": 52,
+"time": 0.6348,
+"berries": 1.365,
+"snail": 115.8,
+"work": 2.361,
+"warrior_points": -0.7
+},
+{
+"id": 390,
+"n": 512,
+"time": 0.5801,
+"berries": 1.197,
+"snail": 120.8,
+"work": 2.249,
+"warrior_points": 0.21
+},
+{
+"id": 391,
+"n": 299,
+"time": 0.5729,
+"berries": 0.488,
+"snail": 51.6,
+"work": 0.939,
+"warrior_points": 0.33
+},
+{
+"id": 392,
+"n": 558,
+"time": 0.5689,
+"berries": 0.591,
+"snail": 51.3,
+"work": 1.033,
+"warrior_points": 0.4
+},
+{
+"id": 393,
+"n": 1014,
+"time": 0.5017,
+"berries": 0.724,
+"snail": 58.8,
+"work": 1.228,
+"warrior_points": 1.52
+},
+{
+"id": 403,
+"n": 1184,
+"time": 0.5793,
+"berries": 0.894,
+"snail": 65.7,
+"work": 1.452,
+"warrior_points": 0.23
+},
+{
+"id": 404,
+"n": 25,
+"time": 0.579,
+"berries": 1.562,
+"snail": 72.2,
+"work": 2.139,
+"warrior_points": 0.23
+},
+{
+"id": 405,
+"n": 529,
+"time": 0.909,
+"berries": 1.818,
+"snail": 431.5,
+"work": 5.73,
+"warrior_points": -5.25
+},
+{
+"id": 417,
+"n": 11,
+"time": 0.6675,
+"berries": 1.317,
+"snail": 71.9,
+"work": 1.907,
+"warrior_points": -1.25
+},
+{
+"id": 428,
+"n": 24,
+"time": 0.752,
+"berries": 1.549,
+"snail": 580.1,
+"work": 6.864,
+"warrior_points": -2.65
+},
+{
+"id": 429,
+"n": 425,
+"time": 0.633,
+"berries": 1.181,
+"snail": 209.8,
+"work": 3.065,
+"warrior_points": -0.67
+},
+{
+"id": 430,
+"n": 244,
+"time": 0.5561,
+"berries": 0.888,
+"snail": 224.3,
+"work": 2.926,
+"warrior_points": 0.61
+},
+{
+"id": 431,
+"n": 1337,
+"time": 0.6046,
+"berries": 0.865,
+"snail": 164.2,
+"work": 2.343,
+"warrior_points": -0.2
+},
+{
+"id": 432,
+"n": 771,
+"time": 0.5022,
+"berries": 0.598,
+"snail": 69.3,
+"work": 1.207,
+"warrior_points": 1.51
+},
+{
+"id": 433,
+"n": 5471,
+"time": 0.5622,
+"berries": 1.11,
+"snail": 93.4,
+"work": 1.912,
+"warrior_points": 0.51
+},
+{
+"id": 436,
+"n": 500,
+"time": 0.5921,
+"berries": 0.772,
+"snail": 53.5,
+"work": 1.224,
+"warrior_points": 0.01
+},
+{
+"id": 437,
+"n": 2787,
+"time": 0.4556,
+"berries": 0.721,
+"snail": 36.4,
+"work": 1.016,
+"warrior_points": 2.29
+},
+{
+"id": 439,
+"n": 132,
+"time": 0.5808,
+"berries": 0.702,
+"snail": 57.3,
+"work": 1.193,
+"warrior_points": 0.2
+},
+{
+"id": 440,
+"n": 94,
+"time": 0.6121,
+"berries": 0.872,
+"snail": 166.7,
+"work": 2.373,
+"warrior_points": -0.32
+},
+{
+"id": 441,
+"n": 95,
+"time": 0.4789,
+"berries": 0.349,
+"snail": 12.4,
+"work": 0.443,
+"warrior_points": 1.9
+},
+{
+"id": 443,
+"n": 125,
+"time": 0.4457,
+"berries": 0.375,
+"snail": 21.5,
+"work": 0.553,
+"warrior_points": 2.45
+},
+{
+"id": 444,
+"n": 169,
+"time": 0.6762,
+"berries": 0.858,
+"snail": 266.2,
+"work": 3.289,
+"warrior_points": -1.39
+},
+{
+"id": 445,
+"n": 59,
+"time": 0.5813,
+"berries": 0.459,
+"snail": 49.0,
+"work": 0.887,
+"warrior_points": 0.19
+},
+{
+"id": 446,
+"n": 16,
+"time": 0.5005,
+"berries": 0.794,
+"snail": 54.8,
+"work": 1.257,
+"warrior_points": 1.54
+},
+{
+"id": 450,
+"n": 375,
+"time": 0.4448,
+"berries": 0.513,
+"snail": 13.0,
+"work": 0.603,
+"warrior_points": 2.46
+},
+{
+"id": 452,
+"n": 90,
+"time": 0.8761,
+"berries": 2.617,
+"snail": 145.9,
+"work": 3.816,
+"warrior_points": -4.71
+},
+{
+"id": 454,
+"n": 129,
+"time": 0.9707,
+"berries": 2.328,
+"snail": 311.5,
+"work": 5.091,
+"warrior_points": -6.26
+},
+{
+"id": 456,
+"n": 417,
+"time": 0.5418,
+"berries": 0.61,
+"snail": 90.6,
+"work": 1.418,
+"warrior_points": 0.85
+},
+{
+"id": 457,
+"n": 928,
+"time": 0.5139,
+"berries": 0.698,
+"snail": 87.4,
+"work": 1.47,
+"warrior_points": 1.31
+},
+{
+"id": 458,
+"n": 1255,
+"time": 0.4853,
+"berries": 0.705,
+"snail": 42.2,
+"work": 1.055,
+"warrior_points": 1.79
+},
+{
+"id": 459,
+"n": 666,
+"time": 0.5829,
+"berries": 0.775,
+"snail": 114.5,
+"work": 1.795,
+"warrior_points": 0.16
+},
+{
+"id": 460,
+"n": 393,
+"time": 0.9792,
+"berries": 2.272,
+"snail": 293.6,
+"work": 4.87,
+"warrior_points": -6.4
+},
+{
+"id": 462,
+"n": 29,
+"time": 0.459,
+"berries": 1.042,
+"snail": 27.5,
+"work": 1.235,
+"warrior_points": 2.23
+},
+{
+"id": 466,
+"n": 364,
+"time": 0.5904,
+"berries": 1.119,
+"snail": 137.1,
+"work": 2.329,
+"warrior_points": 0.04
+},
+{
+"id": 467,
+"n": 152,
+"time": 0.6491,
+"berries": 1.134,
+"snail": 88.4,
+"work": 1.889,
+"warrior_points": -0.94
+},
+{
+"id": 468,
+"n": 435,
+"time": 0.7893,
+"berries": 1.5,
+"snail": 189.2,
+"work": 3.173,
+"warrior_points": -3.27
+},
+{
+"id": 471,
+"n": 24,
+"time": 0.4827,
+"berries": 1.049,
+"snail": 66.6,
+"work": 1.606,
+"warrior_points": 1.83
+},
+{
+"id": 472,
+"n": 1,
+"time": 0.5548,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": 0.63
+},
+{
+"id": 478,
+"n": 11,
+"time": 0.606,
+"berries": 1.698,
+"snail": 89.6,
+"work": 2.429,
+"warrior_points": -0.22
+},
+{
+"id": 479,
+"n": 96,
+"time": 0.8573,
+"berries": 1.761,
+"snail": 221.5,
+"work": 3.719,
+"warrior_points": -4.4
+},
+{
+"id": 480,
+"n": 79,
+"time": 0.5517,
+"berries": 0.423,
+"snail": 106.2,
+"work": 1.388,
+"warrior_points": 0.68
+},
+{
+"id": 482,
+"n": 4,
+"time": 0.5311,
+"berries": 0.833,
+"snail": 87.1,
+"work": 1.594,
+"warrior_points": 1.03
+},
+{
+"id": 483,
+"n": 9,
+"time": 0.675,
+"berries": 1.035,
+"snail": 82.0,
+"work": 1.736,
+"warrior_points": -1.37
+},
+{
+"id": 484,
+"n": 14,
+"time": 0.7483,
+"berries": 0.944,
+"snail": 189.5,
+"work": 2.653,
+"warrior_points": -2.59
+},
+{
+"id": 501,
+"n": 904,
+"time": 0.5134,
+"berries": 0.48,
+"snail": 46.1,
+"work": 0.88,
+"warrior_points": 1.32
+},
+{
+"id": 504,
+"n": 1519,
+"time": 0.5244,
+"berries": 0.955,
+"snail": 48.6,
+"work": 1.35,
+"warrior_points": 1.14
+},
+{
+"id": 505,
+"n": 2946,
+"time": 0.4953,
+"berries": 0.669,
+"snail": 102.1,
+"work": 1.581,
+"warrior_points": 1.62
+},
+{
+"id": 506,
+"n": 382,
+"time": 0.4779,
+"berries": 0.596,
+"snail": 28.4,
+"work": 0.824,
+"warrior_points": 1.91
+},
+{
+"id": 507,
+"n": 676,
+"time": 0.5274,
+"berries": 0.421,
+"snail": 24.5,
+"work": 0.624,
+"warrior_points": 1.09
+},
+{
+"id": 511,
+"n": 9,
+"time": 0.7182,
+"berries": 1.877,
+"snail": 97.3,
+"work": 2.669,
+"warrior_points": -2.09
+},
+{
+"id": 513,
+"n": 70,
+"time": 0.4147,
+"berries": 0.258,
+"snail": 23.8,
+"work": 0.464,
+"warrior_points": 2.97
+},
+{
+"id": 514,
+"n": 69,
+"time": 0.7828,
+"berries": 1.413,
+"snail": 276.6,
+"work": 3.906,
+"warrior_points": -3.16
+},
+{
+"id": 518,
+"n": 32,
+"time": 0.866,
+"berries": 1.92,
+"snail": 280.3,
+"work": 4.416,
+"warrior_points": -4.54
+},
+{
+"id": 519,
+"n": 71,
+"time": 0.7501,
+"berries": 1.317,
+"snail": 195.8,
+"work": 3.062,
+"warrior_points": -2.62
+},
+{
+"id": 520,
+"n": 329,
+"time": 0.4644,
+"berries": 0.22,
+"snail": 21.0,
+"work": 0.403,
+"warrior_points": 2.14
+},
+{
+"id": 524,
+"n": 15,
+"time": 0.6149,
+"berries": 1.346,
+"snail": 123.4,
+"work": 2.414,
+"warrior_points": -0.37
+},
+{
+"id": 525,
+"n": 81,
+"time": 0.6615,
+"berries": 1.634,
+"snail": 55.5,
+"work": 2.051,
+"warrior_points": -1.14
+},
+{
+"id": 526,
+"n": 240,
+"time": 0.5196,
+"berries": 0.719,
+"snail": 40.2,
+"work": 1.049,
+"warrior_points": 1.22
+},
+{
+"id": 527,
+"n": 26,
+"time": 0.4711,
+"berries": 0.74,
+"snail": 33.1,
+"work": 1.003,
+"warrior_points": 2.03
+},
+{
+"id": 528,
+"n": 18,
+"time": 0.5583,
+"berries": 0.595,
+"snail": 49.7,
+"work": 1.022,
+"warrior_points": 0.58
+},
+{
+"id": 529,
+"n": 180,
+"time": 0.5132,
+"berries": 0.603,
+"snail": 64.2,
+"work": 1.165,
+"warrior_points": 1.33
+},
+{
+"id": 530,
+"n": 458,
+"time": 0.6841,
+"berries": 1.251,
+"snail": 191.5,
+"work": 2.96,
+"warrior_points": -1.52
+},
+{
+"id": 531,
+"n": 1402,
+"time": 0.5944,
+"berries": 1.357,
+"snail": 137.0,
+"work": 2.551,
+"warrior_points": -0.03
+},
+{
+"id": 532,
+"n": 26,
+"time": 0.56,
+"berries": 0.574,
+"snail": 99.1,
+"work": 1.463,
+"warrior_points": 0.55
+},
+{
+"id": 533,
+"n": 416,
+"time": 0.6699,
+"berries": 1.196,
+"snail": 184.8,
+"work": 2.846,
+"warrior_points": -1.28
+},
+{
+"id": 534,
+"n": 398,
+"time": 0.4319,
+"berries": 0.7,
+"snail": 42.4,
+"work": 1.053,
+"warrior_points": 2.68
+},
+{
+"id": 535,
+"n": 627,
+"time": 0.6014,
+"berries": 0.693,
+"snail": 84.6,
+"work": 1.44,
+"warrior_points": -0.14
+},
+{
+"id": 536,
+"n": 405,
+"time": 0.559,
+"berries": 0.621,
+"snail": 93.0,
+"work": 1.45,
+"warrior_points": 0.56
+},
+{
+"id": 537,
+"n": 124,
+"time": 0.606,
+"berries": 0.662,
+"snail": 126.2,
+"work": 1.798,
+"warrior_points": -0.22
+},
+{
+"id": 538,
+"n": 177,
+"time": 0.9581,
+"berries": 1.463,
+"snail": 604.4,
+"work": 7.011,
+"warrior_points": -6.06
+},
+{
+"id": 539,
+"n": 155,
+"time": 0.8267,
+"berries": 1.974,
+"snail": 402.7,
+"work": 5.609,
+"warrior_points": -3.89
+},
+{
+"id": 542,
+"n": 235,
+"time": 0.6374,
+"berries": 0.868,
+"snail": 259.7,
+"work": 3.237,
+"warrior_points": -0.74
+},
+{
+"id": 543,
+"n": 39,
+"time": 0.7252,
+"berries": 1.646,
+"snail": 396.1,
+"work": 5.24,
+"warrior_points": -2.21
+},
+{
+"id": 546,
+"n": 36,
+"time": 0.9115,
+"berries": 1.493,
+"snail": 448.8,
+"work": 5.586,
+"warrior_points": -5.29
+},
+{
+"id": 548,
+"n": 123,
+"time": 0.6492,
+"berries": 1.125,
+"snail": 307.5,
+"work": 3.924,
+"warrior_points": -0.94
+},
+{
+"id": 550,
+"n": 164,
+"time": 0.397,
+"berries": 0.561,
+"snail": 16.4,
+"work": 0.68,
+"warrior_points": 3.26
+},
+{
+"id": 551,
+"n": 625,
+"time": 0.6847,
+"berries": 1.387,
+"snail": 188.0,
+"work": 3.055,
+"warrior_points": -1.53
+},
+{
+"id": 552,
+"n": 5261,
+"time": 0.5133,
+"berries": 1.168,
+"snail": 47.0,
+"work": 1.535,
+"warrior_points": 1.32
+},
+{
+"id": 553,
+"n": 4,
+"time": 0.4984,
+"berries": 0.833,
+"snail": 76.6,
+"work": 1.496,
+"warrior_points": 1.57
+},
+{
+"id": 556,
+"n": 103,
+"time": 0.7495,
+"berries": 1.67,
+"snail": 344.3,
+"work": 4.778,
+"warrior_points": -2.61
+},
+{
+"id": 559,
+"n": 418,
+"time": 0.568,
+"berries": 0.579,
+"snail": 84.5,
+"work": 1.331,
+"warrior_points": 0.41
+},
+{
+"id": 563,
+"n": 5715,
+"time": 0.49,
+"berries": 0.773,
+"snail": 25.7,
+"work": 0.965,
+"warrior_points": 1.71
+},
+{
+"id": 564,
+"n": 68,
+"time": 0.9464,
+"berries": 4.701,
+"snail": 103.0,
+"work": 5.372,
+"warrior_points": -5.87
+},
+{
+"id": 566,
+"n": 26,
+"time": 0.5544,
+"berries": 0.657,
+"snail": 53.2,
+"work": 1.113,
+"warrior_points": 0.64
+},
+{
+"id": 568,
+"n": 124,
+"time": 0.5328,
+"berries": 0.662,
+"snail": 135.4,
+"work": 1.884,
+"warrior_points": 1.0
+},
+{
+"id": 569,
+"n": 200,
+"time": 0.8628,
+"berries": 1.379,
+"snail": 428.0,
+"work": 5.287,
+"warrior_points": -4.49
+},
+{
+"id": 570,
+"n": 52,
+"time": 0.4513,
+"berries": 0.43,
+"snail": 31.5,
+"work": 0.697,
+"warrior_points": 2.36
+},
+{
+"id": 572,
+"n": 133,
+"time": 0.5831,
+"berries": 0.781,
+"snail": 86.8,
+"work": 1.542,
+"warrior_points": 0.16
+},
+{
+"id": 573,
+"n": 108,
+"time": 0.6163,
+"berries": 0.684,
+"snail": 262.0,
+"work": 3.085,
+"warrior_points": -0.39
+},
+{
+"id": 574,
+"n": 321,
+"time": 0.4487,
+"berries": 0.525,
+"snail": 30.5,
+"work": 0.777,
+"warrior_points": 2.4
+},
+{
+"id": 575,
+"n": 243,
+"time": 0.4892,
+"berries": 0.449,
+"snail": 28.5,
+"work": 0.687,
+"warrior_points": 1.73
+},
+{
+"id": 576,
+"n": 3,
+"time": 0.5878,
+"berries": 0.82,
+"snail": 82.5,
+"work": 1.538,
+"warrior_points": 0.08
+},
+{
+"id": 577,
+"n": 1623,
+"time": 0.7707,
+"berries": 1.443,
+"snail": 173.1,
+"work": 2.968,
+"warrior_points": -2.96
+},
+{
+"id": 578,
+"n": 865,
+"time": 0.6705,
+"berries": 1.235,
+"snail": 357.4,
+"work": 4.493,
+"warrior_points": -1.29
+},
+{
+"id": 579,
+"n": 27,
+"time": 0.5652,
+"berries": 0.856,
+"snail": 82.7,
+"work": 1.574,
+"warrior_points": 0.46
+},
+{
+"id": 582,
+"n": 14,
+"time": 0.556,
+"berries": 0.444,
+"snail": 141.7,
+"work": 1.738,
+"warrior_points": 0.61
+},
+{
+"id": 584,
+"n": 30,
+"time": 0.6572,
+"berries": 0.866,
+"snail": 54.7,
+"work": 1.323,
+"warrior_points": -1.07
+},
+{
+"id": 585,
+"n": 11,
+"time": 0.6958,
+"berries": 1.127,
+"snail": 194.1,
+"work": 2.867,
+"warrior_points": -1.72
+},
+{
+"id": 587,
+"n": 42,
+"time": 0.8033,
+"berries": 1.878,
+"snail": 179.5,
+"work": 3.436,
+"warrior_points": -3.5
+},
+{
+"id": 588,
+"n": 37,
+"time": 0.5539,
+"berries": 0.61,
+"snail": 193.4,
+"work": 2.376,
+"warrior_points": 0.65
+},
+{
+"id": 589,
+"n": 1141,
+"time": 0.5486,
+"berries": 0.511,
+"snail": 58.4,
+"work": 1.024,
+"warrior_points": 0.74
+},
+{
+"id": 590,
+"n": 420,
+"time": 0.5158,
+"berries": 0.62,
+"snail": 35.9,
+"work": 0.916,
+"warrior_points": 1.28
+},
+{
+"id": 591,
+"n": 18,
+"time": 0.4434,
+"berries": 0.416,
+"snail": 39.4,
+"work": 0.758,
+"warrior_points": 2.49
+},
+{
+"id": 592,
+"n": 1709,
+"time": 0.5522,
+"berries": 0.762,
+"snail": 119.7,
+"work": 1.832,
+"warrior_points": 0.68
+},
+{
+"id": 593,
+"n": 79,
+"time": 0.63,
+"berries": 0.839,
+"snail": 90.9,
+"work": 1.635,
+"warrior_points": -0.62
+},
+{
+"id": 595,
+"n": 82,
+"time": 0.9012,
+"berries": 3.909,
+"snail": 92.7,
+"work": 4.533,
+"warrior_points": -5.12
+},
+{
+"id": 600,
+"n": 600,
+"time": 0.6025,
+"berries": 0.867,
+"snail": 110.9,
+"work": 1.847,
+"warrior_points": -0.16
+},
+{
+"id": 601,
+"n": 14,
+"time": 0.6522,
+"berries": 1.694,
+"snail": 81.1,
+"work": 2.346,
+"warrior_points": -0.99
+},
+{
+"id": 607,
+"n": 3,
+"time": 0.6868,
+"berries": 1.281,
+"snail": 179.4,
+"work": 2.876,
+"warrior_points": -1.57
+},
+{
+"id": 608,
+"n": 3467,
+"time": 0.475,
+"berries": 0.721,
+"snail": 32.2,
+"work": 0.977,
+"warrior_points": 1.96
+},
+{
+"id": 610,
+"n": 33,
+"time": 0.4238,
+"berries": 0.666,
+"snail": 54.6,
+"work": 1.135,
+"warrior_points": 2.81
+},
+{
+"id": 617,
+"n": 272,
+"time": 0.5706,
+"berries": 0.807,
+"snail": 131.0,
+"work": 1.98,
+"warrior_points": 0.37
+},
+{
+"id": 618,
+"n": 22,
+"time": 0.734,
+"berries": 2.333,
+"snail": 166.5,
+"work": 3.742,
+"warrior_points": -2.35
+},
+{
+"id": 619,
+"n": 163,
+"time": 0.7181,
+"berries": 2.044,
+"snail": 100.2,
+"work": 2.853,
+"warrior_points": -2.09
+},
+{
+"id": 620,
+"n": 164,
+"time": 0.7395,
+"berries": 2.251,
+"snail": 36.8,
+"work": 2.455,
+"warrior_points": -2.44
+},
+{
+"id": 621,
+"n": 14,
+"time": 0.829,
+"berries": 2.152,
+"snail": 166.1,
+"work": 3.569,
+"warrior_points": -3.93
+},
+{
+"id": 622,
+"n": 159,
+"time": 0.7693,
+"berries": 2.957,
+"snail": 86.1,
+"work": 3.577,
+"warrior_points": -2.94
+},
+{
+"id": 623,
+"n": 343,
+"time": 0.4695,
+"berries": 0.537,
+"snail": 15.4,
+"work": 0.648,
+"warrior_points": 2.05
+},
+{
+"id": 624,
+"n": 51,
+"time": 0.8471,
+"berries": 3.126,
+"snail": 101.8,
+"work": 3.882,
+"warrior_points": -4.23
+},
+{
+"id": 625,
+"n": 27,
+"time": 0.886,
+"berries": 3.315,
+"snail": 42.8,
+"work": 3.51,
+"warrior_points": -4.87
+},
+{
+"id": 626,
+"n": 100,
+"time": 0.5802,
+"berries": 0.933,
+"snail": 33.9,
+"work": 1.192,
+"warrior_points": 0.21
+},
+{
+"id": 627,
+"n": 13,
+"time": 0.7768,
+"berries": 1.55,
+"snail": 71.6,
+"work": 2.123,
+"warrior_points": -3.06
+},
+{
+"id": 628,
+"n": 3,
+"time": 0.6369,
+"berries": 0.897,
+"snail": 82.6,
+"work": 1.612,
+"warrior_points": -0.73
+},
+{
+"id": 629,
+"n": 113,
+"time": 0.6666,
+"berries": 1.607,
+"snail": 74.0,
+"work": 2.198,
+"warrior_points": -1.23
+},
+{
+"id": 630,
+"n": 3,
+"time": 0.6625,
+"berries": 1.435,
+"snail": 82.5,
+"work": 2.116,
+"warrior_points": -1.16
+},
+{
+"id": 634,
+"n": 1,
+"time": 0.6298,
+"berries": 1.878,
+"snail": 97.5,
+"work": 2.671,
+"warrior_points": -0.62
+},
+{
+"id": 635,
+"n": 203,
+"time": 0.9265,
+"berries": 1.139,
+"snail": 579.2,
+"work": 6.472,
+"warrior_points": -5.54
+},
+{
+"id": 636,
+"n": 71,
+"time": 0.6328,
+"berries": 0.49,
+"snail": 79.0,
+"work": 1.197,
+"warrior_points": -0.67
+},
+{
+"id": 637,
+"n": 441,
+"time": 0.4954,
+"berries": 0.316,
+"snail": 20.3,
+"work": 0.486,
+"warrior_points": 1.62
+},
+{
+"id": 638,
+"n": 2026,
+"time": 0.5548,
+"berries": 0.478,
+"snail": 114.4,
+"work": 1.515,
+"warrior_points": 0.63
+},
+{
+"id": 639,
+"n": 15,
+"time": 0.5628,
+"berries": 1.226,
+"snail": 123.6,
+"work": 2.304,
+"warrior_points": 0.5
+},
+{
+"id": 641,
+"n": 52,
+"time": 0.6432,
+"berries": 1.478,
+"snail": 88.9,
+"work": 2.216,
+"warrior_points": -0.84
+},
+{
+"id": 642,
+"n": 35,
+"time": 0.7567,
+"berries": 1.815,
+"snail": 134.6,
+"work": 2.959,
+"warrior_points": -2.73
+},
+{
+"id": 644,
+"n": 88,
+"time": 0.7963,
+"berries": 2.333,
+"snail": 124.4,
+"work": 3.35,
+"warrior_points": -3.39
+},
+{
+"id": 645,
+"n": 41,
+"time": 0.8543,
+"berries": 2.189,
+"snail": 84.7,
+"work": 2.844,
+"warrior_points": -4.35
+},
+{
+"id": 649,
+"n": 828,
+"time": 0.4203,
+"berries": 0.436,
+"snail": 34.5,
+"work": 0.732,
+"warrior_points": 2.87
+},
+{
+"id": 650,
+"n": 92,
+"time": 0.823,
+"berries": 0.967,
+"snail": 436.1,
+"work": 4.976,
+"warrior_points": -3.83
+},
+{
+"id": 651,
+"n": 20,
+"time": 0.8643,
+"berries": 2.322,
+"snail": 442.7,
+"work": 6.308,
+"warrior_points": -4.51
+},
+{
+"id": 652,
+"n": 193,
+"time": 0.4118,
+"berries": 0.328,
+"snail": 20.3,
+"work": 0.498,
+"warrior_points": 3.01
+},
+{
+"id": 653,
+"n": 9,
+"time": 0.6442,
+"berries": 0.929,
+"snail": 122.0,
+"work": 2.01,
+"warrior_points": -0.86
+},
+{
+"id": 654,
+"n": 30,
+"time": 0.6348,
+"berries": 1.041,
+"snail": 35.0,
+"work": 1.303,
+"warrior_points": -0.7
+},
+{
+"id": 655,
+"n": 2,
+"time": 0.6607,
+"berries": 1.138,
+"snail": 89.3,
+"work": 1.901,
+"warrior_points": -1.13
+},
+{
+"id": 656,
+"n": 220,
+"time": 0.6138,
+"berries": 0.99,
+"snail": 146.5,
+"work": 2.295,
+"warrior_points": -0.35
+},
+{
+"id": 659,
+"n": 26,
+"time": 0.8869,
+"berries": 1.157,
+"snail": 394.8,
+"work": 4.768,
+"warrior_points": -4.89
+},
+{
+"id": 661,
+"n": 94,
+"time": 0.405,
+"berries": 0.218,
+"snail": 23.1,
+"work": 0.42,
+"warrior_points": 3.13
+},
+{
+"id": 666,
+"n": 58,
+"time": 0.6539,
+"berries": 1.171,
+"snail": 72.1,
+"work": 1.771,
+"warrior_points": -1.02
+},
+{
+"id": 667,
+"n": 22,
+"time": 0.8599,
+"berries": 2.396,
+"snail": 139.9,
+"work": 3.553,
+"warrior_points": -4.44
+},
+{
+"id": 668,
+"n": 3,
+"time": 0.6868,
+"berries": 1.666,
+"snail": 83.8,
+"work": 2.345,
+"warrior_points": -1.57
+},
+{
+"id": 669,
+"n": 32,
+"time": 0.8269,
+"berries": 2.944,
+"snail": 71.7,
+"work": 3.432,
+"warrior_points": -3.89
+},
+{
+"id": 671,
+"n": 1,
+"time": 0.6298,
+"berries": 1.332,
+"snail": 97.5,
+"work": 2.159,
+"warrior_points": -0.62
+},
+{
+"id": 672,
+"n": 9,
+"time": 0.6763,
+"berries": 1.035,
+"snail": 80.8,
+"work": 1.725,
+"warrior_points": -1.39
+},
+{
+"id": 673,
+"n": 4,
+"time": 0.583,
+"berries": 0.904,
+"snail": 76.6,
+"work": 1.563,
+"warrior_points": 0.16
+},
+{
+"id": 674,
+"n": 516,
+"time": 0.5347,
+"berries": 0.532,
+"snail": 40.4,
+"work": 0.876,
+"warrior_points": 0.97
+},
+{
+"id": 677,
+"n": 130,
+"time": 0.5959,
+"berries": 1.14,
+"snail": 84.1,
+"work": 1.855,
+"warrior_points": -0.05
+},
+{
+"id": 679,
+"n": 3,
+"time": 0.6612,
+"berries": 1.127,
+"snail": 82.5,
+"work": 1.828,
+"warrior_points": -1.14
+},
+{
+"id": 680,
+"n": 98,
+"time": 0.7397,
+"berries": 1.932,
+"snail": 42.0,
+"work": 2.204,
+"warrior_points": -2.45
+},
+{
+"id": 681,
+"n": 44,
+"time": 0.9246,
+"berries": 4.105,
+"snail": 83.3,
+"work": 4.629,
+"warrior_points": -5.51
+},
+{
+"id": 682,
+"n": 60,
+"time": 0.7971,
+"berries": 2.352,
+"snail": 99.1,
+"work": 3.132,
+"warrior_points": -3.4
+},
+{
+"id": 688,
+"n": 591,
+"time": 0.519,
+"berries": 0.652,
+"snail": 116.5,
+"work": 1.698,
+"warrior_points": 1.23
+},
+{
+"id": 689,
+"n": 142,
+"time": 0.6185,
+"berries": 0.912,
+"snail": 268.1,
+"work": 3.356,
+"warrior_points": -0.43
+},
+{
+"id": 690,
+"n": 20,
+"time": 0.5224,
+"berries": 0.989,
+"snail": 54.3,
+"work": 1.434,
+"warrior_points": 1.17
+},
+{
+"id": 691,
+"n": 310,
+"time": 0.4407,
+"berries": 0.34,
+"snail": 70.0,
+"work": 0.971,
+"warrior_points": 2.53
+},
+{
+"id": 692,
+"n": 12,
+"time": 0.7131,
+"berries": 1.03,
+"snail": 573.1,
+"work": 6.312,
+"warrior_points": -2.0
+},
+{
+"id": 693,
+"n": 162,
+"time": 0.4902,
+"berries": 0.521,
+"snail": 24.8,
+"work": 0.72,
+"warrior_points": 1.71
+},
+{
+"id": 696,
+"n": 4,
+"time": 0.6057,
+"berries": 0.904,
+"snail": 85.6,
+"work": 1.647,
+"warrior_points": -0.22
+},
+{
+"id": 697,
+"n": 55,
+"time": 0.5771,
+"berries": 0.995,
+"snail": 149.0,
+"work": 2.324,
+"warrior_points": 0.26
+},
+{
+"id": 698,
+"n": 3,
+"time": 0.6167,
+"berries": 1.204,
+"snail": 98.3,
+"work": 2.047,
+"warrior_points": -0.4
+},
+{
+"id": 699,
+"n": 862,
+"time": 0.6981,
+"berries": 2.07,
+"snail": 155.1,
+"work": 3.389,
+"warrior_points": -1.75
+},
+{
+"id": 700,
+"n": 7,
+"time": 0.6194,
+"berries": 1.98,
+"snail": 95.5,
+"work": 2.748,
+"warrior_points": -0.44
+},
+{
+"id": 701,
+"n": 8,
+"time": 0.526,
+"berries": 1.092,
+"snail": 59.6,
+"work": 1.581,
+"warrior_points": 1.11
+},
+{
+"id": 706,
+"n": 35,
+"time": 0.5618,
+"berries": 0.748,
+"snail": 37.3,
+"work": 1.05,
+"warrior_points": 0.52
+},
+{
+"id": 707,
+"n": 164,
+"time": 0.7857,
+"berries": 2.59,
+"snail": 269.0,
+"work": 4.939,
+"warrior_points": -3.21
+},
+{
+"id": 709,
+"n": 18,
+"time": 0.6649,
+"berries": 0.381,
+"snail": 80.0,
+"work": 1.103,
+"warrior_points": -1.2
+},
+{
+"id": 710,
+"n": 9,
+"time": 0.7533,
+"berries": 1.824,
+"snail": 104.7,
+"work": 2.689,
+"warrior_points": -2.67
+},
+{
+"id": 713,
+"n": 1284,
+"time": 0.6695,
+"berries": 0.97,
+"snail": 228.1,
+"work": 3.038,
+"warrior_points": -1.28
+},
+{
+"id": 714,
+"n": 71,
+"time": 0.468,
+"berries": 0.292,
+"snail": 37.7,
+"work": 0.626,
+"warrior_points": 2.08
+},
+{
+"id": 715,
+"n": 12,
+"time": 0.5382,
+"berries": 0.712,
+"snail": 67.6,
+"work": 1.299,
+"warrior_points": 0.91
+},
+{
+"id": 717,
+"n": 2,
+"time": 0.5583,
+"berries": 1.055,
+"snail": 89.3,
+"work": 1.823,
+"warrior_points": 0.57
+},
+{
+"id": 718,
+"n": 28,
+"time": 0.8173,
+"berries": 2.886,
+"snail": 152.2,
+"work": 4.128,
+"warrior_points": -3.73
+},
+{
+"id": 719,
+"n": 5,
+"time": 0.6668,
+"berries": 1.577,
+"snail": 80.3,
+"work": 2.229,
+"warrior_points": -1.23
+},
+{
+"id": 720,
+"n": 2,
+"time": 0.6607,
+"berries": 1.888,
+"snail": 92.9,
+"work": 2.638,
+"warrior_points": -1.13
+},
+{
+"id": 722,
+"n": 350,
+"time": 0.5143,
+"berries": 0.413,
+"snail": 47.5,
+"work": 0.831,
+"warrior_points": 1.31
+},
+{
+"id": 725,
+"n": 1029,
+"time": 0.7686,
+"berries": 2.037,
+"snail": 273.7,
+"work": 4.464,
+"warrior_points": -2.93
+},
+{
+"id": 729,
+"n": 42,
+"time": 0.6614,
+"berries": 1.224,
+"snail": 71.0,
+"work": 1.811,
+"warrior_points": -1.14
+},
+{
+"id": 731,
+"n": 1,
+"time": 0.6188,
+"berries": 1.06,
+"snail": 97.5,
+"work": 1.903,
+"warrior_points": -0.43
+},
+{
+"id": 734,
+"n": 26,
+"time": 0.8734,
+"berries": 2.99,
+"snail": 155.9,
+"work": 4.261,
+"warrior_points": -4.66
+},
+{
+"id": 735,
+"n": 16,
+"time": 0.8168,
+"berries": 1.641,
+"snail": 201.1,
+"work": 3.415,
+"warrior_points": -3.73
+},
+{
+"id": 736,
+"n": 13,
+"time": 0.7941,
+"berries": 1.594,
+"snail": 119.9,
+"work": 2.614,
+"warrior_points": -3.35
+},
+{
+"id": 737,
+"n": 46,
+"time": 0.7235,
+"berries": 2.78,
+"snail": 76.2,
+"work": 3.319,
+"warrior_points": -2.18
+},
+{
+"id": 738,
+"n": 6,
+"time": 0.5857,
+"berries": 1.354,
+"snail": 67.4,
+"work": 1.899,
+"warrior_points": 0.12
+},
+{
+"id": 739,
+"n": 9,
+"time": 0.5264,
+"berries": 0.561,
+"snail": 56.5,
+"work": 1.053,
+"warrior_points": 1.11
+},
+{
+"id": 740,
+"n": 57,
+"time": 0.8096,
+"berries": 2.293,
+"snail": 134.2,
+"work": 3.404,
+"warrior_points": -3.61
+},
+{
+"id": 747,
+"n": 26,
+"time": 0.5108,
+"berries": 0.629,
+"snail": 82.6,
+"work": 1.361,
+"warrior_points": 1.37
+},
+{
+"id": 752,
+"n": 26,
+"time": 0.6601,
+"berries": 1.574,
+"snail": 56.4,
+"work": 2.003,
+"warrior_points": -1.12
+},
+{
+"id": 755,
+"n": 182,
+"time": 0.8749,
+"berries": 2.373,
+"snail": 262.8,
+"work": 4.678,
+"warrior_points": -4.69
+},
+{
+"id": 756,
+"n": 65,
+"time": 0.9439,
+"berries": 2.929,
+"snail": 354.1,
+"work": 6.051,
+"warrior_points": -5.82
+},
+{
+"id": 759,
+"n": 23,
+"time": 0.5325,
+"berries": 0.747,
+"snail": 45.7,
+"work": 1.127,
+"warrior_points": 1.0
+},
+{
+"id": 760,
+"n": 25,
+"time": 0.8837,
+"berries": 1.19,
+"snail": 361.2,
+"work": 4.486,
+"warrior_points": -4.83
+},
+{
+"id": 761,
+"n": 38,
+"time": 0.8574,
+"berries": 3.451,
+"snail": 87.5,
+"work": 4.055,
+"warrior_points": -4.4
+},
+{
+"id": 763,
+"n": 53,
+"time": 0.5648,
+"berries": 1.772,
+"snail": 78.8,
+"work": 2.398,
+"warrior_points": 0.47
+},
+{
+"id": 764,
+"n": 22,
+"time": 0.8555,
+"berries": 3.864,
+"snail": 64.7,
+"work": 4.23,
+"warrior_points": -4.37
+},
+{
+"id": 765,
+"n": 7,
+"time": 0.7605,
+"berries": 1.509,
+"snail": 264.8,
+"work": 3.886,
+"warrior_points": -2.79
+},
+{
+"id": 766,
+"n": 7,
+"time": 0.7105,
+"berries": 1.333,
+"snail": 175.5,
+"work": 2.888,
+"warrior_points": -1.96
+},
+{
+"id": 767,
+"n": 80,
+"time": 0.8006,
+"berries": 1.441,
+"snail": 322.6,
+"work": 4.361,
+"warrior_points": -3.46
+},
+{
+"id": 769,
+"n": 11,
+"time": 0.7054,
+"berries": 0.984,
+"snail": 174.7,
+"work": 2.553,
+"warrior_points": -1.88
+},
+{
+"id": 770,
+"n": 926,
+"time": 0.8322,
+"berries": 2.618,
+"snail": 249.5,
+"work": 4.785,
+"warrior_points": -3.98
+},
+{
+"id": 771,
+"n": 82,
+"time": 0.77,
+"berries": 0.866,
+"snail": 409.6,
+"work": 4.633,
+"warrior_points": -2.95
+},
+{
+"id": 772,
+"n": 328,
+"time": 0.9146,
+"berries": 2.816,
+"snail": 273.7,
+"work": 5.195,
+"warrior_points": -5.34
+},
+{
+"id": 775,
+"n": 847,
+"time": 0.5872,
+"berries": 1.014,
+"snail": 152.8,
+"work": 2.377,
+"warrior_points": 0.09
+},
+{
+"id": 776,
+"n": 271,
+"time": 0.7739,
+"berries": 1.977,
+"snail": 192.1,
+"work": 3.648,
+"warrior_points": -3.01
+},
+{
+"id": 778,
+"n": 3,
+"time": 0.6868,
+"berries": 2.281,
+"snail": 82.5,
+"work": 2.91,
+"warrior_points": -1.57
+},
+{
+"id": 779,
+"n": 3,
+"time": 0.576,
+"berries": 0.82,
+"snail": 89.5,
+"work": 1.604,
+"warrior_points": 0.28
+},
+{
+"id": 781,
+"n": 561,
+"time": 0.788,
+"berries": 1.176,
+"snail": 121.2,
+"work": 2.234,
+"warrior_points": -3.25
+},
+{
+"id": 783,
+"n": 173,
+"time": 0.4767,
+"berries": 0.747,
+"snail": 22.3,
+"work": 0.909,
+"warrior_points": 1.93
+},
+{
+"id": 784,
+"n": 358,
+"time": 0.6603,
+"berries": 1.931,
+"snail": 144.3,
+"work": 3.158,
+"warrior_points": -1.13
+},
+{
+"id": 785,
+"n": 9,
+"time": 0.7609,
+"berries": 1.929,
+"snail": 163.0,
+"work": 3.33,
+"warrior_points": -2.8
+},
+{
+"id": 786,
+"n": 1,
+"time": 0.5935,
+"berries": 0.969,
+"snail": 162.2,
+"work": 2.422,
+"warrior_points": -0.01
+},
+{
+"id": 787,
+"n": 236,
+"time": 0.6921,
+"berries": 1.356,
+"snail": 232.7,
+"work": 3.443,
+"warrior_points": -1.65
+},
+{
+"id": 790,
+"n": 28,
+"time": 0.6408,
+"berries": 1.044,
+"snail": 47.3,
+"work": 1.42,
+"warrior_points": -0.8
+},
+{
+"id": 792,
+"n": 55,
+"time": 0.9348,
+"berries": 2.364,
+"snail": 317.4,
+"work": 5.179,
+"warrior_points": -5.68
+},
+{
+"id": 793,
+"n": 83,
+"time": 0.6327,
+"berries": 1.426,
+"snail": 156.6,
+"work": 2.799,
+"warrior_points": -0.66
+},
+{
+"id": 794,
+"n": 21,
+"time": 0.8686,
+"berries": 2.279,
+"snail": 302.3,
+"work": 4.958,
+"warrior_points": -4.58
+},
+{
+"id": 795,
+"n": 128,
+"time": 0.6879,
+"berries": 1.751,
+"snail": 216.3,
+"work": 3.661,
+"warrior_points": -1.58
+},
+{
+"id": 797,
+"n": 121,
+"time": 0.6056,
+"berries": 0.982,
+"snail": 98.1,
+"work": 1.837,
+"warrior_points": -0.21
+},
+{
+"id": 805,
+"n": 3,
+"time": 0.6621,
+"berries": 1.204,
+"snail": 156.2,
+"work": 2.587,
+"warrior_points": -1.15
+},
+{
+"id": 811,
+"n": 36,
+"time": 0.8156,
+"berries": 2.623,
+"snail": 89.0,
+"work": 3.291,
+"warrior_points": -3.71
+},
+{
+"id": 812,
+"n": 26,
+"time": 0.8253,
+"berries": 1.685,
+"snail": 147.2,
+"work": 2.954,
+"warrior_points": -3.87
+},
+{
+"id": 816,
+"n": 20,
+"time": 0.6285,
+"berries": 1.622,
+"snail": 59.6,
+"work": 2.078,
+"warrior_points": -0.6
+},
+{
+"id": 818,
+"n": 6,
+"time": 0.7157,
+"berries": 1.479,
+"snail": 116.6,
+"work": 2.475,
+"warrior_points": -2.05
+},
+{
+"id": 819,
+"n": 43,
+"time": 0.6299,
+"berries": 1.144,
+"snail": 135.9,
+"work": 2.341,
+"warrior_points": -0.62
+},
+{
+"id": 820,
+"n": 2,
+"time": 0.6607,
+"berries": 1.221,
+"snail": 121.0,
+"work": 2.275,
+"warrior_points": -1.13
+},
+{
+"id": 821,
+"n": 43,
+"time": 0.9127,
+"berries": 2.352,
+"snail": 238.2,
+"work": 4.429,
+"warrior_points": -5.31
+},
+{
+"id": 822,
+"n": 27,
+"time": 0.6142,
+"berries": 1.504,
+"snail": 81.0,
+"work": 2.167,
+"warrior_points": -0.36
+},
+{
+"id": 823,
+"n": 720,
+"time": 0.4947,
+"berries": 0.586,
+"snail": 73.0,
+"work": 1.231,
+"warrior_points": 1.63
+},
+{
+"id": 824,
+"n": 379,
+"time": 0.5425,
+"berries": 0.95,
+"snail": 87.3,
+"work": 1.706,
+"warrior_points": 0.84
+},
+{
+"id": 827,
+"n": 40,
+"time": 0.6622,
+"berries": 1.533,
+"snail": 64.9,
+"work": 2.044,
+"warrior_points": -1.16
+},
+{
+"id": 828,
+"n": 3,
+"time": 0.6394,
+"berries": 1.589,
+"snail": 82.5,
+"work": 2.26,
+"warrior_points": -0.78
+},
+{
+"id": 829,
+"n": 238,
+"time": 0.5675,
+"berries": 1.886,
+"snail": 23.2,
+"work": 1.986,
+"warrior_points": 0.42
+},
+{
+"id": 834,
+"n": 899,
+"time": 0.503,
+"berries": 1.036,
+"snail": 36.6,
+"work": 1.314,
+"warrior_points": 1.5
+},
+{
+"id": 835,
+"n": 7,
+"time": 0.7605,
+"berries": 2.097,
+"snail": 113.7,
+"work": 3.029,
+"warrior_points": -2.79
+},
+{
+"id": 836,
+"n": 1,
+"time": 0.6298,
+"berries": 1.06,
+"snail": 97.5,
+"work": 1.903,
+"warrior_points": -0.62
+},
+{
+"id": 839,
+"n": 371,
+"time": 0.4355,
+"berries": 1.028,
+"snail": 33.1,
+"work": 1.273,
+"warrior_points": 2.62
+},
+{
+"id": 842,
+"n": 435,
+"time": 0.5882,
+"berries": 1.1,
+"snail": 86.0,
+"work": 1.835,
+"warrior_points": 0.08
+},
+{
+"id": 843,
+"n": 11,
+"time": 0.7898,
+"berries": 2.698,
+"snail": 92.4,
+"work": 3.394,
+"warrior_points": -3.28
+},
+{
+"id": 848,
+"n": 455,
+"time": 0.6243,
+"berries": 0.823,
+"snail": 136.1,
+"work": 2.042,
+"warrior_points": -0.53
+},
+{
+"id": 850,
+"n": 134,
+"time": 0.5296,
+"berries": 0.525,
+"snail": 38.8,
+"work": 0.855,
+"warrior_points": 1.05
+},
+{
+"id": 851,
+"n": 15,
+"time": 0.6621,
+"berries": 1.306,
+"snail": 155.7,
+"work": 2.678,
+"warrior_points": -1.16
+},
+{
+"id": 855,
+"n": 40,
+"time": 0.753,
+"berries": 1.333,
+"snail": 333.4,
+"work": 4.361,
+"warrior_points": -2.67
+},
+{
+"id": 858,
+"n": 990,
+"time": 0.4856,
+"berries": 0.29,
+"snail": 28.7,
+"work": 0.539,
+"warrior_points": 1.79
+},
+{
+"id": 860,
+"n": 4,
+"time": 0.6104,
+"berries": 1.475,
+"snail": 76.6,
+"work": 2.099,
+"warrior_points": -0.29
+},
+{
+"id": 861,
+"n": 63,
+"time": 0.7245,
+"berries": 1.845,
+"snail": 90.0,
+"work": 2.57,
+"warrior_points": -2.19
+},
+{
+"id": 862,
+"n": 9,
+"time": 0.7857,
+"berries": 2.245,
+"snail": 139.5,
+"work": 3.408,
+"warrior_points": -3.21
+},
+{
+"id": 865,
+"n": 162,
+"time": 0.8115,
+"berries": 3.103,
+"snail": 35.5,
+"work": 3.243,
+"warrior_points": -3.64
+},
+{
+"id": 866,
+"n": 154,
+"time": 0.6349,
+"berries": 1.87,
+"snail": 69.2,
+"work": 2.4,
+"warrior_points": -0.7
+},
+{
+"id": 874,
+"n": 4,
+"time": 0.6058,
+"berries": 1.333,
+"snail": 76.6,
+"work": 1.965,
+"warrior_points": -0.22
+},
+{
+"id": 875,
+"n": 50,
+"time": 0.4376,
+"berries": 0.511,
+"snail": 53.8,
+"work": 0.981,
+"warrior_points": 2.58
+},
+{
+"id": 876,
+"n": 17,
+"time": 0.8445,
+"berries": 2.95,
+"snail": 84.3,
+"work": 3.555,
+"warrior_points": -4.19
+},
+{
+"id": 877,
+"n": 12,
+"time": 0.4253,
+"berries": 0.53,
+"snail": 48.7,
+"work": 0.952,
+"warrior_points": 2.79
+},
+{
+"id": 878,
+"n": 76,
+"time": 0.4927,
+"berries": 0.484,
+"snail": 43.4,
+"work": 0.859,
+"warrior_points": 1.67
+},
+{
+"id": 879,
+"n": 213,
+"time": 0.4703,
+"berries": 0.285,
+"snail": 25.8,
+"work": 0.509,
+"warrior_points": 2.04
+},
+{
+"id": 880,
+"n": 48,
+"time": 0.7431,
+"berries": 1.27,
+"snail": 415.5,
+"work": 5.067,
+"warrior_points": -2.5
+},
+{
+"id": 881,
+"n": 60,
+"time": 0.7267,
+"berries": 3.024,
+"snail": 50.1,
+"work": 3.304,
+"warrior_points": -2.23
+},
+{
+"id": 882,
+"n": 4,
+"time": 0.7091,
+"berries": 1.904,
+"snail": 90.0,
+"work": 2.626,
+"warrior_points": -1.94
+},
+{
+"id": 883,
+"n": 3,
+"time": 0.6007,
+"berries": 0.82,
+"snail": 216.8,
+"work": 2.791,
+"warrior_points": -0.13
+},
+{
+"id": 886,
+"n": 984,
+"time": 0.4786,
+"berries": 0.497,
+"snail": 71.6,
+"work": 1.134,
+"warrior_points": 1.9
+},
+{
+"id": 887,
+"n": 681,
+"time": 0.5962,
+"berries": 1.043,
+"snail": 105.8,
+"work": 1.965,
+"warrior_points": -0.06
+},
+{
+"id": 888,
+"n": 568,
+"time": 0.6818,
+"berries": 1.127,
+"snail": 187.9,
+"work": 2.811,
+"warrior_points": -1.48
+},
+{
+"id": 889,
+"n": 1,
+"time": 0.6146,
+"berries": 1.605,
+"snail": 132.6,
+"work": 2.743,
+"warrior_points": -0.36
+},
+{
+"id": 893,
+"n": 145,
+"time": 0.4091,
+"berries": 0.204,
+"snail": 17.1,
+"work": 0.351,
+"warrior_points": 3.06
+},
+{
+"id": 894,
+"n": 87,
+"time": 0.3967,
+"berries": 0.44,
+"snail": 37.2,
+"work": 0.76,
+"warrior_points": 3.26
+},
+{
+"id": 896,
+"n": 485,
+"time": 0.365,
+"berries": 0.458,
+"snail": 29.2,
+"work": 0.702,
+"warrior_points": 3.79
+},
+{
+"id": 897,
+"n": 124,
+"time": 0.8228,
+"berries": 1.856,
+"snail": 229.0,
+"work": 3.878,
+"warrior_points": -3.83
+},
+{
+"id": 903,
+"n": 46,
+"time": 0.5563,
+"berries": 1.172,
+"snail": 23.0,
+"work": 1.315,
+"warrior_points": 0.61
+},
+{
+"id": 904,
+"n": 125,
+"time": 0.506,
+"berries": 0.886,
+"snail": 189.4,
+"work": 2.598,
+"warrior_points": 1.45
+},
+{
+"id": 905,
+"n": 541,
+"time": 0.5356,
+"berries": 0.586,
+"snail": 76.9,
+"work": 1.266,
+"warrior_points": 0.95
+},
+{
+"id": 906,
+"n": 525,
+"time": 0.4824,
+"berries": 0.915,
+"snail": 97.0,
+"work": 1.764,
+"warrior_points": 1.84
+},
+{
+"id": 908,
+"n": 954,
+"time": 0.5497,
+"berries": 0.692,
+"snail": 53.5,
+"work": 1.148,
+"warrior_points": 0.72
+},
+{
+"id": 910,
+"n": 729,
+"time": 0.7401,
+"berries": 1.686,
+"snail": 211.9,
+"work": 3.558,
+"warrior_points": -2.45
+},
+{
+"id": 912,
+"n": 48,
+"time": 0.5046,
+"berries": 0.529,
+"snail": 45.6,
+"work": 0.921,
+"warrior_points": 1.47
+},
+{
+"id": 914,
+"n": 827,
+"time": 0.551,
+"berries": 0.883,
+"snail": 62.2,
+"work": 1.408,
+"warrior_points": 0.7
+},
+{
+"id": 916,
+"n": 720,
+"time": 0.5557,
+"berries": 1.301,
+"snail": 45.4,
+"work": 1.644,
+"warrior_points": 0.62
+},
+{
+"id": 917,
+"n": 24,
+"time": 0.5412,
+"berries": 1.078,
+"snail": 82.7,
+"work": 1.783,
+"warrior_points": 0.86
+},
+{
+"id": 918,
+"n": 157,
+"time": 0.6539,
+"berries": 1.848,
+"snail": 119.6,
+"work": 2.85,
+"warrior_points": -1.02
+},
+{
+"id": 919,
+"n": 123,
+"time": 0.7172,
+"berries": 1.065,
+"snail": 326.7,
+"work": 4.046,
+"warrior_points": -2.07
+},
+{
+"id": 920,
+"n": 66,
+"time": 0.5178,
+"berries": 0.601,
+"snail": 34.6,
+"work": 0.886,
+"warrior_points": 1.25
+},
+{
+"id": 921,
+"n": 57,
+"time": 0.4043,
+"berries": 0.711,
+"snail": 46.1,
+"work": 1.097,
+"warrior_points": 3.14
+},
+{
+"id": 922,
+"n": 792,
+"time": 0.6351,
+"berries": 1.421,
+"snail": 114.6,
+"work": 2.402,
+"warrior_points": -0.71
+},
+{
+"id": 923,
+"n": 789,
+"time": 0.4831,
+"berries": 0.553,
+"snail": 29.5,
+"work": 0.794,
+"warrior_points": 1.83
+},
+{
+"id": 924,
+"n": 33,
+"time": 0.2825,
+"berries": 0.294,
+"snail": 25.1,
+"work": 0.511,
+"warrior_points": 5.15
+},
+{
+"id": 925,
+"n": 13,
+"time": 0.823,
+"berries": 0.942,
+"snail": 410.2,
+"work": 4.71,
+"warrior_points": -3.83
+},
+{
+"id": 926,
+"n": 10,
+"time": 0.7445,
+"berries": 2.833,
+"snail": 137.2,
+"work": 3.938,
+"warrior_points": -2.53
+},
+{
+"id": 928,
+"n": 294,
+"time": 0.9595,
+"berries": 3.384,
+"snail": 337.8,
+"work": 6.326,
+"warrior_points": -6.08
+},
+{
+"id": 931,
+"n": 46,
+"time": 0.9273,
+"berries": 0.655,
+"snail": 493.4,
+"work": 5.217,
+"warrior_points": -5.55
+},
+{
+"id": 933,
+"n": 55,
+"time": 0.9225,
+"berries": 1.733,
+"snail": 388.0,
+"work": 5.245,
+"warrior_points": -5.47
+},
+{
+"id": 934,
+"n": 1,
+"time": 0.6298,
+"berries": 1.06,
+"snail": 131.0,
+"work": 2.216,
+"warrior_points": -0.62
+},
+{
+"id": 937,
+"n": 248,
+"time": 0.9433,
+"berries": 3.065,
+"snail": 125.8,
+"work": 4.05,
+"warrior_points": -5.82
+},
+{
+"id": 938,
+"n": 1,
+"time": 0.6298,
+"berries": 1.242,
+"snail": 97.5,
+"work": 2.074,
+"warrior_points": -0.62
+},
+{
+"id": 939,
+"n": 32,
+"time": 0.903,
+"berries": 2.349,
+"snail": 114.7,
+"work": 3.274,
+"warrior_points": -5.15
+},
+{
+"id": 940,
+"n": 7,
+"time": 0.7605,
+"berries": 1.98,
+"snail": 133.4,
+"work": 3.102,
+"warrior_points": -2.79
+},
+{
+"id": 941,
+"n": 235,
+"time": 0.9224,
+"berries": 3.435,
+"snail": 176.0,
+"work": 4.865,
+"warrior_points": -5.47
+},
+{
+"id": 944,
+"n": 10,
+"time": 0.688,
+"berries": 1.683,
+"snail": 117.6,
+"work": 2.676,
+"warrior_points": -1.59
+},
+{
+"id": 950,
+"n": 1652,
+"time": 0.4958,
+"berries": 0.631,
+"snail": 86.0,
+"work": 1.394,
+"warrior_points": 1.62
+},
+{
+"id": 951,
+"n": 10,
+"time": 0.7394,
+"berries": 2.083,
+"snail": 169.4,
+"work": 3.534,
+"warrior_points": -2.44
+},
+{
+"id": 952,
+"n": 20,
+"time": 0.8102,
+"berries": 1.722,
+"snail": 142.2,
+"work": 2.942,
+"warrior_points": -3.62
+},
+{
+"id": 953,
+"n": 27,
+"time": 0.6861,
+"berries": 1.153,
+"snail": 222.4,
+"work": 3.157,
+"warrior_points": -1.56
+},
+{
+"id": 954,
+"n": 15,
+"time": 0.6632,
+"berries": 0.906,
+"snail": 51.8,
+"work": 1.334,
+"warrior_points": -1.17
+},
+{
+"id": 955,
+"n": 23,
+"time": 0.6803,
+"berries": 2.081,
+"snail": 74.8,
+"work": 2.65,
+"warrior_points": -1.46
+},
+{
+"id": 956,
+"n": 860,
+"time": 0.7679,
+"berries": 1.786,
+"snail": 194.9,
+"work": 3.494,
+"warrior_points": -2.92
+},
+{
+"id": 957,
+"n": 9,
+"time": 0.6306,
+"berries": 1.035,
+"snail": 75.2,
+"work": 1.672,
+"warrior_points": -0.63
+},
+{
+"id": 960,
+"n": 96,
+"time": 0.9334,
+"berries": 3.714,
+"snail": 145.1,
+"work": 4.838,
+"warrior_points": -5.65
+},
+{
+"id": 961,
+"n": 19,
+"time": 0.8316,
+"berries": 1.54,
+"snail": 63.3,
+"work": 2.035,
+"warrior_points": -3.97
+},
+{
+"id": 967,
+"n": 42,
+"time": 0.5232,
+"berries": 0.551,
+"snail": 27.6,
+"work": 0.775,
+"warrior_points": 1.16
+},
+{
+"id": 968,
+"n": 403,
+"time": 0.7651,
+"berries": 1.529,
+"snail": 339.1,
+"work": 4.598,
+"warrior_points": -2.87
+},
+{
+"id": 969,
+"n": 2,
+"time": 0.53,
+"berries": 0.971,
+"snail": 89.3,
+"work": 1.745,
+"warrior_points": 1.05
+},
+{
+"id": 973,
+"n": 589,
+"time": 0.4744,
+"berries": 0.585,
+"snail": 36.6,
+"work": 0.891,
+"warrior_points": 1.97
+},
+{
+"id": 974,
+"n": 351,
+"time": 0.5724,
+"berries": 1.104,
+"snail": 62.6,
+"work": 1.62,
+"warrior_points": 0.34
+},
+{
+"id": 975,
+"n": 8,
+"time": 0.6435,
+"berries": 0.592,
+"snail": 85.4,
+"work": 1.352,
+"warrior_points": -0.85
+},
+{
+"id": 982,
+"n": 869,
+"time": 0.5808,
+"berries": 0.816,
+"snail": 84.3,
+"work": 1.552,
+"warrior_points": 0.2
+},
+{
+"id": 986,
+"n": 97,
+"time": 0.6452,
+"berries": 0.829,
+"snail": 183.7,
+"work": 2.491,
+"warrior_points": -0.87
+},
+{
+"id": 987,
+"n": 3,
+"time": 0.6868,
+"berries": 2.204,
+"snail": 141.8,
+"work": 3.391,
+"warrior_points": -1.57
+},
+{
+"id": 990,
+"n": 294,
+"time": 0.5907,
+"berries": 1.055,
+"snail": 63.4,
+"work": 1.581,
+"warrior_points": 0.03
+},
+{
+"id": 991,
+"n": 299,
+"time": 0.4967,
+"berries": 1.248,
+"snail": 33.0,
+"work": 1.479,
+"warrior_points": 1.6
+},
+{
+"id": 992,
+"n": 172,
+"time": 0.4423,
+"berries": 0.608,
+"snail": 30.3,
+"work": 0.853,
+"warrior_points": 2.51
+},
+{
+"id": 997,
+"n": 1,
+"time": 0.6298,
+"berries": 1.787,
+"snail": 97.5,
+"work": 2.586,
+"warrior_points": -0.62
+},
+{
+"id": 1000,
+"n": 135,
+"time": 0.7549,
+"berries": 2.605,
+"snail": 148.7,
+"work": 3.831,
+"warrior_points": -2.7
+},
+{
+"id": 1001,
+"n": 216,
+"time": 0.4828,
+"berries": 1.175,
+"snail": 21.3,
+"work": 1.302,
+"warrior_points": 1.83
+},
+{
+"id": 1002,
+"n": 367,
+"time": 0.5573,
+"berries": 1.169,
+"snail": 65.7,
+"work": 1.71,
+"warrior_points": 0.59
+},
+{
+"id": 1003,
+"n": 15,
+"time": 0.7724,
+"berries": 2.706,
+"snail": 93.1,
+"work": 3.408,
+"warrior_points": -2.99
+},
+{
+"id": 1004,
+"n": 6,
+"time": 0.7411,
+"berries": 1.854,
+"snail": 105.8,
+"work": 2.726,
+"warrior_points": -2.47
+},
+{
+"id": 1007,
+"n": 13,
+"time": 0.6904,
+"berries": 1.594,
+"snail": 54.2,
+"work": 2.001,
+"warrior_points": -1.63
+},
+{
+"id": 1008,
+"n": 2085,
+"time": 0.4846,
+"berries": 0.358,
+"snail": 23.7,
+"work": 0.557,
+"warrior_points": 1.8
+},
+{
+"id": 1009,
+"n": 459,
+"time": 0.9276,
+"berries": 3.662,
+"snail": 131.9,
+"work": 4.667,
+"warrior_points": -5.56
+},
+{
+"id": 1011,
+"n": 1,
+"time": 0.6298,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": -0.62
+},
+{
+"id": 1013,
+"n": 8,
+"time": 0.6967,
+"berries": 1.536,
+"snail": 116.0,
+"work": 2.524,
+"warrior_points": -1.73
+},
+{
+"id": 1014,
+"n": 97,
+"time": 0.7758,
+"berries": 1.931,
+"snail": 274.8,
+"work": 4.375,
+"warrior_points": -3.05
+},
+{
+"id": 1015,
+"n": 104,
+"time": 0.8663,
+"berries": 2.023,
+"snail": 307.0,
+"work": 4.762,
+"warrior_points": -4.55
+},
+{
+"id": 1017,
+"n": 349,
+"time": 0.5915,
+"berries": 1.473,
+"snail": 97.2,
+"work": 2.288,
+"warrior_points": 0.02
+},
+{
+"id": 1018,
+"n": 17,
+"time": 0.7738,
+"berries": 2.839,
+"snail": 151.0,
+"work": 4.073,
+"warrior_points": -3.01
+},
+{
+"id": 1032,
+"n": 1,
+"time": 0.6298,
+"berries": 1.332,
+"snail": 97.5,
+"work": 2.159,
+"warrior_points": -0.62
+},
+{
+"id": 1033,
+"n": 17,
+"time": 0.5979,
+"berries": 1.395,
+"snail": 46.1,
+"work": 1.739,
+"warrior_points": -0.09
+},
+{
+"id": 1034,
+"n": 3,
+"time": 0.6868,
+"berries": 1.589,
+"snail": 96.7,
+"work": 2.393,
+"warrior_points": -1.57
+},
+{
+"id": 1036,
+"n": 94,
+"time": 0.7421,
+"berries": 2.266,
+"snail": 75.9,
+"work": 2.835,
+"warrior_points": -2.49
+},
+{
+"id": 1037,
+"n": 338,
+"time": 0.532,
+"berries": 1.148,
+"snail": 60.2,
+"work": 1.639,
+"warrior_points": 1.01
+},
+{
+"id": 1038,
+"n": 42,
+"time": 0.9113,
+"berries": 4.416,
+"snail": 111.6,
+"work": 5.185,
+"warrior_points": -5.29
+},
+{
+"id": 1039,
+"n": 3,
+"time": 0.5674,
+"berries": 1.127,
+"snail": 85.7,
+"work": 1.857,
+"warrior_points": 0.42
+},
+{
+"id": 1041,
+"n": 39,
+"time": 0.9169,
+"berries": 2.177,
+"snail": 200.0,
+"work": 3.908,
+"warrior_points": -5.38
+},
+{
+"id": 1042,
+"n": 25,
+"time": 0.8421,
+"berries": 1.876,
+"snail": 100.4,
+"work": 2.697,
+"warrior_points": -4.15
+},
+{
+"id": 1043,
+"n": 1343,
+"time": 0.7754,
+"berries": 1.471,
+"snail": 253.7,
+"work": 3.746,
+"warrior_points": -3.04
+},
+{
+"id": 1045,
+"n": 42,
+"time": 0.5098,
+"berries": 0.493,
+"snail": 30.9,
+"work": 0.751,
+"warrior_points": 1.38
+},
+{
+"id": 1046,
+"n": 6,
+"time": 0.5081,
+"berries": 0.666,
+"snail": 70.8,
+"work": 1.285,
+"warrior_points": 1.41
+},
+{
+"id": 1047,
+"n": 19,
+"time": 0.7497,
+"berries": 1.609,
+"snail": 248.3,
+"work": 3.826,
+"warrior_points": -2.61
+},
+{
+"id": 1049,
+"n": 3,
+"time": 0.6514,
+"berries": 1.051,
+"snail": 112.8,
+"work": 2.038,
+"warrior_points": -0.98
+},
+{
+"id": 1050,
+"n": 109,
+"time": 0.6573,
+"berries": 1.367,
+"snail": 146.0,
+"work": 2.644,
+"warrior_points": -1.07
+},
+{
+"id": 1051,
+"n": 254,
+"time": 0.7098,
+"berries": 1.04,
+"snail": 118.1,
+"work": 2.078,
+"warrior_points": -1.95
+},
+{
+"id": 1052,
+"n": 10,
+"time": 0.7964,
+"berries": 2.283,
+"snail": 108.4,
+"work": 3.153,
+"warrior_points": -3.39
+},
+{
+"id": 1053,
+"n": 24,
+"time": 0.8469,
+"berries": 1.872,
+"snail": 161.5,
+"work": 3.263,
+"warrior_points": -4.22
+},
+{
+"id": 1054,
+"n": 10,
+"time": 0.7964,
+"berries": 2.583,
+"snail": 55.7,
+"work": 2.943,
+"warrior_points": -3.39
+},
+{
+"id": 1056,
+"n": 1,
+"time": 0.6298,
+"berries": 1.151,
+"snail": 128.9,
+"work": 2.282,
+"warrior_points": -0.62
+},
+{
+"id": 1057,
+"n": 12,
+"time": 0.7486,
+"berries": 1.575,
+"snail": 227.2,
+"work": 3.597,
+"warrior_points": -2.6
+},
+{
+"id": 1058,
+"n": 125,
+"time": 0.9202,
+"berries": 1.731,
+"snail": 404.1,
+"work": 5.394,
+"warrior_points": -5.44
+},
+{
+"id": 1059,
+"n": 3,
+"time": 0.6868,
+"berries": 0.974,
+"snail": 172.9,
+"work": 2.527,
+"warrior_points": -1.57
+},
+{
+"id": 1060,
+"n": 23,
+"time": 0.8766,
+"berries": 3.505,
+"snail": 41.5,
+"work": 3.676,
+"warrior_points": -4.72
+},
+{
+"id": 1061,
+"n": 1508,
+"time": 0.5323,
+"berries": 0.948,
+"snail": 45.7,
+"work": 1.316,
+"warrior_points": 1.01
+},
+{
+"id": 1063,
+"n": 19,
+"time": 0.5037,
+"berries": 1.023,
+"snail": 37.4,
+"work": 1.309,
+"warrior_points": 1.48
+},
+{
+"id": 1064,
+"n": 1187,
+"time": 0.524,
+"berries": 0.72,
+"snail": 95.8,
+"work": 1.57,
+"warrior_points": 1.15
+},
+{
+"id": 1065,
+"n": 18,
+"time": 0.8088,
+"berries": 2.131,
+"snail": 159.0,
+"work": 3.482,
+"warrior_points": -3.59
+},
+{
+"id": 1067,
+"n": 277,
+"time": 0.8079,
+"berries": 1.462,
+"snail": 336.3,
+"work": 4.509,
+"warrior_points": -3.58
+},
+{
+"id": 1068,
+"n": 20,
+"time": 0.7626,
+"berries": 2.289,
+"snail": 125.3,
+"work": 3.316,
+"warrior_points": -2.83
+},
+{
+"id": 1069,
+"n": 11,
+"time": 0.5974,
+"berries": 0.65,
+"snail": 81.1,
+"work": 1.366,
+"warrior_points": -0.08
+},
+{
+"id": 1070,
+"n": 29,
+"time": 0.6245,
+"berries": 0.555,
+"snail": 43.3,
+"work": 0.925,
+"warrior_points": -0.53
+},
+{
+"id": 1071,
+"n": 11,
+"time": 0.6936,
+"berries": 2.222,
+"snail": 153.5,
+"work": 3.516,
+"warrior_points": -1.68
+},
+{
+"id": 1074,
+"n": 11,
+"time": 0.5751,
+"berries": 0.984,
+"snail": 145.8,
+"work": 2.283,
+"warrior_points": 0.29
+},
+{
+"id": 1078,
+"n": 2502,
+"time": 0.5684,
+"berries": 0.517,
+"snail": 120.2,
+"work": 1.606,
+"warrior_points": 0.41
+},
+{
+"id": 1079,
+"n": 214,
+"time": 0.5053,
+"berries": 0.217,
+"snail": 29.9,
+"work": 0.482,
+"warrior_points": 1.46
+},
+{
+"id": 1080,
+"n": 83,
+"time": 0.7319,
+"berries": 0.846,
+"snail": 313.8,
+"work": 3.721,
+"warrior_points": -2.32
+},
+{
+"id": 1081,
+"n": 9,
+"time": 0.7827,
+"berries": 1.561,
+"snail": 197.5,
+"work": 3.307,
+"warrior_points": -3.16
+},
+{
+"id": 1084,
+"n": 17,
+"time": 0.705,
+"berries": 2.172,
+"snail": 80.9,
+"work": 2.793,
+"warrior_points": -1.87
+},
+{
+"id": 1086,
+"n": 74,
+"time": 0.5095,
+"berries": 0.555,
+"snail": 47.9,
+"work": 0.968,
+"warrior_points": 1.39
+},
+{
+"id": 1091,
+"n": 594,
+"time": 0.4548,
+"berries": 0.345,
+"snail": 91.3,
+"work": 1.176,
+"warrior_points": 2.3
+},
+{
+"id": 1093,
+"n": 4,
+"time": 0.6198,
+"berries": 0.833,
+"snail": 78.0,
+"work": 1.509,
+"warrior_points": -0.45
+},
+{
+"id": 1097,
+"n": 84,
+"time": 0.6624,
+"berries": 1.028,
+"snail": 190.0,
+"work": 2.737,
+"warrior_points": -1.16
+},
+{
+"id": 1098,
+"n": 4,
+"time": 0.6833,
+"berries": 1.833,
+"snail": 127.1,
+"work": 2.905,
+"warrior_points": -1.51
+},
+{
+"id": 1099,
+"n": 265,
+"time": 0.4313,
+"berries": 0.428,
+"snail": 28.5,
+"work": 0.667,
+"warrior_points": 2.69
+},
+{
+"id": 1102,
+"n": 9,
+"time": 0.5182,
+"berries": 0.666,
+"snail": 56.4,
+"work": 1.151,
+"warrior_points": 1.24
+},
+{
+"id": 1104,
+"n": 82,
+"time": 0.5681,
+"berries": 0.735,
+"snail": 53.0,
+"work": 1.184,
+"warrior_points": 0.41
+},
+{
+"id": 1106,
+"n": 33,
+"time": 0.6174,
+"berries": 1.852,
+"snail": 99.3,
+"work": 2.664,
+"warrior_points": -0.41
+},
+{
+"id": 1110,
+"n": 16,
+"time": 0.638,
+"berries": 0.641,
+"snail": 42.6,
+"work": 0.998,
+"warrior_points": -0.75
+},
+{
+"id": 1112,
+"n": 227,
+"time": 0.4171,
+"berries": 0.547,
+"snail": 39.7,
+"work": 0.884,
+"warrior_points": 2.92
+},
+{
+"id": 1113,
+"n": 26,
+"time": 0.8254,
+"berries": 1.49,
+"snail": 461.4,
+"work": 5.703,
+"warrior_points": -3.87
+},
+{
+"id": 1117,
+"n": 139,
+"time": 0.8534,
+"berries": 1.662,
+"snail": 340.1,
+"work": 4.732,
+"warrior_points": -4.33
+},
+{
+"id": 1123,
+"n": 303,
+"time": 0.5919,
+"berries": 0.791,
+"snail": 192.9,
+"work": 2.541,
+"warrior_points": 0.01
+},
+{
+"id": 1126,
+"n": 520,
+"time": 0.5802,
+"berries": 0.745,
+"snail": 27.5,
+"work": 0.956,
+"warrior_points": 0.21
+},
+{
+"id": 1127,
+"n": 17,
+"time": 0.8147,
+"berries": 1.728,
+"snail": 312.0,
+"work": 4.532,
+"warrior_points": -3.69
+},
+{
+"id": 1128,
+"n": 16,
+"time": 0.8222,
+"berries": 2.218,
+"snail": 156.0,
+"work": 3.536,
+"warrior_points": -3.82
+},
+{
+"id": 1129,
+"n": 21,
+"time": 0.8589,
+"berries": 2.118,
+"snail": 259.8,
+"work": 4.411,
+"warrior_points": -4.42
+},
+{
+"id": 1130,
+"n": 72,
+"time": 0.631,
+"berries": 0.947,
+"snail": 222.6,
+"work": 2.965,
+"warrior_points": -0.64
+},
+{
+"id": 1133,
+"n": 29,
+"time": 0.5654,
+"berries": 0.76,
+"snail": 30.6,
+"work": 0.999,
+"warrior_points": 0.46
+},
+{
+"id": 1136,
+"n": 280,
+"time": 0.6453,
+"berries": 1.657,
+"snail": 45.4,
+"work": 1.978,
+"warrior_points": -0.88
+},
+{
+"id": 1140,
+"n": 115,
+"time": 0.9163,
+"berries": 1.765,
+"snail": 587.3,
+"work": 7.135,
+"warrior_points": -5.37
+},
+{
+"id": 1145,
+"n": 2,
+"time": 0.6318,
+"berries": 1.221,
+"snail": 171.1,
+"work": 2.742,
+"warrior_points": -0.65
+},
+{
+"id": 1146,
+"n": 4,
+"time": 0.6515,
+"berries": 0.975,
+"snail": 158.4,
+"work": 2.393,
+"warrior_points": -0.98
+},
+{
+"id": 1147,
+"n": 8,
+"time": 0.7433,
+"berries": 1.703,
+"snail": 121.3,
+"work": 2.729,
+"warrior_points": -2.51
+},
+{
+"id": 1148,
+"n": 104,
+"time": 0.6568,
+"berries": 1.129,
+"snail": 60.9,
+"work": 1.627,
+"warrior_points": -1.07
+},
+{
+"id": 1149,
+"n": 84,
+"time": 0.942,
+"berries": 1.954,
+"snail": 571.0,
+"work": 7.159,
+"warrior_points": -5.79
+},
+{
+"id": 1150,
+"n": 10,
+"time": 0.7964,
+"berries": 1.133,
+"snail": 180.0,
+"work": 2.742,
+"warrior_points": -3.39
+},
+{
+"id": 1151,
+"n": 47,
+"time": 0.768,
+"berries": 2.433,
+"snail": 80.4,
+"work": 3.033,
+"warrior_points": -2.92
+},
+{
+"id": 1152,
+"n": 16,
+"time": 0.6365,
+"berries": 1.525,
+"snail": 86.5,
+"work": 2.239,
+"warrior_points": -0.73
+},
+{
+"id": 1154,
+"n": 122,
+"time": 0.957,
+"berries": 2.528,
+"snail": 335.8,
+"work": 5.504,
+"warrior_points": -6.04
+},
+{
+"id": 1157,
+"n": 84,
+"time": 0.6269,
+"berries": 1.007,
+"snail": 56.7,
+"work": 1.474,
+"warrior_points": -0.57
+},
+{
+"id": 1160,
+"n": 203,
+"time": 0.5878,
+"berries": 0.839,
+"snail": 55.0,
+"work": 1.3,
+"warrior_points": 0.08
+},
+{
+"id": 1161,
+"n": 50,
+"time": 0.7706,
+"berries": 2.094,
+"snail": 79.8,
+"work": 2.709,
+"warrior_points": -2.96
+},
+{
+"id": 1164,
+"n": 114,
+"time": 0.8926,
+"berries": 3.892,
+"snail": 45.5,
+"work": 4.077,
+"warrior_points": -4.98
+},
+{
+"id": 1166,
+"n": 1511,
+"time": 0.5975,
+"berries": 0.913,
+"snail": 78.2,
+"work": 1.586,
+"warrior_points": -0.08
+},
+{
+"id": 1170,
+"n": 9,
+"time": 0.4903,
+"berries": 0.666,
+"snail": 56.4,
+"work": 1.151,
+"warrior_points": 1.71
+},
+{
+"id": 1174,
+"n": 2,
+"time": 0.6607,
+"berries": 1.555,
+"snail": 93.0,
+"work": 2.326,
+"warrior_points": -1.13
+},
+{
+"id": 1175,
+"n": 2,
+"time": 0.6602,
+"berries": 1.471,
+"snail": 89.3,
+"work": 2.214,
+"warrior_points": -1.12
+},
+{
+"id": 1184,
+"n": 9,
+"time": 0.7857,
+"berries": 1.403,
+"snail": 469.2,
+"work": 5.693,
+"warrior_points": -3.21
+},
+{
+"id": 1185,
+"n": 59,
+"time": 0.837,
+"berries": 2.241,
+"snail": 114.7,
+"work": 3.173,
+"warrior_points": -4.06
+},
+{
+"id": 1186,
+"n": 12,
+"time": 0.8121,
+"berries": 2.348,
+"snail": 126.2,
+"work": 3.38,
+"warrior_points": -3.65
+},
+{
+"id": 1187,
+"n": 58,
+"time": 0.9304,
+"berries": 2.26,
+"snail": 227.0,
+"work": 4.238,
+"warrior_points": -5.6
+},
+{
+"id": 1188,
+"n": 379,
+"time": 0.8717,
+"berries": 2.176,
+"snail": 184.6,
+"work": 3.764,
+"warrior_points": -4.64
+},
+{
+"id": 1189,
+"n": 9,
+"time": 0.7274,
+"berries": 0.877,
+"snail": 128.3,
+"work": 2.019,
+"warrior_points": -2.24
+},
+{
+"id": 1190,
+"n": 1,
+"time": 0.6298,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": -0.62
+},
+{
+"id": 1191,
+"n": 12,
+"time": 0.6117,
+"berries": 0.939,
+"snail": 48.7,
+"work": 1.336,
+"warrior_points": -0.31
+},
+{
+"id": 1192,
+"n": 1,
+"time": 0.6298,
+"berries": 1.514,
+"snail": 97.5,
+"work": 2.33,
+"warrior_points": -0.62
+},
+{
+"id": 1194,
+"n": 93,
+"time": 0.6742,
+"berries": 0.997,
+"snail": 129.2,
+"work": 2.14,
+"warrior_points": -1.36
+},
+{
+"id": 1195,
+"n": 4,
+"time": 0.6392,
+"berries": 0.975,
+"snail": 85.4,
+"work": 1.712,
+"warrior_points": -0.77
+},
+{
+"id": 1198,
+"n": 1540,
+"time": 0.6272,
+"berries": 1.958,
+"snail": 123.7,
+"work": 2.991,
+"warrior_points": -0.57
+},
+{
+"id": 1200,
+"n": 19,
+"time": 0.8507,
+"berries": 1.161,
+"snail": 360.3,
+"work": 4.45,
+"warrior_points": -4.29
+},
+{
+"id": 1201,
+"n": 2152,
+"time": 0.4552,
+"berries": 0.375,
+"snail": 11.5,
+"work": 0.459,
+"warrior_points": 2.29
+},
+{
+"id": 1202,
+"n": 44,
+"time": 0.8294,
+"berries": 1.827,
+"snail": 256.5,
+"work": 4.107,
+"warrior_points": -3.93
+},
+{
+"id": 1204,
+"n": 11,
+"time": 0.8061,
+"berries": 1.031,
+"snail": 440.4,
+"work": 5.075,
+"warrior_points": -3.55
+},
+{
+"id": 1208,
+"n": 4,
+"time": 0.5877,
+"berries": 1.475,
+"snail": 105.6,
+"work": 2.37,
+"warrior_points": 0.08
+},
+{
+"id": 1210,
+"n": 32,
+"time": 0.8355,
+"berries": 3.349,
+"snail": 153.3,
+"work": 4.573,
+"warrior_points": -4.04
+},
+{
+"id": 1214,
+"n": 101,
+"time": 0.6329,
+"berries": 0.537,
+"snail": 197.8,
+"work": 2.35,
+"warrior_points": -0.67
+},
+{
+"id": 1215,
+"n": 100,
+"time": 0.5316,
+"berries": 0.761,
+"snail": 92.8,
+"work": 1.58,
+"warrior_points": 1.02
+},
+{
+"id": 1220,
+"n": 156,
+"time": 0.8548,
+"berries": 2.534,
+"snail": 269.0,
+"work": 4.887,
+"warrior_points": -4.36
+},
+{
+"id": 1221,
+"n": 27,
+"time": 0.5803,
+"berries": 2.045,
+"snail": 180.6,
+"work": 3.603,
+"warrior_points": 0.21
+},
+{
+"id": 1222,
+"n": 168,
+"time": 0.5252,
+"berries": 0.723,
+"snail": 50.0,
+"work": 1.145,
+"warrior_points": 1.13
+},
+{
+"id": 1224,
+"n": 9,
+"time": 0.7857,
+"berries": 2.14,
+"snail": 56.8,
+"work": 2.538,
+"warrior_points": -3.21
+},
+{
+"id": 1225,
+"n": 1,
+"time": 0.6298,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": -0.62
+},
+{
+"id": 1226,
+"n": 5,
+"time": 0.7285,
+"berries": 1.844,
+"snail": 139.6,
+"work": 3.032,
+"warrior_points": -2.26
+},
+{
+"id": 1227,
+"n": 18,
+"time": 0.5283,
+"berries": 1.238,
+"snail": 49.8,
+"work": 1.626,
+"warrior_points": 1.07
+},
+{
+"id": 1228,
+"n": 15,
+"time": 0.6284,
+"berries": 0.866,
+"snail": 72.8,
+"work": 1.492,
+"warrior_points": -0.59
+},
+{
+"id": 1229,
+"n": 8,
+"time": 0.7493,
+"berries": 1.592,
+"snail": 59.8,
+"work": 2.052,
+"warrior_points": -2.61
+},
+{
+"id": 1232,
+"n": 6,
+"time": 0.5288,
+"berries": 0.729,
+"snail": 67.0,
+"work": 1.309,
+"warrior_points": 1.07
+},
+{
+"id": 1233,
+"n": 11,
+"time": 0.8045,
+"berries": 1.507,
+"snail": 222.5,
+"work": 3.49,
+"warrior_points": -3.52
+},
+{
+"id": 1234,
+"n": 12,
+"time": 0.5876,
+"berries": 0.621,
+"snail": 76.5,
+"work": 1.296,
+"warrior_points": 0.09
+},
+{
+"id": 1241,
+"n": 1,
+"time": 0.6298,
+"berries": 1.06,
+"snail": 97.5,
+"work": 1.903,
+"warrior_points": -0.62
+},
+{
+"id": 1242,
+"n": 14,
+"time": 0.7912,
+"berries": 3.444,
+"snail": 101.3,
+"work": 4.177,
+"warrior_points": -3.3
+},
+{
+"id": 1243,
+"n": 21,
+"time": 0.5347,
+"berries": 1.215,
+"snail": 82.6,
+"work": 1.91,
+"warrior_points": 0.97
+},
+{
+"id": 1245,
+"n": 957,
+"time": 0.4886,
+"berries": 0.513,
+"snail": 61.9,
+"work": 1.058,
+"warrior_points": 1.74
+},
+{
+"id": 1246,
+"n": 8,
+"time": 0.5943,
+"berries": 1.036,
+"snail": 139.3,
+"work": 2.272,
+"warrior_points": -0.03
+},
+{
+"id": 1247,
+"n": 218,
+"time": 0.615,
+"berries": 1.437,
+"snail": 104.0,
+"work": 2.319,
+"warrior_points": -0.37
+},
+{
+"id": 1248,
+"n": 24,
+"time": 0.5696,
+"berries": 1.313,
+"snail": 41.1,
+"work": 1.616,
+"warrior_points": 0.39
+},
+{
+"id": 1249,
+"n": 61,
+"time": 0.8676,
+"berries": 1.629,
+"snail": 444.5,
+"work": 5.674,
+"warrior_points": -4.57
+},
+{
+"id": 1251,
+"n": 9,
+"time": 0.7857,
+"berries": 2.192,
+"snail": 116.8,
+"work": 3.147,
+"warrior_points": -3.21
+},
+{
+"id": 1253,
+"n": 282,
+"time": 0.5505,
+"berries": 0.711,
+"snail": 104.6,
+"work": 1.643,
+"warrior_points": 0.7
+},
+{
+"id": 1255,
+"n": 10,
+"time": 0.6227,
+"berries": 1.333,
+"snail": 57.4,
+"work": 1.786,
+"warrior_points": -0.5
+},
+{
+"id": 1259,
+"n": 1,
+"time": 0.578,
+"berries": 1.242,
+"snail": 97.5,
+"work": 2.074,
+"warrior_points": 0.25
+},
+{
+"id": 1269,
+"n": 3,
+"time": 0.58,
+"berries": 0.897,
+"snail": 82.5,
+"work": 1.611,
+"warrior_points": 0.21
+},
+{
+"id": 1273,
+"n": 299,
+"time": 0.5197,
+"berries": 0.801,
+"snail": 41.5,
+"work": 1.139,
+"warrior_points": 1.22
+},
+{
+"id": 1279,
+"n": 289,
+"time": 0.6749,
+"berries": 0.795,
+"snail": 206.0,
+"work": 2.667,
+"warrior_points": -1.37
+},
+{
+"id": 1280,
+"n": 678,
+"time": 0.4782,
+"berries": 0.488,
+"snail": 50.8,
+"work": 0.932,
+"warrior_points": 1.91
+},
+{
+"id": 1281,
+"n": 692,
+"time": 0.5495,
+"berries": 0.856,
+"snail": 46.9,
+"work": 1.24,
+"warrior_points": 0.72
+},
+{
+"id": 1282,
+"n": 30,
+"time": 0.8426,
+"berries": 2.616,
+"snail": 125.7,
+"work": 3.627,
+"warrior_points": -4.15
+},
+{
+"id": 1284,
+"n": 11,
+"time": 0.7855,
+"berries": 1.746,
+"snail": 252.3,
+"work": 3.991,
+"warrior_points": -3.21
+},
+{
+"id": 1285,
+"n": 127,
+"time": 0.67,
+"berries": 0.954,
+"snail": 209.9,
+"work": 2.853,
+"warrior_points": -1.29
+},
+{
+"id": 1287,
+"n": 45,
+"time": 0.8541,
+"berries": 2.285,
+"snail": 372.8,
+"work": 5.621,
+"warrior_points": -4.34
+},
+{
+"id": 1292,
+"n": 155,
+"time": 0.5961,
+"berries": 1.022,
+"snail": 102.4,
+"work": 1.915,
+"warrior_points": -0.06
+},
+{
+"id": 1293,
+"n": 20,
+"time": 0.7687,
+"berries": 1.089,
+"snail": 135.3,
+"work": 2.284,
+"warrior_points": -2.93
+},
+{
+"id": 1305,
+"n": 9,
+"time": 0.6113,
+"berries": 1.245,
+"snail": 68.7,
+"work": 1.81,
+"warrior_points": -0.31
+},
+{
+"id": 1308,
+"n": 213,
+"time": 0.8838,
+"berries": 3.164,
+"snail": 111.8,
+"work": 4.012,
+"warrior_points": -4.84
+},
+{
+"id": 1310,
+"n": 54,
+"time": 0.8966,
+"berries": 2.729,
+"snail": 201.9,
+"work": 4.444,
+"warrior_points": -5.05
+},
+{
+"id": 1311,
+"n": 15,
+"time": 0.8365,
+"berries": 0.826,
+"snail": 299.1,
+"work": 3.565,
+"warrior_points": -4.05
+},
+{
+"id": 1312,
+"n": 80,
+"time": 0.9548,
+"berries": 2.007,
+"snail": 405.9,
+"work": 5.669,
+"warrior_points": -6.0
+},
+{
+"id": 1314,
+"n": 12,
+"time": 0.8149,
+"berries": 2.166,
+"snail": 82.6,
+"work": 2.803,
+"warrior_points": -3.7
+},
+{
+"id": 1315,
+"n": 27,
+"time": 0.8614,
+"berries": 2.829,
+"snail": 139.8,
+"work": 3.958,
+"warrior_points": -4.47
+},
+{
+"id": 1317,
+"n": 494,
+"time": 0.9077,
+"berries": 1.847,
+"snail": 341.8,
+"work": 4.921,
+"warrior_points": -5.23
+},
+{
+"id": 1318,
+"n": 15,
+"time": 0.6737,
+"berries": 1.586,
+"snail": 86.9,
+"work": 2.299,
+"warrior_points": -1.35
+},
+{
+"id": 1321,
+"n": 27,
+"time": 0.854,
+"berries": 2.72,
+"snail": 173.4,
+"work": 4.17,
+"warrior_points": -4.34
+},
+{
+"id": 1322,
+"n": 54,
+"time": 0.8949,
+"berries": 2.62,
+"snail": 316.9,
+"work": 5.414,
+"warrior_points": -5.02
+},
+{
+"id": 1323,
+"n": 11,
+"time": 0.7626,
+"berries": 2.746,
+"snail": 58.3,
+"work": 3.121,
+"warrior_points": -2.83
+},
+{
+"id": 1324,
+"n": 7,
+"time": 0.5735,
+"berries": 1.097,
+"snail": 63.1,
+"work": 1.618,
+"warrior_points": 0.32
+},
+{
+"id": 1326,
+"n": 170,
+"time": 0.5904,
+"berries": 0.809,
+"snail": 125.2,
+"work": 1.927,
+"warrior_points": 0.04
+},
+{
+"id": 1330,
+"n": 91,
+"time": 0.8468,
+"berries": 1.818,
+"snail": 221.2,
+"work": 3.769,
+"warrior_points": -4.22
+},
+{
+"id": 1331,
+"n": 845,
+"time": 0.5876,
+"berries": 0.912,
+"snail": 172.1,
+"work": 2.461,
+"warrior_points": 0.09
+},
+{
+"id": 1334,
+"n": 1,
+"time": 0.6298,
+"berries": 1.242,
+"snail": 103.4,
+"work": 2.129,
+"warrior_points": -0.62
+},
+{
+"id": 1336,
+"n": 199,
+"time": 0.7544,
+"berries": 0.797,
+"snail": 328.6,
+"work": 3.814,
+"warrior_points": -2.69
+},
+{
+"id": 1338,
+"n": 5,
+"time": 0.6985,
+"berries": 1.51,
+"snail": 113.2,
+"work": 2.473,
+"warrior_points": -1.76
+},
+{
+"id": 1339,
+"n": 42,
+"time": 0.9217,
+"berries": 1.378,
+"snail": 528.5,
+"work": 6.222,
+"warrior_points": -5.46
+},
+{
+"id": 1340,
+"n": 122,
+"time": 0.8805,
+"berries": 3.482,
+"snail": 111.3,
+"work": 4.306,
+"warrior_points": -4.78
+},
+{
+"id": 1341,
+"n": 6,
+"time": 0.705,
+"berries": 0.729,
+"snail": 209.4,
+"work": 2.637,
+"warrior_points": -1.87
+},
+{
+"id": 1344,
+"n": 23,
+"time": 0.6885,
+"berries": 1.171,
+"snail": 119.7,
+"work": 2.216,
+"warrior_points": -1.6
+},
+{
+"id": 1352,
+"n": 40,
+"time": 0.57,
+"berries": 1.013,
+"snail": 79.5,
+"work": 1.692,
+"warrior_points": 0.38
+},
+{
+"id": 1353,
+"n": 16,
+"time": 0.5815,
+"berries": 0.756,
+"snail": 219.4,
+"work": 2.756,
+"warrior_points": 0.19
+},
+{
+"id": 1355,
+"n": 61,
+"time": 0.6547,
+"berries": 1.742,
+"snail": 69.8,
+"work": 2.285,
+"warrior_points": -1.03
+},
+{
+"id": 1358,
+"n": 116,
+"time": 0.9261,
+"berries": 3.656,
+"snail": 142.7,
+"work": 4.762,
+"warrior_points": -5.53
+},
+{
+"id": 1359,
+"n": 39,
+"time": 0.62,
+"berries": 1.075,
+"snail": 116.0,
+"work": 2.09,
+"warrior_points": -0.45
+},
+{
+"id": 1365,
+"n": 170,
+"time": 0.6426,
+"berries": 0.926,
+"snail": 138.9,
+"work": 2.165,
+"warrior_points": -0.83
+},
+{
+"id": 1367,
+"n": 23,
+"time": 0.4795,
+"berries": 0.899,
+"snail": 32.7,
+"work": 1.148,
+"warrior_points": 1.89
+},
+{
+"id": 1369,
+"n": 365,
+"time": 0.821,
+"berries": 2.386,
+"snail": 188.7,
+"work": 3.999,
+"warrior_points": -3.8
+},
+{
+"id": 1373,
+"n": 2,
+"time": 0.6607,
+"berries": 1.555,
+"snail": 89.3,
+"work": 2.292,
+"warrior_points": -1.13
+},
+{
+"id": 1377,
+"n": 3,
+"time": 0.6765,
+"berries": 1.281,
+"snail": 182.2,
+"work": 2.902,
+"warrior_points": -1.4
+},
+{
+"id": 1378,
+"n": 8,
+"time": 0.7738,
+"berries": 2.703,
+"snail": 59.9,
+"work": 3.095,
+"warrior_points": -3.01
+},
+{
+"id": 1382,
+"n": 6,
+"time": 0.7455,
+"berries": 1.291,
+"snail": 275.2,
+"work": 3.778,
+"warrior_points": -2.54
+},
+{
+"id": 1383,
+"n": 4,
+"time": 0.7091,
+"berries": 1.761,
+"snail": 305.2,
+"work": 4.5,
+"warrior_points": -1.94
+},
+{
+"id": 1384,
+"n": 2,
+"time": 0.5203,
+"berries": 0.888,
+"snail": 89.3,
+"work": 1.667,
+"warrior_points": 1.21
+},
+{
+"id": 1386,
+"n": 4,
+"time": 0.7091,
+"berries": 0.761,
+"snail": 308.9,
+"work": 3.595,
+"warrior_points": -1.94
+},
+{
+"id": 1387,
+"n": 649,
+"time": 0.7449,
+"berries": 2.26,
+"snail": 131.7,
+"work": 3.349,
+"warrior_points": -2.53
+},
+{
+"id": 1392,
+"n": 1022,
+"time": 0.7139,
+"berries": 1.342,
+"snail": 186.9,
+"work": 3.002,
+"warrior_points": -2.02
+},
+{
+"id": 1395,
+"n": 8,
+"time": 0.5144,
+"berries": 0.648,
+"snail": 60.3,
+"work": 1.17,
+"warrior_points": 1.31
+},
+{
+"id": 1396,
+"n": 48,
+"time": 0.8374,
+"berries": 1.304,
+"snail": 273.4,
+"work": 3.774,
+"warrior_points": -4.07
+},
+{
+"id": 1397,
+"n": 3696,
+"time": 0.6328,
+"berries": 1.499,
+"snail": 126.0,
+"work": 2.582,
+"warrior_points": -0.67
+},
+{
+"id": 1399,
+"n": 240,
+"time": 0.4226,
+"berries": 0.667,
+"snail": 33.5,
+"work": 0.938,
+"warrior_points": 2.83
+},
+{
+"id": 1400,
+"n": 14,
+"time": 0.7642,
+"berries": 1.819,
+"snail": 75.4,
+"work": 2.41,
+"warrior_points": -2.85
+},
+{
+"id": 1406,
+"n": 120,
+"time": 0.7818,
+"berries": 2.436,
+"snail": 135.6,
+"work": 3.55,
+"warrior_points": -3.15
+},
+{
+"id": 1409,
+"n": 126,
+"time": 0.9236,
+"berries": 4.372,
+"snail": 58.2,
+"work": 4.646,
+"warrior_points": -5.49
+},
+{
+"id": 1418,
+"n": 749,
+"time": 0.631,
+"berries": 1.202,
+"snail": 95.3,
+"work": 2.017,
+"warrior_points": -0.64
+},
+{
+"id": 1419,
+"n": 14,
+"time": 0.8209,
+"berries": 2.152,
+"snail": 58.6,
+"work": 2.567,
+"warrior_points": -3.79
+},
+{
+"id": 1420,
+"n": 11,
+"time": 0.6673,
+"berries": 1.127,
+"snail": 106.2,
+"work": 2.048,
+"warrior_points": -1.24
+},
+{
+"id": 1421,
+"n": 19,
+"time": 0.8596,
+"berries": 3.057,
+"snail": 37.3,
+"work": 3.217,
+"warrior_points": -4.43
+},
+{
+"id": 1422,
+"n": 8,
+"time": 0.6842,
+"berries": 1.536,
+"snail": 61.9,
+"work": 2.02,
+"warrior_points": -1.52
+},
+{
+"id": 1423,
+"n": 97,
+"time": 0.8887,
+"berries": 2.212,
+"snail": 260.4,
+"work": 4.504,
+"warrior_points": -4.92
+},
+{
+"id": 1424,
+"n": 45,
+"time": 0.8932,
+"berries": 1.521,
+"snail": 215.0,
+"work": 3.433,
+"warrior_points": -4.99
+},
+{
+"id": 1425,
+"n": 4,
+"time": 0.7091,
+"berries": 0.975,
+"snail": 262.0,
+"work": 3.359,
+"warrior_points": -1.94
+},
+{
+"id": 1426,
+"n": 7,
+"time": 0.6355,
+"berries": 0.862,
+"snail": 64.2,
+"work": 1.408,
+"warrior_points": -0.71
+},
+{
+"id": 1431,
+"n": 20,
+"time": 0.5465,
+"berries": 0.555,
+"snail": 39.6,
+"work": 0.891,
+"warrior_points": 0.77
+},
+{
+"id": 1432,
+"n": 62,
+"time": 0.7036,
+"berries": 2.259,
+"snail": 47.0,
+"work": 2.559,
+"warrior_points": -1.85
+},
+{
+"id": 1433,
+"n": 132,
+"time": 0.4847,
+"berries": 0.427,
+"snail": 28.7,
+"work": 0.669,
+"warrior_points": 1.8
+},
+{
+"id": 1434,
+"n": 8,
+"time": 0.5065,
+"berries": 0.759,
+"snail": 59.6,
+"work": 1.268,
+"warrior_points": 1.44
+},
+{
+"id": 1436,
+"n": 76,
+"time": 0.8468,
+"berries": 1.926,
+"snail": 203.5,
+"work": 3.706,
+"warrior_points": -4.22
+},
+{
+"id": 1442,
+"n": 90,
+"time": 0.7951,
+"berries": 2.707,
+"snail": 64.6,
+"work": 3.142,
+"warrior_points": -3.37
+},
+{
+"id": 1443,
+"n": 990,
+"time": 0.6123,
+"berries": 1.076,
+"snail": 135.3,
+"work": 2.272,
+"warrior_points": -0.32
+},
+{
+"id": 1444,
+"n": 69,
+"time": 0.8241,
+"berries": 3.489,
+"snail": 58.4,
+"work": 3.819,
+"warrior_points": -3.85
+},
+{
+"id": 1448,
+"n": 159,
+"time": 0.7092,
+"berries": 0.968,
+"snail": 101.1,
+"work": 1.852,
+"warrior_points": -1.94
+},
+{
+"id": 1449,
+"n": 72,
+"time": 0.8066,
+"berries": 1.935,
+"snail": 117.3,
+"work": 2.91,
+"warrior_points": -3.56
+},
+{
+"id": 1450,
+"n": 57,
+"time": 0.4894,
+"berries": 0.95,
+"snail": 31.2,
+"work": 1.182,
+"warrior_points": 1.72
+},
+{
+"id": 1451,
+"n": 11,
+"time": 0.8061,
+"berries": 1.555,
+"snail": 175.8,
+"work": 3.099,
+"warrior_points": -3.55
+},
+{
+"id": 1452,
+"n": 42,
+"time": 0.5515,
+"berries": 0.763,
+"snail": 148.1,
+"work": 2.097,
+"warrior_points": 0.69
+},
+{
+"id": 1453,
+"n": 21,
+"time": 0.8468,
+"berries": 3.441,
+"snail": 47.7,
+"work": 3.673,
+"warrior_points": -4.22
+},
+{
+"id": 1454,
+"n": 525,
+"time": 0.8167,
+"berries": 2.454,
+"snail": 364.6,
+"work": 5.703,
+"warrior_points": -3.72
+},
+{
+"id": 1456,
+"n": 20,
+"time": 0.8272,
+"berries": 3.022,
+"snail": 173.0,
+"work": 4.45,
+"warrior_points": -3.9
+},
+{
+"id": 1457,
+"n": 21,
+"time": 0.7972,
+"berries": 2.57,
+"snail": 133.6,
+"work": 3.658,
+"warrior_points": -3.4
+},
+{
+"id": 1460,
+"n": 119,
+"time": 0.9192,
+"berries": 1.152,
+"snail": 577.8,
+"work": 6.471,
+"warrior_points": -5.42
+},
+{
+"id": 1467,
+"n": 3,
+"time": 0.6097,
+"berries": 1.051,
+"snail": 87.8,
+"work": 1.805,
+"warrior_points": -0.28
+},
+{
+"id": 1469,
+"n": 128,
+"time": 0.5463,
+"berries": 0.599,
+"snail": 70.4,
+"work": 1.219,
+"warrior_points": 0.78
+},
+{
+"id": 1470,
+"n": 1,
+"time": 0.5975,
+"berries": 0.969,
+"snail": 99.9,
+"work": 1.841,
+"warrior_points": -0.08
+},
+{
+"id": 1471,
+"n": 30,
+"time": 0.8982,
+"berries": 3.841,
+"snail": 226.8,
+"work": 5.72,
+"warrior_points": -5.07
+},
+{
+"id": 1474,
+"n": 21,
+"time": 0.7697,
+"berries": 2.505,
+"snail": 34.9,
+"work": 2.676,
+"warrior_points": -2.94
+},
+{
+"id": 1481,
+"n": 137,
+"time": 0.6769,
+"berries": 1.079,
+"snail": 96.9,
+"work": 1.917,
+"warrior_points": -1.4
+},
+{
+"id": 1486,
+"n": 2,
+"time": 0.6484,
+"berries": 0.888,
+"snail": 194.8,
+"work": 2.651,
+"warrior_points": -0.93
+},
+{
+"id": 1487,
+"n": 18,
+"time": 0.6057,
+"berries": 0.381,
+"snail": 54.9,
+"work": 0.869,
+"warrior_points": -0.22
+},
+{
+"id": 1488,
+"n": 5,
+"time": 0.6997,
+"berries": 0.777,
+"snail": 138.9,
+"work": 2.025,
+"warrior_points": -1.78
+},
+{
+"id": 1491,
+"n": 3,
+"time": 0.6868,
+"berries": 1.512,
+"snail": 85.5,
+"work": 2.216,
+"warrior_points": -1.57
+},
+{
+"id": 1492,
+"n": 9,
+"time": 0.7857,
+"berries": 1.877,
+"snail": 237.3,
+"work": 3.974,
+"warrior_points": -3.21
+},
+{
+"id": 1495,
+"n": 82,
+"time": 0.6925,
+"berries": 1.638,
+"snail": 84.4,
+"work": 2.324,
+"warrior_points": -1.66
+},
+{
+"id": 1496,
+"n": 17,
+"time": 0.8203,
+"berries": 2.913,
+"snail": 82.0,
+"work": 3.499,
+"warrior_points": -3.78
+},
+{
+"id": 1497,
+"n": 1505,
+"time": 0.8486,
+"berries": 2.811,
+"snail": 162.5,
+"work": 4.154,
+"warrior_points": -4.25
+},
+{
+"id": 1501,
+"n": 2,
+"time": 0.6588,
+"berries": 1.388,
+"snail": 89.3,
+"work": 2.136,
+"warrior_points": -1.1
+},
+{
+"id": 1509,
+"n": 14,
+"time": 0.7042,
+"berries": 1.694,
+"snail": 148.1,
+"work": 2.971,
+"warrior_points": -1.86
+},
+{
+"id": 1510,
+"n": 91,
+"time": 0.7363,
+"berries": 1.007,
+"snail": 254.0,
+"work": 3.313,
+"warrior_points": -2.39
+},
+{
+"id": 1511,
+"n": 4,
+"time": 0.7091,
+"berries": 2.19,
+"snail": 115.7,
+"work": 3.134,
+"warrior_points": -1.94
+},
+{
+"id": 1512,
+"n": 57,
+"time": 0.9129,
+"berries": 3.323,
+"snail": 77.6,
+"work": 3.842,
+"warrior_points": -5.32
+},
+{
+"id": 1519,
+"n": 32,
+"time": 0.7383,
+"berries": 1.944,
+"snail": 78.3,
+"work": 2.555,
+"warrior_points": -2.42
+},
+{
+"id": 1520,
+"n": 26,
+"time": 0.8062,
+"berries": 2.879,
+"snail": 78.5,
+"work": 3.434,
+"warrior_points": -3.55
+},
+{
+"id": 1523,
+"n": 2,
+"time": 0.6115,
+"berries": 1.138,
+"snail": 89.3,
+"work": 1.901,
+"warrior_points": -0.31
+},
+{
+"id": 1525,
+"n": 9,
+"time": 0.6866,
+"berries": 0.877,
+"snail": 146.0,
+"work": 2.184,
+"warrior_points": -1.56
+},
+{
+"id": 1526,
+"n": 5,
+"time": 0.7285,
+"berries": 1.71,
+"snail": 76.8,
+"work": 2.321,
+"warrior_points": -2.26
+},
+{
+"id": 1527,
+"n": 51,
+"time": 0.8809,
+"berries": 1.716,
+"snail": 250.7,
+"work": 3.948,
+"warrior_points": -4.79
+},
+{
+"id": 1528,
+"n": 3,
+"time": 0.6868,
+"berries": 1.358,
+"snail": 82.5,
+"work": 2.044,
+"warrior_points": -1.57
+},
+{
+"id": 1533,
+"n": 1479,
+"time": 0.464,
+"berries": 0.52,
+"snail": 60.8,
+"work": 1.056,
+"warrior_points": 2.14
+},
+{
+"id": 1535,
+"n": 14,
+"time": 0.7132,
+"berries": 1.236,
+"snail": 155.2,
+"work": 2.607,
+"warrior_points": -2.01
+},
+{
+"id": 1537,
+"n": 3,
+"time": 0.6513,
+"berries": 1.204,
+"snail": 84.6,
+"work": 1.919,
+"warrior_points": -0.97
+},
+{
+"id": 1545,
+"n": 7,
+"time": 0.5033,
+"berries": 0.627,
+"snail": 63.1,
+"work": 1.176,
+"warrior_points": 1.49
+},
+{
+"id": 1546,
+"n": 1,
+"time": 0.5559,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": 0.61
+},
+{
+"id": 1548,
+"n": 11,
+"time": 0.5538,
+"berries": 0.841,
+"snail": 52.0,
+"work": 1.274,
+"warrior_points": 0.65
+},
+{
+"id": 1549,
+"n": 439,
+"time": 0.906,
+"berries": 4.035,
+"snail": 90.6,
+"work": 4.632,
+"warrior_points": -5.2
+},
+{
+"id": 1550,
+"n": 16,
+"time": 0.6636,
+"berries": 1.718,
+"snail": 114.3,
+"work": 2.678,
+"warrior_points": -1.18
+},
+{
+"id": 1551,
+"n": 399,
+"time": 0.989,
+"berries": 2.73,
+"snail": 390.3,
+"work": 6.202,
+"warrior_points": -6.57
+},
+{
+"id": 1552,
+"n": 1994,
+"time": 0.6333,
+"berries": 1.462,
+"snail": 77.8,
+"work": 2.098,
+"warrior_points": -0.67
+},
+{
+"id": 1558,
+"n": 1,
+"time": 0.5955,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": -0.04
+},
+{
+"id": 1561,
+"n": 1,
+"time": 0.6298,
+"berries": 1.06,
+"snail": 107.2,
+"work": 1.994,
+"warrior_points": -0.62
+},
+{
+"id": 1562,
+"n": 15,
+"time": 0.8046,
+"berries": 2.026,
+"snail": 101.1,
+"work": 2.845,
+"warrior_points": -3.52
+},
+{
+"id": 1568,
+"n": 280,
+"time": 0.8353,
+"berries": 1.902,
+"snail": 224.0,
+"work": 3.875,
+"warrior_points": -4.03
+},
+{
+"id": 1570,
+"n": 1511,
+"time": 0.4476,
+"berries": 0.37,
+"snail": 25.3,
+"work": 0.583,
+"warrior_points": 2.42
+},
+{
+"id": 1572,
+"n": 8,
+"time": 0.7738,
+"berries": 2.592,
+"snail": 64.2,
+"work": 3.031,
+"warrior_points": -3.01
+},
+{
+"id": 1573,
+"n": 695,
+"time": 0.8051,
+"berries": 2.134,
+"snail": 151.6,
+"work": 3.417,
+"warrior_points": -3.53
+},
+{
+"id": 1574,
+"n": 58,
+"time": 0.6038,
+"berries": 0.716,
+"snail": 50.9,
+"work": 1.146,
+"warrior_points": -0.18
+},
+{
+"id": 1575,
+"n": 68,
+"time": 0.7932,
+"berries": 2.393,
+"snail": 147.7,
+"work": 3.624,
+"warrior_points": -3.33
+},
+{
+"id": 1576,
+"n": 58,
+"time": 0.7215,
+"berries": 1.083,
+"snail": 97.3,
+"work": 1.924,
+"warrior_points": -2.14
+},
+{
+"id": 1577,
+"n": 360,
+"time": 0.4045,
+"berries": 0.191,
+"snail": 25.2,
+"work": 0.414,
+"warrior_points": 3.13
+},
+{
+"id": 1578,
+"n": 5,
+"time": 0.5864,
+"berries": 0.71,
+"snail": 149.1,
+"work": 2.058,
+"warrior_points": 0.11
+},
+{
+"id": 1580,
+"n": 408,
+"time": 0.5633,
+"berries": 0.712,
+"snail": 68.2,
+"work": 1.305,
+"warrior_points": 0.49
+},
+{
+"id": 1581,
+"n": 590,
+"time": 0.4778,
+"berries": 0.809,
+"snail": 122.3,
+"work": 1.9,
+"warrior_points": 1.92
+},
+{
+"id": 1582,
+"n": 16,
+"time": 0.7854,
+"berries": 1.141,
+"snail": 245.2,
+"work": 3.357,
+"warrior_points": -3.21
+},
+{
+"id": 1583,
+"n": 103,
+"time": 0.4849,
+"berries": 0.855,
+"snail": 25.5,
+"work": 1.04,
+"warrior_points": 1.8
+},
+{
+"id": 1584,
+"n": 74,
+"time": 0.6985,
+"berries": 2.377,
+"snail": 124.0,
+"work": 3.387,
+"warrior_points": -1.76
+},
+{
+"id": 1585,
+"n": 160,
+"time": 0.9018,
+"berries": 3.374,
+"snail": 203.6,
+"work": 5.065,
+"warrior_points": -5.13
+},
+{
+"id": 1587,
+"n": 58,
+"time": 0.9119,
+"berries": 3.01,
+"snail": 146.4,
+"work": 4.19,
+"warrior_points": -5.3
+},
+{
+"id": 1588,
+"n": 1912,
+"time": 0.529,
+"berries": 0.813,
+"snail": 60.1,
+"work": 1.324,
+"warrior_points": 1.06
+},
+{
+"id": 1590,
+"n": 28,
+"time": 0.8928,
+"berries": 2.149,
+"snail": 92.3,
+"work": 2.877,
+"warrior_points": -4.98
+},
+{
+"id": 1591,
+"n": 10,
+"time": 0.7936,
+"berries": 1.883,
+"snail": 97.0,
+"work": 2.671,
+"warrior_points": -3.34
+},
+{
+"id": 1592,
+"n": 49,
+"time": 0.8951,
+"berries": 2.926,
+"snail": 157.1,
+"work": 4.211,
+"warrior_points": -5.02
+},
+{
+"id": 1593,
+"n": 47,
+"time": 0.7447,
+"berries": 1.362,
+"snail": 227.8,
+"work": 3.404,
+"warrior_points": -2.53
+},
+{
+"id": 1594,
+"n": 10,
+"time": 0.7238,
+"berries": 1.433,
+"snail": 137.2,
+"work": 2.624,
+"warrior_points": -2.18
+},
+{
+"id": 1595,
+"n": 20,
+"time": 0.6454,
+"berries": 1.322,
+"snail": 81.4,
+"work": 2.0,
+"warrior_points": -0.88
+},
+{
+"id": 1597,
+"n": 26,
+"time": 0.8869,
+"berries": 0.602,
+"snail": 541.4,
+"work": 5.615,
+"warrior_points": -4.89
+},
+{
+"id": 1598,
+"n": 193,
+"time": 0.6001,
+"berries": 1.171,
+"snail": 50.5,
+"work": 1.569,
+"warrior_points": -0.12
+},
+{
+"id": 1599,
+"n": 14,
+"time": 0.8303,
+"berries": 1.527,
+"snail": 197.4,
+"work": 3.274,
+"warrior_points": -3.95
+},
+{
+"id": 1600,
+"n": 119,
+"time": 0.9001,
+"berries": 2.997,
+"snail": 350.1,
+"work": 6.078,
+"warrior_points": -5.1
+},
+{
+"id": 1601,
+"n": 657,
+"time": 0.6058,
+"berries": 0.788,
+"snail": 84.7,
+"work": 1.529,
+"warrior_points": -0.22
+},
+{
+"id": 1602,
+"n": 12,
+"time": 0.8077,
+"berries": 4.53,
+"snail": 81.8,
+"work": 5.014,
+"warrior_points": -3.58
+},
+{
+"id": 1603,
+"n": 80,
+"time": 0.7074,
+"berries": 1.796,
+"snail": 110.0,
+"work": 2.712,
+"warrior_points": -1.91
+},
+{
+"id": 1605,
+"n": 11,
+"time": 0.7708,
+"berries": 1.936,
+"snail": 128.8,
+"work": 3.018,
+"warrior_points": -2.96
+},
+{
+"id": 1608,
+"n": 8,
+"time": 0.6987,
+"berries": 1.814,
+"snail": 153.9,
+"work": 3.138,
+"warrior_points": -1.76
+},
+{
+"id": 1609,
+"n": 3,
+"time": 0.5885,
+"berries": 0.82,
+"snail": 91.8,
+"work": 1.625,
+"warrior_points": 0.07
+},
+{
+"id": 1613,
+"n": 1,
+"time": 0.5958,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": -0.05
+},
+{
+"id": 1614,
+"n": 45,
+"time": 0.6664,
+"berries": 1.794,
+"snail": 102.6,
+"work": 2.64,
+"warrior_points": -1.23
+},
+{
+"id": 1616,
+"n": 2,
+"time": 0.6607,
+"berries": 0.888,
+"snail": 226.7,
+"work": 2.948,
+"warrior_points": -1.13
+},
+{
+"id": 1619,
+"n": 863,
+"time": 0.7673,
+"berries": 1.198,
+"snail": 313.3,
+"work": 4.046,
+"warrior_points": -2.91
+},
+{
+"id": 1620,
+"n": 919,
+"time": 0.7531,
+"berries": 1.437,
+"snail": 219.5,
+"work": 3.396,
+"warrior_points": -2.67
+},
+{
+"id": 1624,
+"n": 377,
+"time": 0.6413,
+"berries": 0.728,
+"snail": 249.7,
+"work": 3.012,
+"warrior_points": -0.81
+},
+{
+"id": 1625,
+"n": 1,
+"time": 0.5967,
+"berries": 1.06,
+"snail": 97.5,
+"work": 1.903,
+"warrior_points": -0.06
+},
+{
+"id": 1626,
+"n": 8,
+"time": 0.7738,
+"berries": 1.814,
+"snail": 94.3,
+"work": 2.582,
+"warrior_points": -3.01
+},
+{
+"id": 1627,
+"n": 8,
+"time": 0.6632,
+"berries": 1.259,
+"snail": 117.5,
+"work": 2.277,
+"warrior_points": -1.17
+},
+{
+"id": 1628,
+"n": 6,
+"time": 0.694,
+"berries": 1.479,
+"snail": 163.5,
+"work": 2.913,
+"warrior_points": -1.69
+},
+{
+"id": 1629,
+"n": 16,
+"time": 0.8066,
+"berries": 2.102,
+"snail": 101.9,
+"work": 2.923,
+"warrior_points": -3.56
+},
+{
+"id": 1632,
+"n": 8,
+"time": 0.7738,
+"berries": 2.536,
+"snail": 83.7,
+"work": 3.161,
+"warrior_points": -3.01
+},
+{
+"id": 1634,
+"n": 5,
+"time": 0.5362,
+"berries": 0.71,
+"snail": 71.5,
+"work": 1.333,
+"warrior_points": 0.94
+},
+{
+"id": 1635,
+"n": 146,
+"time": 0.534,
+"berries": 0.741,
+"snail": 33.1,
+"work": 1.005,
+"warrior_points": 0.98
+},
+{
+"id": 1636,
+"n": 21,
+"time": 0.4638,
+"berries": 0.731,
+"snail": 62.8,
+"work": 1.272,
+"warrior_points": 2.15
+},
+{
+"id": 1637,
+"n": 31,
+"time": 0.8339,
+"berries": 2.236,
+"snail": 116.3,
+"work": 3.183,
+"warrior_points": -4.01
+},
+{
+"id": 1638,
+"n": 43,
+"time": 0.6579,
+"berries": 2.031,
+"snail": 58.2,
+"work": 2.449,
+"warrior_points": -1.08
+},
+{
+"id": 1644,
+"n": 3,
+"time": 0.6868,
+"berries": 1.435,
+"snail": 279.5,
+"work": 3.953,
+"warrior_points": -1.57
+},
+{
+"id": 1645,
+"n": 14,
+"time": 0.8226,
+"berries": 2.402,
+"snail": 311.8,
+"work": 5.163,
+"warrior_points": -3.82
+},
+{
+"id": 1646,
+"n": 3,
+"time": 0.6868,
+"berries": 1.051,
+"snail": 250.6,
+"work": 3.323,
+"warrior_points": -1.57
+},
+{
+"id": 1649,
+"n": 33,
+"time": 0.9053,
+"berries": 4.225,
+"snail": 104.5,
+"work": 4.939,
+"warrior_points": -5.19
+},
+{
+"id": 1650,
+"n": 43,
+"time": 0.5298,
+"berries": 0.899,
+"snail": 41.9,
+"work": 1.234,
+"warrior_points": 1.05
+},
+{
+"id": 1653,
+"n": 2122,
+"time": 0.7763,
+"berries": 1.648,
+"snail": 245.9,
+"work": 3.839,
+"warrior_points": -3.05
+},
+{
+"id": 1655,
+"n": 4,
+"time": 0.7091,
+"berries": 1.975,
+"snail": 97.3,
+"work": 2.761,
+"warrior_points": -1.94
+},
+{
+"id": 1658,
+"n": 2,
+"time": 0.6392,
+"berries": 1.388,
+"snail": 102.5,
+"work": 2.259,
+"warrior_points": -0.77
+},
+{
+"id": 1659,
+"n": 43,
+"time": 0.8518,
+"berries": 2.484,
+"snail": 467.4,
+"work": 6.691,
+"warrior_points": -4.31
+},
+{
+"id": 1660,
+"n": 1505,
+"time": 0.6497,
+"berries": 0.938,
+"snail": 150.3,
+"work": 2.283,
+"warrior_points": -0.95
+},
+{
+"id": 1661,
+"n": 49,
+"time": 0.8963,
+"berries": 2.181,
+"snail": 335.4,
+"work": 5.174,
+"warrior_points": -5.04
+},
+{
+"id": 1666,
+"n": 118,
+"time": 0.711,
+"berries": 0.685,
+"snail": 272.1,
+"work": 3.181,
+"warrior_points": -1.97
+},
+{
+"id": 1667,
+"n": 59,
+"time": 0.8904,
+"berries": 3.647,
+"snail": 88.3,
+"work": 4.246,
+"warrior_points": -4.94
+},
+{
+"id": 1668,
+"n": 2,
+"time": 0.6607,
+"berries": 1.305,
+"snail": 91.5,
+"work": 2.078,
+"warrior_points": -1.13
+},
+{
+"id": 1672,
+"n": 1002,
+"time": 0.6959,
+"berries": 0.976,
+"snail": 116.1,
+"work": 1.999,
+"warrior_points": -1.72
+},
+{
+"id": 1674,
+"n": 5,
+"time": 0.6609,
+"berries": 1.044,
+"snail": 81.3,
+"work": 1.738,
+"warrior_points": -1.14
+},
+{
+"id": 1677,
+"n": 13,
+"time": 0.823,
+"berries": 2.594,
+"snail": 90.2,
+"work": 3.275,
+"warrior_points": -3.83
+},
+{
+"id": 1678,
+"n": 9,
+"time": 0.7857,
+"berries": 2.877,
+"snail": 99.3,
+"work": 3.625,
+"warrior_points": -3.21
+},
+{
+"id": 1680,
+"n": 22,
+"time": 0.8727,
+"berries": 2.489,
+"snail": 166.1,
+"work": 3.885,
+"warrior_points": -4.65
+},
+{
+"id": 1686,
+"n": 14,
+"time": 0.8037,
+"berries": 1.736,
+"snail": 63.0,
+"work": 2.217,
+"warrior_points": -3.51
+},
+{
+"id": 1687,
+"n": 136,
+"time": 0.8506,
+"berries": 1.491,
+"snail": 435.5,
+"work": 5.461,
+"warrior_points": -4.29
+},
+{
+"id": 1689,
+"n": 18,
+"time": 0.8546,
+"berries": 2.309,
+"snail": 303.6,
+"work": 4.999,
+"warrior_points": -4.35
+},
+{
+"id": 1690,
+"n": 23,
+"time": 0.8632,
+"berries": 2.02,
+"snail": 171.1,
+"work": 3.491,
+"warrior_points": -4.49
+},
+{
+"id": 1691,
+"n": 15,
+"time": 0.8351,
+"berries": 2.826,
+"snail": 131.2,
+"work": 3.876,
+"warrior_points": -4.03
+},
+{
+"id": 1692,
+"n": 5,
+"time": 0.7285,
+"berries": 0.777,
+"snail": 114.7,
+"work": 1.799,
+"warrior_points": -2.26
+},
+{
+"id": 1693,
+"n": 6,
+"time": 0.7455,
+"berries": 2.416,
+"snail": 147.3,
+"work": 3.641,
+"warrior_points": -2.54
+},
+{
+"id": 1694,
+"n": 8,
+"time": 0.7688,
+"berries": 1.814,
+"snail": 62.1,
+"work": 2.281,
+"warrior_points": -2.93
+},
+{
+"id": 1697,
+"n": 5,
+"time": 0.5066,
+"berries": 0.71,
+"snail": 71.5,
+"work": 1.333,
+"warrior_points": 1.44
+},
+{
+"id": 1703,
+"n": 11,
+"time": 0.6979,
+"berries": 0.793,
+"snail": 192.8,
+"work": 2.542,
+"warrior_points": -1.75
+},
+{
+"id": 1704,
+"n": 24,
+"time": 0.8802,
+"berries": 4.637,
+"snail": 79.5,
+"work": 5.093,
+"warrior_points": -4.78
+},
+{
+"id": 1705,
+"n": 8,
+"time": 0.5457,
+"berries": 0.814,
+"snail": 84.7,
+"work": 1.554,
+"warrior_points": 0.78
+},
+{
+"id": 1706,
+"n": 23,
+"time": 0.7945,
+"berries": 2.353,
+"snail": 133.9,
+"work": 3.457,
+"warrior_points": -3.36
+},
+{
+"id": 1709,
+"n": 66,
+"time": 0.6043,
+"berries": 0.403,
+"snail": 119.4,
+"work": 1.493,
+"warrior_points": -0.19
+},
+{
+"id": 1710,
+"n": 2,
+"time": 0.6607,
+"berries": 1.138,
+"snail": 226.5,
+"work": 3.181,
+"warrior_points": -1.13
+},
+{
+"id": 1711,
+"n": 39,
+"time": 0.7387,
+"berries": 1.36,
+"snail": 154.2,
+"work": 2.715,
+"warrior_points": -2.43
+},
+{
+"id": 1714,
+"n": 8,
+"time": 0.6315,
+"berries": 1.536,
+"snail": 66.1,
+"work": 2.058,
+"warrior_points": -0.65
+},
+{
+"id": 1727,
+"n": 16,
+"time": 0.5057,
+"berries": 0.448,
+"snail": 45.8,
+"work": 0.848,
+"warrior_points": 1.45
+},
+{
+"id": 1733,
+"n": 102,
+"time": 0.8172,
+"berries": 2.801,
+"snail": 145.0,
+"work": 3.981,
+"warrior_points": -3.73
+},
+{
+"id": 1734,
+"n": 24,
+"time": 0.8796,
+"berries": 2.343,
+"snail": 434.1,
+"work": 6.247,
+"warrior_points": -4.77
+},
+{
+"id": 1735,
+"n": 1,
+"time": 0.6298,
+"berries": 1.06,
+"snail": 138.4,
+"work": 2.285,
+"warrior_points": -0.62
+},
+{
+"id": 1737,
+"n": 5,
+"time": 0.681,
+"berries": 1.31,
+"snail": 126.3,
+"work": 2.408,
+"warrior_points": -1.47
+},
+{
+"id": 1738,
+"n": 8,
+"time": 0.7491,
+"berries": 1.703,
+"snail": 280.6,
+"work": 4.215,
+"warrior_points": -2.6
+},
+{
+"id": 1739,
+"n": 4,
+"time": 0.6749,
+"berries": 1.475,
+"snail": 150.9,
+"work": 2.792,
+"warrior_points": -1.37
+},
+{
+"id": 1741,
+"n": 69,
+"time": 0.7753,
+"berries": 2.502,
+"snail": 178.0,
+"work": 4.008,
+"warrior_points": -3.04
+},
+{
+"id": 1742,
+"n": 342,
+"time": 0.5707,
+"berries": 0.979,
+"snail": 34.5,
+"work": 1.24,
+"warrior_points": 0.37
+},
+{
+"id": 1744,
+"n": 81,
+"time": 0.5649,
+"berries": 0.919,
+"snail": 35.2,
+"work": 1.191,
+"warrior_points": 0.47
+},
+{
+"id": 1745,
+"n": 31,
+"time": 0.7971,
+"berries": 1.992,
+"snail": 91.9,
+"work": 2.726,
+"warrior_points": -3.4
+},
+{
+"id": 1746,
+"n": 8,
+"time": 0.6978,
+"berries": 0.925,
+"snail": 124.6,
+"work": 2.031,
+"warrior_points": -1.75
+},
+{
+"id": 1764,
+"n": 8,
+"time": 0.5004,
+"berries": 0.592,
+"snail": 59.6,
+"work": 1.111,
+"warrior_points": 1.54
+},
+{
+"id": 1766,
+"n": 4,
+"time": 0.7091,
+"berries": 1.69,
+"snail": 147.9,
+"work": 2.966,
+"warrior_points": -1.94
+},
+{
+"id": 1768,
+"n": 412,
+"time": 0.6613,
+"berries": 1.07,
+"snail": 246.2,
+"work": 3.301,
+"warrior_points": -1.14
+},
+{
+"id": 1770,
+"n": 11,
+"time": 0.7533,
+"berries": 3.079,
+"snail": 51.5,
+"work": 3.37,
+"warrior_points": -2.67
+},
+{
+"id": 1772,
+"n": 3,
+"time": 0.5708,
+"berries": 0.82,
+"snail": 88.2,
+"work": 1.592,
+"warrior_points": 0.37
+},
+{
+"id": 1773,
+"n": 13,
+"time": 0.5954,
+"berries": 0.637,
+"snail": 60.2,
+"work": 1.16,
+"warrior_points": -0.04
+},
+{
+"id": 1774,
+"n": 13,
+"time": 0.5748,
+"berries": 0.681,
+"snail": 140.6,
+"work": 1.95,
+"warrior_points": 0.3
+},
+{
+"id": 1776,
+"n": 3,
+"time": 0.6868,
+"berries": 0.82,
+"snail": 136.8,
+"work": 2.045,
+"warrior_points": -1.57
+},
+{
+"id": 1786,
+"n": 2,
+"time": 0.5415,
+"berries": 1.055,
+"snail": 169.2,
+"work": 2.568,
+"warrior_points": 0.85
+},
+{
+"id": 1787,
+"n": 4,
+"time": 0.6446,
+"berries": 2.475,
+"snail": 167.6,
+"work": 3.887,
+"warrior_points": -0.86
+},
+{
+"id": 1791,
+"n": 118,
+"time": 0.4566,
+"berries": 0.232,
+"snail": 17.5,
+"work": 0.381,
+"warrior_points": 2.27
+},
+{
+"id": 1796,
+"n": 327,
+"time": 0.9252,
+"berries": 1.219,
+"snail": 458.4,
+"work": 5.42,
+"warrior_points": -5.52
+},
+{
+"id": 1797,
+"n": 165,
+"time": 0.5729,
+"berries": 1.089,
+"snail": 10.1,
+"work": 1.117,
+"warrior_points": 0.33
+},
+{
+"id": 1799,
+"n": 6,
+"time": 0.7455,
+"berries": 2.791,
+"snail": 68.9,
+"work": 3.262,
+"warrior_points": -2.54
+},
+{
+"id": 1804,
+"n": 213,
+"time": 0.6146,
+"berries": 1.164,
+"snail": 87.7,
+"work": 1.911,
+"warrior_points": -0.36
+},
+{
+"id": 1805,
+"n": 56,
+"time": 0.9346,
+"berries": 1.086,
+"snail": 452.3,
+"work": 5.238,
+"warrior_points": -5.67
+},
+{
+"id": 1806,
+"n": 3,
+"time": 0.6868,
+"berries": 1.127,
+"snail": 121.9,
+"work": 2.195,
+"warrior_points": -1.57
+},
+{
+"id": 1812,
+"n": 4,
+"time": 0.6244,
+"berries": 0.833,
+"snail": 115.4,
+"work": 1.857,
+"warrior_points": -0.53
+},
+{
+"id": 1814,
+"n": 3,
+"time": 0.6868,
+"berries": 1.281,
+"snail": 114.1,
+"work": 2.266,
+"warrior_points": -1.57
+},
+{
+"id": 1817,
+"n": 2971,
+"time": 0.7448,
+"berries": 1.669,
+"snail": 164.6,
+"work": 3.102,
+"warrior_points": -2.53
+},
+{
+"id": 1820,
+"n": 6,
+"time": 0.6932,
+"berries": 1.979,
+"snail": 113.7,
+"work": 2.917,
+"warrior_points": -1.67
+},
+{
+"id": 1822,
+"n": 2,
+"time": 0.6271,
+"berries": 1.221,
+"snail": 89.3,
+"work": 1.979,
+"warrior_points": -0.57
+},
+{
+"id": 1826,
+"n": 40,
+"time": 0.9127,
+"berries": 0.773,
+"snail": 489.5,
+"work": 5.291,
+"warrior_points": -5.31
+},
+{
+"id": 1828,
+"n": 2,
+"time": 0.6607,
+"berries": 1.388,
+"snail": 103.8,
+"work": 2.271,
+"warrior_points": -1.13
+},
+{
+"id": 1829,
+"n": 25,
+"time": 0.8837,
+"berries": 1.904,
+"snail": 309.7,
+"work": 4.676,
+"warrior_points": -4.83
+},
+{
+"id": 1835,
+"n": 20,
+"time": 0.7933,
+"berries": 0.655,
+"snail": 344.2,
+"work": 3.826,
+"warrior_points": -3.34
+},
+{
+"id": 1837,
+"n": 80,
+"time": 0.9042,
+"berries": 3.03,
+"snail": 144.5,
+"work": 4.19,
+"warrior_points": -5.17
+},
+{
+"id": 1838,
+"n": 72,
+"time": 0.9208,
+"berries": 2.728,
+"snail": 124.2,
+"work": 3.718,
+"warrior_points": -5.44
+},
+{
+"id": 1839,
+"n": 88,
+"time": 0.9141,
+"berries": 2.65,
+"snail": 253.9,
+"work": 4.854,
+"warrior_points": -5.33
+},
+{
+"id": 1840,
+"n": 7,
+"time": 0.6183,
+"berries": 1.568,
+"snail": 97.6,
+"work": 2.382,
+"warrior_points": -0.43
+},
+{
+"id": 1841,
+"n": 26,
+"time": 0.779,
+"berries": 2.268,
+"snail": 81.4,
+"work": 2.888,
+"warrior_points": -3.1
+},
+{
+"id": 1842,
+"n": 29,
+"time": 0.7788,
+"berries": 1.709,
+"snail": 204.4,
+"work": 3.51,
+"warrior_points": -3.1
+},
+{
+"id": 1844,
+"n": 45,
+"time": 0.7538,
+"berries": 2.048,
+"snail": 326.5,
+"work": 4.967,
+"warrior_points": -2.68
+},
+{
+"id": 1845,
+"n": 10,
+"time": 0.5804,
+"berries": 1.083,
+"snail": 89.8,
+"work": 1.854,
+"warrior_points": 0.21
+},
+{
+"id": 1846,
+"n": 16,
+"time": 0.7264,
+"berries": 2.448,
+"snail": 97.4,
+"work": 3.206,
+"warrior_points": -2.23
+},
+{
+"id": 1847,
+"n": 6,
+"time": 0.7224,
+"berries": 1.291,
+"snail": 258.5,
+"work": 3.623,
+"warrior_points": -2.16
+},
+{
+"id": 1848,
+"n": 2,
+"time": 0.6607,
+"berries": 1.638,
+"snail": 134.4,
+"work": 2.791,
+"warrior_points": -1.13
+},
+{
+"id": 1849,
+"n": 8,
+"time": 0.7163,
+"berries": 1.925,
+"snail": 243.7,
+"work": 4.08,
+"warrior_points": -2.06
+},
+{
+"id": 1852,
+"n": 4,
+"time": 0.7064,
+"berries": 1.69,
+"snail": 94.4,
+"work": 2.466,
+"warrior_points": -1.89
+},
+{
+"id": 1853,
+"n": 4,
+"time": 0.5039,
+"berries": 0.761,
+"snail": 76.6,
+"work": 1.429,
+"warrior_points": 1.48
+},
+{
+"id": 1854,
+"n": 8,
+"time": 0.7738,
+"berries": 2.092,
+"snail": 172.8,
+"work": 3.575,
+"warrior_points": -3.01
+},
+{
+"id": 1857,
+"n": 21,
+"time": 0.8569,
+"berries": 2.312,
+"snail": 341.0,
+"work": 5.35,
+"warrior_points": -4.39
+},
+{
+"id": 1859,
+"n": 73,
+"time": 0.8738,
+"berries": 1.96,
+"snail": 349.3,
+"work": 5.097,
+"warrior_points": -4.67
+},
+{
+"id": 1864,
+"n": 4,
+"time": 0.7091,
+"berries": 1.618,
+"snail": 198.4,
+"work": 3.369,
+"warrior_points": -1.94
+},
+{
+"id": 1866,
+"n": 6,
+"time": 0.7455,
+"berries": 2.166,
+"snail": 67.0,
+"work": 2.658,
+"warrior_points": -2.54
+},
+{
+"id": 1867,
+"n": 2,
+"time": 0.5564,
+"berries": 0.888,
+"snail": 93.7,
+"work": 1.707,
+"warrior_points": 0.61
+},
+{
+"id": 1869,
+"n": 20,
+"time": 0.7791,
+"berries": 1.189,
+"snail": 88.1,
+"work": 1.937,
+"warrior_points": -3.1
+},
+{
+"id": 1871,
+"n": 6,
+"time": 0.7455,
+"berries": 2.479,
+"snail": 69.4,
+"work": 2.974,
+"warrior_points": -2.54
+},
+{
+"id": 1872,
+"n": 7,
+"time": 0.5645,
+"berries": 0.686,
+"snail": 110.4,
+"work": 1.673,
+"warrior_points": 0.47
+},
+{
+"id": 1873,
+"n": 223,
+"time": 0.8274,
+"berries": 3.574,
+"snail": 94.0,
+"work": 4.23,
+"warrior_points": -3.9
+},
+{
+"id": 1880,
+"n": 510,
+"time": 0.6582,
+"berries": 2.149,
+"snail": 107.1,
+"work": 3.016,
+"warrior_points": -1.09
+},
+{
+"id": 1882,
+"n": 1,
+"time": 0.6298,
+"berries": 1.514,
+"snail": 97.5,
+"work": 2.33,
+"warrior_points": -0.62
+},
+{
+"id": 1890,
+"n": 10,
+"time": 0.7964,
+"berries": 2.383,
+"snail": 205.5,
+"work": 4.153,
+"warrior_points": -3.39
+},
+{
+"id": 1891,
+"n": 36,
+"time": 0.8681,
+"berries": 0.84,
+"snail": 396.3,
+"work": 4.485,
+"warrior_points": -4.58
+},
+{
+"id": 1893,
+"n": 7,
+"time": 0.7605,
+"berries": 1.921,
+"snail": 129.6,
+"work": 3.011,
+"warrior_points": -2.79
+},
+{
+"id": 1904,
+"n": 3,
+"time": 0.6868,
+"berries": 0.897,
+"snail": 103.1,
+"work": 1.803,
+"warrior_points": -1.57
+},
+{
+"id": 1905,
+"n": 113,
+"time": 0.5389,
+"berries": 1.225,
+"snail": 111.2,
+"work": 2.187,
+"warrior_points": 0.9
+},
+{
+"id": 1906,
+"n": 64,
+"time": 0.9323,
+"berries": 1.333,
+"snail": 669.2,
+"work": 7.493,
+"warrior_points": -5.64
+},
+{
+"id": 1911,
+"n": 39,
+"time": 0.9169,
+"berries": 4.34,
+"snail": 166.5,
+"work": 5.626,
+"warrior_points": -5.38
+},
+{
+"id": 1912,
+"n": 46,
+"time": 0.9252,
+"berries": 3.53,
+"snail": 177.4,
+"work": 4.967,
+"warrior_points": -5.52
+},
+{
+"id": 1916,
+"n": 61,
+"time": 0.9426,
+"berries": 2.713,
+"snail": 282.9,
+"work": 5.185,
+"warrior_points": -5.8
+},
+{
+"id": 1920,
+"n": 524,
+"time": 0.9637,
+"berries": 2.677,
+"snail": 290.1,
+"work": 5.219,
+"warrior_points": -6.15
+},
+{
+"id": 1937,
+"n": 38,
+"time": 0.915,
+"berries": 3.055,
+"snail": 337.5,
+"work": 6.015,
+"warrior_points": -5.35
+},
+{
+"id": 1942,
+"n": 119,
+"time": 0.9684,
+"berries": 0.85,
+"snail": 483.1,
+"work": 5.304,
+"warrior_points": -6.23
+},
+{
+"id": 1943,
+"n": 256,
+"time": 0.8472,
+"berries": 2.837,
+"snail": 73.2,
+"work": 3.345,
+"warrior_points": -4.23
+},
+{
+"id": 1944,
+"n": 19,
+"time": 0.849,
+"berries": 2.505,
+"snail": 54.5,
+"work": 2.859,
+"warrior_points": -4.26
+},
+{
+"id": 1945,
+"n": 18,
+"time": 0.8301,
+"berries": 2.845,
+"snail": 43.5,
+"work": 3.075,
+"warrior_points": -3.95
+},
+{
+"id": 1946,
+"n": 21,
+"time": 0.8263,
+"berries": 3.182,
+"snail": 35.1,
+"work": 3.314,
+"warrior_points": -3.88
+},
+{
+"id": 1949,
+"n": 57,
+"time": 0.846,
+"berries": 1.95,
+"snail": 206.3,
+"work": 3.754,
+"warrior_points": -4.21
+},
+{
+"id": 1953,
+"n": 15,
+"time": 0.6947,
+"berries": 2.266,
+"snail": 55.5,
+"work": 2.645,
+"warrior_points": -1.7
+},
+{
+"id": 1965,
+"n": 4,
+"time": 0.7084,
+"berries": 1.547,
+"snail": 79.4,
+"work": 2.192,
+"warrior_points": -1.93
+},
+{
+"id": 1967,
+"n": 171,
+"time": 0.8272,
+"berries": 2.424,
+"snail": 150.3,
+"work": 3.676,
+"warrior_points": -3.9
+},
+{
+"id": 1982,
+"n": 12,
+"time": 0.8149,
+"berries": 1.939,
+"snail": 189.9,
+"work": 3.591,
+"warrior_points": -3.7
+},
+{
+"id": 1984,
+"n": 415,
+"time": 0.5671,
+"berries": 0.882,
+"snail": 40.7,
+"work": 1.207,
+"warrior_points": 0.43
+},
+{
+"id": 1986,
+"n": 3,
+"time": 0.6849,
+"berries": 0.974,
+"snail": 325.3,
+"work": 3.948,
+"warrior_points": -1.53
+},
+{
+"id": 1987,
+"n": 93,
+"time": 0.6699,
+"berries": 1.608,
+"snail": 32.0,
+"work": 1.808,
+"warrior_points": -1.29
+},
+{
+"id": 1988,
+"n": 14,
+"time": 0.8259,
+"berries": 2.194,
+"snail": 207.3,
+"work": 3.992,
+"warrior_points": -3.88
+},
+{
+"id": 1993,
+"n": 65,
+"time": 0.8782,
+"berries": 0.422,
+"snail": 599.4,
+"work": 5.987,
+"warrior_points": -4.74
+},
+{
+"id": 2012,
+"n": 1439,
+"time": 0.5121,
+"berries": 0.792,
+"snail": 36.5,
+"work": 1.084,
+"warrior_points": 1.34
+},
+{
+"id": 2018,
+"n": 4,
+"time": 0.5934,
+"berries": 0.975,
+"snail": 87.6,
+"work": 1.733,
+"warrior_points": -0.01
+},
+{
+"id": 2019,
+"n": 761,
+"time": 0.8224,
+"berries": 3.418,
+"snail": 100.9,
+"work": 4.149,
+"warrior_points": -3.82
+},
+{
+"id": 2020,
+"n": 112,
+"time": 0.8273,
+"berries": 2.948,
+"snail": 208.7,
+"work": 4.713,
+"warrior_points": -3.9
+},
+{
+"id": 2022,
+"n": 8,
+"time": 0.7717,
+"berries": 1.314,
+"snail": 171.2,
+"work": 2.83,
+"warrior_points": -2.98
+},
+{
+"id": 2024,
+"n": 16,
+"time": 0.8371,
+"berries": 1.987,
+"snail": 442.9,
+"work": 5.996,
+"warrior_points": -4.06
+},
+{
+"id": 2031,
+"n": 93,
+"time": 0.7628,
+"berries": 1.385,
+"snail": 218.0,
+"work": 3.334,
+"warrior_points": -2.83
+},
+{
+"id": 2041,
+"n": 4,
+"time": 0.546,
+"berries": 1.19,
+"snail": 91.3,
+"work": 1.968,
+"warrior_points": 0.78
+},
+{
+"id": 2047,
+"n": 5,
+"time": 0.7285,
+"berries": 2.377,
+"snail": 72.5,
+"work": 2.907,
+"warrior_points": -2.26
+},
+{
+"id": 2053,
+"n": 3,
+"time": 0.6587,
+"berries": 1.358,
+"snail": 138.4,
+"work": 2.565,
+"warrior_points": -1.1
+},
+{
+"id": 2057,
+"n": 6,
+"time": 0.5561,
+"berries": 0.729,
+"snail": 70.0,
+"work": 1.337,
+"warrior_points": 0.61
+},
+{
+"id": 2073,
+"n": 35,
+"time": 0.448,
+"berries": 0.526,
+"snail": 28.3,
+"work": 0.757,
+"warrior_points": 2.41
+},
+{
+"id": 2082,
+"n": 48,
+"time": 0.7219,
+"berries": 1.391,
+"snail": 211.7,
+"work": 3.279,
+"warrior_points": -2.15
+},
+{
+"id": 2099,
+"n": 7,
+"time": 0.6948,
+"berries": 1.392,
+"snail": 118.1,
+"work": 2.407,
+"warrior_points": -1.7
+},
+{
+"id": 2100,
+"n": 25,
+"time": 0.8154,
+"berries": 3.504,
+"snail": 184.4,
+"work": 5.009,
+"warrior_points": -3.7
+},
+{
+"id": 2123,
+"n": 3,
+"time": 0.6557,
+"berries": 1.666,
+"snail": 101.5,
+"work": 2.51,
+"warrior_points": -1.05
+},
+{
+"id": 2127,
+"n": 2,
+"time": 0.6607,
+"berries": 1.888,
+"snail": 90.0,
+"work": 2.611,
+"warrior_points": -1.13
+},
+{
+"id": 2129,
+"n": 645,
+"time": 0.5466,
+"berries": 1.178,
+"snail": 41.0,
+"work": 1.488,
+"warrior_points": 0.77
+},
+{
+"id": 2133,
+"n": 117,
+"time": 0.8195,
+"berries": 1.8,
+"snail": 129.2,
+"work": 2.894,
+"warrior_points": -3.77
+},
+{
+"id": 2135,
+"n": 47,
+"time": 0.9226,
+"berries": 1.099,
+"snail": 399.7,
+"work": 4.76,
+"warrior_points": -5.47
+},
+{
+"id": 2136,
+"n": 9,
+"time": 0.7699,
+"berries": 2.14,
+"snail": 63.3,
+"work": 2.599,
+"warrior_points": -2.95
+},
+{
+"id": 2142,
+"n": 34,
+"time": 0.6393,
+"berries": 0.992,
+"snail": 135.8,
+"work": 2.198,
+"warrior_points": -0.78
+},
+{
+"id": 2143,
+"n": 909,
+"time": 0.5484,
+"berries": 0.574,
+"snail": 83.1,
+"work": 1.314,
+"warrior_points": 0.74
+},
+{
+"id": 2147,
+"n": 2,
+"time": 0.507,
+"berries": 0.888,
+"snail": 89.3,
+"work": 1.667,
+"warrior_points": 1.43
+},
+{
+"id": 2152,
+"n": 5,
+"time": 0.6633,
+"berries": 1.177,
+"snail": 82.7,
+"work": 1.876,
+"warrior_points": -1.17
+},
+{
+"id": 2175,
+"n": 81,
+"time": 0.6481,
+"berries": 0.809,
+"snail": 313.9,
+"work": 3.688,
+"warrior_points": -0.92
+},
+{
+"id": 2222,
+"n": 5,
+"time": 0.7285,
+"berries": 2.244,
+"snail": 91.5,
+"work": 2.959,
+"warrior_points": -2.26
+},
+{
+"id": 2252,
+"n": 10,
+"time": 0.6958,
+"berries": 2.183,
+"snail": 153.4,
+"work": 3.479,
+"warrior_points": -1.72
+},
+{
+"id": 2283,
+"n": 23,
+"time": 0.8163,
+"berries": 2.05,
+"snail": 149.9,
+"work": 3.322,
+"warrior_points": -3.72
+},
+{
+"id": 2285,
+"n": 16,
+"time": 0.8434,
+"berries": 2.064,
+"snail": 207.3,
+"work": 3.87,
+"warrior_points": -4.17
+},
+{
+"id": 2287,
+"n": 1,
+"time": 0.6298,
+"berries": 1.242,
+"snail": 97.5,
+"work": 2.074,
+"warrior_points": -0.62
+},
+{
+"id": 2288,
+"n": 33,
+"time": 0.8841,
+"berries": 1.806,
+"snail": 474.5,
+"work": 6.121,
+"warrior_points": -4.84
+},
+{
+"id": 2292,
+"n": 289,
+"time": 0.5699,
+"berries": 0.902,
+"snail": 56.3,
+"work": 1.371,
+"warrior_points": 0.38
+},
+{
+"id": 2297,
+"n": 13,
+"time": 0.795,
+"berries": 1.116,
+"snail": 241.1,
+"work": 3.296,
+"warrior_points": -3.36
+},
+{
+"id": 2298,
+"n": 1580,
+"time": 0.5511,
+"berries": 0.948,
+"snail": 55.3,
+"work": 1.405,
+"warrior_points": 0.7
+},
+{
+"id": 2299,
+"n": 12,
+"time": 0.7444,
+"berries": 1.984,
+"snail": 127.8,
+"work": 3.054,
+"warrior_points": -2.53
+},
+{
+"id": 2300,
+"n": 72,
+"time": 0.8668,
+"berries": 3.093,
+"snail": 378.7,
+"work": 6.435,
+"warrior_points": -4.55
+},
+{
+"id": 2301,
+"n": 968,
+"time": 0.9437,
+"berries": 3.121,
+"snail": 294.2,
+"work": 5.673,
+"warrior_points": -5.82
+},
+{
+"id": 2308,
+"n": 3,
+"time": 0.6868,
+"berries": 1.051,
+"snail": 131.1,
+"work": 2.208,
+"warrior_points": -1.57
+},
+{
+"id": 2318,
+"n": 3,
+"time": 0.595,
+"berries": 1.127,
+"snail": 124.3,
+"work": 2.218,
+"warrior_points": -0.04
+},
+{
+"id": 2322,
+"n": 14,
+"time": 0.527,
+"berries": 0.611,
+"snail": 46.3,
+"work": 1.005,
+"warrior_points": 1.1
+},
+{
+"id": 2324,
+"n": 8,
+"time": 0.7338,
+"berries": 1.481,
+"snail": 197.3,
+"work": 3.23,
+"warrior_points": -2.35
+},
+{
+"id": 2328,
+"n": 13,
+"time": 0.6315,
+"berries": 0.855,
+"snail": 79.9,
+"work": 1.547,
+"warrior_points": -0.65
+},
+{
+"id": 2337,
+"n": 176,
+"time": 0.5958,
+"berries": 0.708,
+"snail": 146.9,
+"work": 2.034,
+"warrior_points": -0.05
+},
+{
+"id": 2338,
+"n": 3,
+"time": 0.6868,
+"berries": 1.512,
+"snail": 111.6,
+"work": 2.46,
+"warrior_points": -1.57
+},
+{
+"id": 2342,
+"n": 4,
+"time": 0.6805,
+"berries": 1.833,
+"snail": 84.1,
+"work": 2.504,
+"warrior_points": -1.46
+},
+{
+"id": 2343,
+"n": 109,
+"time": 0.7631,
+"berries": 2.375,
+"snail": 153.4,
+"work": 3.659,
+"warrior_points": -2.84
+},
+{
+"id": 2347,
+"n": 27,
+"time": 0.8739,
+"berries": 1.369,
+"snail": 259.8,
+"work": 3.708,
+"warrior_points": -4.67
+},
+{
+"id": 2357,
+"n": 107,
+"time": 0.6129,
+"berries": 1.553,
+"snail": 51.6,
+"work": 1.938,
+"warrior_points": -0.34
+},
+{
+"id": 2389,
+"n": 3,
+"time": 0.6755,
+"berries": 1.051,
+"snail": 104.2,
+"work": 1.958,
+"warrior_points": -1.38
+},
+{
+"id": 2392,
+"n": 3,
+"time": 0.5544,
+"berries": 0.974,
+"snail": 83.4,
+"work": 1.691,
+"warrior_points": 0.64
+},
+{
+"id": 2401,
+"n": 33,
+"time": 0.823,
+"berries": 1.992,
+"snail": 190.3,
+"work": 3.644,
+"warrior_points": -3.83
+},
+{
+"id": 2408,
+"n": 288,
+"time": 0.7419,
+"berries": 2.143,
+"snail": 140.0,
+"work": 3.317,
+"warrior_points": -2.48
+},
+{
+"id": 2410,
+"n": 100,
+"time": 0.8724,
+"berries": 1.861,
+"snail": 213.2,
+"work": 3.735,
+"warrior_points": -4.65
+},
+{
+"id": 2417,
+"n": 6,
+"time": 0.7455,
+"berries": 2.041,
+"snail": 212.4,
+"work": 3.897,
+"warrior_points": -2.54
+},
+{
+"id": 2423,
+"n": 3,
+"time": 0.639,
+"berries": 0.974,
+"snail": 83.5,
+"work": 1.693,
+"warrior_points": -0.77
+},
+{
+"id": 2425,
+"n": 24,
+"time": 0.6504,
+"berries": 0.99,
+"snail": 54.5,
+"work": 1.438,
+"warrior_points": -0.96
+},
+{
+"id": 2433,
+"n": 4,
+"time": 0.7091,
+"berries": 1.404,
+"snail": 225.8,
+"work": 3.424,
+"warrior_points": -1.94
+},
+{
+"id": 2435,
+"n": 8,
+"time": 0.7665,
+"berries": 2.036,
+"snail": 140.4,
+"work": 3.221,
+"warrior_points": -2.89
+},
+{
+"id": 2436,
+"n": 44,
+"time": 0.7231,
+"berries": 1.42,
+"snail": 242.6,
+"work": 3.595,
+"warrior_points": -2.17
+},
+{
+"id": 2437,
+"n": 6,
+"time": 0.7215,
+"berries": 2.479,
+"snail": 99.7,
+"work": 3.256,
+"warrior_points": -2.14
+},
+{
+"id": 2438,
+"n": 173,
+"time": 0.9321,
+"berries": 2.206,
+"snail": 343.3,
+"work": 5.272,
+"warrior_points": -5.63
+},
+{
+"id": 2446,
+"n": 159,
+"time": 0.797,
+"berries": 2.051,
+"snail": 218.4,
+"work": 3.962,
+"warrior_points": -3.4
+},
+{
+"id": 2465,
+"n": 37,
+"time": 0.884,
+"berries": 2.163,
+"snail": 178.3,
+"work": 3.693,
+"warrior_points": -4.84
+},
+{
+"id": 2466,
+"n": 7,
+"time": 0.6032,
+"berries": 1.333,
+"snail": 219.4,
+"work": 3.297,
+"warrior_points": -0.17
+},
+{
+"id": 2474,
+"n": 1,
+"time": 0.6298,
+"berries": 1.151,
+"snail": 145.7,
+"work": 2.439,
+"warrior_points": -0.62
+},
+{
+"id": 2480,
+"n": 42,
+"time": 0.8634,
+"berries": 1.186,
+"snail": 388.0,
+"work": 4.732,
+"warrior_points": -4.5
+},
+{
+"id": 2490,
+"n": 24,
+"time": 0.8802,
+"berries": 2.578,
+"snail": 166.0,
+"work": 3.968,
+"warrior_points": -4.78
+},
+{
+"id": 2494,
+"n": 267,
+"time": 0.9378,
+"berries": 3.54,
+"snail": 129.3,
+"work": 4.528,
+"warrior_points": -5.73
+},
+{
+"id": 2495,
+"n": 3,
+"time": 0.6868,
+"berries": 1.897,
+"snail": 92.7,
+"work": 2.644,
+"warrior_points": -1.57
+},
+{
+"id": 2501,
+"n": 101,
+"time": 0.8917,
+"berries": 3.06,
+"snail": 108.7,
+"work": 3.885,
+"warrior_points": -4.96
+},
+{
+"id": 2509,
+"n": 1,
+"time": 0.5781,
+"berries": 0.969,
+"snail": 97.5,
+"work": 1.818,
+"warrior_points": 0.24
+},
+{
+"id": 2510,
+"n": 3,
+"time": 0.6762,
+"berries": 0.82,
+"snail": 283.2,
+"work": 3.411,
+"warrior_points": -1.39
+},
+{
+"id": 2525,
+"n": 7,
+"time": 0.7605,
+"berries": 2.509,
+"snail": 109.1,
+"work": 3.372,
+"warrior_points": -2.79
+},
+{
+"id": 2527,
+"n": 8,
+"time": 0.7738,
+"berries": 2.259,
+"snail": 151.3,
+"work": 3.531,
+"warrior_points": -3.01
+},
+{
+"id": 2530,
+"n": 3,
+"time": 0.6868,
+"berries": 1.974,
+"snail": 85.3,
+"work": 2.648,
+"warrior_points": -1.57
+},
+{
+"id": 2535,
+"n": 2,
+"time": 0.6147,
+"berries": 1.221,
+"snail": 91.6,
+"work": 2.0,
+"warrior_points": -0.36
+},
+{
+"id": 2539,
+"n": 38,
+"time": 0.8285,
+"berries": 2.66,
+"snail": 289.1,
+"work": 5.193,
+"warrior_points": -3.92
+},
+{
+"id": 2564,
+"n": 7,
+"time": 0.6899,
+"berries": 1.215,
+"snail": 170.2,
+"work": 2.728,
+"warrior_points": -1.62
+},
+{
+"id": 2565,
+"n": 2,
+"time": 0.6061,
+"berries": 1.138,
+"snail": 128.7,
+"work": 2.268,
+"warrior_points": -0.22
+},
+{
+"id": 2573,
+"n": 21,
+"time": 0.8291,
+"berries": 1.924,
+"snail": 157.5,
+"work": 3.275,
+"warrior_points": -3.93
+},
+{
+"id": 2575,
+"n": 215,
+"time": 0.5186,
+"berries": 0.896,
+"snail": 24.1,
+"work": 1.066,
+"warrior_points": 1.24
+},
+{
+"id": 2578,
+"n": 35,
+"time": 0.8945,
+"berries": 1.792,
+"snail": 285.4,
+"work": 4.344,
+"warrior_points": -5.01
+},
+{
+"id": 2587,
+"n": 21,
+"time": 0.5576,
+"berries": 0.537,
+"snail": 46.4,
+"work": 0.937,
+"warrior_points": 0.59
+},
+{
+"id": 2598,
+"n": 10,
+"time": 0.6691,
+"berries": 0.733,
+"snail": 140.1,
+"work": 1.995,
+"warrior_points": -1.27
+},
+{
+"id": 2619,
+"n": 1,
+"time": 0.6298,
+"berries": 1.332,
+"snail": 97.5,
+"work": 2.159,
+"warrior_points": -0.62
+},
+{
+"id": 2658,
+"n": 4,
+"time": 0.6881,
+"berries": 1.547,
+"snail": 160.1,
+"work": 2.945,
+"warrior_points": -1.59
+},
+{
+"id": 2674,
+"n": 91,
+"time": 0.7307,
+"berries": 2.234,
+"snail": 76.0,
+"work": 2.805,
+"warrior_points": -2.3
+},
+{
+"id": 2700,
+"n": 2,
+"time": 0.6571,
+"berries": 0.888,
+"snail": 93.6,
+"work": 1.706,
+"warrior_points": -1.07
+},
+{
+"id": 2704,
+"n": 164,
+"time": 0.8745,
+"berries": 1.762,
+"snail": 279.5,
+"work": 4.261,
+"warrior_points": -4.68
+},
+{
+"id": 2710,
+"n": 10,
+"time": 0.7952,
+"berries": 1.533,
+"snail": 145.6,
+"work": 2.797,
+"warrior_points": -3.37
+},
+{
+"id": 2719,
+"n": 7,
+"time": 0.6474,
+"berries": 1.274,
+"snail": 138.4,
+"work": 2.487,
+"warrior_points": -0.91
+},
+{
+"id": 2732,
+"n": 65,
+"time": 0.7964,
+"berries": 1.609,
+"snail": 260.7,
+"work": 3.941,
+"warrior_points": -3.39
+},
+{
+"id": 2738,
+"n": 36,
+"time": 0.7997,
+"berries": 2.862,
+"snail": 313.6,
+"work": 5.611,
+"warrior_points": -3.44
+},
+{
+"id": 2740,
+"n": 20,
+"time": 0.6925,
+"berries": 1.189,
+"snail": 61.9,
+"work": 1.692,
+"warrior_points": -1.66
+},
+{
+"id": 2755,
+"n": 468,
+"time": 0.9341,
+"berries": 2.842,
+"snail": 278.9,
+"work": 5.269,
+"warrior_points": -5.66
+},
+{
+"id": 2788,
+"n": 34,
+"time": 0.432,
+"berries": 0.379,
+"snail": 38.1,
+"work": 0.711,
+"warrior_points": 2.68
+},
+{
+"id": 2796,
+"n": 26,
+"time": 0.8459,
+"berries": 2.629,
+"snail": 120.3,
+"work": 3.589,
+"warrior_points": -4.21
+},
+{
+"id": 2797,
+"n": 19,
+"time": 0.5352,
+"berries": 0.678,
+"snail": 40.0,
+"work": 1.01,
+"warrior_points": 0.96
+},
+{
+"id": 2798,
+"n": 40,
+"time": 0.9186,
+"berries": 1.453,
+"snail": 614.3,
+"work": 7.094,
+"warrior_points": -5.41
+},
+{
+"id": 2806,
+"n": 34,
+"time": 0.6816,
+"berries": 0.901,
+"snail": 240.9,
+"work": 3.093,
+"warrior_points": -1.48
+},
+{
+"id": 2817,
+"n": 6,
+"time": 0.7434,
+"berries": 1.666,
+"snail": 157.6,
+"work": 3.033,
+"warrior_points": -2.51
+},
+{
+"id": 2818,
+"n": 12,
+"time": 0.7016,
+"berries": 2.212,
+"snail": 82.5,
+"work": 2.845,
+"warrior_points": -1.81
+},
+{
+"id": 2828,
+"n": 6,
+"time": 0.7455,
+"berries": 1.479,
+"snail": 111.3,
+"work": 2.426,
+"warrior_points": -2.54
+},
+{
+"id": 2833,
+"n": 2,
+"time": 0.614,
+"berries": 0.888,
+"snail": 89.8,
+"work": 1.671,
+"warrior_points": -0.35
+},
+{
+"id": 2835,
+"n": 9,
+"time": 0.7378,
+"berries": 2.877,
+"snail": 72.1,
+"work": 3.372,
+"warrior_points": -2.41
+},
+{
+"id": 2845,
+"n": 18,
+"time": 0.8533,
+"berries": 2.845,
+"snail": 158.6,
+"work": 4.149,
+"warrior_points": -4.33
+},
+{
+"id": 2861,
+"n": 31,
+"time": 0.6826,
+"berries": 1.382,
+"snail": 83.8,
+"work": 2.078,
+"warrior_points": -1.5
+},
+{
+"id": 2880,
+"n": 35,
+"time": 0.873,
+"berries": 3.348,
+"snail": 74.4,
+"work": 3.836,
+"warrior_points": -4.66
+},
+{
+"id": 2881,
+"n": 13,
+"time": 0.6579,
+"berries": 1.246,
+"snail": 93.9,
+"work": 2.045,
+"warrior_points": -1.09
+},
+{
+"id": 2882,
+"n": 15,
+"time": 0.5145,
+"berries": 0.506,
+"snail": 65.1,
+"work": 1.082,
+"warrior_points": 1.3
+},
+{
+"id": 2892,
+"n": 2,
+"time": 0.6607,
+"berries": 1.471,
+"snail": 101.4,
+"work": 2.327,
+"warrior_points": -1.13
+},
+{
+"id": 2893,
+"n": 1,
+"time": 0.6298,
+"berries": 1.332,
+"snail": 97.5,
+"work": 2.159,
+"warrior_points": -0.62
+},
+{
+"id": 2912,
+"n": 13,
+"time": 0.823,
+"berries": 1.029,
+"snail": 245.6,
+"work": 3.256,
+"warrior_points": -3.83
+}
+]
+}

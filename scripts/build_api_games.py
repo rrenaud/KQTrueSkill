@@ -10,11 +10,18 @@ loader that uses data.read_hivemind sees them. Team names come from the match
 most common export or roster name. "After the export" and the export's names come from the slim
 snapshot's manifest and tables in fast mode (kqtrueskill/hivemind.py).
 
+Also writes data/hivemind_api/play_session.csv (game_id, position_id, play_session) for every cached
+sign-in: the id of the sign-in a login comes from, which carries over from game to game until the player
+signs out (kqtrueskill/sets.py uses it to split sets). --sessions-only writes just that file, leaving the
+supplement (and so the rated games) as they are.
+
     python scripts/build_api_games.py
+    python scripts/build_api_games.py --sessions-only
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -31,6 +38,9 @@ CACHE = DEFAULT_SHEETS_DIR / "cache" / "hivemind"
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sessions-only", action="store_true", help="write only play_session.csv")
+    args = ap.parse_args()
     export_max, names = export_names()  # only games after the export
     teams = {}
     for f in sorted((CACHE / "matches_by_tournament").glob("*.json")):
@@ -53,9 +63,12 @@ def main() -> None:
             if isinstance(data, dict):
                 yield from data.get("results", [])
 
-    games, seats, seen = [], [], set()
+    games, seats, seen, sessions = [], [], set(), {}
     for g in cached_games():
         gid = int(g["id"])
+        for u in g.get("users") or []:
+            if u.get("user") and u.get("play_session") is not None:
+                sessions[gid, int(u["player_id"])] = int(u["play_session"])
         if gid in seen or gid <= export_max or g.get("status") != "complete" \
                 or g.get("winning_team") not in ("blue", "gold"):
             continue
@@ -75,6 +88,11 @@ def main() -> None:
                 seats.append({"id": u["id"], "game_id": gid, "position_id": u["player_id"],
                               "user_id": u["user"], "name": names.get(int(u["user"]), ""), "scene": ""})
     SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([(g, p, s) for (g, p), s in sorted(sessions.items())],
+                 columns=["game_id", "position_id", "play_session"]).to_csv(SUPPLEMENT_DIR / "play_session.csv", index=False)
+    print(f"wrote {SUPPLEMENT_DIR / 'play_session.csv'}: {len(sessions)} sign-ins with a play session")
+    if args.sessions_only:
+        return
     gdf = pd.DataFrame(games).drop_duplicates("id")
     gdf.to_csv(SUPPLEMENT_DIR / "game.csv", index=False)
     pd.DataFrame(seats).drop_duplicates("id").to_csv(SUPPLEMENT_DIR / "usergame.csv", index=False)

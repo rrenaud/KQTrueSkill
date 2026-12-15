@@ -1,0 +1,3909 @@
+{
+"data_end": "2026-12-02",
+"params": {
+"sigma0": 0.5,
+"sigma0_queen": 0.5,
+"tau": 0,
+"tau_day": 0,
+"queen_weight": 2,
+"k_side": 0.01,
+"split_roles": true,
+"legacy_queen_p": 0.8,
+"mu_halflife_days": Infinity,
+"b_wtime": 2,
+"partial_weight": 0.5
+},
+"established_players": {
+"queen": 313,
+"drone": 904
+},
+"cabinets": [
+{
+"cabinet_id": 26,
+"name": "groundkontrol",
+"scene": "kqpdx",
+"partial_games": 11798,
+"roles": {
+"queen": {
+"mu": 0.0298,
+"sigma": 0.0592,
+"seat_win": 0.5071,
+"seat_win_lo": 0.493,
+"seat_win_hi": 0.5211,
+"percentile": 0.585,
+"seats": 6782,
+"first": "2022-06-07",
+"last": "2026-12-01",
+"by_year": {
+"2022": -0.1664,
+"2023": 0.0383,
+"2024": 0.0731,
+"2025": 0.0303,
+"2026": 0.0298
+}
+},
+"drone": {
+"mu": 0.3149,
+"sigma": 0.0816,
+"seat_win": 0.5373,
+"seat_win_lo": 0.5277,
+"seat_win_hi": 0.5469,
+"percentile": 0.804,
+"seats": 38300,
+"first": "2022-06-07",
+"last": "2026-12-01",
+"by_year": {
+"2022": 0.4905,
+"2023": 0.2994,
+"2024": 0.309,
+"2025": 0.3228,
+"2026": 0.3149
+}
+}
+}
+},
+{
+"cabinet_id": 42,
+"name": "kqntx",
+"scene": "fpkql",
+"partial_games": 4618,
+"roles": {
+"drone": {
+"mu": -0.0496,
+"sigma": 0.1214,
+"seat_win": 0.4941,
+"seat_win_lo": 0.4797,
+"seat_win_hi": 0.5085,
+"percentile": 0.437,
+"seats": 13499,
+"first": "2023-05-19",
+"last": "2026-11-20",
+"by_year": {
+"2023": 0.3452,
+"2024": -0.0941,
+"2025": -0.0439,
+"2026": -0.0496
+}
+},
+"queen": {
+"mu": -0.0384,
+"sigma": 0.0903,
+"seat_win": 0.4909,
+"seat_win_lo": 0.4695,
+"seat_win_hi": 0.5123,
+"percentile": 0.524,
+"seats": 2353,
+"first": "2023-06-02",
+"last": "2026-11-20",
+"by_year": {
+"2023": -0.2395,
+"2024": -0.1239,
+"2025": -0.0368,
+"2026": -0.0384
+}
+}
+}
+},
+{
+"cabinet_id": 35,
+"name": "pdxprivate",
+"scene": "kqpdx",
+"partial_games": 2991,
+"roles": {
+"drone": {
+"mu": 0.2426,
+"sigma": 0.153,
+"seat_win": 0.5287,
+"seat_win_lo": 0.5106,
+"seat_win_hi": 0.5468,
+"percentile": 0.75,
+"seats": 9447,
+"first": "2022-06-15",
+"last": "2026-10-10",
+"by_year": {
+"2022": -0.6506,
+"2023": 0.0094,
+"2024": 0.1538,
+"2025": 0.2189,
+"2026": 0.2426
+}
+},
+"queen": {
+"mu": 0.2294,
+"sigma": 0.1024,
+"seat_win": 0.5542,
+"seat_win_lo": 0.5301,
+"seat_win_hi": 0.5781,
+"percentile": 0.741,
+"seats": 2011,
+"first": "2022-06-15",
+"last": "2026-10-10",
+"by_year": {
+"2022": 0.0234,
+"2023": 0.3419,
+"2024": 0.2097,
+"2025": 0.1709,
+"2026": 0.2294
+}
+}
+}
+},
+{
+"cabinet_id": 39,
+"name": "kqagg",
+"scene": "fpkql",
+"partial_games": 2324,
+"roles": {
+"drone": {
+"mu": -0.5853,
+"sigma": 0.1692,
+"seat_win": 0.431,
+"seat_win_lo": 0.4114,
+"seat_win_hi": 0.4508,
+"percentile": 0.058,
+"seats": 6880,
+"first": "2022-06-26",
+"last": "2026-10-05",
+"by_year": {
+"2022": -0.0385,
+"2023": -0.7199,
+"2024": -0.5651,
+"2025": -0.5947,
+"2026": -0.5853
+}
+},
+"queen": {
+"mu": -0.127,
+"sigma": 0.1299,
+"seat_win": 0.4699,
+"seat_win_lo": 0.4394,
+"seat_win_hi": 0.5007,
+"percentile": 0.457,
+"seats": 1141,
+"first": "2022-06-26",
+"last": "2026-10-05",
+"by_year": {
+"2022": 0.3095,
+"2023": 0.212,
+"2024": -0.1328,
+"2025": -0.1643,
+"2026": -0.127
+}
+}
+}
+},
+{
+"cabinet_id": 109,
+"name": "pdxprivate22",
+"scene": "",
+"partial_games": 1838,
+"roles": {
+"drone": {
+"mu": 0.5161,
+"sigma": 0.1869,
+"seat_win": 0.5609,
+"seat_win_lo": 0.539,
+"seat_win_hi": 0.5826,
+"percentile": 0.907,
+"seats": 5597,
+"first": "2024-06-09",
+"last": "2026-11-19",
+"by_year": {
+"2024": 0.6773,
+"2025": 0.5563,
+"2026": 0.5161
+}
+},
+"queen": {
+"mu": 0.3689,
+"sigma": 0.1199,
+"seat_win": 0.5866,
+"seat_win_lo": 0.5588,
+"seat_win_hi": 0.6139,
+"percentile": 0.812,
+"seats": 1338,
+"first": "2024-06-09",
+"last": "2026-11-19",
+"by_year": {
+"2024": 0.1506,
+"2025": 0.2719,
+"2026": 0.3689
+}
+}
+}
+},
+{
+"cabinet_id": 29,
+"name": "wonderville",
+"scene": "nyc",
+"partial_games": 1639,
+"roles": {
+"drone": {
+"mu": 0.3268,
+"sigma": 0.1904,
+"seat_win": 0.5387,
+"seat_win_lo": 0.5162,
+"seat_win_hi": 0.561,
+"percentile": 0.812,
+"seats": 5960,
+"first": "2022-07-24",
+"last": "2026-10-29",
+"by_year": {
+"2022": -0.3942,
+"2023": -0.4586,
+"2024": -0.3003,
+"2025": 0.0697,
+"2026": 0.3268
+}
+},
+"queen": {
+"mu": 0.1127,
+"sigma": 0.13,
+"seat_win": 0.5267,
+"seat_win_lo": 0.4959,
+"seat_win_hi": 0.5573,
+"percentile": 0.645,
+"seats": 1057,
+"first": "2022-08-07",
+"last": "2026-10-29",
+"by_year": {
+"2022": 0.0679,
+"2023": 0.0996,
+"2024": 0.0952,
+"2025": 0.089,
+"2026": 0.1127
+}
+}
+}
+},
+{
+"cabinet_id": 20,
+"name": "loganarcade",
+"scene": "chi",
+"partial_games": 1503,
+"roles": {
+"drone": {
+"mu": 0.0999,
+"sigma": 0.2018,
+"seat_win": 0.5119,
+"seat_win_lo": 0.4879,
+"seat_win_hi": 0.5357,
+"percentile": 0.619,
+"seats": 5568,
+"first": "2022-08-11",
+"last": "2026-06-27",
+"by_year": {
+"2022": 0.0236,
+"2023": 0.0158,
+"2024": 0.078,
+"2025": 0.0574,
+"2026": 0.0999
+}
+},
+"queen": {
+"mu": 0.265,
+"sigma": 0.1428,
+"seat_win": 0.5625,
+"seat_win_lo": 0.529,
+"seat_win_hi": 0.5955,
+"percentile": 0.767,
+"seats": 960,
+"first": "2022-08-11",
+"last": "2026-06-27",
+"by_year": {
+"2022": -0.0412,
+"2023": 0.1316,
+"2024": 0.2478,
+"2025": 0.263,
+"2026": 0.265
+}
+}
+}
+},
+{
+"cabinet_id": 40,
+"name": "kqfpr",
+"scene": "fpkql",
+"partial_games": 1479,
+"roles": {
+"drone": {
+"mu": -0.6418,
+"sigma": 0.2041,
+"seat_win": 0.4245,
+"seat_win_lo": 0.401,
+"seat_win_hi": 0.4483,
+"percentile": 0.042,
+"seats": 5050,
+"first": "2022-05-26",
+"last": "2026-11-19",
+"by_year": {
+"2022": 0.0028,
+"2023": -0.0603,
+"2024": -0.3337,
+"2025": -0.3759,
+"2026": -0.6418
+}
+},
+"queen": {
+"mu": 0.1113,
+"sigma": 0.1404,
+"seat_win": 0.5264,
+"seat_win_lo": 0.4931,
+"seat_win_hi": 0.5594,
+"percentile": 0.645,
+"seats": 1028,
+"first": "2022-06-09",
+"last": "2026-11-12",
+"by_year": {
+"2022": 0.1294,
+"2023": 0.2776,
+"2024": 0.4666,
+"2025": 0.3293,
+"2026": 0.1113
+}
+}
+}
+},
+{
+"cabinet_id": 72,
+"name": "tapperindy",
+"scene": "indy",
+"partial_games": 1329,
+"roles": {
+"drone": {
+"mu": -0.0543,
+"sigma": 0.2101,
+"seat_win": 0.4936,
+"seat_win_lo": 0.4687,
+"seat_win_hi": 0.5185,
+"percentile": 0.433,
+"seats": 4505,
+"first": "2023-04-18",
+"last": "2026-12-02",
+"by_year": {
+"2023": -0.0396,
+"2024": -0.0868,
+"2025": -0.0811,
+"2026": -0.0543
+}
+},
+"queen": {
+"mu": -0.1322,
+"sigma": 0.1824,
+"seat_win": 0.4687,
+"seat_win_lo": 0.4259,
+"seat_win_hi": 0.5119,
+"percentile": 0.454,
+"seats": 502,
+"first": "2023-04-19",
+"last": "2026-12-02",
+"by_year": {
+"2023": -0.2075,
+"2024": -0.0789,
+"2025": -0.1104,
+"2026": -0.1322
+}
+}
+}
+},
+{
+"cabinet_id": 48,
+"name": "kqfpddm",
+"scene": "fpkql",
+"partial_games": 1314,
+"roles": {
+"queen": {
+"mu": 0.4335,
+"sigma": 0.1351,
+"seat_win": 0.6014,
+"seat_win_lo": 0.5703,
+"seat_win_hi": 0.6317,
+"percentile": 0.85,
+"seats": 1006,
+"first": "2023-03-26",
+"last": "2026-11-25",
+"by_year": {
+"2023": -0.1063,
+"2024": -0.3353,
+"2025": 0.0839,
+"2026": 0.4335
+}
+},
+"drone": {
+"mu": 0.3262,
+"sigma": 0.2121,
+"seat_win": 0.5386,
+"seat_win_lo": 0.5135,
+"seat_win_hi": 0.5635,
+"percentile": 0.812,
+"seats": 3839,
+"first": "2023-03-27",
+"last": "2026-11-25",
+"by_year": {
+"2023": 0.374,
+"2024": 0.1422,
+"2025": 0.3065,
+"2026": 0.3262
+}
+}
+}
+},
+{
+"cabinet_id": 80,
+"name": "kqfpddr",
+"scene": "fpkql",
+"partial_games": 981,
+"roles": {
+"drone": {
+"mu": 0.0218,
+"sigma": 0.2416,
+"seat_win": 0.5026,
+"seat_win_lo": 0.4739,
+"seat_win_hi": 0.5312,
+"percentile": 0.524,
+"seats": 2709,
+"first": "2023-04-29",
+"last": "2026-10-25",
+"by_year": {
+"2023": 0.2352,
+"2024": -0.058,
+"2025": 0.043,
+"2026": 0.0218
+}
+},
+"queen": {
+"mu": 0.2751,
+"sigma": 0.1613,
+"seat_win": 0.5649,
+"seat_win_lo": 0.527,
+"seat_win_hi": 0.6021,
+"percentile": 0.77,
+"seats": 663,
+"first": "2023-04-29",
+"last": "2026-10-11",
+"by_year": {
+"2023": -0.0483,
+"2024": 0.2956,
+"2025": 0.3992,
+"2026": 0.2751
+}
+}
+}
+},
+{
+"cabinet_id": 13,
+"name": "glitch",
+"scene": "sfl",
+"partial_games": 936,
+"roles": {
+"drone": {
+"mu": 0.4854,
+"sigma": 0.2448,
+"seat_win": 0.5573,
+"seat_win_lo": 0.5285,
+"seat_win_hi": 0.5858,
+"percentile": 0.894,
+"seats": 3455,
+"first": "2022-06-24",
+"last": "2026-02-22",
+"by_year": {
+"2022": 0.3829,
+"2023": 0.5388,
+"2024": 0.4822,
+"2025": 0.4565,
+"2026": 0.4854
+}
+},
+"queen": {
+"mu": 0.1446,
+"sigma": 0.1947,
+"seat_win": 0.5342,
+"seat_win_lo": 0.4881,
+"seat_win_hi": 0.5798,
+"percentile": 0.665,
+"seats": 410,
+"first": "2022-06-24",
+"last": "2026-02-22",
+"by_year": {
+"2022": -0.2955,
+"2023": 0.2763,
+"2024": 0.2122,
+"2025": 0.1229,
+"2026": 0.1446
+}
+}
+}
+},
+{
+"cabinet_id": 78,
+"name": "dtbk",
+"scene": "nyc",
+"partial_games": 931,
+"roles": {
+"drone": {
+"mu": 0.8629,
+"sigma": 0.2395,
+"seat_win": 0.601,
+"seat_win_lo": 0.5734,
+"seat_win_hi": 0.6279,
+"percentile": 0.972,
+"seats": 3226,
+"first": "2025-02-26",
+"last": "2026-08-11",
+"by_year": {
+"2025": 0.9294,
+"2026": 0.8629
+}
+},
+"queen": {
+"mu": 0.1627,
+"sigma": 0.1501,
+"seat_win": 0.5385,
+"seat_win_lo": 0.503,
+"seat_win_hi": 0.5737,
+"percentile": 0.687,
+"seats": 812,
+"first": "2025-03-18",
+"last": "2026-08-11",
+"by_year": {
+"2025": 0.1014,
+"2026": 0.1627
+}
+}
+}
+},
+{
+"cabinet_id": 28,
+"name": "kqmplsupdowncab",
+"scene": "mpls",
+"partial_games": 786,
+"roles": {
+"drone": {
+"mu": -0.1285,
+"sigma": 0.2623,
+"seat_win": 0.4848,
+"seat_win_lo": 0.4538,
+"seat_win_hi": 0.5159,
+"percentile": 0.355,
+"seats": 2862,
+"first": "2021-12-02",
+"last": "2026-11-05",
+"by_year": {
+"2021": -0.0945,
+"2022": 0.3378,
+"2023": 0.3972,
+"2024": 0.2521,
+"2025": -0.152,
+"2026": -0.1285
+}
+},
+"queen": {
+"mu": 0.0281,
+"sigma": 0.2084,
+"seat_win": 0.5067,
+"seat_win_lo": 0.4573,
+"seat_win_hi": 0.5559,
+"percentile": 0.581,
+"seats": 356,
+"first": "2021-12-02",
+"last": "2026-11-05",
+"by_year": {
+"2021": -0.0395,
+"2022": 0.0667,
+"2023": -0.2377,
+"2024": -0.4123,
+"2025": -0.0808,
+"2026": 0.0281
+}
+}
+}
+},
+{
+"cabinet_id": 36,
+"name": "cab01",
+"scene": "jax",
+"partial_games": 599,
+"roles": {
+"drone": {
+"mu": 0.3822,
+"sigma": 0.287,
+"seat_win": 0.5452,
+"seat_win_lo": 0.5113,
+"seat_win_hi": 0.5787,
+"percentile": 0.846,
+"seats": 1988,
+"first": "2022-03-31",
+"last": "2025-11-09",
+"by_year": {
+"2022": -0.0705,
+"2023": 0.2743,
+"2024": 0.3242,
+"2025": 0.3822
+}
+},
+"queen": {
+"mu": -0.0375,
+"sigma": 0.2163,
+"seat_win": 0.4911,
+"seat_win_lo": 0.4401,
+"seat_win_hi": 0.5423,
+"percentile": 0.527,
+"seats": 331,
+"first": "2022-03-31",
+"last": "2025-11-09",
+"by_year": {
+"2022": 0.4098,
+"2023": 0.2557,
+"2024": 0.0954,
+"2025": -0.0375
+}
+}
+}
+},
+{
+"cabinet_id": 70,
+"name": "peabody",
+"scene": "bmore",
+"partial_games": 501,
+"roles": {
+"drone": {
+"mu": 0.1586,
+"sigma": 0.2973,
+"seat_win": 0.5188,
+"seat_win_lo": 0.4836,
+"seat_win_hi": 0.5539,
+"percentile": 0.673,
+"seats": 1990,
+"first": "2022-11-26",
+"last": "2026-04-30",
+"by_year": {
+"2022": -0.039,
+"2023": -0.0814,
+"2024": 0.0032,
+"2025": 0.0189,
+"2026": 0.1586
+}
+},
+"queen": {
+"mu": -0.1971,
+"sigma": 0.2425,
+"seat_win": 0.4534,
+"seat_win_lo": 0.3972,
+"seat_win_hi": 0.5108,
+"percentile": 0.396,
+"seats": 245,
+"first": "2022-11-26",
+"last": "2026-04-30",
+"by_year": {
+"2022": -0.0026,
+"2023": -0.2936,
+"2024": -0.2756,
+"2025": -0.2365,
+"2026": -0.1971
+}
+}
+}
+},
+{
+"cabinet_id": 102,
+"name": "kqcha",
+"scene": "cha",
+"partial_games": 449,
+"roles": {
+"queen": {
+"mu": 0.0737,
+"sigma": 0.2323,
+"seat_win": 0.5175,
+"seat_win_lo": 0.4625,
+"seat_win_hi": 0.5721,
+"percentile": 0.607,
+"seats": 293,
+"first": "2024-04-13",
+"last": "2026-10-31",
+"by_year": {
+"2024": -0.3486,
+"2025": 0.0826,
+"2026": 0.0737
+}
+},
+"drone": {
+"mu": -0.0374,
+"sigma": 0.3141,
+"seat_win": 0.4956,
+"seat_win_lo": 0.4584,
+"seat_win_hi": 0.5328,
+"percentile": 0.45,
+"seats": 1615,
+"first": "2024-04-13",
+"last": "2026-11-21",
+"by_year": {
+"2024": -0.2335,
+"2025": -0.3121,
+"2026": -0.0374
+}
+}
+}
+},
+{
+"cabinet_id": 51,
+"name": "ccleftcab",
+"scene": "",
+"partial_games": 441,
+"roles": {
+"drone": {
+"mu": 0.0489,
+"sigma": 0.3182,
+"seat_win": 0.5058,
+"seat_win_lo": 0.4681,
+"seat_win_hi": 0.5434,
+"percentile": 0.567,
+"seats": 1517,
+"first": "2022-07-04",
+"last": "2024-04-24",
+"by_year": {
+"2022": -0.1057,
+"2023": -0.0842,
+"2024": 0.0489
+}
+},
+"queen": {
+"mu": 0.4845,
+"sigma": 0.2494,
+"seat_win": 0.613,
+"seat_win_lo": 0.5555,
+"seat_win_hi": 0.6674,
+"percentile": 0.882,
+"seats": 248,
+"first": "2022-07-04",
+"last": "2024-04-24",
+"by_year": {
+"2022": 0.3256,
+"2023": 0.4968,
+"2024": 0.4845
+}
+}
+}
+},
+{
+"cabinet_id": 57,
+"name": "toshi",
+"scene": "sea",
+"partial_games": 437,
+"roles": {
+"drone": {
+"mu": 0.2684,
+"sigma": 0.3144,
+"seat_win": 0.5318,
+"seat_win_lo": 0.4945,
+"seat_win_hi": 0.5687,
+"percentile": 0.774,
+"seats": 1272,
+"first": "2022-08-10",
+"last": "2025-03-30",
+"by_year": {
+"2022": 0.3706,
+"2023": 0.2473,
+"2024": 0.183,
+"2025": 0.2684
+}
+},
+"queen": {
+"mu": -0.0546,
+"sigma": 0.2217,
+"seat_win": 0.4871,
+"seat_win_lo": 0.4348,
+"seat_win_hi": 0.5396,
+"percentile": 0.518,
+"seats": 295,
+"first": "2022-08-10",
+"last": "2025-03-30",
+"by_year": {
+"2022": 0.2997,
+"2023": 0.047,
+"2024": -0.1447,
+"2025": -0.0546
+}
+}
+}
+},
+{
+"cabinet_id": 58,
+"name": "4bs",
+"scene": "sea",
+"partial_games": 419,
+"roles": {
+"drone": {
+"mu": 0.2521,
+"sigma": 0.3176,
+"seat_win": 0.5299,
+"seat_win_lo": 0.4922,
+"seat_win_hi": 0.5672,
+"percentile": 0.758,
+"seats": 1385,
+"first": "2022-08-02",
+"last": "2026-01-16",
+"by_year": {
+"2022": 0.4436,
+"2023": 0.3188,
+"2024": 0.3481,
+"2025": 0.288,
+"2026": 0.2521
+}
+},
+"queen": {
+"mu": -0.2296,
+"sigma": 0.2525,
+"seat_win": 0.4458,
+"seat_win_lo": 0.3876,
+"seat_win_hi": 0.5054,
+"percentile": 0.364,
+"seats": 207,
+"first": "2022-08-02",
+"last": "2026-01-16",
+"by_year": {
+"2022": 0.005,
+"2023": -0.0482,
+"2024": -0.215,
+"2025": -0.184,
+"2026": -0.2296
+}
+}
+}
+},
+{
+"cabinet_id": 62,
+"name": "fbbckq",
+"scene": "",
+"partial_games": 364,
+"roles": {
+"drone": {
+"mu": -0.4738,
+"sigma": 0.3412,
+"seat_win": 0.444,
+"seat_win_lo": 0.4045,
+"seat_win_hi": 0.4843,
+"percentile": 0.1,
+"seats": 997,
+"first": "2022-08-31",
+"last": "2023-03-25",
+"by_year": {
+"2022": -0.4267,
+"2023": -0.4738
+}
+},
+"queen": {
+"mu": -0.1575,
+"sigma": 0.3627,
+"seat_win": 0.4627,
+"seat_win_lo": 0.379,
+"seat_win_hi": 0.5485,
+"percentile": 0.428,
+"seats": 73,
+"first": "2022-09-07",
+"last": "2023-03-25",
+"by_year": {
+"2022": 0.078,
+"2023": -0.1575
+}
+}
+}
+},
+{
+"cabinet_id": 18,
+"name": "northave",
+"scene": "",
+"partial_games": 361,
+"roles": {
+"drone": {
+"mu": 0.583,
+"sigma": 0.3378,
+"seat_win": 0.5687,
+"seat_win_lo": 0.529,
+"seat_win_hi": 0.6075,
+"percentile": 0.926,
+"seats": 1144,
+"first": "2021-10-28",
+"last": "2022-08-25",
+"by_year": {
+"2021": 0.3751,
+"2022": 0.583
+}
+},
+"queen": {
+"mu": 0.4069,
+"sigma": 0.2726,
+"seat_win": 0.5953,
+"seat_win_lo": 0.5318,
+"seat_win_hi": 0.6558,
+"percentile": 0.847,
+"seats": 212,
+"first": "2021-10-28",
+"last": "2022-08-25",
+"by_year": {
+"2021": 0.2468,
+"2022": 0.4069
+}
+}
+}
+},
+{
+"cabinet_id": 115,
+"name": "casacab2",
+"scene": "dfw",
+"partial_games": 347,
+"roles": {
+"drone": {
+"mu": 0.5773,
+"sigma": 0.3297,
+"seat_win": 0.5681,
+"seat_win_lo": 0.5293,
+"seat_win_hi": 0.606,
+"percentile": 0.925,
+"seats": 1180,
+"first": "2024-09-07",
+"last": "2026-07-26",
+"by_year": {
+"2024": 0.6303,
+"2025": 0.6652,
+"2026": 0.5773
+}
+},
+"queen": {
+"mu": 0.3441,
+"sigma": 0.2726,
+"seat_win": 0.5809,
+"seat_win_lo": 0.517,
+"seat_win_hi": 0.6423,
+"percentile": 0.799,
+"seats": 153,
+"first": "2024-09-07",
+"last": "2026-07-26",
+"by_year": {
+"2024": 0.5269,
+"2025": 0.3238,
+"2026": 0.3441
+}
+}
+}
+},
+{
+"cabinet_id": 74,
+"name": "cab2",
+"scene": "sfl",
+"partial_games": 319,
+"roles": {
+"drone": {
+"mu": 0.1863,
+"sigma": 0.3371,
+"seat_win": 0.5221,
+"seat_win_lo": 0.4821,
+"seat_win_hi": 0.5618,
+"percentile": 0.708,
+"seats": 1064,
+"first": "2023-02-25",
+"last": "2026-02-24",
+"by_year": {
+"2023": 0.4122,
+"2024": 0.2923,
+"2025": -0.0061,
+"2026": 0.1863
+}
+},
+"queen": {
+"mu": 0.5875,
+"sigma": 0.2466,
+"seat_win": 0.6359,
+"seat_win_lo": 0.5802,
+"seat_win_hi": 0.6882,
+"percentile": 0.907,
+"seats": 219,
+"first": "2023-02-25",
+"last": "2026-02-24",
+"by_year": {
+"2023": 0.4488,
+"2024": 0.5716,
+"2025": 0.473,
+"2026": 0.5875
+}
+}
+}
+},
+{
+"cabinet_id": 59,
+"name": "jelyse",
+"scene": "slc",
+"partial_games": 248,
+"roles": {
+"drone": {
+"mu": 0.3996,
+"sigma": 0.3605,
+"seat_win": 0.5473,
+"seat_win_lo": 0.5046,
+"seat_win_hi": 0.5892,
+"percentile": 0.858,
+"seats": 668,
+"first": "2022-09-11",
+"last": "2026-05-26",
+"by_year": {
+"2022": -0.2179,
+"2023": 0.1714,
+"2024": 0.4482,
+"2026": 0.3996
+}
+},
+"queen": {
+"mu": 0.068,
+"sigma": 0.2989,
+"seat_win": 0.5161,
+"seat_win_lo": 0.4454,
+"seat_win_hi": 0.5862,
+"percentile": 0.607,
+"seats": 118,
+"first": "2022-09-11",
+"last": "2026-05-26",
+"by_year": {
+"2022": -0.3656,
+"2023": 0.1027,
+"2024": 0.2058,
+"2026": 0.068
+}
+}
+}
+},
+{
+"cabinet_id": 60,
+"name": "toshi2",
+"scene": "sea",
+"partial_games": 204,
+"roles": {
+"queen": {
+"mu": 0.4997,
+"sigma": 0.2547,
+"seat_win": 0.6164,
+"seat_win_lo": 0.5579,
+"seat_win_hi": 0.6717,
+"percentile": 0.882,
+"seats": 192,
+"first": "2023-01-20",
+"last": "2026-03-22",
+"by_year": {
+"2023": 0.4382,
+"2024": 0.5271,
+"2025": 0.4417,
+"2026": 0.4997
+}
+},
+"drone": {
+"mu": 0.1639,
+"sigma": 0.3737,
+"seat_win": 0.5194,
+"seat_win_lo": 0.4751,
+"seat_win_hi": 0.5634,
+"percentile": 0.678,
+"seats": 618,
+"first": "2023-01-20",
+"last": "2026-03-22",
+"by_year": {
+"2023": 0.2749,
+"2024": 0.208,
+"2025": 0.2259,
+"2026": 0.1639
+}
+}
+}
+},
+{
+"cabinet_id": 54,
+"name": "iocab",
+"scene": "mad",
+"partial_games": 199,
+"roles": {
+"drone": {
+"mu": 0.1812,
+"sigma": 0.3903,
+"seat_win": 0.5215,
+"seat_win_lo": 0.4752,
+"seat_win_hi": 0.5674,
+"percentile": 0.705,
+"seats": 713,
+"first": "2022-07-14",
+"last": "2026-02-01",
+"by_year": {
+"2022": 0.164,
+"2023": 0.2245,
+"2024": 0.1616,
+"2026": 0.1812
+}
+},
+"queen": {
+"mu": -0.0017,
+"sigma": 0.3555,
+"seat_win": 0.4996,
+"seat_win_lo": 0.4161,
+"seat_win_hi": 0.5832,
+"percentile": 0.55,
+"seats": 90,
+"first": "2022-07-14",
+"last": "2026-02-01",
+"by_year": {
+"2022": 0.009,
+"2023": 0.0348,
+"2024": 0.031,
+"2026": -0.0017
+}
+}
+}
+},
+{
+"cabinet_id": 27,
+"name": "goingaming",
+"scene": "",
+"partial_games": 190,
+"roles": {
+"queen": {
+"mu": 0.2177,
+"sigma": 0.3241,
+"seat_win": 0.5515,
+"seat_win_lo": 0.4748,
+"seat_win_hi": 0.6258,
+"percentile": 0.719,
+"seats": 112,
+"first": "2022-10-15",
+"last": "2023-07-31",
+"by_year": {
+"2022": 0.2921,
+"2023": 0.2177
+}
+},
+"drone": {
+"mu": -0.0236,
+"sigma": 0.3899,
+"seat_win": 0.4972,
+"seat_win_lo": 0.4511,
+"seat_win_hi": 0.5433,
+"percentile": 0.468,
+"seats": 500,
+"first": "2022-10-15",
+"last": "2023-07-31",
+"by_year": {
+"2022": -0.0963,
+"2023": -0.0236
+}
+}
+}
+},
+{
+"cabinet_id": 53,
+"name": "kqqcab",
+"scene": "cha",
+"partial_games": 181,
+"roles": {
+"drone": {
+"mu": 0.2266,
+"sigma": 0.3904,
+"seat_win": 0.5269,
+"seat_win_lo": 0.4806,
+"seat_win_hi": 0.5727,
+"percentile": 0.736,
+"seats": 596,
+"first": "2023-05-19",
+"last": "2026-04-06",
+"by_year": {
+"2023": 0.2455,
+"2024": 0.0774,
+"2025": 0.2631,
+"2026": 0.2266
+}
+},
+"queen": {
+"mu": -0.1541,
+"sigma": 0.2951,
+"seat_win": 0.4635,
+"seat_win_lo": 0.395,
+"seat_win_hi": 0.5334,
+"percentile": 0.435,
+"seats": 131,
+"first": "2023-05-19",
+"last": "2026-04-06",
+"by_year": {
+"2023": -0.3833,
+"2024": -0.1793,
+"2025": -0.3566,
+"2026": -0.1541
+}
+}
+}
+},
+{
+"cabinet_id": 55,
+"name": "wondercade",
+"scene": "cin",
+"partial_games": 174,
+"roles": {
+"drone": {
+"mu": -0.1551,
+"sigma": 0.4003,
+"seat_win": 0.4816,
+"seat_win_lo": 0.4345,
+"seat_win_hi": 0.5291,
+"percentile": 0.33,
+"seats": 571,
+"first": "2023-11-03",
+"last": "2024-07-14",
+"by_year": {
+"2023": 0.0393,
+"2024": -0.1551
+}
+},
+"queen": {
+"mu": 0.3485,
+"sigma": 0.3598,
+"seat_win": 0.5819,
+"seat_win_lo": 0.4973,
+"seat_win_hi": 0.662,
+"percentile": 0.799,
+"seats": 78,
+"first": "2023-11-03",
+"last": "2024-07-14",
+"by_year": {
+"2023": 0.2989,
+"2024": 0.3485
+}
+}
+}
+},
+{
+"cabinet_id": 12,
+"name": "kqsf0",
+"scene": "sf",
+"partial_games": 169,
+"roles": {
+"drone": {
+"mu": 0.0431,
+"sigma": 0.3954,
+"seat_win": 0.5051,
+"seat_win_lo": 0.4583,
+"seat_win_hi": 0.5518,
+"percentile": 0.56,
+"seats": 451,
+"first": "2022-07-12",
+"last": "2026-09-26",
+"by_year": {
+"2022": 0.1458,
+"2023": -0.0322,
+"2024": -0.0953,
+"2025": 0.0232,
+"2026": 0.0431
+}
+},
+"queen": {
+"mu": 0.8463,
+"sigma": 0.3351,
+"seat_win": 0.6906,
+"seat_win_lo": 0.619,
+"seat_win_hi": 0.7542,
+"percentile": 0.965,
+"seats": 80,
+"first": "2022-07-12",
+"last": "2025-09-29",
+"by_year": {
+"2022": 0.842,
+"2023": 0.7462,
+"2024": 0.6753,
+"2025": 0.8463
+}
+}
+}
+},
+{
+"cabinet_id": 82,
+"name": "1800",
+"scene": "slc",
+"partial_games": 164,
+"roles": {
+"drone": {
+"mu": 0.3368,
+"sigma": 0.3965,
+"seat_win": 0.5399,
+"seat_win_lo": 0.4929,
+"seat_win_hi": 0.5861,
+"percentile": 0.821,
+"seats": 525,
+"first": "2023-05-28",
+"last": "2026-05-26",
+"by_year": {
+"2023": -0.0288,
+"2024": 0.1004,
+"2025": 0.0778,
+"2026": 0.3368
+}
+},
+"queen": {
+"mu": 0.4479,
+"sigma": 0.3094,
+"seat_win": 0.6047,
+"seat_win_lo": 0.5328,
+"seat_win_hi": 0.6723,
+"percentile": 0.853,
+"seats": 111,
+"first": "2023-05-28",
+"last": "2026-05-26",
+"by_year": {
+"2023": -0.0573,
+"2024": 0.0956,
+"2025": 0.4425,
+"2026": 0.4479
+}
+}
+}
+},
+{
+"cabinet_id": 103,
+"name": "fpabs",
+"scene": "fpkql",
+"partial_games": 160,
+"roles": {
+"drone": {
+"mu": -0.2586,
+"sigma": 0.4049,
+"seat_win": 0.4694,
+"seat_win_lo": 0.4219,
+"seat_win_hi": 0.5173,
+"percentile": 0.238,
+"seats": 516,
+"first": "2024-04-06",
+"last": "2026-04-19",
+"by_year": {
+"2024": -0.0731,
+"2025": -0.1919,
+"2026": -0.2586
+}
+},
+"queen": {
+"mu": -0.7118,
+"sigma": 0.3184,
+"seat_win": 0.3373,
+"seat_win_lo": 0.2734,
+"seat_win_hi": 0.4077,
+"percentile": 0.073,
+"seats": 132,
+"first": "2024-04-06",
+"last": "2026-04-19",
+"by_year": {
+"2024": -0.708,
+"2025": -0.6672,
+"2026": -0.7118
+}
+}
+}
+},
+{
+"cabinet_id": 43,
+"name": "brawl1",
+"scene": "",
+"partial_games": 151,
+"roles": {
+"queen": {
+"mu": 0.0683,
+"sigma": 0.3395,
+"seat_win": 0.5162,
+"seat_win_lo": 0.436,
+"seat_win_hi": 0.5956,
+"percentile": 0.607,
+"seats": 115,
+"first": "2022-04-30",
+"last": "2023-05-08",
+"by_year": {
+"2022": -0.0507,
+"2023": 0.0683
+}
+},
+"drone": {
+"mu": -0.719,
+"sigma": 0.4109,
+"seat_win": 0.4155,
+"seat_win_lo": 0.3691,
+"seat_win_hi": 0.4635,
+"percentile": 0.028,
+"seats": 525,
+"first": "2022-04-30",
+"last": "2023-05-08",
+"by_year": {
+"2022": -0.0283,
+"2023": -0.719
+}
+}
+}
+},
+{
+"cabinet_id": 3,
+"name": "sf",
+"scene": "sf",
+"partial_games": 149,
+"roles": {
+"drone": {
+"mu": 0.2294,
+"sigma": 0.4059,
+"seat_win": 0.5272,
+"seat_win_lo": 0.4791,
+"seat_win_hi": 0.5748,
+"percentile": 0.738,
+"seats": 457,
+"first": "2020-02-18",
+"last": "2024-10-07",
+"by_year": {
+"2020": -0.0367,
+"2021": -0.0257,
+"2022": 0.163,
+"2023": 0.1249,
+"2024": 0.2294
+}
+},
+"queen": {
+"mu": 0.241,
+"sigma": 0.3195,
+"seat_win": 0.5569,
+"seat_win_lo": 0.4814,
+"seat_win_hi": 0.6299,
+"percentile": 0.751,
+"seats": 96,
+"first": "2020-02-18",
+"last": "2026-09-27",
+"by_year": {
+"2020": 0.2699,
+"2022": 0.3876,
+"2023": 0.5004,
+"2024": 0.2028,
+"2026": 0.241
+}
+}
+}
+},
+{
+"cabinet_id": 83,
+"name": "uofu",
+"scene": "slc",
+"partial_games": 147,
+"roles": {
+"drone": {
+"mu": 0.3529,
+"sigma": 0.4071,
+"seat_win": 0.5418,
+"seat_win_lo": 0.4936,
+"seat_win_hi": 0.5892,
+"percentile": 0.834,
+"seats": 547,
+"first": "2023-05-29",
+"last": "2026-05-26",
+"by_year": {
+"2023": 0.0226,
+"2024": 0.0625,
+"2025": 0.425,
+"2026": 0.3529
+}
+},
+"queen": {
+"mu": 0.5455,
+"sigma": 0.3375,
+"seat_win": 0.6266,
+"seat_win_lo": 0.5492,
+"seat_win_hi": 0.698,
+"percentile": 0.898,
+"seats": 88,
+"first": "2025-05-26",
+"last": "2026-05-25",
+"by_year": {
+"2025": 0.0908,
+"2026": 0.5455
+}
+}
+}
+},
+{
+"cabinet_id": 49,
+"name": "quarters",
+"scene": "slc",
+"partial_games": 145,
+"roles": {
+"drone": {
+"mu": -0.0058,
+"sigma": 0.405,
+"seat_win": 0.4993,
+"seat_win_lo": 0.4514,
+"seat_win_hi": 0.5472,
+"percentile": 0.489,
+"seats": 466,
+"first": "2022-06-02",
+"last": "2025-02-20",
+"by_year": {
+"2022": 0.1588,
+"2023": -0.0628,
+"2024": 0.0509,
+"2025": -0.0058
+}
+},
+"queen": {
+"mu": -0.1872,
+"sigma": 0.3581,
+"seat_win": 0.4557,
+"seat_win_lo": 0.3735,
+"seat_win_hi": 0.5404,
+"percentile": 0.406,
+"seats": 68,
+"first": "2022-09-10",
+"last": "2025-02-20",
+"by_year": {
+"2022": 0.0636,
+"2023": -0.0357,
+"2024": -0.2625,
+"2025": -0.1872
+}
+}
+}
+},
+{
+"cabinet_id": 44,
+"name": "brawl2",
+"scene": "",
+"partial_games": 126,
+"roles": {
+"drone": {
+"mu": -0.0688,
+"sigma": 0.4165,
+"seat_win": 0.4918,
+"seat_win_lo": 0.4427,
+"seat_win_hi": 0.5412,
+"percentile": 0.415,
+"seats": 415,
+"first": "2023-05-06",
+"last": "2023-05-08",
+"by_year": {
+"2023": -0.0688
+}
+},
+"queen": {
+"mu": -0.2757,
+"sigma": 0.3371,
+"seat_win": 0.435,
+"seat_win_lo": 0.3586,
+"seat_win_hi": 0.5146,
+"percentile": 0.335,
+"seats": 95,
+"first": "2023-05-06",
+"last": "2023-05-08",
+"by_year": {
+"2023": -0.2757
+}
+}
+}
+},
+{
+"cabinet_id": 6,
+"name": "cam",
+"scene": "",
+"partial_games": 124,
+"roles": {
+"drone": {
+"mu": -0.3238,
+"sigma": 0.4261,
+"seat_win": 0.4617,
+"seat_win_lo": 0.412,
+"seat_win_hi": 0.5121,
+"percentile": 0.187,
+"seats": 413,
+"first": "2020-01-15",
+"last": "2020-02-27",
+"by_year": {
+"2020": -0.3238
+}
+},
+"queen": {
+"mu": 0.3392,
+"sigma": 0.3498,
+"seat_win": 0.5798,
+"seat_win_lo": 0.4975,
+"seat_win_hi": 0.6579,
+"percentile": 0.796,
+"seats": 103,
+"first": "2020-01-15",
+"last": "2020-02-27",
+"by_year": {
+"2020": 0.3392
+}
+}
+}
+},
+{
+"cabinet_id": 61,
+"name": "pdx",
+"scene": "",
+"partial_games": 119,
+"roles": {
+"drone": {
+"mu": -0.2037,
+"sigma": 0.4236,
+"seat_win": 0.4759,
+"seat_win_lo": 0.4261,
+"seat_win_hi": 0.5261,
+"percentile": 0.288,
+"seats": 393,
+"first": "2022-08-13",
+"last": "2022-08-15",
+"by_year": {
+"2022": -0.2037
+}
+},
+"queen": {
+"mu": 0.0026,
+"sigma": 0.372,
+"seat_win": 0.5006,
+"seat_win_lo": 0.4132,
+"seat_win_hi": 0.5879,
+"percentile": 0.556,
+"seats": 63,
+"first": "2022-08-13",
+"last": "2022-08-15",
+"by_year": {
+"2022": 0.0026
+}
+}
+}
+},
+{
+"cabinet_id": 92,
+"name": "cancan1",
+"scene": "mpls",
+"partial_games": 109,
+"roles": {
+"drone": {
+"mu": 0.4674,
+"sigma": 0.4244,
+"seat_win": 0.5552,
+"seat_win_lo": 0.5051,
+"seat_win_hi": 0.6042,
+"percentile": 0.885,
+"seats": 381,
+"first": "2023-07-30",
+"last": "2026-08-30",
+"by_year": {
+"2023": 0.1376,
+"2024": 0.5116,
+"2025": 0.4629,
+"2026": 0.4674
+}
+},
+"queen": {
+"mu": 0.2982,
+"sigma": 0.3394,
+"seat_win": 0.5703,
+"seat_win_lo": 0.4902,
+"seat_win_hi": 0.6468,
+"percentile": 0.776,
+"seats": 74,
+"first": "2023-08-26",
+"last": "2026-08-30",
+"by_year": {
+"2023": -0.2711,
+"2024": 0.3034,
+"2026": 0.2982
+}
+}
+}
+},
+{
+"cabinet_id": 113,
+"name": "kq405",
+"scene": "chi",
+"partial_games": 96,
+"roles": {
+"drone": {
+"mu": -0.306,
+"sigma": 0.4295,
+"seat_win": 0.4638,
+"seat_win_lo": 0.4136,
+"seat_win_hi": 0.5147,
+"percentile": 0.206,
+"seats": 297,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": -0.555,
+"2025": -0.2921,
+"2026": -0.306
+}
+},
+"queen": {
+"mu": 0.1591,
+"sigma": 0.3568,
+"seat_win": 0.5377,
+"seat_win_lo": 0.4532,
+"seat_win_hi": 0.62,
+"percentile": 0.681,
+"seats": 67,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": -0.2036,
+"2025": 0.1392,
+"2026": 0.1591
+}
+}
+}
+},
+{
+"cabinet_id": 101,
+"name": "cabin",
+"scene": "",
+"partial_games": 95,
+"roles": {
+"drone": {
+"mu": -0.0439,
+"sigma": 0.4357,
+"seat_win": 0.4948,
+"seat_win_lo": 0.4433,
+"seat_win_hi": 0.5463,
+"percentile": 0.447,
+"seats": 214,
+"first": "2024-02-20",
+"last": "2024-03-09",
+"by_year": {
+"2024": -0.0439
+}
+},
+"queen": {
+"mu": -0.0925,
+"sigma": 0.454,
+"seat_win": 0.4781,
+"seat_win_lo": 0.3732,
+"seat_win_hi": 0.5849,
+"percentile": 0.486,
+"seats": 16,
+"first": "2024-03-09",
+"last": "2024-03-09",
+"by_year": {
+"2024": -0.0925
+}
+}
+}
+},
+{
+"cabinet_id": 111,
+"name": "kq403",
+"scene": "chi",
+"partial_games": 89,
+"roles": {
+"queen": {
+"mu": 0.3376,
+"sigma": 0.3317,
+"seat_win": 0.5794,
+"seat_win_lo": 0.5014,
+"seat_win_hi": 0.6537,
+"percentile": 0.796,
+"seats": 99,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": 0.1312,
+"2025": 0.2798,
+"2026": 0.3376
+}
+},
+"drone": {
+"mu": 0.0952,
+"sigma": 0.4372,
+"seat_win": 0.5113,
+"seat_win_lo": 0.4595,
+"seat_win_hi": 0.5628,
+"percentile": 0.612,
+"seats": 246,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": -0.1784,
+"2025": 0.0096,
+"2026": 0.0952
+}
+}
+}
+},
+{
+"cabinet_id": 67,
+"name": "kqaf2",
+"scene": "",
+"partial_games": 88,
+"roles": {
+"drone": {
+"mu": 0.5492,
+"sigma": 0.4397,
+"seat_win": 0.5648,
+"seat_win_lo": 0.513,
+"seat_win_hi": 0.6152,
+"percentile": 0.919,
+"seats": 345,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.03,
+"2023": 0.0083,
+"2024": 0.4246,
+"2025": 0.5492
+}
+},
+"queen": {
+"mu": -0.0168,
+"sigma": 0.408,
+"seat_win": 0.496,
+"seat_win_lo": 0.4006,
+"seat_win_hi": 0.5918,
+"percentile": 0.543,
+"seats": 48,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.0604,
+"2024": -0.1151,
+"2025": -0.0168
+}
+}
+}
+},
+{
+"cabinet_id": 96,
+"name": "coro3",
+"scene": "nyc",
+"partial_games": 87,
+"roles": {
+"drone": {
+"mu": -0.1811,
+"sigma": 0.4382,
+"seat_win": 0.4785,
+"seat_win_lo": 0.4271,
+"seat_win_hi": 0.5305,
+"percentile": 0.308,
+"seats": 258,
+"first": "2023-08-04",
+"last": "2026-08-17",
+"by_year": {
+"2023": -0.1108,
+"2025": -0.0773,
+"2026": -0.1811
+}
+},
+"queen": {
+"mu": 0.0658,
+"sigma": 0.3571,
+"seat_win": 0.5156,
+"seat_win_lo": 0.4313,
+"seat_win_hi": 0.599,
+"percentile": 0.604,
+"seats": 73,
+"first": "2023-08-04",
+"last": "2026-08-17",
+"by_year": {
+"2023": 0.1095,
+"2025": 0.1638,
+"2026": 0.0658
+}
+}
+}
+},
+{
+"cabinet_id": 2,
+"name": "crafthall",
+"scene": "phil",
+"partial_games": 80,
+"roles": {
+"drone": {
+"mu": -0.3564,
+"sigma": 0.4491,
+"seat_win": 0.4578,
+"seat_win_lo": 0.4056,
+"seat_win_hi": 0.511,
+"percentile": 0.157,
+"seats": 285,
+"first": "2021-10-23",
+"last": "2025-07-12",
+"by_year": {
+"2021": 0.0297,
+"2024": -0.1381,
+"2025": -0.3564
+}
+},
+"queen": {
+"mu": -0.0484,
+"sigma": 0.3892,
+"seat_win": 0.4885,
+"seat_win_lo": 0.3976,
+"seat_win_hi": 0.5801,
+"percentile": 0.521,
+"seats": 48,
+"first": "2021-10-23",
+"last": "2025-07-12",
+"by_year": {
+"2021": -0.3019,
+"2024": -0.2435,
+"2025": -0.0484
+}
+}
+}
+},
+{
+"cabinet_id": 97,
+"name": "coro4",
+"scene": "",
+"partial_games": 80,
+"roles": {
+"drone": {
+"mu": 0.2282,
+"sigma": 0.4456,
+"seat_win": 0.527,
+"seat_win_lo": 0.4742,
+"seat_win_hi": 0.5792,
+"percentile": 0.737,
+"seats": 260,
+"first": "2023-08-05",
+"last": "2025-08-10",
+"by_year": {
+"2023": 0.1721,
+"2025": 0.2282
+}
+},
+"queen": {
+"mu": 0.0956,
+"sigma": 0.3708,
+"seat_win": 0.5227,
+"seat_win_lo": 0.4351,
+"seat_win_hi": 0.6089,
+"percentile": 0.629,
+"seats": 66,
+"first": "2023-08-05",
+"last": "2025-08-10",
+"by_year": {
+"2023": 0.1744,
+"2025": 0.0956
+}
+}
+}
+},
+{
+"cabinet_id": 142,
+"name": "kqstden",
+"scene": "denver",
+"partial_games": 79,
+"roles": {
+"drone": {
+"mu": -0.1052,
+"sigma": 0.4468,
+"seat_win": 0.4875,
+"seat_win_lo": 0.4349,
+"seat_win_hi": 0.5404,
+"percentile": 0.376,
+"seats": 266,
+"first": "2026-05-11",
+"last": "2026-05-25",
+"by_year": {
+"2026": -0.1052
+}
+},
+"queen": {
+"mu": 0.3628,
+"sigma": 0.3867,
+"seat_win": 0.5852,
+"seat_win_lo": 0.4943,
+"seat_win_hi": 0.6707,
+"percentile": 0.812,
+"seats": 74,
+"first": "2026-05-11",
+"last": "2026-05-25",
+"by_year": {
+"2026": 0.3628
+}
+}
+}
+},
+{
+"cabinet_id": 110,
+"name": "kq402",
+"scene": "chi",
+"partial_games": 74,
+"roles": {
+"drone": {
+"mu": 0.3149,
+"sigma": 0.4438,
+"seat_win": 0.5373,
+"seat_win_lo": 0.4847,
+"seat_win_hi": 0.589,
+"percentile": 0.804,
+"seats": 183,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": 0.0027,
+"2025": 0.2709,
+"2026": 0.3149
+}
+},
+"queen": {
+"mu": 0.6063,
+"sigma": 0.3398,
+"seat_win": 0.64,
+"seat_win_lo": 0.5629,
+"seat_win_hi": 0.7105,
+"percentile": 0.917,
+"seats": 72,
+"first": "2024-06-22",
+"last": "2026-11-08",
+"by_year": {
+"2024": 0.1224,
+"2025": 0.5088,
+"2026": 0.6063
+}
+}
+}
+},
+{
+"cabinet_id": 148,
+"name": "updownstl",
+"scene": "stl",
+"partial_games": 73,
+"roles": {
+"drone": {
+"mu": 0.1182,
+"sigma": 0.4529,
+"seat_win": 0.514,
+"seat_win_lo": 0.4604,
+"seat_win_hi": 0.5673,
+"percentile": 0.634,
+"seats": 212,
+"first": "2026-10-02",
+"last": "2026-11-06",
+"by_year": {
+"2026": 0.1182
+}
+},
+"queen": {
+"mu": -0.2256,
+"sigma": 0.4082,
+"seat_win": 0.4467,
+"seat_win_lo": 0.354,
+"seat_win_hi": 0.5432,
+"percentile": 0.367,
+"seats": 46,
+"first": "2026-10-02",
+"last": "2026-11-06",
+"by_year": {
+"2026": -0.2256
+}
+}
+}
+},
+{
+"cabinet_id": 1,
+"name": "bmore",
+"scene": "bmore",
+"partial_games": 70,
+"roles": {
+"drone": {
+"mu": 0.2464,
+"sigma": 0.4528,
+"seat_win": 0.5292,
+"seat_win_lo": 0.4755,
+"seat_win_hi": 0.5822,
+"percentile": 0.753,
+"seats": 267,
+"first": "2020-01-16",
+"last": "2020-02-06",
+"by_year": {
+"2020": 0.2464
+}
+},
+"queen": {
+"mu": 0.4567,
+"sigma": 0.4134,
+"seat_win": 0.6067,
+"seat_win_lo": 0.5103,
+"seat_win_hi": 0.6955,
+"percentile": 0.863,
+"seats": 42,
+"first": "2020-01-16",
+"last": "2020-02-06",
+"by_year": {
+"2020": 0.4567
+}
+}
+}
+},
+{
+"cabinet_id": 66,
+"name": "kqaf1",
+"scene": "",
+"partial_games": 69,
+"roles": {
+"drone": {
+"mu": 0.0263,
+"sigma": 0.4425,
+"seat_win": 0.5031,
+"seat_win_lo": 0.4508,
+"seat_win_hi": 0.5554,
+"percentile": 0.531,
+"seats": 234,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.0503,
+"2023": 0.231,
+"2024": 0.2201,
+"2025": 0.0263
+}
+},
+"queen": {
+"mu": -0.2259,
+"sigma": 0.3807,
+"seat_win": 0.4466,
+"seat_win_lo": 0.3599,
+"seat_win_hi": 0.5367,
+"percentile": 0.367,
+"seats": 45,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.0991,
+"2023": 0.3314,
+"2024": 0.3658,
+"2025": -0.2259
+}
+}
+}
+},
+{
+"cabinet_id": 86,
+"name": "tmt1",
+"scene": "",
+"partial_games": 69,
+"roles": {
+"drone": {
+"mu": 0.0642,
+"sigma": 0.4507,
+"seat_win": 0.5076,
+"seat_win_lo": 0.4543,
+"seat_win_hi": 0.5608,
+"percentile": 0.576,
+"seats": 227,
+"first": "2023-06-10",
+"last": "2023-06-12",
+"by_year": {
+"2023": 0.0642
+}
+},
+"queen": {
+"mu": 0.3176,
+"sigma": 0.4002,
+"seat_win": 0.5748,
+"seat_win_lo": 0.4804,
+"seat_win_hi": 0.664,
+"percentile": 0.786,
+"seats": 40,
+"first": "2023-06-10",
+"last": "2023-06-12",
+"by_year": {
+"2023": 0.3176
+}
+}
+}
+},
+{
+"cabinet_id": 95,
+"name": "coro2",
+"scene": "nyc",
+"partial_games": 68,
+"roles": {
+"drone": {
+"mu": 0.1686,
+"sigma": 0.4476,
+"seat_win": 0.52,
+"seat_win_lo": 0.4669,
+"seat_win_hi": 0.5726,
+"percentile": 0.685,
+"seats": 205,
+"first": "2023-08-05",
+"last": "2026-08-16",
+"by_year": {
+"2023": 0.4102,
+"2025": 0.2224,
+"2026": 0.1686
+}
+},
+"queen": {
+"mu": 0.1287,
+"sigma": 0.3723,
+"seat_win": 0.5305,
+"seat_win_lo": 0.4424,
+"seat_win_hi": 0.6167,
+"percentile": 0.655,
+"seats": 68,
+"first": "2023-08-05",
+"last": "2026-08-16",
+"by_year": {
+"2023": 0.3161,
+"2025": 0.2053,
+"2026": 0.1287
+}
+}
+}
+},
+{
+"cabinet_id": 68,
+"name": "kqaf3",
+"scene": "",
+"partial_games": 66,
+"roles": {
+"drone": {
+"mu": -0.1686,
+"sigma": 0.4484,
+"seat_win": 0.48,
+"seat_win_lo": 0.4273,
+"seat_win_hi": 0.5331,
+"percentile": 0.317,
+"seats": 236,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.1396,
+"2024": 0.0078,
+"2025": -0.1686
+}
+},
+"queen": {
+"mu": -0.0986,
+"sigma": 0.3928,
+"seat_win": 0.4766,
+"seat_win_lo": 0.3855,
+"seat_win_hi": 0.5694,
+"percentile": 0.486,
+"seats": 43,
+"first": "2022-10-08",
+"last": "2025-10-12",
+"by_year": {
+"2022": 0.1076,
+"2024": 0.0408,
+"2025": -0.0986
+}
+}
+}
+},
+{
+"cabinet_id": 10,
+"name": "coinop",
+"scene": "",
+"partial_games": 61,
+"roles": {
+"queen": {
+"mu": 0.2628,
+"sigma": 0.4245,
+"seat_win": 0.562,
+"seat_win_lo": 0.4617,
+"seat_win_hi": 0.6575,
+"percentile": 0.764,
+"seats": 31,
+"first": "2020-03-08",
+"last": "2020-03-09",
+"by_year": {
+"2020": 0.2628
+}
+},
+"drone": {
+"mu": 0.2416,
+"sigma": 0.4578,
+"seat_win": 0.5286,
+"seat_win_lo": 0.4744,
+"seat_win_hi": 0.5822,
+"percentile": 0.749,
+"seats": 194,
+"first": "2020-03-08",
+"last": "2020-03-09",
+"by_year": {
+"2020": 0.2416
+}
+}
+}
+},
+{
+"cabinet_id": 112,
+"name": "kq404",
+"scene": "chi",
+"partial_games": 59,
+"roles": {
+"drone": {
+"mu": 0.2857,
+"sigma": 0.4582,
+"seat_win": 0.5338,
+"seat_win_lo": 0.4795,
+"seat_win_hi": 0.5873,
+"percentile": 0.79,
+"seats": 121,
+"first": "2024-06-23",
+"last": "2026-11-08",
+"by_year": {
+"2024": 0.1673,
+"2025": 0.3281,
+"2026": 0.2857
+}
+},
+"queen": {
+"mu": 0.4697,
+"sigma": 0.3581,
+"seat_win": 0.6096,
+"seat_win_lo": 0.5265,
+"seat_win_hi": 0.6869,
+"percentile": 0.872,
+"seats": 68,
+"first": "2024-06-23",
+"last": "2026-11-08",
+"by_year": {
+"2024": 0.3164,
+"2025": 0.522,
+"2026": 0.4697
+}
+}
+}
+},
+{
+"cabinet_id": 37,
+"name": "level1",
+"scene": "cbus",
+"partial_games": 54,
+"roles": {
+"queen": {
+"mu": 0.1692,
+"sigma": 0.4492,
+"seat_win": 0.5401,
+"seat_win_lo": 0.434,
+"seat_win_hi": 0.6427,
+"percentile": 0.696,
+"seats": 21,
+"first": "2023-02-15",
+"last": "2023-07-26",
+"by_year": {
+"2023": 0.1692
+}
+},
+"drone": {
+"mu": -0.3003,
+"sigma": 0.4637,
+"seat_win": 0.4644,
+"seat_win_lo": 0.4104,
+"seat_win_hi": 0.5194,
+"percentile": 0.208,
+"seats": 224,
+"first": "2023-02-15",
+"last": "2023-10-21",
+"by_year": {
+"2023": -0.3003
+}
+}
+}
+},
+{
+"cabinet_id": 94,
+"name": "coro1",
+"scene": "nyc",
+"partial_games": 53,
+"roles": {
+"queen": {
+"mu": 0.1079,
+"sigma": 0.3889,
+"seat_win": 0.5256,
+"seat_win_lo": 0.4337,
+"seat_win_hi": 0.6157,
+"percentile": 0.639,
+"seats": 53,
+"first": "2023-08-05",
+"last": "2026-08-15",
+"by_year": {
+"2023": 0.0901,
+"2026": 0.1079
+}
+},
+"drone": {
+"mu": -0.1614,
+"sigma": 0.4609,
+"seat_win": 0.4809,
+"seat_win_lo": 0.4267,
+"seat_win_hi": 0.5355,
+"percentile": 0.325,
+"seats": 179,
+"first": "2023-08-05",
+"last": "2026-08-15",
+"by_year": {
+"2023": -0.1121,
+"2026": -0.1614
+}
+}
+}
+},
+{
+"cabinet_id": 30,
+"name": "magfest1",
+"scene": "",
+"partial_games": 53,
+"roles": {
+"drone": {
+"mu": 0.5078,
+"sigma": 0.4595,
+"seat_win": 0.5599,
+"seat_win_lo": 0.5057,
+"seat_win_hi": 0.6128,
+"percentile": 0.903,
+"seats": 180,
+"first": "2024-01-20",
+"last": "2025-01-25",
+"by_year": {
+"2024": 0.1998,
+"2025": 0.5078
+}
+},
+"queen": {
+"mu": 0.0784,
+"sigma": 0.4157,
+"seat_win": 0.5186,
+"seat_win_lo": 0.4206,
+"seat_win_hi": 0.6151,
+"percentile": 0.61,
+"seats": 28,
+"first": "2024-01-20",
+"last": "2025-01-25",
+"by_year": {
+"2024": 0.221,
+"2025": 0.0784
+}
+}
+}
+},
+{
+"cabinet_id": 149,
+"name": "xtreme",
+"scene": "sfl",
+"partial_games": 50,
+"roles": {
+"drone": {
+"mu": 0.1824,
+"sigma": 0.4613,
+"seat_win": 0.5216,
+"seat_win_lo": 0.467,
+"seat_win_hi": 0.5758,
+"percentile": 0.705,
+"seats": 156,
+"first": "2026-11-07",
+"last": "2026-11-21",
+"by_year": {
+"2026": 0.1824
+}
+},
+"queen": {
+"mu": 0.2752,
+"sigma": 0.4182,
+"seat_win": 0.5649,
+"seat_win_lo": 0.4661,
+"seat_win_hi": 0.6588,
+"percentile": 0.77,
+"seats": 41,
+"first": "2026-11-07",
+"last": "2026-11-21",
+"by_year": {
+"2026": 0.2752
+}
+}
+}
+},
+{
+"cabinet_id": 125,
+"name": "buch",
+"scene": "mpls",
+"partial_games": 48,
+"roles": {
+"drone": {
+"mu": -0.0337,
+"sigma": 0.4671,
+"seat_win": 0.496,
+"seat_win_lo": 0.4409,
+"seat_win_hi": 0.5512,
+"percentile": 0.456,
+"seats": 162,
+"first": "2024-11-24",
+"last": "2026-08-30",
+"by_year": {
+"2024": -0.065,
+"2025": -0.0411,
+"2026": -0.0337
+}
+},
+"queen": {
+"mu": 0.3385,
+"sigma": 0.3936,
+"seat_win": 0.5796,
+"seat_win_lo": 0.4869,
+"seat_win_hi": 0.667,
+"percentile": 0.796,
+"seats": 68,
+"first": "2024-11-24",
+"last": "2026-08-30",
+"by_year": {
+"2024": 0.1665,
+"2025": -0.0549,
+"2026": 0.3385
+}
+}
+}
+},
+{
+"cabinet_id": 88,
+"name": "tmt3",
+"scene": "",
+"partial_games": 47,
+"roles": {
+"drone": {
+"mu": -0.0718,
+"sigma": 0.4641,
+"seat_win": 0.4915,
+"seat_win_lo": 0.4368,
+"seat_win_hi": 0.5464,
+"percentile": 0.413,
+"seats": 163,
+"first": "2023-06-10",
+"last": "2023-06-12",
+"by_year": {
+"2023": -0.0718
+}
+},
+"queen": {
+"mu": 0.5723,
+"sigma": 0.3921,
+"seat_win": 0.6325,
+"seat_win_lo": 0.5426,
+"seat_win_hi": 0.7141,
+"percentile": 0.904,
+"seats": 53,
+"first": "2023-06-10",
+"last": "2023-06-12",
+"by_year": {
+"2023": 0.5723
+}
+}
+}
+},
+{
+"cabinet_id": 14,
+"name": "dc2",
+"scene": "",
+"partial_games": 47,
+"roles": {
+"drone": {
+"mu": 0.1382,
+"sigma": 0.4659,
+"seat_win": 0.5164,
+"seat_win_lo": 0.4612,
+"seat_win_hi": 0.5712,
+"percentile": 0.648,
+"seats": 179,
+"first": "2025-03-08",
+"last": "2025-03-09",
+"by_year": {
+"2025": 0.1382
+}
+},
+"queen": {
+"mu": -0.2116,
+"sigma": 0.4596,
+"seat_win": 0.45,
+"seat_win_lo": 0.346,
+"seat_win_hi": 0.5586,
+"percentile": 0.38,
+"seats": 12,
+"first": "2025-03-08",
+"last": "2025-03-09",
+"by_year": {
+"2025": -0.2116
+}
+}
+}
+},
+{
+"cabinet_id": 5,
+"name": "sumologic",
+"scene": "",
+"partial_games": 45,
+"roles": {
+"drone": {
+"mu": 0.1586,
+"sigma": 0.4699,
+"seat_win": 0.5188,
+"seat_win_lo": 0.4631,
+"seat_win_hi": 0.574,
+"percentile": 0.673,
+"seats": 105,
+"first": "2022-09-25",
+"last": "2022-09-26",
+"by_year": {
+"2022": 0.1586
+}
+},
+"queen": {
+"mu": 0.2929,
+"sigma": 0.4232,
+"seat_win": 0.569,
+"seat_win_lo": 0.4691,
+"seat_win_hi": 0.6636,
+"percentile": 0.776,
+"seats": 37,
+"first": "2022-09-25",
+"last": "2022-09-26",
+"by_year": {
+"2022": 0.2929
+}
+}
+}
+},
+{
+"cabinet_id": 17,
+"name": "kqsf1",
+"scene": "sf",
+"partial_games": 45,
+"roles": {
+"drone": {
+"mu": -0.2412,
+"sigma": 0.4636,
+"seat_win": 0.4714,
+"seat_win_lo": 0.4172,
+"seat_win_hi": 0.5264,
+"percentile": 0.25,
+"seats": 132,
+"first": "2024-09-28",
+"last": "2025-09-27",
+"by_year": {
+"2024": -0.2437,
+"2025": -0.2412
+}
+},
+"queen": {
+"mu": 0.341,
+"sigma": 0.4266,
+"seat_win": 0.5802,
+"seat_win_lo": 0.4797,
+"seat_win_hi": 0.6745,
+"percentile": 0.796,
+"seats": 30,
+"first": "2024-09-28",
+"last": "2025-09-27",
+"by_year": {
+"2024": 0.3722,
+"2025": 0.341
+}
+}
+}
+},
+{
+"cabinet_id": 84,
+"name": "lab",
+"scene": "",
+"partial_games": 44,
+"roles": {
+"drone": {
+"mu": 0.4014,
+"sigma": 0.4637,
+"seat_win": 0.5475,
+"seat_win_lo": 0.4926,
+"seat_win_hi": 0.6012,
+"percentile": 0.86,
+"seats": 167,
+"first": "2023-05-28",
+"last": "2023-11-11",
+"by_year": {
+"2023": 0.4014
+}
+},
+"queen": {
+"mu": 0.6923,
+"sigma": 0.4029,
+"seat_win": 0.6586,
+"seat_win_lo": 0.5682,
+"seat_win_hi": 0.7387,
+"percentile": 0.93,
+"seats": 37,
+"first": "2023-05-28",
+"last": "2023-11-11",
+"by_year": {
+"2023": 0.6923
+}
+}
+}
+},
+{
+"cabinet_id": 129,
+"name": "kq406",
+"scene": "chi",
+"partial_games": 42,
+"roles": {
+"queen": {
+"mu": -0.3227,
+"sigma": 0.3908,
+"seat_win": 0.424,
+"seat_win_lo": 0.3369,
+"seat_win_hi": 0.5162,
+"percentile": 0.294,
+"seats": 47,
+"first": "2025-06-28",
+"last": "2026-11-08",
+"by_year": {
+"2025": -0.4058,
+"2026": -0.3227
+}
+},
+"drone": {
+"mu": -0.1894,
+"sigma": 0.4676,
+"seat_win": 0.4775,
+"seat_win_lo": 0.4227,
+"seat_win_hi": 0.533,
+"percentile": 0.302,
+"seats": 108,
+"first": "2025-06-29",
+"last": "2026-11-08",
+"by_year": {
+"2025": -0.1939,
+"2026": -0.1894
+}
+}
+}
+},
+{
+"cabinet_id": 89,
+"name": "tmt4",
+"scene": "",
+"partial_games": 40,
+"roles": {
+"drone": {
+"mu": -0.0035,
+"sigma": 0.4688,
+"seat_win": 0.4996,
+"seat_win_lo": 0.4442,
+"seat_win_hi": 0.555,
+"percentile": 0.494,
+"seats": 111,
+"first": "2023-06-10",
+"last": "2023-06-11",
+"by_year": {
+"2023": -0.0035
+}
+},
+"queen": {
+"mu": 0.1513,
+"sigma": 0.4111,
+"seat_win": 0.5358,
+"seat_win_lo": 0.4387,
+"seat_win_hi": 0.6304,
+"percentile": 0.668,
+"seats": 32,
+"first": "2023-06-10",
+"last": "2023-06-11",
+"by_year": {
+"2023": 0.1513
+}
+}
+}
+},
+{
+"cabinet_id": 50,
+"name": "kqmkeupdowncab",
+"scene": "",
+"partial_games": 37,
+"roles": {
+"drone": {
+"mu": 0.1716,
+"sigma": 0.4708,
+"seat_win": 0.5203,
+"seat_win_lo": 0.4646,
+"seat_win_hi": 0.5756,
+"percentile": 0.691,
+"seats": 140,
+"first": "2022-10-23",
+"last": "2022-10-23",
+"by_year": {
+"2022": 0.1716
+}
+},
+"queen": {
+"mu": 0.3142,
+"sigma": 0.4079,
+"seat_win": 0.574,
+"seat_win_lo": 0.4778,
+"seat_win_hi": 0.6649,
+"percentile": 0.786,
+"seats": 36,
+"first": "2022-10-23",
+"last": "2022-10-23",
+"by_year": {
+"2022": 0.3142
+}
+}
+}
+},
+{
+"cabinet_id": 119,
+"name": "bbash4",
+"scene": "",
+"partial_games": 35,
+"roles": {
+"drone": {
+"mu": -0.0715,
+"sigma": 0.4816,
+"seat_win": 0.4915,
+"seat_win_lo": 0.4348,
+"seat_win_hi": 0.5485,
+"percentile": 0.413,
+"seats": 124,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.0715
+}
+},
+"queen": {
+"mu": -0.3944,
+"sigma": 0.4386,
+"seat_win": 0.4075,
+"seat_win_lo": 0.3121,
+"seat_win_hi": 0.5105,
+"percentile": 0.23,
+"seats": 32,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.3944
+}
+}
+}
+},
+{
+"cabinet_id": 150,
+"name": "mustang",
+"scene": "bmore",
+"partial_games": 31,
+"roles": {
+"drone": {
+"mu": 0.231,
+"sigma": 0.4725,
+"seat_win": 0.5274,
+"seat_win_lo": 0.4714,
+"seat_win_hi": 0.5827,
+"percentile": 0.739,
+"seats": 102,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": 0.231
+}
+},
+"queen": {
+"mu": 0.1592,
+"sigma": 0.4036,
+"seat_win": 0.5377,
+"seat_win_lo": 0.4423,
+"seat_win_hi": 0.6304,
+"percentile": 0.681,
+"seats": 36,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": 0.1592
+}
+}
+}
+},
+{
+"cabinet_id": 8,
+"name": "airbnb",
+"scene": "",
+"partial_games": 30,
+"roles": {
+"drone": {
+"mu": -0.0833,
+"sigma": 0.4817,
+"seat_win": 0.4901,
+"seat_win_lo": 0.4334,
+"seat_win_hi": 0.5471,
+"percentile": 0.399,
+"seats": 59,
+"first": "2020-02-20",
+"last": "2020-03-05",
+"by_year": {
+"2020": -0.0833
+}
+},
+"queen": {
+"mu": -0.2167,
+"sigma": 0.4658,
+"seat_win": 0.4488,
+"seat_win_lo": 0.3435,
+"seat_win_hi": 0.5588,
+"percentile": 0.371,
+"seats": 17,
+"first": "2020-02-20",
+"last": "2020-03-05",
+"by_year": {
+"2020": -0.2167
+}
+}
+}
+},
+{
+"cabinet_id": 116,
+"name": "bbash1",
+"scene": "",
+"partial_games": 30,
+"roles": {
+"queen": {
+"mu": -0.2283,
+"sigma": 0.4493,
+"seat_win": 0.446,
+"seat_win_lo": 0.3446,
+"seat_win_hi": 0.5522,
+"percentile": 0.367,
+"seats": 19,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.2283
+}
+},
+"drone": {
+"mu": -0.262,
+"sigma": 0.4779,
+"seat_win": 0.469,
+"seat_win_lo": 0.4131,
+"seat_win_hi": 0.5256,
+"percentile": 0.233,
+"seats": 98,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.262
+}
+}
+}
+},
+{
+"cabinet_id": 117,
+"name": "bbash2",
+"scene": "",
+"partial_games": 28,
+"roles": {
+"drone": {
+"mu": -0.0296,
+"sigma": 0.481,
+"seat_win": 0.4965,
+"seat_win_lo": 0.4397,
+"seat_win_hi": 0.5533,
+"percentile": 0.461,
+"seats": 87,
+"first": "2024-10-26",
+"last": "2024-10-28",
+"by_year": {
+"2024": -0.0296
+}
+},
+"queen": {
+"mu": 0.1636,
+"sigma": 0.4314,
+"seat_win": 0.5387,
+"seat_win_lo": 0.4368,
+"seat_win_hi": 0.6375,
+"percentile": 0.687,
+"seats": 33,
+"first": "2024-10-26",
+"last": "2024-10-28",
+"by_year": {
+"2024": 0.1636
+}
+}
+}
+},
+{
+"cabinet_id": 79,
+"name": "philo",
+"scene": "sf",
+"partial_games": 25,
+"roles": {
+"drone": {
+"mu": -0.073,
+"sigma": 0.4758,
+"seat_win": 0.4913,
+"seat_win_lo": 0.4353,
+"seat_win_hi": 0.5476,
+"percentile": 0.412,
+"seats": 78,
+"first": "2023-09-24",
+"last": "2024-09-29",
+"by_year": {
+"2023": 0.0511,
+"2024": -0.073
+}
+},
+"queen": {
+"mu": 0.139,
+"sigma": 0.4524,
+"seat_win": 0.5329,
+"seat_win_lo": 0.4262,
+"seat_win_hi": 0.6367,
+"percentile": 0.665,
+"seats": 13,
+"first": "2023-09-24",
+"last": "2024-09-29",
+"by_year": {
+"2023": 0.23,
+"2024": 0.139
+}
+}
+}
+},
+{
+"cabinet_id": 120,
+"name": "bbash5",
+"scene": "",
+"partial_games": 25,
+"roles": {
+"drone": {
+"mu": 0.0822,
+"sigma": 0.4801,
+"seat_win": 0.5098,
+"seat_win_lo": 0.4529,
+"seat_win_hi": 0.5663,
+"percentile": 0.601,
+"seats": 81,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": 0.0822
+}
+},
+"queen": {
+"mu": 0.0733,
+"sigma": 0.4238,
+"seat_win": 0.5174,
+"seat_win_lo": 0.4176,
+"seat_win_hi": 0.6158,
+"percentile": 0.607,
+"seats": 25,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": 0.0733
+}
+}
+}
+},
+{
+"cabinet_id": 130,
+"name": "seoulmilldistrict",
+"scene": "clt",
+"partial_games": 22,
+"roles": {
+"drone": {
+"mu": 0.2085,
+"sigma": 0.4825,
+"seat_win": 0.5247,
+"seat_win_lo": 0.4675,
+"seat_win_hi": 0.5812,
+"percentile": 0.725,
+"seats": 55,
+"first": "2025-07-26",
+"last": "2025-07-27",
+"by_year": {
+"2025": 0.2085
+}
+},
+"queen": {
+"mu": 0.1557,
+"sigma": 0.4762,
+"seat_win": 0.5369,
+"seat_win_lo": 0.4245,
+"seat_win_hi": 0.6456,
+"percentile": 0.674,
+"seats": 8,
+"first": "2025-07-26",
+"last": "2025-07-27",
+"by_year": {
+"2025": 0.1557
+}
+}
+}
+},
+{
+"cabinet_id": 121,
+"name": "bbash6",
+"scene": "",
+"partial_games": 21,
+"roles": {
+"drone": {
+"mu": -0.0226,
+"sigma": 0.4834,
+"seat_win": 0.4973,
+"seat_win_lo": 0.4403,
+"seat_win_hi": 0.5544,
+"percentile": 0.468,
+"seats": 48,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.0226
+}
+},
+"queen": {
+"mu": -0.1058,
+"sigma": 0.4472,
+"seat_win": 0.4749,
+"seat_win_lo": 0.3717,
+"seat_win_hi": 0.5803,
+"percentile": 0.479,
+"seats": 18,
+"first": "2024-10-26",
+"last": "2024-10-27",
+"by_year": {
+"2024": -0.1058
+}
+}
+}
+},
+{
+"cabinet_id": 118,
+"name": "bbash3",
+"scene": "",
+"partial_games": 20,
+"roles": {
+"drone": {
+"mu": 0.1222,
+"sigma": 0.4853,
+"seat_win": 0.5145,
+"seat_win_lo": 0.457,
+"seat_win_hi": 0.5716,
+"percentile": 0.634,
+"seats": 77,
+"first": "2024-10-26",
+"last": "2024-10-28",
+"by_year": {
+"2024": 0.1222
+}
+},
+"queen": {
+"mu": 0.1668,
+"sigma": 0.461,
+"seat_win": 0.5395,
+"seat_win_lo": 0.4307,
+"seat_win_hi": 0.6447,
+"percentile": 0.693,
+"seats": 14,
+"first": "2024-10-26",
+"last": "2024-10-28",
+"by_year": {
+"2024": 0.1668
+}
+}
+}
+},
+{
+"cabinet_id": 152,
+"name": "clydesdale",
+"scene": "bmore",
+"partial_games": 20,
+"roles": {
+"queen": {
+"mu": 0.0094,
+"sigma": 0.4306,
+"seat_win": 0.5022,
+"seat_win_lo": 0.4014,
+"seat_win_hi": 0.6029,
+"percentile": 0.562,
+"seats": 20,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": 0.0094
+}
+},
+"drone": {
+"mu": 0.202,
+"sigma": 0.4811,
+"seat_win": 0.5239,
+"seat_win_lo": 0.4669,
+"seat_win_hi": 0.5803,
+"percentile": 0.721,
+"seats": 64,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": 0.202
+}
+}
+}
+},
+{
+"cabinet_id": 132,
+"name": "cltborrowsbmore",
+"scene": "",
+"partial_games": 19,
+"roles": {
+"queen": {
+"mu": -0.225,
+"sigma": 0.4751,
+"seat_win": 0.4468,
+"seat_win_lo": 0.3397,
+"seat_win_hi": 0.559,
+"percentile": 0.367,
+"seats": 8,
+"first": "2025-07-26",
+"last": "2025-07-27",
+"by_year": {
+"2025": -0.225
+}
+},
+"drone": {
+"mu": -0.2112,
+"sigma": 0.4848,
+"seat_win": 0.475,
+"seat_win_lo": 0.4182,
+"seat_win_hi": 0.5324,
+"percentile": 0.28,
+"seats": 57,
+"first": "2025-07-26",
+"last": "2025-07-27",
+"by_year": {
+"2025": -0.2112
+}
+}
+}
+},
+{
+"cabinet_id": 41,
+"name": "kqftw",
+"scene": "",
+"partial_games": 16,
+"roles": {
+"drone": {
+"mu": -0.0134,
+"sigma": 0.4872,
+"seat_win": 0.4984,
+"seat_win_lo": 0.4409,
+"seat_win_hi": 0.556,
+"percentile": 0.48,
+"seats": 54,
+"first": "2023-09-03",
+"last": "2023-09-04",
+"by_year": {
+"2023": -0.0134
+}
+},
+"queen": {
+"mu": -0.0097,
+"sigma": 0.452,
+"seat_win": 0.4977,
+"seat_win_lo": 0.3922,
+"seat_win_hi": 0.6034,
+"percentile": 0.546,
+"seats": 16,
+"first": "2023-09-03",
+"last": "2023-09-04",
+"by_year": {
+"2023": -0.0097
+}
+}
+}
+},
+{
+"cabinet_id": 76,
+"name": "ccrightcab",
+"scene": "",
+"partial_games": 14,
+"roles": {
+"queen": {
+"mu": 0.0063,
+"sigma": 0.4686,
+"seat_win": 0.5015,
+"seat_win_lo": 0.392,
+"seat_win_hi": 0.6108,
+"percentile": 0.559,
+"seats": 11,
+"first": "2024-02-04",
+"last": "2024-02-05",
+"by_year": {
+"2024": 0.0063
+}
+},
+"drone": {
+"mu": -0.0009,
+"sigma": 0.4919,
+"seat_win": 0.4999,
+"seat_win_lo": 0.4418,
+"seat_win_hi": 0.558,
+"percentile": 0.499,
+"seats": 34,
+"first": "2024-02-04",
+"last": "2024-02-05",
+"by_year": {
+"2024": -0.0009
+}
+}
+}
+},
+{
+"cabinet_id": 139,
+"name": "mac2",
+"scene": "",
+"partial_games": 14,
+"roles": {
+"drone": {
+"mu": -0.0381,
+"sigma": 0.4864,
+"seat_win": 0.4955,
+"seat_win_lo": 0.4381,
+"seat_win_hi": 0.553,
+"percentile": 0.45,
+"seats": 48,
+"first": "2025-12-06",
+"last": "2025-12-07",
+"by_year": {
+"2025": -0.0381
+}
+},
+"queen": {
+"mu": -0.2745,
+"sigma": 0.4623,
+"seat_win": 0.4352,
+"seat_win_lo": 0.332,
+"seat_win_hi": 0.5444,
+"percentile": 0.339,
+"seats": 10,
+"first": "2025-12-06",
+"last": "2025-12-06",
+"by_year": {
+"2025": -0.2745
+}
+}
+}
+},
+{
+"cabinet_id": 87,
+"name": "tmt2",
+"scene": "",
+"partial_games": 12,
+"roles": {
+"drone": {
+"mu": 0.0901,
+"sigma": 0.4908,
+"seat_win": 0.5107,
+"seat_win_lo": 0.4526,
+"seat_win_hi": 0.5685,
+"percentile": 0.607,
+"seats": 31,
+"first": "2023-06-11",
+"last": "2023-06-11",
+"by_year": {
+"2023": 0.0901
+}
+},
+"queen": {
+"mu": 0.1714,
+"sigma": 0.4656,
+"seat_win": 0.5406,
+"seat_win_lo": 0.4307,
+"seat_win_hi": 0.6467,
+"percentile": 0.7,
+"seats": 12,
+"first": "2023-06-11",
+"last": "2023-06-11",
+"by_year": {
+"2023": 0.1714
+}
+}
+}
+},
+{
+"cabinet_id": 63,
+"name": "lvluproar",
+"scene": "",
+"partial_games": 9,
+"roles": {
+"drone": {
+"mu": -0.077,
+"sigma": 0.4927,
+"seat_win": 0.4909,
+"seat_win_lo": 0.4328,
+"seat_win_hi": 0.5491,
+"percentile": 0.41,
+"seats": 25,
+"first": "2023-09-23",
+"last": "2023-09-25",
+"by_year": {
+"2023": -0.077
+}
+},
+"queen": {
+"mu": 0.035,
+"sigma": 0.4714,
+"seat_win": 0.5083,
+"seat_win_lo": 0.3979,
+"seat_win_hi": 0.6179,
+"percentile": 0.594,
+"seats": 8,
+"first": "2023-09-23",
+"last": "2023-09-25",
+"by_year": {
+"2023": 0.035
+}
+}
+}
+},
+{
+"cabinet_id": 31,
+"name": "magfest2",
+"scene": "",
+"partial_games": 9,
+"roles": {
+"drone": {
+"mu": -0.0513,
+"sigma": 0.4931,
+"seat_win": 0.4939,
+"seat_win_lo": 0.4358,
+"seat_win_hi": 0.5522,
+"percentile": 0.436,
+"seats": 33,
+"first": "2024-01-20",
+"last": "2025-01-25",
+"by_year": {
+"2024": -0.0216,
+"2025": -0.0513
+}
+},
+"queen": {
+"mu": -0.174,
+"sigma": 0.4811,
+"seat_win": 0.4588,
+"seat_win_lo": 0.3494,
+"seat_win_hi": 0.5724,
+"percentile": 0.415,
+"seats": 6,
+"first": "2024-01-20",
+"last": "2025-01-25",
+"by_year": {
+"2024": -0.1165,
+"2025": -0.174
+}
+}
+}
+},
+{
+"cabinet_id": 93,
+"name": "cancan2",
+"scene": "mpls",
+"partial_games": 8,
+"roles": {
+"drone": {
+"mu": -0.0087,
+"sigma": 0.4929,
+"seat_win": 0.499,
+"seat_win_lo": 0.4408,
+"seat_win_hi": 0.5572,
+"percentile": 0.487,
+"seats": 28,
+"first": "2024-08-25",
+"last": "2026-08-30",
+"by_year": {
+"2024": 0.036,
+"2026": -0.0087
+}
+},
+"queen": {
+"mu": -0.155,
+"sigma": 0.467,
+"seat_win": 0.4633,
+"seat_win_lo": 0.3566,
+"seat_win_hi": 0.5735,
+"percentile": 0.435,
+"seats": 8,
+"first": "2024-08-25",
+"last": "2026-08-30",
+"by_year": {
+"2024": -0.0714,
+"2026": -0.155
+}
+}
+}
+},
+{
+"cabinet_id": 32,
+"name": "magfest3",
+"scene": "",
+"partial_games": 7,
+"roles": {
+"drone": {
+"mu": -0.0369,
+"sigma": 0.4942,
+"seat_win": 0.4956,
+"seat_win_lo": 0.4373,
+"seat_win_hi": 0.554,
+"percentile": 0.45,
+"seats": 17,
+"first": "2025-01-25",
+"last": "2025-01-25",
+"by_year": {
+"2025": -0.0369
+}
+},
+"queen": {
+"mu": -0.0743,
+"sigma": 0.4908,
+"seat_win": 0.4824,
+"seat_win_lo": 0.3691,
+"seat_win_hi": 0.5975,
+"percentile": 0.502,
+"seats": 3,
+"first": "2025-01-25",
+"last": "2025-01-25",
+"by_year": {
+"2025": -0.0743
+}
+}
+}
+},
+{
+"cabinet_id": 133,
+"name": "jupiter",
+"scene": "",
+"partial_games": 7,
+"roles": {
+"drone": {
+"mu": 0.0401,
+"sigma": 0.4942,
+"seat_win": 0.5048,
+"seat_win_lo": 0.4463,
+"seat_win_hi": 0.563,
+"percentile": 0.555,
+"seats": 21,
+"first": "2025-08-01",
+"last": "2025-08-01",
+"by_year": {
+"2025": 0.0401
+}
+},
+"queen": {
+"mu": 0.0779,
+"sigma": 0.4779,
+"seat_win": 0.5185,
+"seat_win_lo": 0.4062,
+"seat_win_hi": 0.6289,
+"percentile": 0.61,
+"seats": 14,
+"first": "2025-08-01",
+"last": "2025-08-01",
+"by_year": {
+"2025": 0.0779
+}
+}
+}
+},
+{
+"cabinet_id": 15,
+"name": "vidam0",
+"scene": "",
+"partial_games": 7,
+"roles": {
+"drone": {
+"mu": 0.1246,
+"sigma": 0.4948,
+"seat_win": 0.5148,
+"seat_win_lo": 0.4562,
+"seat_win_hi": 0.5729,
+"percentile": 0.636,
+"seats": 28,
+"first": "2025-09-28",
+"last": "2025-09-29",
+"by_year": {
+"2025": 0.1246
+}
+},
+"queen": {
+"mu": 0.3003,
+"sigma": 0.478,
+"seat_win": 0.5708,
+"seat_win_lo": 0.4579,
+"seat_win_hi": 0.6767,
+"percentile": 0.776,
+"seats": 7,
+"first": "2025-09-28",
+"last": "2025-09-29",
+"by_year": {
+"2025": 0.3003
+}
+}
+}
+},
+{
+"cabinet_id": 100,
+"name": "privatecab",
+"scene": "",
+"partial_games": 6,
+"roles": {
+"drone": {
+"mu": 0.0266,
+"sigma": 0.495,
+"seat_win": 0.5032,
+"seat_win_lo": 0.4447,
+"seat_win_hi": 0.5616,
+"percentile": 0.532,
+"seats": 22,
+"first": "2023-11-12",
+"last": "2023-12-17",
+"by_year": {
+"2023": 0.0266
+}
+}
+}
+},
+{
+"cabinet_id": 46,
+"name": "brawl4",
+"scene": "",
+"partial_games": 5,
+"roles": {
+"drone": {
+"mu": 0.0476,
+"sigma": 0.496,
+"seat_win": 0.5056,
+"seat_win_lo": 0.447,
+"seat_win_hi": 0.5641,
+"percentile": 0.563,
+"seats": 20,
+"first": "2022-05-01",
+"last": "2022-05-01",
+"by_year": {
+"2022": 0.0476
+}
+},
+"queen": {
+"mu": 0.0969,
+"sigma": 0.4845,
+"seat_win": 0.523,
+"seat_win_lo": 0.4091,
+"seat_win_hi": 0.6345,
+"percentile": 0.633,
+"seats": 5,
+"first": "2022-05-01",
+"last": "2022-05-01",
+"by_year": {
+"2022": 0.0969
+}
+}
+}
+},
+{
+"cabinet_id": 33,
+"name": "magfest4",
+"scene": "",
+"partial_games": 5,
+"roles": {
+"drone": {
+"mu": 0.0305,
+"sigma": 0.4954,
+"seat_win": 0.5036,
+"seat_win_lo": 0.4451,
+"seat_win_hi": 0.5621,
+"percentile": 0.538,
+"seats": 20,
+"first": "2025-01-25",
+"last": "2025-01-25",
+"by_year": {
+"2025": 0.0305
+}
+}
+}
+},
+{
+"cabinet_id": 69,
+"name": "kqaf4",
+"scene": "",
+"partial_games": 4,
+"roles": {
+"drone": {
+"mu": -0.0574,
+"sigma": 0.4969,
+"seat_win": 0.4932,
+"seat_win_lo": 0.4346,
+"seat_win_hi": 0.552,
+"percentile": 0.429,
+"seats": 4,
+"first": "2022-10-09",
+"last": "2022-10-09",
+"by_year": {
+"2022": -0.0574
+}
+},
+"queen": {
+"mu": -0.1137,
+"sigma": 0.4878,
+"seat_win": 0.4731,
+"seat_win_lo": 0.3611,
+"seat_win_hi": 0.5878,
+"percentile": 0.473,
+"seats": 8,
+"first": "2022-10-09",
+"last": "2022-10-09",
+"by_year": {
+"2022": -0.1137
+}
+}
+}
+},
+{
+"cabinet_id": 153,
+"name": "kqchi1",
+"scene": "chi",
+"partial_games": 4,
+"roles": {
+"drone": {
+"mu": -0.0306,
+"sigma": 0.4955,
+"seat_win": 0.4964,
+"seat_win_lo": 0.4379,
+"seat_win_hi": 0.5549,
+"percentile": 0.459,
+"seats": 8,
+"first": "2026-11-07",
+"last": "2026-11-08",
+"by_year": {
+"2026": -0.0306
+}
+},
+"queen": {
+"mu": -0.0626,
+"sigma": 0.4826,
+"seat_win": 0.4852,
+"seat_win_lo": 0.3735,
+"seat_win_hi": 0.5984,
+"percentile": 0.514,
+"seats": 4,
+"first": "2026-11-07",
+"last": "2026-11-08",
+"by_year": {
+"2026": -0.0626
+}
+}
+}
+},
+{
+"cabinet_id": 45,
+"name": "brawl3",
+"scene": "",
+"partial_games": 3,
+"roles": {
+"queen": {
+"mu": -0.065,
+"sigma": 0.492,
+"seat_win": 0.4846,
+"seat_win_lo": 0.3709,
+"seat_win_hi": 0.5999,
+"percentile": 0.514,
+"seats": 3,
+"first": "2022-04-30",
+"last": "2022-05-01",
+"by_year": {
+"2022": -0.065
+}
+},
+"drone": {
+"mu": -0.0328,
+"sigma": 0.498,
+"seat_win": 0.4961,
+"seat_win_lo": 0.4374,
+"seat_win_hi": 0.555,
+"percentile": 0.456,
+"seats": 12,
+"first": "2022-04-30",
+"last": "2022-05-01",
+"by_year": {
+"2022": -0.0328
+}
+}
+}
+},
+{
+"cabinet_id": 151,
+"name": "paint",
+"scene": "bmore",
+"partial_games": 2,
+"roles": {
+"drone": {
+"mu": 0.0328,
+"sigma": 0.4988,
+"seat_win": 0.5039,
+"seat_win_lo": 0.4449,
+"seat_win_hi": 0.5627,
+"percentile": 0.542,
+"seats": 3,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": 0.0328
+}
+},
+"queen": {
+"mu": -0.0654,
+"sigma": 0.4937,
+"seat_win": 0.4845,
+"seat_win_lo": 0.3704,
+"seat_win_hi": 0.6002,
+"percentile": 0.511,
+"seats": 2,
+"first": "2026-10-17",
+"last": "2026-10-18",
+"by_year": {
+"2026": -0.0654
+}
+}
+}
+},
+{
+"cabinet_id": 144,
+"name": "sidecabbmor1",
+"scene": "phil",
+"partial_games": 1,
+"roles": {
+"queen": {
+"mu": -0.0702,
+"sigma": 0.4962,
+"seat_win": 0.4833,
+"seat_win_lo": 0.3688,
+"seat_win_hi": 0.5997,
+"percentile": 0.508,
+"seats": 1,
+"first": "2026-05-02",
+"last": "2026-05-02",
+"by_year": {
+"2026": -0.0702
+}
+},
+"drone": {
+"mu": 0.0351,
+"sigma": 0.4992,
+"seat_win": 0.5042,
+"seat_win_lo": 0.4452,
+"seat_win_hi": 0.563,
+"percentile": 0.545,
+"seats": 4,
+"first": "2026-05-02",
+"last": "2026-05-02",
+"by_year": {
+"2026": 0.0351
+}
+}
+}
+}
+]
+}

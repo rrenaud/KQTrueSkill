@@ -44,6 +44,7 @@ def write_corpus(games: list[Game], stats: InferenceStats, names: dict[int, str]
         "gold_queen": g.gold.queen, "gold_drones": " ".join(map(str, g.gold.drones)),
         "blue_queen_p": g.blue_queen_p, "gold_queen_p": g.gold_queen_p,
         "first_sw": " ".join(map(str, sorted(g.first_sw))),
+        "roles": " ".join(map(repr, g.roles)),
         "tournament_id": stats.tournament_of.get(g.id),
         "blue_team_id": stats.teams_of.get(g.id, (None, None))[0],
         "gold_team_id": stats.teams_of.get(g.id, (None, None))[1],
@@ -58,7 +59,7 @@ def write_corpus(games: list[Game], stats: InferenceStats, names: dict[int, str]
 
 
 def read_corpus() -> tuple[list[Game], InferenceStats]:
-    df = pd.read_csv(CORPUS / "games.csv.gz", dtype={"blue_drones": str, "gold_drones": str, "first_sw": str,
+    df = pd.read_csv(CORPUS / "games.csv.gz", dtype={"blue_drones": str, "gold_drones": str, "first_sw": str, "roles": str,
                                                      "win_condition": str, "blue_team_name": str, "gold_team_name": str},
                      float_precision="round_trip", keep_default_na=False, na_values={"tournament_match_id": [""], "tournament_id": [""],
                                                        "blue_team_id": [""], "gold_team_id": [""]})
@@ -73,7 +74,8 @@ def read_corpus() -> tuple[list[Game], InferenceStats]:
             tournament_match_id=None if pd.isna(r.tournament_match_id) else int(r.tournament_match_id),
             blue=Team(int(r.blue_queen), _ids(r.blue_drones)), gold=Team(int(r.gold_queen), _ids(r.gold_drones)),
             source=r.source, blue_team_name=r.blue_team_name, gold_team_name=r.gold_team_name,
-            blue_queen_p=float(r.blue_queen_p), gold_queen_p=float(r.gold_queen_p), first_sw=frozenset(_ids(r.first_sw))))
+            blue_queen_p=float(r.blue_queen_p), gold_queen_p=float(r.gold_queen_p), first_sw=frozenset(_ids(r.first_sw)),
+            roles=tuple(float(x) for x in r.roles.split())))
         if not pd.isna(r.tournament_id):
             stats.tournament_of[int(r.id)] = int(r.tournament_id)
             stats.teams_of[int(r.id)] = (int(r.blue_team_id), int(r.gold_team_id))
