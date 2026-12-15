@@ -198,6 +198,25 @@ with no home play when two agree. Player pages show earlier scenes (`scene_histo
 On logged-in tournament games with their logins hidden, 98.4% of inferred queens and
 92.5% of inferred drones are right (`scripts/validate_inference.py`).
 
+Seats hold through a match: in 96% of matches with 2+ fully logged games, a team's four drones sit in the same
+seats every game (sides swap, seats don't). `load_tournament_games` (`match_fill`, on since 2026-12-15) fills a
+seat nobody signed into with the one user the team's other games in that match had there. It is nearly always
+right (hidden-login check on the same 1,354 games: queens 98.2% → 99.5%, drones 93.3% → 99.8%), but it reaches
+little real data, because sign-in is a habit of the person, not the game: over a match a team seat is signed
+into every game (41%) or never (56%), so only 3.5% of unsigned seat-games have a login elsewhere in their match.
+On the slim snapshot it keeps a net 51 more games (13,495 → 13,546) and changes 65 of ~27k kept sides.
+
+Roles change over the years, so the queen-history rule ("the roster member who usually queens") judges how
+much each player queens by their share weighted toward the event's date (one-year half-life, before and after,
+the event's own days left out; `kqtrueskill/role_history.py`), not career totals; game counts stay career
+totals. On 2,061 teams whose queen is clear from sign-ins (drone sign-ins at the event ruling players out, as in
+use), it names a queen for 999 teams, 989 right, against 924 and 916 with career shares; where the two differ,
+97 gained right, 2 wrong, 24 dropped. In use it now declines some players who used to queen and now drone, so it
+fills slightly fewer sides (1,248 → 1,220 on the slim snapshot). Who took queen when two teammates shared a side
+(pair history) is right only about 3 times in 4 on those teams, so it isn't a rule: the data check uses it for
+the likely queen of a team with two queens, and lists each roster player's queen share around the date, by
+year, and with whom they queened or droned, for whoever labels the queen.
+
 The site's **Data check** pages (`data-check.html`, `tournaments/<id>-check.html`, from
 `scripts/export_data_check.py`) explain each tournament's missing games in plain language for
 organizers and players: which queen rule failed for each team and why, the likely queen, and
@@ -228,6 +247,19 @@ the 12 months before it, separately for logged-in (HM) and inferred tournament g
 
 `scripts/export_ratings.py` and `scripts/export_dashboard.py` write the leaderboard and
 validation data used by the KQ Ratings Lab dashboard (`dashboard/index.html`).
+
+## Tournament games weighted by tier: tried, no gain (2026-12-15)
+
+Asher's idea: tournament games move ratings more, scaled by tier. `kqtrueskill/tiers.py` labels each
+tournament local (one scene), regional (2+ scenes) or major (8+ teams, 5+ scenes; a scene counts when it
+sends 3+ rated players), and Weng-Lin's `local_weight`, `regional_weight`, `major_weight` (default 1, in
+`raters.WengLin` and the Rust kernel alike) scale a game's update the way `partial_weight` does.
+`scripts/tier_weights.py` picks the weights per half-year on the previous year's regional and major games
+and scores the next half-year's (2023+): 252 triples on top of production are worse than production,
++0.0017 [+0.0005, +0.0030] bits; re-choosing the other settings jointly ties (+0.0002 [-0.0021, +0.0026]).
+Fixed weights show the optimum sits at 1 for every tier (major 2 costs +0.004, 3 costs +0.012), and scaling
+only the mean step, not the variance, is no better. Production keeps every weight at 1. Report:
+`results/tier_weights.md`.
 
 ## Ideas not yet tried
 

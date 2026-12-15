@@ -33,8 +33,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from kqtrueskill.role_history import player_note  # noqa: E402
 from kqtrueskill.tournament import (CROWN, MATCH_WINDOW_DAYS, DEFAULT_SHEETS_DIR, InferenceStats,  # noqa: E402
-                                    display_names, hivemind_players, is_anonymous, norm_name, resolve_games, tournament_context)
+                                    _pair_queen, display_names, hivemind_players, is_anonymous, norm_name, queen_share,
+                                    resolve_games, team_day, tournament_context)
 
 OUT = ROOT / "results/data_check.json"
 RECHECK = ROOT / "results/roster_recheck.json"
@@ -42,6 +44,7 @@ NEARBY_DAYS = 10  # an unmatched game counts toward a tournament when a team nam
 
 RULE_LABEL = {
     "login": "Someone logged in at the queen seat",
+    "match seat": "Queen seat logins in this match's other games",
     "known queen": "Hand-checked queen list",
     "map vote": "Queen logins on this map",
     "team vote": "Queen logins at this event",
@@ -103,12 +106,15 @@ def queen_rules(ctx, team: int, members: list[int], names: dict, has_sheet: bool
         f"No {CROWN} next to exactly one of this team's players on {where}the team's HiveMind roster."
         + ("" if has_sheet else " (No signup sheet is linked to this tournament.)"))))
 
+    day = team_day(ctx, team)
+
     def frac(u):
-        return qg[u] / lg[u] if lg[u] else 0.0
+        return queen_share(u, qg, lg, ctx.history, day)
     open_members = [u for u in members if u not in seen_drone]
     cands = [u for u in open_members if qg[u] >= 3 and frac(u) >= 0.5]
-    rule = ("Looks for the one roster player who usually queens elsewhere (3+ queen games, at least half "
-            "their logged-in games) when every other player has 10+ logged-in games and rarely queens. ")
+    rule = ("Looks for the one roster player who usually queens elsewhere (3+ queen games, and queening at least half "
+            "the time in their play around this date) when every other player has 10+ logged-in games and rarely "
+            "queens around then. ")
     if not cands:
         text = rule + "Nobody on this roster (other than players seen at drone here) has that history."
     elif len(cands) > 1:
@@ -123,6 +129,15 @@ def queen_rules(ctx, team: int, members: list[int], names: dict, has_sheet: bool
     return out
 
 
+def player_notes(ctx, team: int, members: list[int], names: dict) -> list[dict]:
+    """One line per roster player for whoever labels the queen (role_history.player_note)."""
+    day = team_day(ctx, team)
+    if ctx.history is None or day is None:
+        return []
+    return [dict(id=u, name=nm(names, u), text=player_note(ctx.history, u, members, day, lambda o: nm(names, o)))
+            for u in members if not is_anonymous(u)]
+
+
 def likely_queen(ctx, team: int, members: list[int], names: dict) -> tuple[int | None, str]:
     """A best guess for volunteers to confirm, with the reason. Not used by the ratings."""
     votes = Counter({u: c for u, c in ctx.votes[team].items() if c > 0})
@@ -134,10 +149,17 @@ def likely_queen(ctx, team: int, members: list[int], names: dict) -> tuple[int |
     if len(unseen) == 1 and len(members) > 1:
         return unseen[0], "the only roster player never seen at a drone seat"
     qg, lg = ctx.queen_games, ctx.login_games
-    hist = sorted((u for u in unseen if lg[u] and qg[u] >= 3 and qg[u] >= lg[u] / 2), key=lambda u: -qg[u] / lg[u])
+    day = team_day(ctx, team)
+    share = {u: queen_share(u, qg, lg, ctx.history, day) for u in unseen}
+    hist = sorted((u for u in unseen if qg[u] >= 3 and share[u] >= 0.5), key=lambda u: -share[u])
+    if len(hist) > 1:  # two who queen: who took queen when they played together (right about 3 times in 4)
+        p = _pair_queen(members, qg, lg, ruled_out=seen, history=ctx.history, day=day)
+        if p is not None:
+            mates = ", ".join(f"{nm(names, o)} ({a} of {a + b})" for o, a, b in ctx.history.partners(p, hist, day))
+            return p, f"took queen over the other queens on this roster when they played together: {mates} shared games"
     if hist:
         u = hist[0]
-        return u, f"queens in {pct(qg[u] / lg[u])} of their {lg[u]} logged-in games elsewhere"
+        return u, f"queens {pct(share[u])} of the time around this date, in {lg[u]} logged-in games in all"
     return None, ""
 
 
@@ -288,7 +310,8 @@ def main() -> None:
                 problems.append(dict(problem="queen unknown", games=t["own"]["queen unknown"],
                                      text="None of the rules below could tell who queened the games nobody logged in at queen.",
                                      rules=[{**r, "label": RULE_LABEL[r["rule"]]} for r in queen_rules(ctx, team, members, names, has_sheet)],
-                                     likely=nm(names, q) if q is not None else None, likely_id=q, likely_why=qwhy, fix=fix))
+                                     likely=nm(names, q) if q is not None else None, likely_id=q, likely_why=qwhy, fix=fix,
+                                     notes=player_notes(ctx, team, members, names)))
             for why, n in t["own"].items():
                 if why != "queen unknown":
                     outsiders = [u for u in ctx.appear[team] if ctx.appear[team][u] > 0 and u not in members]
@@ -356,6 +379,8 @@ def show(t: dict | None) -> None:
                 print(f"       · {RULE_LABEL[rr['rule']]}: {rr['text']}")
             if p.get("likely"):
                 print(f"     likely queen: {p['likely']} ({p['likely_why']})")
+            for n in p.get("notes", []):
+                print(f"       {n['name']}: {n['text']}")
             if p.get("fix"):
                 print(f"     fix: {p['fix']}")
     for u in t["unmatched"]:

@@ -834,6 +834,9 @@ queen list</a>; each team below shows the exact line.</p></div>"""]
                 rules = "".join(f'<li><b>{e(r["label"])}:</b> {e(r["text"])}</li>' for r in p["rules"])
                 likely = (f'<p>Likely queen: <b>{e(p["likely"])}</b> <span class="muted">({e(p["likely_why"])}; '
                           f'not used by the ratings until someone confirms)</span></p>') if p.get("likely") else ""
+                if p.get("notes"):  # one line per roster player from their dated role history
+                    likely += ('<p>The players around this date:</p><ul>'
+                               + "".join(f'<li><b>{e(n["name"])}:</b> {e(n["text"])}</li>' for n in p["notes"]) + "</ul>")
                 buf = io.StringIO()
                 csv.writer(buf, lineterminator="").writerow(
                     [tid, c["name"], t["name"], "", p["likely_id"], p["likely"], "your name and date"]
@@ -2187,6 +2190,12 @@ def main() -> None:
     (OUT / "methodology.html").write_text('<!doctype html><meta charset="utf-8"><title>How it works</title>'
                                           '<meta http-equiv="refresh" content="0; url=method.html">'
                                           '<link rel="canonical" href="method.html"><a href="method.html">How it works</a>')
+    # Teammate gaps data check: a self-contained page built by analysis/teammate_gaps/check.py, copied as is
+    gaps = Path("analysis/teammate_gaps/data_check.html")
+    if gaps.exists():
+        shutil.copyfile(gaps, OUT / "teammate_gaps.html")
+    # The highlights viewer is a prebuilt static snapshot with its chapter data.
+    shutil.copytree("site_src/highlights", OUT / "highlights", dirs_exist_ok=True)
     n = sum(1 for _ in OUT.rglob("*.html"))
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
     print(f"wrote {OUT}/: {n} pages ({len(teams)} teams, {len(by_tour)} tournaments, {len(has_page)} players, "

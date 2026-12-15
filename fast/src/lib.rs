@@ -73,6 +73,7 @@ struct Stream<'a> {
     fsw: &'a [bool],    // [n, 2, 5]: this seat's user is in Game.first_sw
     roles: Option<&'a [f64]>, // [n, 6]: Game.roles, NaN where unknown; None when not passed
     partial: Option<&'a [bool]>, // [n]: Game.source == "partial"; None when not passed
+    tier: Option<&'a [u8]>,      // [n]: Game.tier, 0 none, 1 local, 2 regional, 3 major; None when not passed
     n_users: usize,
     n_maps: usize,
 }
@@ -99,6 +100,7 @@ struct WengLinConfig {
     b_dtime: f64,
     b_wtime: f64,
     partial_weight: f64,
+    tier_weight: [f64; 4], // by Stream.tier: none (unused), local, regional, major
     // queen_weight, the queen's sigma0 and tau are all Python ints, so a new queen's
     // weight ** 2 * (sigma0 ** 2 + tau ** 2) is an int, which Python's sum() adds differently
     int_queen_var: bool,
@@ -172,7 +174,12 @@ fn wenglin_run(s: &Stream, cfg: WengLinConfig, out: &mut [f64]) {
         let side_resid = s.won[i] - p;
         let p_blue = sigmoid((mean[0] - mean[1]) / c);
         // raters.WengLin: a partial game's omega, delta and side step are times partial_weight
-        let pw = if s.partial.map_or(false, |a| a[i]) { cfg.partial_weight } else { 1.0 };
+        let mut pw = if s.partial.map_or(false, |a| a[i]) { cfg.partial_weight } else { 1.0 };
+        // and a tournament game's times its tier's weight
+        let tier = s.tier.map_or(0, |a| a[i]) as usize;
+        if tier != 0 {
+            pw = pw * cfg.tier_weight[tier];
+        }
         for t in 0..2 {
             let (score, pt) = if t == 0 { (s.won[i], p_blue) } else { (1.0 - s.won[i], 1.0 - p_blue) };
             let team_var = tvar[t];
@@ -266,6 +273,7 @@ fn stream<'a>(
     fsw: &'a PyReadonlyArray3<bool>,
     roles: Option<&'a PyReadonlyArray2<f64>>,
     partial: Option<&'a PyReadonlyArray1<bool>>,
+    tier: Option<&'a PyReadonlyArray1<u8>>,
 ) -> PyResult<Stream<'a>> {
     let s = Stream {
         day: day.as_slice()?,
@@ -283,13 +291,18 @@ fn stream<'a>(
             Some(a) => Some(a.as_slice()?),
             None => None,
         },
+        tier: match tier {
+            Some(a) => Some(a.as_slice()?),
+            None => None,
+        },
         n_users: user.as_slice()?.iter().map(|&u| u as usize + 1).max().unwrap_or(0),
         n_maps: map.as_slice()?.iter().map(|&m| m as usize + 1).max().unwrap_or(0),
     };
     let n = s.len();
     let ok = s.map.len() == n && s.won.len() == n && s.legacy.len() == n && s.queen_p.len() == 2 * n
         && s.user.len() == 10 * n && s.fsw.len() == 10 * n && s.roles.map_or(true, |r| r.len() == 6 * n)
-        && s.partial.map_or(true, |a| a.len() == n);
+        && s.partial.map_or(true, |a| a.len() == n)
+        && s.tier.map_or(true, |a| a.len() == n && a.iter().all(|&x| x < 4));
     if !ok {
         return Err(pyo3::exceptions::PyValueError::new_err("stream arrays have inconsistent shapes"));
     }
@@ -317,9 +330,10 @@ fn run_all<C: Copy + Send + Sync>(
 /// Weng-Lin predictions for every config; config arrays are per-config hyperparameters.
 /// `roles` ([n, 6], NaN rows where unknown) is optional so older callers keep working, and so
 /// are config rows without the three team-role columns (their betas are then 0). `partial` ([n],
-/// Game.source == "partial") goes with column 14, partial_weight (1 when the column is missing).
+/// Game.source == "partial") goes with column 14, partial_weight (1 when the column is missing), and
+/// `tier` ([n], 0-3) with columns 15-17, the local, regional and major weights (1 when missing).
 #[pyfunction]
-#[pyo3(signature = (day, map, won, legacy, queen_p, user, fsw, configs, out, roles=None, partial=None))]
+#[pyo3(signature = (day, map, won, legacy, queen_p, user, fsw, configs, out, roles=None, partial=None, tier=None))]
 #[allow(clippy::too_many_arguments)]
 fn wenglin_grid(
     py: Python<'_>,
@@ -330,12 +344,13 @@ fn wenglin_grid(
     queen_p: PyReadonlyArray2<f64>,
     user: PyReadonlyArray3<u32>,
     fsw: PyReadonlyArray3<bool>,
-    configs: PyReadonlyArray2<f64>, // [C, 11, 14 or 15]: columns as in kqtrueskill/fast.py
+    configs: PyReadonlyArray2<f64>, // [C, 11, 14, 15 or 18]: columns as in kqtrueskill/fast.py
     mut out: PyReadwriteArray2<f64>,
     roles: Option<PyReadonlyArray2<f64>>,
     partial: Option<PyReadonlyArray1<bool>>,
+    tier: Option<PyReadonlyArray1<u8>>,
 ) -> PyResult<()> {
-    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, roles.as_ref(), partial.as_ref())?;
+    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, roles.as_ref(), partial.as_ref(), tier.as_ref())?;
     let cfgs = configs
         .as_array()
         .rows()
@@ -356,6 +371,7 @@ fn wenglin_grid(
             b_dtime: if c.len() > 13 { c[12] } else { 0.0 },
             b_wtime: if c.len() > 13 { c[13] } else { 0.0 },
             partial_weight: if c.len() > 14 { c[14] } else { 1.0 },
+            tier_weight: if c.len() > 17 { [1.0, c[15], c[16], c[17]] } else { [1.0; 4] },
         })
         .collect();
     run_all(py, &s, cfgs, &mut out, wenglin_run)
@@ -376,7 +392,7 @@ fn elo_grid(
     configs: PyReadonlyArray2<f64>,
     mut out: PyReadwriteArray2<f64>,
 ) -> PyResult<()> {
-    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, None, None)?;
+    let s = stream(&day, &map, &won, &legacy, &queen_p, &user, &fsw, None, None, None)?;
     let cfgs = configs
         .as_array()
         .rows()

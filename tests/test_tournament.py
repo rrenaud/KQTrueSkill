@@ -297,3 +297,53 @@ def test_hivemind_players_apply_account_merges(tmp_path, monkeypatch):
     (tmp_path / "merges.csv").write_text("alias_user_id,user_id,name,source\n78,447,Chrisk,test\n")
     monkeypatch.setattr(data, "ACCOUNT_MERGES", tmp_path / "merges.csv")
     assert [p["user"] for p in hivemind_players(tmp_path)] == [447, 447, None]
+
+
+def test_match_fill_copies_a_seat_the_matchs_other_games_agree_on():
+    from types import SimpleNamespace
+
+    from kqtrueskill.tournament import _match_fill
+    row = lambda gid, mid: SimpleNamespace(id=gid, tournament_match_id=mid)  # noqa: E731
+    # team 7 is blue in game 1 and gold in game 2 (sides swap, seats don't); game 3 is another match
+    matched = [(row(1, 100), 5, 7, 8), (row(2, 100), 5, 8, 7), (row(3, 101), 5, 7, 8)]
+    seat = {1: {2: 11, 4: 12}, 2: {3: 12, 9: 14}, 3: {2: 99}}
+    fill = _match_fill(matched, seat)
+    assert fill[2][1] == 11            # game 1's blue queen is game 2's gold queen
+    assert fill[1][4] == 12 and fill[1][10] == 14  # drone slots 1 (4/3) and 4 (10/9) by role, not colour
+    assert 2 not in fill.get(3, {})    # nothing crosses matches
+    seat[3] = {}
+    matched.append((row(4, 100), 5, 7, 8))
+    seat[4] = {2: 15}                  # the match's games disagree on the queen: no fill
+    assert 1 not in _match_fill(matched, seat).get(2, {})
+
+
+def test_role_history_weights_toward_the_date_and_counts_who_queened_with_whom():
+    from kqtrueskill.role_history import RoleHistory
+    h = RoleHistory()
+    for d in range(0, 100):        # player 1 queens with 2 at drone in year one...
+        h.add_side(float(d), 1, [2])
+    for d in range(1000, 1100):    # ...then drones for 3 three years later
+        h.add_side(float(d), 3, [1])
+    assert h.share(1, 50.0) > 0.85 and h.share(1, 1050.0) < 0.15
+    assert h.share(1, 50.0) != h.share(1, 1050.0)
+    assert h.over(1, 2, 2000.0) == 100 and h.over(1, 2, 50.0) == 100 - 7  # days within 3 of the date left out
+    assert h.dominates(1, 2, 500.0) and not h.dominates(2, 1, 500.0)
+    assert h.share(9, 0.0) is None
+    h.add_side(5000.0, 4, [2], count={4})  # only the queen's own game is new; the pair still counts
+    assert h.over(4, 2, 0.0) == 1 and h.share(4, 0.0) == 1.0
+
+
+def test_queen_history_uses_the_share_around_the_date():
+    from kqtrueskill.role_history import RoleHistory
+    from kqtrueskill.tournament import _usual_queen
+    h = RoleHistory()
+    for d in range(0, 200):      # 1 queened back then; 2..5 always drone
+        h.add_side(float(d), 1, [2, 3, 4, 5])
+    for d in range(2000, 2400):  # later 1 drones for 6 (6 isn't on the team)
+        h.add_side(float(d), 6, [1, 2, 3, 4])
+    qg = Counter({1: 200, 6: 400})
+    lg = Counter({u: 600 for u in (1, 2, 3, 4, 5)})
+    members = [1, 2, 3, 4, 5]
+    assert _usual_queen(members, qg, lg) is None  # career: 1 queens a third of the time, not half
+    assert _usual_queen(members, qg, lg, history=h, day=100.5) == 1     # back then 1 was the queen
+    assert _usual_queen(members, qg, lg, history=h, day=2200.5) is None  # now 1 drones

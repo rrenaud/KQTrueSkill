@@ -118,6 +118,9 @@ class WengLin:
     partial_weight: a game with empty seats (source "partial", data.load_partial_games) updates everyone
     that many times as much (omega, delta and the side bias), since its unknown seats make the result say
     less about the logged-in players (results/partial_buckets_mono.md). Predictions are unchanged.
+
+    local_weight, regional_weight, major_weight: a tournament game (Game.tier, kqtrueskill/tiers.py) updates
+    that many times as much, the same way, on top of partial_weight (scripts/tier_weights.py).
     """
 
     BETA = 1.0
@@ -127,10 +130,12 @@ class WengLin:
                  tau_day: float = 0.0, queen_weight: float = 1.0, k_side: float = 0.01,
                  split_roles: bool = True, legacy_queen_p: float = 0.0, sw_credit: float = 0.0,
                  mu_halflife_days: float = math.inf, b_dwork: float = 0.0, b_dtime: float = 0.0,
-                 b_wtime: float = 0.0, partial_weight: float = 1.0):
+                 b_wtime: float = 0.0, partial_weight: float = 1.0, local_weight: float = 1.0,
+                 regional_weight: float = 1.0, major_weight: float = 1.0):
         self.split_roles = split_roles
         self.b_dwork, self.b_dtime, self.b_wtime = b_dwork, b_dtime, b_wtime
         self.partial_weight = partial_weight
+        self.tier_weight = {"local": local_weight, "regional": regional_weight, "major": major_weight}
         self.legacy_queen_p = legacy_queen_p
         self.sw_credit, self.mu_halflife = sw_credit, mu_halflife_days
         self.sigma0 = {"drone": sigma0, "queen": sigma0 if sigma0_queen is None else sigma0_queen, "legacy": sigma0}
@@ -191,6 +196,8 @@ class WengLin:
         c = math.sqrt(tb[3] + tg[3] + 2 * self.BETA ** 2)
         p_blue = sigmoid((tb[2] - tg[2]) / c)  # skill-only, as in Weng-Lin
         pw = self.partial_weight if g.source == "partial" else 1.0
+        if g.tier:
+            pw = pw * self.tier_weight[g.tier]
         for (ms, priors, _, team_var), score, p in ((tb, float(g.blue_won), p_blue),
                                                      (tg, float(not g.blue_won), 1 - p_blue)):
             omega = team_var / c * (score - p)

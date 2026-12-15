@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 OUT = Path("dashboard/data")
-LABELS = {"login": "Logged in that game", "team vote": "Team's queen at the event",
+LABELS = {"login": "Logged in that game", "match seat": "Queen seat in the match's other games", "team vote": "Team's queen at the event",
           "elimination": "Only teammate never at drone", "sheet crown": "Crown on signup sheet",
           "queen history": "Roster's usual queen"}
 
