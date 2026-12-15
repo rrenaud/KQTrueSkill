@@ -530,6 +530,8 @@ class TournamentContext:
     login_games: Counter
     hide_logins_for: set[int] = frozenset()
     max_anon: int = 1
+    # gid -> position -> user: an empty seat's player from the same team's other games in the match (match_fill)
+    fill: dict[int, dict[int, int]] = field(default_factory=dict)
 
 
 def match_tournaments(sheets_dir: Path = DEFAULT_SHEETS_DIR) -> dict[int, int]:
@@ -574,7 +576,7 @@ def _match_failure(rosters: Rosters, day: pd.Timestamp, bn: str, gn: str, cands:
 
 def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEFAULT_SHEETS_DIR,
                        hide_logins_for: set[int] = frozenset(), max_anon: int = 1,
-                       login_rosters: bool = True) -> TournamentContext:
+                       login_rosters: bool = True, match_fill: bool = False) -> TournamentContext:
     """Match tournament games to HiveMind teams and gather the login evidence inference uses."""
     ug = read_hivemind("usergame.csv", data_dir, usecols=["game_id", "position_id", "user_id"])
     rosters = _load_rosters(sheets_dir)
@@ -652,7 +654,8 @@ def tournament_context(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEF
                     drone_seen[team][s[p]] += 1
     queen_games, login_games = login_counters()
     ctx = TournamentContext(tagged, rosters, seat, matched, failures, stray, login_roster_teams, votes, map_votes,
-                            appear, drone_seen, queen_games, login_games, hide_logins_for, max_anon)
+                            appear, drone_seen, queen_games, login_games, hide_logins_for, max_anon,
+                            _match_fill(matched, seat) if match_fill else {})
 
     # Pass 1 uses login history only. Sides whose queen came from solid evidence at the
     # event (team vote, elimination, sheet crown) then count as role history for pass 2,
@@ -674,10 +677,19 @@ def side_evidence(ctx: TournamentContext, r, team: int, qpos: int, dpos: tuple[i
     leaving out the game's own logins when it is in ctx.hide_logins_for."""
     gid = int(r.id)
     own = ctx.seat.get(gid, {})
+    fill = ctx.fill.get(gid, {})
+    # the match fill takes seats nobody signed into (every seat when the game's logins are hidden), once per user
+    open_seats = [p for p in (qpos, *dpos) if p in fill and (gid in ctx.hide_logins_for or p not in own)]
+    taken = set() if gid in ctx.hide_logins_for else set(own.values())
+    fill_side = {}
+    for p in open_seats:
+        if fill[p] not in taken:
+            fill_side[p] = fill[p]
+            taken.add(fill[p])
     v, a, ds = Counter(ctx.votes[team]), Counter(ctx.appear[team]), Counter(ctx.drone_seen[team])
     mv = Counter(ctx.map_votes[(team, r.map_name)])
     if gid not in ctx.hide_logins_for:
-        return own, v, a, ds, mv
+        return {**fill_side, **own}, v, a, ds, mv
     if qpos in own:  # forget this game's own logins
         v[own[qpos]] -= 1
         mv[own[qpos]] -= 1
@@ -687,7 +699,33 @@ def side_evidence(ctx: TournamentContext, r, team: int, qpos: int, dpos: tuple[i
     for p in dpos:
         if p in own:
             ds[own[p]] -= 1
-    return {}, v, a, ds, mv
+    return fill_side, v, a, ds, mv
+
+
+def _match_fill(matched, seat: dict[int, dict[int, int]]) -> dict[int, dict[int, int]]:
+    """gid -> position -> the one user the team's other games in the same HiveMind match had in that seat, for every
+    seat with such agreement (side_evidence uses it where this game has no login there). Seats are counted by role, not colour (queen, then drone slots 1-4: positions
+    3/4, 5/6, 7/8, 9/10), since teams swap sides between games but rarely seats: in 96% of matches with 2+ fully
+    logged games a team's drones sit in the same seats throughout. Computed from the other games alone, so a game
+    in hide_logins_for can be checked against its own logins."""
+    slot_of = {BLUE_QUEEN: 0, GOLD_QUEEN: 0, **{p: (p - 1) // 2 for p in (*BLUE_DRONES, *GOLD_DRONES)}}
+    seen: dict[tuple[int, int, int], dict[int, int]] = defaultdict(dict)  # (match, team, slot) -> gid -> user
+    sides = []
+    for r, _, bt, gt in matched:
+        gid, mid = int(r.id), int(r.tournament_match_id)
+        s = seat.get(gid, {})
+        for team, positions in ((bt, (BLUE_QUEEN, *BLUE_DRONES)), (gt, (GOLD_QUEEN, *GOLD_DRONES))):
+            sides.append((gid, mid, team, positions))
+            for p in positions:
+                if p in s:
+                    seen[(mid, team, slot_of[p])][gid] = s[p]
+    out: dict[int, dict[int, int]] = defaultdict(dict)
+    for gid, mid, team, positions in sides:
+        for p in positions:
+            others = {u for g, u in seen.get((mid, team, slot_of[p]), {}).items() if g != gid}
+            if len(others) == 1:
+                out[gid][p] = others.pop()
+    return dict(out)
 
 
 def resolve_games(ctx: TournamentContext, stats: InferenceStats, only: set[int] | None = None, trace: bool = False):
@@ -706,8 +744,10 @@ def resolve_games(ctx: TournamentContext, stats: InferenceStats, only: set[int] 
             anon = [ANON_BASE - gid * 10 - p for p in dpos]
             day = r.start_time.tz_convert("America/Los_Angeles").strftime("%Y-%m-%d")
             tr = [] if trace else None
+            own = {} if gid in ctx.hide_logins_for else ctx.seat.get(gid, {})
+            filled = frozenset(p for p in s if p not in own)
             side, why, qsrc = _resolve_side(ctx.rosters, team, s, qpos, dpos, v, a, ds, ctx.queen_games,
-                                            ctx.login_games, anon, ctx.max_anon, stats, day, mv, tr)
+                                            ctx.login_games, anon, ctx.max_anon, stats, day, mv, tr, filled)
             sides.append((team, side, why, qsrc, tr))
         out.append((r, sides))
     return out
@@ -716,7 +756,7 @@ def resolve_games(ctx: TournamentContext, stats: InferenceStats, only: set[int] 
 @disk_cached
 def load_tournament_games(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = DEFAULT_SHEETS_DIR,
                           hide_logins_for: set[int] = frozenset(), max_anon: int = 1,
-                          login_rosters: bool = True,
+                          login_rosters: bool = True, match_fill: bool = False,
                           ) -> tuple[list[Game], InferenceStats]:
     """Tournament games with fully inferred lineups, sorted by start time.
 
@@ -724,7 +764,7 @@ def load_tournament_games(data_dir: Path = DEFAULT_DATA_DIR, sheets_dir: Path = 
     counting their own queen login in the team vote), for validating inference.
     Game.source is "tournament" for every returned game.
     """
-    ctx = tournament_context(data_dir, sheets_dir, hide_logins_for, max_anon, login_rosters)
+    ctx = tournament_context(data_dir, sheets_dir, hide_logins_for, max_anon, login_rosters, match_fill)
     n_tagged = int((ctx.tagged.blue_team.notna() & ctx.tagged.gold_team.notna()
                     & ctx.tagged.winning_team.isin(["blue", "gold"])).sum())
     stats = InferenceStats(tournament_games=n_tagged, matched=len(ctx.matched),
@@ -864,10 +904,12 @@ def _resolve_side(rosters: Rosters, team: int, s: dict[int, int], qpos: int, dpo
                   votes: Counter, appear: Counter, drone_seen: Counter, queen_games: Counter,
                   login_games: Counter, anon: list[int], max_anon: int,
                   stats: InferenceStats, day: str | None = None,
-                  map_votes: Counter | None = None, trace: list | None = None) -> tuple[Team | None, str, str]:
+                  map_votes: Counter | None = None, trace: list | None = None,
+                  filled: frozenset[int] = frozenset()) -> tuple[Team | None, str, str]:
     """(Team, "", queen source) for a resolved side, else (None, drop reason, "").
 
     A `trace` list gets one (rule, proposed user or None, outcome) per queen rule tried.
+    `filled`: positions of `s` that come from the match fill, not this game's logins (queen source "match seat").
 
     Without a queen login, each rule below proposes a queen in priority order; a
     proposal who is logged in at a drone seat this game is skipped, since that
@@ -877,8 +919,8 @@ def _resolve_side(rosters: Rosters, team: int, s: dict[int, int], qpos: int, dpo
     drones = [s[p] for p in dpos if p in s]
     note = trace.append if trace is not None else (lambda _: None)
     if qpos in s:
-        queen, qsrc = s[qpos], "login"
-        note(("login", queen, "chosen"))
+        queen, qsrc = s[qpos], "match seat" if qpos in filled else "login"
+        note((qsrc, queen, "chosen"))
     else:
         proposals = (
             ("known queen", lambda: known_queen(rosters, team, day)),

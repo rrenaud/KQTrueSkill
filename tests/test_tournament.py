@@ -283,3 +283,21 @@ def test_logins_relink_unlinked_names_and_undo_wrong_name_links():
     assert r.roster[1] == [10, 82, 11] and r.relinked == [(1, 2576, 82)]
     assert r.roster[2] == [20, -901] and r.unlinked == [(2, 156)]
     assert r.entry_user == {900: 82, 901: -901}
+
+
+def test_match_fill_copies_a_seat_the_matchs_other_games_agree_on():
+    from types import SimpleNamespace
+
+    from kqtrueskill.tournament import _match_fill
+    row = lambda gid, mid: SimpleNamespace(id=gid, tournament_match_id=mid)  # noqa: E731
+    # team 7 is blue in game 1 and gold in game 2 (sides swap, seats don't); game 3 is another match
+    matched = [(row(1, 100), 5, 7, 8), (row(2, 100), 5, 8, 7), (row(3, 101), 5, 7, 8)]
+    seat = {1: {2: 11, 4: 12}, 2: {3: 12, 9: 14}, 3: {2: 99}}
+    fill = _match_fill(matched, seat)
+    assert fill[2][1] == 11            # game 1's blue queen is game 2's gold queen
+    assert fill[1][4] == 12 and fill[1][10] == 14  # drone slots 1 (4/3) and 4 (10/9) by role, not colour
+    assert 2 not in fill.get(3, {})    # nothing crosses matches
+    seat[3] = {}
+    matched.append((row(4, 100), 5, 7, 8))
+    seat[4] = {2: 15}                  # the match's games disagree on the queen: no fill
+    assert 1 not in _match_fill(matched, seat).get(2, {})

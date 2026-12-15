@@ -188,6 +188,14 @@ with no home play when two agree. Player pages show earlier scenes (`scene_histo
 On logged-in tournament games with their logins hidden, 98.4% of inferred queens and
 92.5% of inferred drones are right (`scripts/validate_inference.py`).
 
+Seats hold through a match: in 96% of matches with 2+ fully logged games, a team's four drones sit in the same
+seats every game (sides swap, seats don't). `load_tournament_games(match_fill=True)` (off by default) fills a
+seat nobody signed into with the one user the team's other games in that match had there. It is nearly always
+right (hidden-login check on the same 1,354 games: queens 98.2% → 99.5%, drones 93.3% → 99.8%), but it reaches
+little real data, because sign-in is a habit of the person, not the game: over a match a team seat is signed
+into every game (41%) or never (56%), so only 3.5% of unsigned seat-games have a login elsewhere in their match.
+On the slim snapshot it keeps a net 51 more games (13,495 → 13,546) and changes 65 of ~27k kept sides.
+
 The site's **Data check** pages (`data-check.html`, `tournaments/<id>-check.html`, from
 `scripts/export_data_check.py`) explain each tournament's missing games in plain language for
 organizers and players: which queen rule failed for each team and why, the likely queen, and
