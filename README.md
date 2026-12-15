@@ -261,6 +261,19 @@ Fixed weights show the optimum sits at 1 for every tier (major 2 costs +0.004, 3
 only the mean step, not the variance, is no better. Production keeps every weight at 1. Report:
 `results/tier_weights.md`.
 
+## Warmups, forfeits and exhibitions are not rated (2026-12-15)
+
+`scripts/warmup_check.py` (prep, before the corpus) lists games that aren't real games in
+`data/excluded_games.csv`, and `load_stream` leaves them out. Three signals: nobody held the warrior gates
+(blue + gold gate control under 25% of the game length, where real games sit at about 2x; this also catches
+forfeits and exhibition sets), the first game of a HiveMind match with more recorded games than its score
+(the bracket's auto-warmup attached to the match, e.g. game 1903444 in the KQ50 grand final, 3-4 with 8
+games), and games of matches HiveMind marks as warmups. Hand-added lines go in
+`data/excluded_games_manual.csv` (`game_id,reason`). It's about correctness, not accuracy: the 183 rated
+games it removed scored 1.10 bits (worse than a coin flip), and leaving them out moves 2023+ log loss by
+-0.0001 [-0.0006, +0.0004] bits. Report: `results/warmup_check.md`. When `KQuity/quality_cache/game_scores.parquet`
+is on disk, the report also shows which of these games pass KQuity's quality filter.
+
 ## Ideas not yet tried
 
 - Margin of victory: win condition and duration (`game.csv`), or averaged in-game win

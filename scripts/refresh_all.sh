@@ -58,6 +58,7 @@ prep() {
     step legacy_import $PY scripts/legacy_import.py   # old 2016-2020 spreadsheets (old/) linked to HiveMind accounts; feeds the rating stream
     step legacy_queens $PY scripts/legacy_queens.py > /dev/null   # who queened each old team -> data/legacy_queens.csv
     step validate_inference $PY scripts/validate_inference.py > /dev/null
+    step warmup_check $PY scripts/warmup_check.py > /dev/null   # warmups, forfeits, exhibitions -> data/excluded_games.csv, left out of the stream
     step export_corpus $PY scripts/export_corpus.py   # data/corpus: the stream as a checked-in file, to fit/evaluate without HiveMind data
 }
 
